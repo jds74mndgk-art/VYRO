@@ -24,7 +24,9 @@ data class StreamDto(
     @Json(name = "behaviorHints") val behaviorHints: BehaviorHintsDto? = null,
     @Json(name = "sources") val sources: List<String>? = null,
     @Json(name = "subtitles") val subtitles: List<SubtitleDto>? = null,
-    @Json(name = "clientResolve") val clientResolve: StreamClientResolveDto? = null
+    @Json(name = "clientResolve") val clientResolve: StreamClientResolveDto? = null,
+    /** AIOStreams only. Kept loose, so a changed field there can't make the whole response unreadable. */
+    @Json(name = "streamData") val streamData: Any? = null
 )
 
 @JsonClass(generateAdapter = true)

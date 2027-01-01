@@ -51,6 +51,7 @@ class AddonPreferences @Inject constructor(
     private val legacyUrlsKey = stringSetPreferencesKey("installed_addon_urls")
     private val userSetNamesKey = stringPreferencesKey("addon_user_set_names")
     private val addonEnabledStatesKey = stringPreferencesKey("installed_addon_enabled_states")
+    private val aioStreamsUrlKey = stringPreferencesKey("aiostreams_url")
     private val manifestSuffix = "/manifest.json"
 
     private fun canonicalizeUrl(url: String): String {
@@ -85,6 +86,23 @@ class AddonPreferences @Inject constructor(
                 .orEmpty()
         }
     }.flowOn(Dispatchers.IO)
+
+    /** Address of the linked AIOStreams addon, which is also in [installedAddonUrls]. */
+    val aioStreamsUrl: Flow<String?> = effectiveProfileIdFlow.flatMapLatest { pid ->
+        factory.get(pid, FEATURE).data.map { preferences ->
+            preferences[aioStreamsUrlKey]?.let(secretStore::decrypt)
+        }
+    }.flowOn(Dispatchers.IO)
+
+    suspend fun setAioStreamsUrl(url: String?) {
+        store().edit { preferences ->
+            if (url == null) {
+                preferences.remove(aioStreamsUrlKey)
+            } else {
+                preferences[aioStreamsUrlKey] = secretStore.encrypt(canonicalizeUrl(url))
+            }
+        }
+    }
 
     suspend fun ensureMigrated() {
         val ds = store()

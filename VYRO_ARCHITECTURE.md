@@ -70,19 +70,19 @@ Er is geen aparte AIOStreams-integratie. AIOStreams werkt als gewone Stremio-add
 |---|---|---|
 | Manifest, catalogus, meta, streams, ondertitels | Herbruikbaar | Algemeen protocol |
 | Volgorde van streams | Herbruikbaar | Blijft binnen één addon behouden. De eigen debridkoppeling van de app kan de volgorde veranderen |
-| Opslag van de addon-URL | Verbeteren | Leesbaar in DataStore en in een manifestcache |
-| Logging | Verbeteren | `StreamRepositoryImpl.kt:777`, `:791` en `:797` schrijven de volledige URL naar Logcat. `AddonRepositoryImpl.kt` logt manifest-URL's |
-| Certificaten | Verbeteren | De addonclient accepteert elk certificaat (`core/di/NetworkModule.kt:146-162`) |
+| Opslag van de addon-URL | Deels klaar | Versleuteld in de addonlijst en manifestcache. Kijkvoortgang, bibliotheek en homepagevolgorde bewaren de URL nog leesbaar tot Room |
+| Logging | Klaar | `core/logging/Log.kt` toont van een URL alleen de host |
+| Certificaten | Klaar | Addonverzoeken controleren het certificaat. Alleen losse ondertitelbestanden accepteren nog elk certificaat |
 | Synchronisatie | Verwijderbaar | `core/sync/AddonSyncService.kt` stuurt addon-URL's naar Nuvio bij een ingelogd account |
-| `streamData` van AIOStreams | Bouwen | De app leest dit veld niet |
-| Status- en foutregels | Bouwen | Moeten als melding verschijnen, niet als afspeelbare stream |
+| `streamData` van AIOStreams | Deels klaar | Alleen gebruikt om foutregels te herkennen. Kwaliteitslabels volgen bij de player |
+| Status- en foutregels | Klaar | `AddonStreamSource` haalt ze uit de streamlijst. Zijn er geen streams, dan verschijnt de fout als melding |
 
 Standaard installeert de app Cinemeta en OpenSubtitles (`data/local/AddonPreferences.kt:241`). Homepage en zoeken draaien op catalogi van addons. Zonder Cinemeta blijft vrijwel alleen over wat de AIOStreams van Marijn zelf aan catalogi levert.
 
 Aanpak:
 
-1. Een `StreamSource`-interface met één implementatie: `AioStreamsSource`.
-2. Koppelen met de manifest-URL, via QR-code en telefoon of handmatig. Het manifest wordt gecontroleerd voor opslag.
+1. `AddonStreamSource` haalt streams op en staat los van `StreamRepositoryImpl`. Een interface komt er pas als er een tweede bron is.
+2. Koppelen met de manifest-URL, via QR-code, korte lokale link of handmatig (`AioStreamsConnection`, `AioStreamsLinkServer`). Het manifest wordt gecontroleerd voor opslag.
 3. De URL versleutelen met een sleutel uit Android Keystore. Dat patroon bestaat al in `data/simkl/AndroidSimklAuthStorage.kt`.
 4. URL's maskeren in logs en foutmeldingen, en certificaten standaard controleren.
 5. `streamData` gebruiken als de server het meestuurt (`PROVIDE_STREAM_DATA` op een eigen server). Anders de bestandsnaam, met het label "volgens bestandsnaam".

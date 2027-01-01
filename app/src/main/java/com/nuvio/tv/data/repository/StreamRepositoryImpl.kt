@@ -4,7 +4,6 @@ import android.content.Context
 import com.nuvio.tv.core.logging.Log
 import com.nuvio.tv.R
 import com.nuvio.tv.core.network.NetworkResult
-import com.nuvio.tv.core.network.safeApiCall
 import com.nuvio.tv.core.debrid.DebridStreamPresentation
 import com.nuvio.tv.core.debrid.LocalDebridAvailabilityService
 import com.nuvio.tv.core.plugin.PluginManager
@@ -17,12 +16,10 @@ import com.nuvio.tv.core.usenet.UnplayableReleases
 import com.nuvio.tv.core.usenet.UsenetSourceConfiguration
 import com.nuvio.tv.core.usenet.UsenetSourceSettings
 import com.nuvio.tv.data.local.DebridSettingsDataStore
-import com.nuvio.tv.data.mapper.toDomain
 import com.nuvio.tv.data.mediaserver.ServerStreamSource
 import com.nuvio.tv.data.mediaserver.ServerStreams
 import com.nuvio.tv.data.mediaserver.messageRes
 import com.nuvio.tv.data.mediaserver.serverFailure
-import com.nuvio.tv.data.remote.api.AddonApi
 import com.nuvio.tv.domain.model.Addon
 import com.nuvio.tv.domain.model.AddonStreams
 import com.nuvio.tv.domain.model.DebridSettings
@@ -53,7 +50,6 @@ import kotlinx.coroutines.withContext
 import kotlinx.coroutines.launch
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
-import java.net.URLEncoder
 import java.security.MessageDigest
 import javax.inject.Inject
 
@@ -61,7 +57,7 @@ private const val TAG = "StreamRepositoryImpl"
 
 class StreamRepositoryImpl @Inject constructor(
     @ApplicationContext private val context: Context,
-    private val api: AddonApi,
+    private val addonStreamSource: AddonStreamSource,
     private val addonRepository: AddonRepository,
     private val pluginManager: PluginManager,
     private val profileManager: ProfileManager,
@@ -339,7 +335,7 @@ class StreamRepositoryImpl @Inject constructor(
                                     } else {
                                         // Stream endpoint returned empty - try inline
                                         // streams from meta response as fallback.
-                                        val inlineStreams = fetchInlineStreamsFromMeta(
+                                        val inlineStreams = addonStreamSource.inlineStreams(
                                             addon, type, videoId
                                         )
                                         if (inlineStreams.isNotEmpty()) {
@@ -766,104 +762,7 @@ class StreamRepositoryImpl @Inject constructor(
         addon: Addon,
         type: String,
         videoId: String
-    ): NetworkResult<List<Stream>> {
-        val cleanBaseUrl = addon.baseUrl.trimEnd('/')
-        val queryStart = cleanBaseUrl.indexOf('?')
-        val basePath = if (queryStart >= 0) cleanBaseUrl.substring(0, queryStart).trimEnd('/') else cleanBaseUrl
-        val baseQuery = if (queryStart >= 0) cleanBaseUrl.substring(queryStart) else ""
-        val encodedType = encodePathSegment(type)
-        val encodedVideoId = encodePathSegment(videoId)
-        val streamUrl = "$basePath/stream/$encodedType/$encodedVideoId.json$baseQuery"
-        Log.d(TAG, "Fetching streams type=$type videoId=$videoId url=$streamUrl")
-
-        // Display info comes from the installed addon the caller already holds. Calling
-        // addonRepository.fetchAddon() here caused an unconditional manifest GET ahead of every
-        // queried addon's stream request: fetchAddon is the low-level fetch that does not consult
-        // the cache, so this sidestepped the manifest-cache policy in AddonRepositoryImpl.
-        val addonName = addon.displayName
-        val addonLogo = addon.logo
-
-        return when (val result = safeApiCall(context) { api.getStreams(streamUrl) }) {
-            is NetworkResult.Success -> {
-                val streams = result.data.streams?.map { 
-                    it.toDomain(addonName, addonLogo) 
-                } ?: emptyList()
-                Log.d(TAG, "Streams success addon=$addonName count=${streams.size} url=$streamUrl")
-                NetworkResult.Success(streams)
-            }
-            is NetworkResult.Error -> {
-                Log.w(
-                    TAG,
-                    "Streams failed addon=$addonName code=${result.code} message=${result.message} url=$streamUrl"
-                )
-                result
-            }
-            NetworkResult.Loading -> NetworkResult.Loading
-        }
-    }
-
-    /**
-     * Fetch meta for the given content and extract inline streams from the
-     * matching video entry.  Returns an empty list when the addon doesn't
-     * support meta or the video has no inline streams.
-     */
-    private suspend fun fetchInlineStreamsFromMeta(
-        addon: Addon,
-        type: String,
-        videoId: String
-    ): List<Stream> {
-        // For inline streams the meta is fetched using the content-level ID
-        // (everything before the video-specific suffix).  For "other" type
-        // the videoId IS the content ID; for series it is contentId:S:E.
-        // Video ID formats:
-        //   tt1234567:1:5      → metaId = tt1234567
-        //   mal:63375:1:5      → metaId = mal:63375
-        //   kitsu:12345:2      → metaId = kitsu:12345
-        // Strategy: drop up to 2 trailing numeric segments (season, episode)
-        // but never reduce below 2 segments for prefixed IDs (mal:X, kitsu:X).
-        val metaId = run {
-            val parts = videoId.split(":")
-            if (parts.size <= 1) return@run videoId
-            // Count trailing numeric segments
-            val trailingNumericCount = parts.reversed().takeWhile { it.toIntOrNull() != null }.size
-            // Keep at least 2 segments for prefixed IDs (e.g. "mal:63375"),
-            // or 1 segment for IMDB-style IDs (e.g. "tt1234567")
-            val firstSegment = parts.first()
-            val minSegments = if (firstSegment.startsWith("tt") || firstSegment.toIntOrNull() != null) 1 else 2
-            val segmentsToDrop = trailingNumericCount.coerceAtMost((parts.size - minSegments).coerceAtLeast(0))
-            if (segmentsToDrop > 0) {
-                parts.dropLast(segmentsToDrop).joinToString(":")
-            } else {
-                videoId
-            }
-        }
-        val cleanBaseUrl = addon.baseUrl.trimEnd('/')
-        val queryStart = cleanBaseUrl.indexOf('?')
-        val basePath = if (queryStart >= 0) cleanBaseUrl.substring(0, queryStart).trimEnd('/') else cleanBaseUrl
-        val baseQuery = if (queryStart >= 0) cleanBaseUrl.substring(queryStart) else ""
-        val encodedType = encodePathSegment(type)
-        val encodedMetaId = encodePathSegment(metaId)
-        val metaUrl = "$basePath/meta/$encodedType/$encodedMetaId.json$baseQuery"
-        Log.d(TAG, "Fetching inline streams via meta type=$type metaId=$metaId videoId=$videoId url=$metaUrl")
-        return try {
-            when (val result = safeApiCall(context) { api.getMeta(metaUrl) }) {
-                is NetworkResult.Success -> {
-                    val metaDto = result.data.meta ?: return emptyList()
-                    val matchingVideo = metaDto.videos?.firstOrNull { it.id == videoId }
-                    val streams = matchingVideo?.streams
-                        ?.mapNotNull { it.toDomain(addon.displayName, addon.logo) }
-                        ?: emptyList()
-                    Log.d(TAG, "Inline streams from meta: addon=${addon.displayName} videoId=$videoId found=${streams.size}")
-                    streams
-                }
-                else -> emptyList()
-            }
-        } catch (e: Exception) {
-            if (e is CancellationException) throw e
-            Log.w(TAG, "Failed to fetch inline streams from meta for ${addon.displayName}: ${e.message}")
-            emptyList()
-        }
-    }
+    ): NetworkResult<List<Stream>> = addonStreamSource.streams(addon, type, videoId)
 
     private fun buildMissingStreamFailure(addon: Addon): StreamAttemptFailure {
         return StreamAttemptFailure(
@@ -927,9 +826,5 @@ class StreamRepositoryImpl @Inject constructor(
         } else {
             context.getString(R.string.error_stream_tried_issues, triedAddons, id, type, issueSummary)
         }
-    }
-
-    private fun encodePathSegment(value: String): String {
-        return URLEncoder.encode(value, "UTF-8").replace("+", "%20")
     }
 }

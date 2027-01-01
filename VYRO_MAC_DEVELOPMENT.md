@@ -91,6 +91,16 @@ Android Studio doet hetzelfde met de groene startknop. Kies in **Build Variants*
 
 De debugversie heet `app.vyro.tv.debug` en staat los van een geïnstalleerde Nuvio. Een oude "Nuvio Debug" van voor fase 3 mag weg met `adb uninstall com.nuviodebug.com`.
 
+## AIOStreams koppelen in de emulator
+
+Een telefoon kan de emulator niet rechtstreeks bereiken, dus de QR-code werkt alleen op een echte tv. Open in VYRO **Settings > Content & Discovery > AIOStreams > Link with your phone** en laat het scherm openstaan. Stuur daarna de poort door, met het poortnummer uit de link op het scherm:
+
+```bash
+adb forward tcp:8120 tcp:8120
+```
+
+Open op de Mac `http://localhost:8120/<code>` met de code van het scherm en plak daar de URL.
+
 ## Ondertekening
 
 Een debugbuild gebruikt de standaard debugsleutel van Android als `nuviotv.jks` ontbreekt. Een schone kloon bouwt daardoor zonder extra opties. Eerder was `-PprCi=true` nodig. Die optie bestaat nog voor de buildserver: daarmee komt er één APK in plaats van één per processortype.
