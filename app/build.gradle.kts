@@ -454,33 +454,40 @@ sentry {
     }
 }
 
-// Same pinned speech runtime as Reshaped tester. Download only during a build, never at
-// configuration time, and verify the upstream release before adding it to the classpath.
+// Same pinned speech runtime as Reshaped tester. Download only during a build or an IDE sync,
+// and verify the upstream release before adding it to the classpath.
 val sherpaOnnxVersion = "1.13.8"
 val sherpaOnnxSha256 = "633c24321e06b1fe79feafa03ea16cbc0f8a286641e2da3559bac91bdb13bd96"
 val sherpaOnnxAar = layout.buildDirectory.file("audio-sync/sherpa-onnx-$sherpaOnnxVersion.aar")
+fun downloadSherpaOnnx() {
+    val aar = sherpaOnnxAar.get().asFile
+    aar.parentFile.mkdirs()
+    val partial = File(aar.path + ".part")
+    val url = URI("https://github.com/k2-fsa/sherpa-onnx/releases/download/v$sherpaOnnxVersion/sherpa-onnx-$sherpaOnnxVersion.aar")
+    try {
+        url.toURL().openConnection().apply {
+            connectTimeout = 30_000
+            readTimeout = 60_000
+        }.getInputStream().use { input -> partial.outputStream().use { input.copyTo(it) } }
+        val digest = MessageDigest.getInstance("SHA-256")
+            .digest(partial.readBytes()).joinToString("") { "%02x".format(it) }
+        check(digest == sherpaOnnxSha256) { "Checksum mismatch for $url" }
+        Files.move(partial.toPath(), aar.toPath(), StandardCopyOption.REPLACE_EXISTING)
+    } finally {
+        partial.delete()
+    }
+}
+
 val downloadAudioSyncRuntime by tasks.registering {
     inputs.property("version", sherpaOnnxVersion)
     inputs.property("sha256", sherpaOnnxSha256)
     outputs.file(sherpaOnnxAar)
-    doLast {
-        val aar = sherpaOnnxAar.get().asFile
-        aar.parentFile.mkdirs()
-        val partial = File(aar.path + ".part")
-        val url = URI("https://github.com/k2-fsa/sherpa-onnx/releases/download/v$sherpaOnnxVersion/sherpa-onnx-$sherpaOnnxVersion.aar")
-        try {
-            url.toURL().openConnection().apply {
-                connectTimeout = 30_000
-                readTimeout = 60_000
-            }.getInputStream().use { input -> partial.outputStream().use { input.copyTo(it) } }
-            val digest = MessageDigest.getInstance("SHA-256")
-                .digest(partial.readBytes()).joinToString("") { "%02x".format(it) }
-            check(digest == sherpaOnnxSha256) { "Checksum mismatch for $url" }
-            Files.move(partial.toPath(), aar.toPath(), StandardCopyOption.REPLACE_EXISTING)
-        } finally {
-            partial.delete()
-        }
-    }
+    doLast { downloadSherpaOnnx() }
+}
+
+// An Android Studio sync runs no tasks but fails on a missing AAR, so fetch it up front on a fresh clone.
+if (System.getProperty("idea.sync.active").toBoolean() && !sherpaOnnxAar.get().asFile.exists()) {
+    downloadSherpaOnnx()
 }
 
 dependencies {
