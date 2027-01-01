@@ -29,5 +29,5 @@ These can be set in `local.properties` or environment variables. See `local.exam
 
 1. Build and test normally with the prebuilt AAR.
 2. Switch on `USE_LOCAL_FFMPEG_DECODER` only when working on native decoder changes.
-3. Rebuild the patched AAR after validating local decoder changes with `:ffmpeg-decoder-downmix:assembleRelease`.
+3. Rebuild the patched AAR after validating local decoder changes with `:ffmpeg-decoder-downmix:assembleRelease`. The module only exists in the build while the switch is on.
 4. Replace `app/libs/lib-decoder-ffmpeg-release.aar` with `ffmpeg-decoder-downmix/build/outputs/aar/ffmpeg-decoder-downmix-release.aar`.

@@ -37,7 +37,7 @@ Het grootste risico is de omvang van enkele onderdelen:
 
 ## Modules en afhankelijkheden
 
-Er zijn drie Gradle-modules: `:app`, `:baselineprofile` en `:ffmpeg-decoder-downmix`. De echte koppelingen zitten tussen pakketten binnen `:app`.
+Er zijn drie Gradle-modules: `:app`, `:baselineprofile` en `:ffmpeg-decoder-downmix`. De laatste doet alleen mee met `USE_LOCAL_FFMPEG_DECODER=true`. De echte koppelingen zitten tussen pakketten binnen `:app`.
 
 Telmethode: het aantal `.kt`-bestanden onder `app/src`, buiten de eigen map van het pakket, dat `com.nuvio.tv.<pakket>` importeert. De kolom "alle bronsets" telt ook tests. De kolom "main" telt alleen `app/src/main`. Hoe hoger het getal, hoe later een pakket veilig weg kan.
 
