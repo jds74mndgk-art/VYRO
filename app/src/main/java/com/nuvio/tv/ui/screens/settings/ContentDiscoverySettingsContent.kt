@@ -14,6 +14,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Dns
 import androidx.compose.material.icons.filled.Extension
 import androidx.compose.material.icons.filled.FolderOpen
+import androidx.compose.material.icons.filled.Link
 import androidx.compose.material.icons.filled.Power
 import androidx.compose.material.icons.filled.Reorder
 import androidx.compose.runtime.Composable
@@ -43,20 +44,23 @@ internal fun ContentDiscoverySettingsContent(
     initialFocusRequester: FocusRequester?
 ) {
     var serverPage by rememberSaveable { mutableStateOf<String?>(null) }
-    var returnFocusRow by rememberSaveable { mutableStateOf(ADDONS_ROW) }
+    var returnFocusRow by rememberSaveable { mutableStateOf(AIOSTREAMS_ROW) }
     val hubServersRequester = remember { FocusRequester() }
+    val hubAioStreamsRequester = remember { FocusRequester() }
     val serversRequester = remember { FocusRequester() }
     val serverRequester = remember { FocusRequester() }
     var returningToHub by remember { mutableStateOf(false) }
 
     BackHandler(enabled = serverPage != null) {
-        serverPage = if (serverPage == SERVERS_PAGE) null else SERVERS_PAGE
+        if (serverPage == AIOSTREAMS_PAGE) returnFocusRow = AIOSTREAMS_ROW
+        serverPage = if (serverPage == SERVERS_PAGE || serverPage == AIOSTREAMS_PAGE) null else SERVERS_PAGE
         if (serverPage == null) returningToHub = true
     }
 
     LaunchedEffect(serverPage) {
         val requester = when (serverPage) {
-            null -> hubServersRequester.takeIf { returningToHub }
+            null -> (if (returnFocusRow == AIOSTREAMS_ROW) hubAioStreamsRequester else hubServersRequester)
+                .takeIf { returningToHub }
             SERVERS_PAGE -> serversRequester
             else -> serverRequester
         } ?: return@LaunchedEffect
@@ -82,19 +86,29 @@ internal fun ContentDiscoverySettingsContent(
                 returnFocusRow = COLLECTIONS_ROW
                 onNavigateToCollections()
             },
-            onNavigateToServers = { serverPage = SERVERS_PAGE },
+            onNavigateToServers = {
+                returnFocusRow = SERVERS_ROW
+                serverPage = SERVERS_PAGE
+            },
+            onNavigateToAioStreams = {
+                returnFocusRow = AIOSTREAMS_ROW
+                serverPage = AIOSTREAMS_PAGE
+            },
             showPlugins = showPlugins,
             showCatalogOrder = showCatalogOrder,
             showCollections = showCollections,
             initialFocusRequester = initialFocusRequester,
             returnFocusRow = when (returnFocusRow) {
+                ADDONS_ROW -> returnFocusRow
                 PLUGINS_ROW -> returnFocusRow.takeIf { showPlugins }
                 CATALOG_ORDER_ROW -> returnFocusRow.takeIf { showCatalogOrder }
                 COLLECTIONS_ROW -> returnFocusRow.takeIf { showCollections }
                 else -> null
-            } ?: ADDONS_ROW,
-            serversFocusRequester = hubServersRequester
+            } ?: AIOSTREAMS_ROW,
+            serversFocusRequester = hubServersRequester,
+            aioStreamsFocusRequester = hubAioStreamsRequester
         )
+        AIOSTREAMS_PAGE -> AioStreamsSettingsContent(initialFocusRequester = serverRequester)
         SERVERS_PAGE -> MediaServersSettingsContent(
             initialFocusRequester = serversRequester,
             onOpenServer = { serverPage = it }
@@ -115,12 +129,14 @@ private fun ContentDiscoveryHub(
     onNavigateToCatalogOrder: () -> Unit,
     onNavigateToCollections: () -> Unit,
     onNavigateToServers: () -> Unit,
+    onNavigateToAioStreams: () -> Unit,
     showPlugins: Boolean,
     showCatalogOrder: Boolean,
     showCollections: Boolean,
     initialFocusRequester: FocusRequester?,
     returnFocusRow: String,
-    serversFocusRequester: FocusRequester
+    serversFocusRequester: FocusRequester,
+    aioStreamsFocusRequester: FocusRequester
 ) {
     fun rowModifier(row: String): Modifier =
         if (initialFocusRequester != null && returnFocusRow == row) {
@@ -145,6 +161,13 @@ private fun ContentDiscoveryHub(
                 modifier = Modifier.fillMaxWidth(),
                 title = stringResource(R.string.settings_content_discovery_section_sources)
             ) {
+                SettingsActionRow(
+                    title = stringResource(R.string.aiostreams_title),
+                    subtitle = stringResource(R.string.aiostreams_row_subtitle),
+                    onClick = onNavigateToAioStreams,
+                    leadingIcon = Icons.Default.Link,
+                    modifier = rowModifier(AIOSTREAMS_ROW).focusRequester(aioStreamsFocusRequester)
+                )
                 SettingsActionRow(
                     title = stringResource(R.string.addon_title),
                     subtitle = stringResource(R.string.settings_content_discovery_addons_list_subtitle),
@@ -200,6 +223,9 @@ private fun ContentDiscoveryHub(
 }
 
 private const val SERVERS_PAGE = "servers"
+private const val AIOSTREAMS_PAGE = "aiostreams"
+private const val AIOSTREAMS_ROW = "aiostreams"
+private const val SERVERS_ROW = "servers"
 private const val ADDONS_ROW = "addons"
 private const val PLUGINS_ROW = "plugins"
 private const val CATALOG_ORDER_ROW = "catalog_order"

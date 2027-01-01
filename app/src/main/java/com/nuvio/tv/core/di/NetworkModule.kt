@@ -97,7 +97,7 @@ object NetworkModule {
         .add(KotlinJsonAdapterFactory())
         .build()
 
-    /** Validating client for fixed first-party endpoints. Addon URLs use `addonPermissive`. */
+    /** Validating client for fixed first-party endpoints. Addon requests use `addon`. */
     @Provides
     @Singleton
     fun provideOkHttpClient(@ApplicationContext context: Context): OkHttpClient {
@@ -135,8 +135,17 @@ object NetworkModule {
             .build()
     }
 
+    /** Checks certificates: an AIOStreams address is a secret and must not reach an impostor. Has its own cache. */
+    @Provides
+    @Singleton
+    @Named("addon")
+    fun provideAddonOkHttpClient(@ApplicationContext context: Context, okHttpClient: OkHttpClient): OkHttpClient =
+        okHttpClient.newBuilder()
+            .cache(Cache(File(context.cacheDir, "addon_http_cache_v2"), 50L * 1024 * 1024))
+            .build()
+
     /**
-     * Permissive client for addon-provided URLs, including self-hosted servers with self-signed
+     * Permissive client for subtitle files at addon-provided URLs, including self-hosted servers with self-signed
      * certificates. Uses a separate cache from first-party traffic.
      *
      * Do not use for first-party endpoints.
@@ -302,7 +311,7 @@ object NetworkModule {
     @Provides
     @Singleton
     fun provideRetrofit(
-        @Named("addonPermissive") okHttpClient: OkHttpClient,
+        @Named("addon") okHttpClient: OkHttpClient,
         moshi: Moshi
     ): Retrofit =
         Retrofit.Builder()

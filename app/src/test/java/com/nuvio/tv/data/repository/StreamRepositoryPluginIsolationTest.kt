@@ -423,7 +423,7 @@ class StreamRepositoryPluginIsolationTest {
         return Harness(
             repository = StreamRepositoryImpl(
                 context = mockk<Context>(relaxed = true),
-                api = api,
+                addonStreamSource = AddonStreamSource(mockk<Context>(relaxed = true), api),
                 addonRepository = addonRepository,
                 pluginManager = pluginManager,
                 profileManager = profileManager,
