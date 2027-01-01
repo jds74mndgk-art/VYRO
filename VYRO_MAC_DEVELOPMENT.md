@@ -139,6 +139,7 @@ Zet op de tv de ontwikkelaarsopties en draadloze foutopsporing aan. Verbind daar
 | Melding | Oplossing |
 |---|---|
 | `SDK location not found` | Open het project één keer in Android Studio, of zet `sdk.dir=...` in `local.properties` |
+| `FFMPEG_SOURCE_DIR and FFMPEG_BUILD_DIR must be provided` | Haal de nieuwste `dev` op met `git pull` en kies **Sync Project with Gradle Files**. Zet `USE_LOCAL_FFMPEG_DECODER` niet aan |
 | Verkeerde Java-versie | Controleer `java -version` en `JAVA_HOME`. Nodig is 17 |
 | Gradle stopt door geheugentekort | Sluit andere programma's, of stop oude processen met `./gradlew --stop` |
 | `INSTALL_FAILED_UPDATE_INCOMPATIBLE` | Er staat een debugversie met een andere sleutel. Verwijder die met `adb uninstall com.nuviodebug.com`. Dat wist ook de gegevens van die debugversie |
