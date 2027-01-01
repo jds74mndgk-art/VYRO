@@ -9,6 +9,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.nuvio.tv.BuildConfig
 import com.nuvio.tv.R
+import com.nuvio.tv.core.build.AppFeaturePolicy
 import com.nuvio.tv.updater.model.AppUpdate
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -64,6 +65,16 @@ class UpdateViewModel @Inject constructor(
     private var updateCheckJob: Job? = null
 
     init {
+        if (AppFeaturePolicy.inAppUpdatesEnabled) initialize() else cancelUpdateWork()
+    }
+
+    private fun cancelUpdateWork() {
+        UpdateJobService.cancelPeriodicCheck(context)
+        UpdateJobService.cancelIdleInstall(context)
+        viewModelScope.launch { downloadStore.clear() }
+    }
+
+    private fun initialize() {
         viewModelScope.launch {
             val enabled = updatePreferences.updateBannerEnabled.first()
             val channel = updatePreferences.getOrInitializeUpdateChannel()
