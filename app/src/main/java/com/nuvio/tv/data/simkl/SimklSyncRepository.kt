@@ -1,6 +1,6 @@
 package com.nuvio.tv.data.simkl
 
-import android.util.Log
+import com.nuvio.tv.core.logging.Log
 import com.nuvio.tv.core.profile.ProfileManager
 import com.nuvio.tv.core.tracking.TrackingMediaReference
 import com.nuvio.tv.core.tracking.TrackingRefreshIntent

@@ -5,9 +5,9 @@ Elke fase eindigt met een werkende app en akkoord van Marijn. De groepen A tot e
 | Fase | Onderwerp | Status |
 |---|---|---|
 | 0 | Audit | Klaar |
-| 1 | Architectuur en verwijderplan | Bezig |
-| 2 | Mac en emulator | Bezig |
-| 3 | Lichte basis en AIOStreams | Niet begonnen |
+| 1 | Architectuur en verwijderplan | Klaar |
+| 2 | Mac en emulator | Klaar |
+| 3 | Basis en AIOStreams | Bezig |
 | 4 | Designsystem | Niet begonnen |
 | 5 | Homepage | Niet begonnen |
 | 6 | Detailpagina's | Niet begonnen |
@@ -45,18 +45,25 @@ Van Marijn nodig: een gratis TMDB-sleutel voor fase 3, en in fase 3 de AIOStream
 - **Klaar als:** een schone kloon met de gedocumenteerde stappen bouwt en start op de emulator.
 - **Testen:** bestaande unittests draaien en bekende fouten vastleggen als beginpunt.
 
-## Fase 3: lichte basis en AIOStreams
+## Fase 3: basis en AIOStreams
 
-- **Doel:** een kleinere app waarin AIOStreams veilig werkt.
-- **Taken:** nieuwe app-id en naam, `StreamRepositoryImpl` splitsen, AIOStreams-bron en koppelscherm, versleutelde opslag, gemaskeerde logs, TMDB-basis en Room. De huidige Nuvio-bibliotheek van Marijn importeren en controleren. Daarna de groepen A tot en met E, elk met akkoord. Groep C begint pas als de import gecontroleerd is.
-- **Afhankelijk van:** fase 2, de TMDB-sleutel, de AIOStreams-configuratie op het eigen apparaat en het antwoord op de vraag waar de bibliotheek nu staat (Trakt, Nuvio-account of alleen op de tv).
-- **Klaar als:** koppelen, zoeken, starten en hervatten werkt, de bibliotheek is overgezet, en geen privé-URL staat in logs, back-ups of Git.
-- **Testen:** protocoltests met nagemaakte antwoorden, migratie- en importtest, vaste controle na elke groep.
+- **Doel:** een app met eigen naam en logo waarin AIOStreams veilig werkt.
+- **Taken:** nieuwe app-id en naam, app-icoon en tv-banner, gemaskeerde logs, versleutelde opslag, `StreamRepositoryImpl` splitsen, AIOStreams-bron en koppelscherm, TMDB-basis en Room.
+- **Afhankelijk van:** fase 2, de TMDB-sleutel en de AIOStreams-configuratie op het eigen apparaat.
+- **Klaar als:** koppelen, zoeken, starten en hervatten werkt, en geen privé-URL in logs, back-ups of Git staat.
+- **Testen:** protocoltests met nagemaakte antwoorden.
+
+### Na fase 3
+
+Marijn heeft besloten dat deze stappen pas na fase 3 komen:
+
+- De bibliotheek en kijkvoortgang uit het Nuvio-account importeren en controleren.
+- De groepen A tot en met E verwijderen, elk met akkoord. Groep C begint pas als de import gecontroleerd is.
 
 ## Fase 4: designsystem
 
 - **Doel:** één stijl voor alle schermen.
-- **Taken:** tokens, componenten, focusgedrag, navigatie, previews, app-icoon en banner. Zie het [designsystem](VYRO_DESIGN_SYSTEM.md).
+- **Taken:** tokens, componenten, focusgedrag, navigatie en previews. Zie het [designsystem](VYRO_DESIGN_SYSTEM.md).
 - **Afhankelijk van:** fase 2. Kan deels naast fase 3.
 - **Klaar als:** alle componenten goedgekeurd zijn op emulator en tv.
 - **Testen:** schermafbeeldingstests, focustests, contrast en TalkBack.

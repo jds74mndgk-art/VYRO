@@ -1,7 +1,7 @@
 package com.nuvio.tv.data.mediaserver
 
 import android.content.Context
-import android.util.Log
+import com.nuvio.tv.core.logging.Log
 import android.widget.Toast
 import com.nuvio.tv.R
 import dagger.hilt.android.qualifiers.ApplicationContext

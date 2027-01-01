@@ -81,6 +81,9 @@ import com.nuvio.tv.ui.theme.getFontFamily
 import kotlinx.coroutines.delay
 import java.util.Locale
 
+/** VYRO has one logo. The picker can return when there are other variants to choose from. */
+private const val SHOW_APP_ICON_PICKER = false
+
 @Composable
 fun ThemeSettingsScreen(
     viewModel: ThemeSettingsViewModel = hiltViewModel(),
@@ -291,21 +294,23 @@ fun ThemeSettingsContent(
                 }
             }
 
-            SettingsGroupCard(
-                modifier = Modifier.fillMaxWidth(),
-                title = stringResource(R.string.appearance_launcher_artwork),
-                subtitle = stringResource(R.string.appearance_launcher_artwork_subtitle)
-            ) {
-                SettingsActionRow(
-                    title = stringResource(R.string.appearance_app_icon_and_banner),
-                    subtitle = stringResource(R.string.appearance_app_icon_and_banner_subtitle),
-                    value = appIconState.selected.localizedName(),
-                    enabled = appIconState.pending == null,
-                    onClick = {
-                        viewModel.onEvent(ThemeSettingsEvent.DismissAppIconFailure)
-                        showAppIconDialog = true
-                    }
-                )
+            if (SHOW_APP_ICON_PICKER) {
+                SettingsGroupCard(
+                    modifier = Modifier.fillMaxWidth(),
+                    title = stringResource(R.string.appearance_launcher_artwork),
+                    subtitle = stringResource(R.string.appearance_launcher_artwork_subtitle)
+                ) {
+                    SettingsActionRow(
+                        title = stringResource(R.string.appearance_app_icon_and_banner),
+                        subtitle = stringResource(R.string.appearance_app_icon_and_banner_subtitle),
+                        value = appIconState.selected.localizedName(),
+                        enabled = appIconState.pending == null,
+                        onClick = {
+                            viewModel.onEvent(ThemeSettingsEvent.DismissAppIconFailure)
+                            showAppIconDialog = true
+                        }
+                    )
+                }
             }
 
             AmbientModeSettingsCard()

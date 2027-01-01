@@ -69,7 +69,7 @@ Maak later een tweede emulator met API 31 en weinig geheugen, om oudere apparate
 ./gradlew :app:installFullDebug
 
 # App starten
-adb shell monkey -p com.nuviodebug.com -c android.intent.category.LEANBACK_LAUNCHER 1
+adb shell monkey -p app.vyro.tv.debug -c android.intent.category.LEANBACK_LAUNCHER 1
 
 # Alleen controleren of de code compileert (snelst)
 ./gradlew :app:compileFullDebugKotlin
@@ -81,7 +81,7 @@ adb shell monkey -p com.nuviodebug.com -c android.intent.category.LEANBACK_LAUNC
 ./gradlew :app:testFullDebugUnitTest --tests "com.nuvio.tv.updater.*"
 
 # Logs van alleen deze app
-adb logcat --pid=$(adb shell pidof -s com.nuviodebug.com)
+adb logcat --pid=$(adb shell pidof -s app.vyro.tv.debug)
 
 # Schermafbeelding
 adb exec-out screencap -p > scherm.png
@@ -89,7 +89,7 @@ adb exec-out screencap -p > scherm.png
 
 Android Studio doet hetzelfde met de groene startknop. Kies in **Build Variants** voor `:app` de variant `fullDebug`.
 
-De debugversie heet nu nog `com.nuviodebug.com` en staat los van een geïnstalleerde Nuvio. De app-id verandert pas in fase 3.
+De debugversie heet `app.vyro.tv.debug` en staat los van een geïnstalleerde Nuvio. Een oude "Nuvio Debug" van voor fase 3 mag weg met `adb uninstall com.nuviodebug.com`.
 
 ## Ondertekening
 
@@ -114,7 +114,7 @@ Voor de startknop in Android Studio: zet `-Pdebuggable=true` in **Settings > Bui
 | Network Inspector | Netwerkverkeer |
 | Profiler | Geheugen en snelheid |
 
-De huidige code schrijft volledige AIOStreams-URL's naar Logcat. Deel die logs dus niet. Dat wordt in fase 3 opgelost. Zet de URL ook nooit in code, tests, schermafbeeldingen of issues.
+De eigen logs van de app tonen van elke URL alleen de host. Meegeleverde bibliotheken zoals mpv loggen zelf, dus kijk een log na voor je het deelt. Zet de URL nooit in code, tests, schermafbeeldingen of issues.
 
 ## Waar test je wat
 
@@ -142,7 +142,7 @@ Zet op de tv de ontwikkelaarsopties en draadloze foutopsporing aan. Verbind daar
 | `FFMPEG_SOURCE_DIR and FFMPEG_BUILD_DIR must be provided` | Haal de nieuwste `dev` op met `git pull` en kies **Sync Project with Gradle Files**. Zet `USE_LOCAL_FFMPEG_DECODER` niet aan |
 | Verkeerde Java-versie | Controleer `java -version` en `JAVA_HOME`. Nodig is 17 |
 | Gradle stopt door geheugentekort | Sluit andere programma's, of stop oude processen met `./gradlew --stop` |
-| `INSTALL_FAILED_UPDATE_INCOMPATIBLE` | Er staat een debugversie met een andere sleutel. Verwijder die met `adb uninstall com.nuviodebug.com`. Dat wist ook de gegevens van die debugversie |
+| `INSTALL_FAILED_UPDATE_INCOMPATIBLE` | Er staat een debugversie met een andere sleutel. Verwijder die met `adb uninstall app.vyro.tv.debug`. Dat wist ook de gegevens van die debugversie |
 
 ## Status van de controle
 
@@ -153,8 +153,8 @@ Gecontroleerd op 1 januari 2027, op een Linux-machine met JDK 21:
 | `compileFullDebugKotlin` op een kloon zonder `local.properties`, zonder `-PprCi=true` | Geslaagd |
 | `assembleFullDebug` | Geslaagd. De APK is met de debugsleutel ondertekend |
 | `testFullDebugUnitTest` | 4.724 tests: 4.719 geslaagd, 3 overgeslagen, 2 mislukt. Die 2 slagen met de testwaarden hieronder |
-| Bouwen op de Mac van Marijn | Nog te doen |
-| Starten op de Android TV-emulator | Nog te doen |
+| Bouwen op de Mac van Marijn | Geslaagd |
+| Starten op de Android TV-emulator | Geslaagd |
 | Eerste metingen van snelheid en geheugen | Nog te doen, op emulator en tv |
 
 De twee tests in `TraktAuthServiceTest` vragen een ingevulde Trakt-sleutel. De buildserver gebruikt daarvoor verzonnen waarden. Zet deze regels in `local.properties` om ze lokaal te laten slagen:
@@ -163,5 +163,3 @@ De twee tests in `TraktAuthServiceTest` vragen een ingevulde Trakt-sleutel. De b
 TRAKT_CLIENT_ID=ci-test
 TRAKT_CLIENT_SECRET=ci-test
 ```
-
-Fase 2 is pas klaar als de app op de emulator start.

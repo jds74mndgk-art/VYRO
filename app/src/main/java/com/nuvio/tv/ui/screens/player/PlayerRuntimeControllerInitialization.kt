@@ -10,7 +10,7 @@ import android.net.Uri
 import android.os.Build
 import android.os.Handler
 import android.os.SystemClock
-import android.util.Log
+import com.nuvio.tv.core.logging.Log
 import android.view.accessibility.CaptioningManager
 import androidx.media3.common.AudioAttributes
 import androidx.media3.common.C

@@ -11,7 +11,7 @@ import android.opengl.GLES20
 import android.os.Build
 import android.os.Handler
 import android.os.Looper
-import android.util.Log
+import com.nuvio.tv.core.logging.Log
 
 internal object LaunchAnimationGpu {
 

@@ -2,7 +2,7 @@ package com.nuvio.tv.ui.screens.player
 
 import android.media.MediaCodecList
 import android.os.Build
-import android.util.Log
+import com.nuvio.tv.core.logging.Log
 import androidx.media3.common.Format
 import androidx.media3.common.MimeTypes
 import androidx.media3.decoder.DecoderInputBuffer

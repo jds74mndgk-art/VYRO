@@ -6,7 +6,7 @@ import android.content.Intent
 import android.content.res.Configuration
 import android.graphics.drawable.ColorDrawable
 import android.os.Bundle
-import android.util.Log
+import com.nuvio.tv.core.logging.Log
 import android.view.KeyEvent
 import android.widget.Toast
 import androidx.activity.ComponentActivity
@@ -855,7 +855,7 @@ open class MainActivity : ComponentActivity() {
                                             }
                                         }
                                         if (!synced) {
-                                            android.util.Log.w(
+                                            com.nuvio.tv.core.logging.Log.w(
                                                 "MainActivity",
                                                 "Onboarding profile sync failed after retries; continuing"
                                             )

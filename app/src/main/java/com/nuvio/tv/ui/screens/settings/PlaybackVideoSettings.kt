@@ -177,7 +177,7 @@ private fun rememberDisplayCapabilities(): DisplayCapabilities.Snapshot {
             snapshot = DisplayCapabilities.detect(activity)
             DisplayCapabilities.logSummary(snapshot)
         } else {
-            android.util.Log.w("DisplayCapabilities", "Settings: could not resolve host Activity from LocalContext")
+            com.nuvio.tv.core.logging.Log.w("DisplayCapabilities", "Settings: could not resolve host Activity from LocalContext")
         }
     }
     return snapshot

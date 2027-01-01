@@ -487,7 +487,7 @@ class BuiltInUsenetService @Inject constructor(
                     }?.toMap()?.takeIf { it.isNotEmpty() }
                 }
                 seasonEpisodes.set(counts)
-                runCatching { android.util.Log.i("UsenetSearch", "season episodes=$counts ms=${System.currentTimeMillis() - started}") }
+                runCatching { com.nuvio.tv.core.logging.Log.i("UsenetSearch", "season episodes=$counts ms=${System.currentTimeMillis() - started}") }
             }
             // A series' releases its names leave to it, once its metadata is known.
             fun ofSeries(found: List<UsenetRelease>): List<UsenetRelease> = seriesFacts.get()?.let {
@@ -545,7 +545,7 @@ class BuiltInUsenetService @Inject constructor(
                 launch { jobs.joinAll(); results.close() }
                 val tierStarted = System.currentTimeMillis()
                 fun log(message: String) = runCatching {
-                    android.util.Log.i("UsenetSearch", "${System.currentTimeMillis() - tierStarted}ms $message")
+                    com.nuvio.tv.core.logging.Log.i("UsenetSearch", "${System.currentTimeMillis() - tierStarted}ms $message")
                 }
                 suspend fun show() {
                     val outcomes = outcomes()
@@ -728,7 +728,7 @@ class BuiltInUsenetService @Inject constructor(
         val movie = withTimeoutOrNull(ID_CHECK_WAIT_MS) { metadata() } ?: return releases
         return NewznabProtocol.idResultsOf(movie, releases).also { kept ->
             if (kept.size < releases.size) runCatching {
-                android.util.Log.i("UsenetSearch", "${indexer.name}: ${releases.size - kept.size} ID results of another film")
+                com.nuvio.tv.core.logging.Log.i("UsenetSearch", "${indexer.name}: ${releases.size - kept.size} ID results of another film")
             }
         }
     }
@@ -742,7 +742,7 @@ class BuiltInUsenetService @Inject constructor(
         if (releases.isEmpty() || series == null) return releases
         return NewznabProtocol.seriesResultsOf(series, releases).also { kept ->
             if (kept.size < releases.size) runCatching {
-                android.util.Log.i("UsenetSearch", "${indexer.name}: ${releases.size - kept.size} results of another series")
+                com.nuvio.tv.core.logging.Log.i("UsenetSearch", "${indexer.name}: ${releases.size - kept.size} results of another series")
             }
         }
     }
@@ -927,7 +927,7 @@ class BuiltInUsenetService @Inject constructor(
                 meta?.let { imdbEquivalent(it, videoId, series) } ?: simklEquivalent(videoId, series,
                     metaImdb = meta?.let { m -> m.videos.firstOrNull { it.id == videoId.trim() }?.imdbId ?: m.imdbId })
             }
-        runCatching { android.util.Log.i("UsenetSearch", "$videoId on IMDb: ${equivalent ?: "unknown"}") }
+        runCatching { com.nuvio.tv.core.logging.Log.i("UsenetSearch", "$videoId on IMDb: ${equivalent ?: "unknown"}") }
         return equivalent
     }
 

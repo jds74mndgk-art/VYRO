@@ -1,6 +1,6 @@
 package com.nuvio.tv.data.mediaserver
 
-import android.util.Log
+import com.nuvio.tv.core.logging.Log
 import com.nuvio.tv.core.profile.ProfileScopedCredentialStore
 import java.util.concurrent.ConcurrentHashMap
 import kotlinx.coroutines.CancellationException

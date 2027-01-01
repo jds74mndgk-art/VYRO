@@ -167,7 +167,7 @@ object StreamSpeedTester {
         } catch (e: kotlinx.coroutines.CancellationException) {
             throw e
         } catch (t: Throwable) {
-            android.util.Log.e(
+            com.nuvio.tv.core.logging.Log.e(
                 "StreamSpeedTester",
                 "Parallel measure failed (${parallelConnections}c/${chunkSizeBytes / (1024L * 1024L)}MB)",
                 t

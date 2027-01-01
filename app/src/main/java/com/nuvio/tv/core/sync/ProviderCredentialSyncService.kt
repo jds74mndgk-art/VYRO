@@ -1,7 +1,7 @@
 package com.nuvio.tv.core.sync
 
 import android.os.SystemClock
-import android.util.Log
+import com.nuvio.tv.core.logging.Log
 import com.nuvio.tv.core.auth.AuthManager
 import com.nuvio.tv.core.debrid.DebridProviders
 import com.nuvio.tv.core.profile.ProfileManager

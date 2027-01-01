@@ -1,6 +1,6 @@
 package com.nuvio.tv.data.simkl
 
-import android.util.Log
+import com.nuvio.tv.core.logging.Log
 import com.nuvio.tv.core.tracking.TrackingMediaReference
 import javax.inject.Inject
 import javax.inject.Singleton

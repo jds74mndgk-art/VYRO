@@ -1,6 +1,6 @@
 package com.nuvio.tv.core.network
 
-import android.util.Log
+import com.nuvio.tv.core.logging.Log
 import java.io.File
 import java.net.InetAddress
 import java.net.Socket

@@ -138,16 +138,17 @@ Een tabblad "Binnenkort" (komend en in de bioscoop) is alleen een idee en niet b
 | Trakt, Simkl, MDBList | Verwijderen, als laatste groep | Niet gevraagd, maar veel code hangt aan `core.tracking` |
 | Nuvio-account en synchronisatie | Verwijderen | Anders gaat de AIOStreams-URL bij inloggen naar de servers van Nuvio |
 | mpv als tweede engine | Houden tot de test op de eigen tv | Mogelijk nodig voor bestanden die Media3 niet aankan |
-| App-id | Nieuw, bijvoorbeeld `app.vyro.tv` | VYRO kan naast Nuvio staan. Na de eerste release ligt dit vast |
+| App-id | `app.vyro.tv`, debugversie `app.vyro.tv.debug` | VYRO kan naast Nuvio staan. Na de eerste release ligt dit vast |
 | Taal van de interface | Engels | De 37 vertaalmappen hoeven niet mee |
 | Doelapparaat | Eerst tv, mobiel later | De app is nu voor tv gebouwd |
 | Updates van Nuvio | Uit in fase 2, eigen updater in fase 12 | De app keek standaard naar releases van NuvioMedia/NuvioTV |
 | Films zonder thuisrelease | Verbergen in catalogi, wel vindbaar | Voorkeur van Marijn |
 | Tabblad "Binnenkort" | Niet besloten | Alleen een idee |
-| Huidige bibliotheek | Importeren voor groep C en I | Marijn wil de Nuvio-bibliotheek meenemen |
+| Huidige bibliotheek | Staat in het Nuvio-account. Importeren na fase 3, voor groep C en I | Marijn wil de Nuvio-bibliotheek meenemen |
 
 ## Regels
 
+- Code logt via `com.nuvio.tv.core.logging.Log`, nooit via `android.util.Log`. Alleen de eerste maskeert URL's.
 - Schermen praten alleen met interfaces, nooit direct met TMDB, AIOStreams of Media3.
 - De playerroute krijgt een interne sessiecode. Stream-URL's en headers blijven in het geheugen.
 - Room komt erbij voor geschiedenis, metadatacache, zoekindex en ranglijsten. Bestaande voortgang wordt één keer overgezet.
@@ -161,7 +162,7 @@ NuvioTV valt onder GPL-3.0 (`LICENSE`), dus VYRO ook. Bij elke gedeelde APK hoor
 
 ## Open vragen
 
-- Waar staat de huidige Nuvio-bibliotheek van Marijn: in Trakt, in een Nuvio-account of alleen op de tv? Dit bepaalt hoe de import werkt. Een app met een andere app-id kan de lokale opslag van Nuvio niet rechtstreeks lezen, dus bij "alleen op de tv" is een exportweg nodig.
+- Hoe haalt VYRO de bibliotheek uit het Nuvio-account? De fork heeft geen toegangsgegevens voor de servers van Nuvio.
 - Welke linksoorten geeft de AIOStreams van Marijn terug (directe links, `infoHash`, `nzbUrl`)?
 - Wat is de bewaartermijn voor TMDB-gegevens, en is TMDB trending wereldwijd of per land?
 - Mag de Netflix Top 10-lijst hergebruikt worden?

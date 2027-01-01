@@ -1,6 +1,6 @@
 package com.nuvio.tv.core.plugin.cloudstream
 
-import android.util.Log
+import com.nuvio.tv.core.logging.Log
 import com.nuvio.tv.BuildConfig
 import com.nuvio.tv.domain.model.ExternalPluginEntry
 import com.nuvio.tv.domain.model.ExternalRepoManifest

@@ -1,5 +1,6 @@
 package com.nuvio.tv.core.diagnostics
 
+import com.nuvio.tv.core.logging.redactUrls
 import io.sentry.Breadcrumb
 import io.sentry.Sentry
 import io.sentry.SentryLevel
@@ -60,11 +61,10 @@ class SentryNetworkBreadcrumbInterceptor : Interceptor {
         breadcrumb.setCategory("http.client")
         breadcrumb.setLevel(levelFor(statusCode, error))
         breadcrumb.setData("host", url.host)
-        breadcrumb.setData("path", url.encodedPath)
         breadcrumb.setData("elapsed_ms", elapsedMs)
         if (error != null) {
             breadcrumb.setData("error_type", error.javaClass.name)
-            error.message?.let { breadcrumb.setData("error_message", it.take(240)) }
+            error.message?.let { breadcrumb.setData("error_message", redactUrls(it).take(240)) }
         }
         Sentry.addBreadcrumb(breadcrumb)
     }
@@ -81,6 +81,10 @@ class SentryNetworkBreadcrumbInterceptor : Interceptor {
 
     private fun scrubbedUrl(url: HttpUrl): String {
         return url.newBuilder()
+            .encodedUsername("")
+            .encodedPassword("")
+            // Addon URLs carry the user's configuration in the path.
+            .encodedPath("/")
             .query(null)
             .fragment(null)
             .build()
