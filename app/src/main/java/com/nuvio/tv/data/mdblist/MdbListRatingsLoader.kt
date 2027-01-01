@@ -1,6 +1,6 @@
 package com.nuvio.tv.data.mdblist
 
-import android.util.Log
+import com.nuvio.tv.core.logging.Log
 import com.nuvio.tv.domain.model.MDBListRatings
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred

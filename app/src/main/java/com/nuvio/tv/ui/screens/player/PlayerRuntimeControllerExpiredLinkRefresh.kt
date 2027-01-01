@@ -1,6 +1,6 @@
 package com.nuvio.tv.ui.screens.player
 
-import android.util.Log
+import com.nuvio.tv.core.logging.Log
 import com.nuvio.tv.core.debrid.DirectDebridPlayableResult
 import com.nuvio.tv.domain.model.Stream
 import kotlinx.coroutines.delay

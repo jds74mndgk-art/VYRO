@@ -1,7 +1,7 @@
 package com.nuvio.tv.data.trakt
 
 import android.content.Context
-import android.util.Log
+import com.nuvio.tv.core.logging.Log
 import com.nuvio.tv.R
 import com.nuvio.tv.core.tmdb.TmdbService
 import com.nuvio.tv.core.tracking.TrackingRefreshIntent

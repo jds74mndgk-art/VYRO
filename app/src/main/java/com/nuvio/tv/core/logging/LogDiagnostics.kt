@@ -1,10 +1,11 @@
 package com.nuvio.tv.core.logging
 
+/** Login codes and nonces: only their length is logged. */
 fun String?.rawForLog(): String =
-    this ?: "(null)"
+    if (this == null) "(null)" else "<$length chars>"
 
 fun String?.urlForLog(): String {
-    return this ?: "(null)"
+    return redactUrls(this ?: return "(null)")
 }
 
 fun String?.bodySnippetForLog(maxLength: Int = Int.MAX_VALUE): String {

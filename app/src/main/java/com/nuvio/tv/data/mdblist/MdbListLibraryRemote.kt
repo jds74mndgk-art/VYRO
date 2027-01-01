@@ -1,6 +1,6 @@
 package com.nuvio.tv.data.mdblist
 
-import android.util.Log
+import com.nuvio.tv.core.logging.Log
 import kotlinx.coroutines.CancellationException
 
 internal class MdbListLibraryRemote(private val api: MdbListApiClient, private val scope: MdbListAuthScope) {

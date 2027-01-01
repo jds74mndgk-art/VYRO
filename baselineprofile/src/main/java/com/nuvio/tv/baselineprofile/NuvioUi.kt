@@ -67,7 +67,7 @@ internal object Labels {
 internal const val DEFAULT_TARGET_PACKAGE = "com.nuvio.tv"
 
 /** Application id of the benchmark build of the app, it carries the `.debug` suffix. */
-internal const val BENCHMARK_TARGET_PACKAGE = "com.nuvio.tv.debug"
+internal const val BENCHMARK_TARGET_PACKAGE = "app.vyro.tv.benchmark"
 
 /** Application id of this test module, never a valid app-under-test package. */
 internal const val TEST_MODULE_PACKAGE = "com.nuvio.tv.baselineprofile"

@@ -1,6 +1,6 @@
 package com.nuvio.tv.core.plugin
 
-import android.util.Log
+import com.nuvio.tv.core.logging.Log
 
 private const val TAG = "TestDiagnostics"
 

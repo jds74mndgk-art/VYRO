@@ -140,7 +140,7 @@ class ExternalPlayerResultContract : ActivityResultContract<ExternalPlayerInput,
     override fun parseResult(resultCode: Int, intent: Intent?): ExternalPlayerResult? {
         // Some players return RESULT_OK, others return RESULT_CANCELED even on normal exit.
         // We try to parse position regardless of resultCode.
-        android.util.Log.d("ExtPlayerContract", "parseResult: resultCode=$resultCode, intent=$intent, extras=${intent?.extras?.keySet()?.toList()}")
+        com.nuvio.tv.core.logging.Log.d("ExtPlayerContract", "parseResult: resultCode=$resultCode, intent=$intent, extras=${intent?.extras?.keySet()?.toList()}")
         val data = intent ?: return null
 
         val position = parsePosition(data)
@@ -164,7 +164,7 @@ class ExternalPlayerResultContract : ActivityResultContract<ExternalPlayerInput,
         // EOF — don't discard those, or the episode never marks watched / auto-advances. Only
         // bail when there is genuinely nothing to act on: no position AND no completion signal.
         if (position == null && !completedByEndReason && !mpvFinishedWithNoData) {
-            android.util.Log.d("ExtPlayerContract", "parseResult: no position and no completion signal; dropping")
+            com.nuvio.tv.core.logging.Log.d("ExtPlayerContract", "parseResult: no position and no completion signal; dropping")
             return null
         }
 
@@ -176,7 +176,7 @@ class ExternalPlayerResultContract : ActivityResultContract<ExternalPlayerInput,
         // genuine mid-video user exit is NOT treated as a completion.
         val endedByUser = !mpvFinishedWithNoData && endBy != "playback_completion"
 
-        android.util.Log.d(
+        com.nuvio.tv.core.logging.Log.d(
             "ExtPlayerContract",
             "parseResult parsed position=${effectivePosition}ms, duration=${duration}ms, " +
                 "end_by=$endBy; endedByUser=$endedByUser"

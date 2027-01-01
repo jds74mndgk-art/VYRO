@@ -1,7 +1,7 @@
 package com.nuvio.tv.data.trakt
 
 import android.os.SystemClock
-import android.util.Log
+import com.nuvio.tv.core.logging.Log
 import com.nuvio.tv.core.profile.ProfileManager
 import com.nuvio.tv.core.tracking.TrackingRefreshGate
 import com.nuvio.tv.core.tracking.TrackingRefreshIntent

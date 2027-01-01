@@ -1,5 +1,7 @@
 package com.nuvio.tv.core.di
 
+import com.nuvio.tv.data.local.AndroidSecretStore
+import com.nuvio.tv.data.local.SecretStore
 import com.nuvio.tv.data.repository.AddonRepositoryImpl
 import com.nuvio.tv.data.repository.CatalogRepositoryImpl
 import com.nuvio.tv.data.repository.LibraryRepositoryImpl
@@ -57,4 +59,8 @@ abstract class RepositoryModule {
     @Binds
     @Singleton
     abstract fun bindWatchProgressRepository(impl: WatchProgressRepositoryImpl): WatchProgressRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindSecretStore(impl: AndroidSecretStore): SecretStore
 }

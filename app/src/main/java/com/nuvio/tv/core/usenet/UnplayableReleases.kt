@@ -85,7 +85,7 @@ class UnplayableReleases internal constructor(
     fun record(nzbUrl: String?, title: String?, size: Long?, servers: List<String>, kind: String?, posted: Long? = null) {
         if (kind !in KINDS) return
         if (put(nzbUrl, title, size, servers, requireNotNull(kind), posted)) {
-            runCatching { android.util.Log.i("UsenetUnplayable", "remembered kind=$kind release=\"${title?.lineSequence()?.firstOrNull()}\" size=${size ?: 0}") }
+            runCatching { com.nuvio.tv.core.logging.Log.i("UsenetUnplayable", "remembered kind=$kind release=\"${title?.lineSequence()?.firstOrNull()}\" size=${size ?: 0}") }
         }
     }
 

@@ -280,7 +280,7 @@ object NuvioExoPlayerPerformanceHelper {
             // A segment size other than the arena chunk size drops every allocation to a JNI path
             // with no other symptom, so say so rather than failing playback over it.
             if (DEFAULT_NUVIO_ALLOCATOR_SEGMENT_SIZE != NATIVE_ARENA_CHUNK_SIZE) {
-                android.util.Log.w(
+                com.nuvio.tv.core.logging.Log.w(
                     "NuvioExoPerf",
                     "Allocator segment $DEFAULT_NUVIO_ALLOCATOR_SEGMENT_SIZE does not match the " +
                         "native arena chunk $NATIVE_ARENA_CHUNK_SIZE; native pooling is disabled"
@@ -289,7 +289,7 @@ object NuvioExoPlayerPerformanceHelper {
             val allocator = DefaultAllocator(true, DEFAULT_NUVIO_ALLOCATOR_SEGMENT_SIZE, 0, enabled)
             liveAllocator = allocator
             val resolvedBackBufferMs = backBufferMs.coerceAtLeast(0)
-            android.util.Log.i(
+            com.nuvio.tv.core.logging.Log.i(
                 "ExoPerformance",
                 "buildLoadControl: targetBufferSizeMb=$targetBufferSizeMb, chunkOverheadMb=$chunkOverheadMb, effectiveTargetBufferMb=$effectiveTargetBufferMb, targetBytes=$targetBufferBytes, backBufferMs=$resolvedBackBufferMs"
             )

@@ -20,7 +20,7 @@ import javax.inject.Singleton
 private val Context.updateDataStore: DataStore<Preferences> by preferencesDataStore(
     name = "update_settings",
     corruptionHandler = ReplaceFileCorruptionHandler { ex ->
-        android.util.Log.e("UpdatePreferences", "DataStore corrupted: ${ex.message} — resetting to empty")
+        com.nuvio.tv.core.logging.Log.e("UpdatePreferences", "DataStore corrupted: ${ex.message} — resetting to empty")
         emptyPreferences()
     }
 )

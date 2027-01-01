@@ -1,12 +1,13 @@
 package com.nuvio.tv.data.repository
 
 import android.content.Context
-import android.util.Log
+import com.nuvio.tv.core.logging.Log
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
 import com.nuvio.tv.core.network.NetworkResult
 import com.nuvio.tv.core.network.safeApiCall
 import com.nuvio.tv.data.local.AddonPreferences
+import com.nuvio.tv.data.local.SecretStore
 import com.nuvio.tv.data.mapper.toDomain
 import com.nuvio.tv.data.remote.api.AddonApi
 import com.nuvio.tv.domain.model.Addon
@@ -60,7 +61,9 @@ class AddonRepositoryImpl(
     /** Source of the refresh clock, injectable so the TTL policy can be tested without waiting. */
     private val clock: () -> Long,
     /** Optional disk-cache loader override for deterministic unit tests. */
-    private val loadDiskManifests: (suspend () -> Map<String, Addon>?)? = null
+    private val loadDiskManifests: (suspend () -> Map<String, Addon>?)? = null,
+    /** Manifests are stored encrypted, because their keys are the private addon URLs. */
+    private val secretStore: SecretStore? = null
 ) : AddonRepository {
 
     @Inject
@@ -69,7 +72,8 @@ class AddonRepositoryImpl(
         preferences: AddonPreferences,
         addonSyncService: AddonSyncService,
         authManager: AuthManager,
-        @ApplicationContext context: Context
+        @ApplicationContext context: Context,
+        secretStore: SecretStore
     ) : this(
         api = api,
         preferences = preferences,
@@ -77,7 +81,8 @@ class AddonRepositoryImpl(
         authManager = authManager,
         context = context,
         dispatcher = Dispatchers.IO,
-        clock = System::currentTimeMillis
+        clock = System::currentTimeMillis,
+        secretStore = secretStore
     )
 
     companion object {
@@ -217,7 +222,8 @@ class AddonRepositoryImpl(
         if (prefs.contains(LEGACY_MANIFEST_CACHE_KEY)) {
             prefs.edit().remove(LEGACY_MANIFEST_CACHE_KEY).apply()
         }
-        val json = prefs.getString(MANIFEST_CACHE_KEY, null) ?: return null
+        val stored = prefs.getString(MANIFEST_CACHE_KEY, null) ?: return null
+        val json = secretStore?.decrypt(stored) ?: return null
         val type = object : TypeToken<Map<String, Addon>>() {}.type
         return gson.fromJson(json, type)
     }
@@ -240,8 +246,9 @@ class AddonRepositoryImpl(
         syncScope.launch {
             try {
                 val snapshot = synchronized(manifestCacheLock) { manifestCache.toMap() }
+                val encrypted = secretStore?.encrypt(gson.toJson(snapshot)) ?: return@launch
                 val prefs = context.getSharedPreferences(MANIFEST_CACHE_PREFS, Context.MODE_PRIVATE)
-                prefs.edit().putString(MANIFEST_CACHE_KEY, gson.toJson(snapshot)).apply()
+                prefs.edit().putString(MANIFEST_CACHE_KEY, encrypted).apply()
             } catch (e: Exception) {
                 Log.w(TAG, "Failed to persist manifest cache to disk", e)
             }

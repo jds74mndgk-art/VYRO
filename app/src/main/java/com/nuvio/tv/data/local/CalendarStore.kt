@@ -1,7 +1,7 @@
 package com.nuvio.tv.data.local
 
 import android.content.Context
-import android.util.Log
+import com.nuvio.tv.core.logging.Log
 import com.nuvio.tv.domain.model.CalendarSeries
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Dispatchers

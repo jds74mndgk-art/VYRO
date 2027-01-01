@@ -1,6 +1,6 @@
 package com.nuvio.tv.core.plugin.cloudstream
 
-import android.util.Log
+import com.nuvio.tv.core.logging.Log
 import com.lagradost.cloudstream3.SubtitleFile
 import com.lagradost.cloudstream3.utils.ExtractorApi
 import com.lagradost.cloudstream3.utils.ExtractorLink

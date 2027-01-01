@@ -71,13 +71,13 @@ internal class DolbyVisionMatroskaTransformer(
         )
         if (detected) {
             dv5StripDecision = true
-            android.util.Log.i("DVStrip", "DV5_STRIP_DECISION: hdr10StaticSeiPresent=true -> STRIP")
+            com.nuvio.tv.core.logging.Log.i("DVStrip", "DV5_STRIP_DECISION: hdr10StaticSeiPresent=true -> STRIP")
             return true
         }
         dv5DetectionSamplesChecked++
         if (dv5DetectionSamplesChecked >= DV5_DETECTION_SAMPLE_LIMIT) {
             dv5StripDecision = false
-            android.util.Log.i("DVStrip", "DV5_STRIP_DECISION: hdr10StaticSeiPresent=false after $dv5DetectionSamplesChecked samples -> SKIP")
+            com.nuvio.tv.core.logging.Log.i("DVStrip", "DV5_STRIP_DECISION: hdr10StaticSeiPresent=false after $dv5DetectionSamplesChecked samples -> SKIP")
             return false
         }
         return false

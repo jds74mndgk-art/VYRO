@@ -1,6 +1,6 @@
 package com.nuvio.tv.data.repository
 
-import android.util.Log
+import com.nuvio.tv.core.logging.Log
 import com.nuvio.tv.core.profile.ProfileManager
 import com.nuvio.tv.data.local.LibraryPreferences
 import com.nuvio.tv.data.local.WatchProgressPreferences

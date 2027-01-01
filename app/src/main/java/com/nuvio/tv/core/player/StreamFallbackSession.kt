@@ -199,7 +199,7 @@ internal fun nextStreamMessage(context: android.content.Context, attempt: Int, r
 
 /** One line per Usenet source preparation, so slow or failing indexers and releases show in logcat. */
 private fun logPreparation(message: String) {
-    runCatching { android.util.Log.i("UsenetPrepare", message) }
+    runCatching { com.nuvio.tv.core.logging.Log.i("UsenetPrepare", message) }
 }
 
 /** Engine and network messages can carry URLs, whose queries hold API keys: keep only the host. */

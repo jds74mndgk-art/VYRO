@@ -1,6 +1,6 @@
 package com.nuvio.tv.ui.screens.profile
 
-import android.util.Log
+import com.nuvio.tv.core.logging.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.nuvio.tv.core.profile.ProfileManager

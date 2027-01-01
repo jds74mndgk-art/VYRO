@@ -1,7 +1,7 @@
 package com.nuvio.tv.ui.screens.player
 
 import android.os.SystemClock
-import android.util.Log
+import com.nuvio.tv.core.logging.Log
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull

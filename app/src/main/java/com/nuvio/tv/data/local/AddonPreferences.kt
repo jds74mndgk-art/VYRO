@@ -7,12 +7,14 @@ import androidx.datastore.preferences.core.stringSetPreferencesKey
 import com.nuvio.tv.core.profile.ProfileManager
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -21,7 +23,8 @@ import javax.inject.Singleton
 @OptIn(ExperimentalCoroutinesApi::class)
 class AddonPreferences @Inject constructor(
     private val factory: ProfileDataStoreFactory,
-    private val profileManager: ProfileManager
+    private val profileManager: ProfileManager,
+    private val secretStore: SecretStore
 ) {
     companion object {
         private const val FEATURE = "addon_preferences"
@@ -65,7 +68,7 @@ class AddonPreferences @Inject constructor(
 
     val installedAddonUrls: Flow<List<String>> = effectiveProfileIdFlow.flatMapLatest { pid ->
         factory.get(pid, FEATURE).data.map { preferences ->
-            val json = preferences[orderedUrlsKey]
+            val json = preferences[orderedUrlsKey]?.let(secretStore::decrypt)
             if (json != null) {
                 parseUrlList(json)
             } else {
@@ -73,15 +76,15 @@ class AddonPreferences @Inject constructor(
                 legacySet.toList()
             }
         }
-    }
+    }.flowOn(Dispatchers.IO)
 
     val addonEnabledStates: Flow<Map<String, Boolean>> = effectiveProfileIdFlow.flatMapLatest { pid ->
         factory.get(pid, FEATURE).data.map { preferences ->
-            preferences[addonEnabledStatesKey]
+            preferences[addonEnabledStatesKey]?.let(secretStore::decrypt)
                 ?.let(::parseEnabledStateMap)
                 .orEmpty()
         }
-    }
+    }.flowOn(Dispatchers.IO)
 
     suspend fun ensureMigrated() {
         val ds = store()
@@ -89,7 +92,7 @@ class AddonPreferences @Inject constructor(
         if (prefs[orderedUrlsKey] == null) {
             val legacySet = prefs[legacyUrlsKey] ?: getDefaultAddons()
             ds.edit { preferences ->
-                preferences[orderedUrlsKey] = gson.toJson(legacySet.toList())
+                preferences[orderedUrlsKey] = secretStore.encrypt(gson.toJson(legacySet.toList()))
                 preferences.remove(legacyUrlsKey)
             }
         }
@@ -103,10 +106,10 @@ class AddonPreferences @Inject constructor(
             val current = getCurrentList(preferences)
             val normalizedUrl = canonicalizeUrl(url)
             if (current.any { canonicalizeUrl(it).equals(normalizedUrl, ignoreCase = true) }) return@edit
-            preferences[orderedUrlsKey] = gson.toJson(current + normalizedUrl)
+            preferences[orderedUrlsKey] = secretStore.encrypt(gson.toJson(current + normalizedUrl))
             val states = getCurrentEnabledStates(preferences).toMutableMap()
             states[normalizedUrl] = true
-            preferences[addonEnabledStatesKey] = gson.toJson(states)
+            preferences[addonEnabledStatesKey] = secretStore.encrypt(gson.toJson(states))
             changed = true
         }
         return changed
@@ -127,10 +130,10 @@ class AddonPreferences @Inject constructor(
                 current.removeAt(indexToRemove)
             }
             if (indexToRemove == -1) return@edit
-            preferences[orderedUrlsKey] = gson.toJson(current)
+            preferences[orderedUrlsKey] = secretStore.encrypt(gson.toJson(current))
             val states = getCurrentEnabledStates(preferences).toMutableMap()
             states.remove(normalizedUrl)
-            preferences[addonEnabledStatesKey] = gson.toJson(states)
+            preferences[addonEnabledStatesKey] = secretStore.encrypt(gson.toJson(states))
             changed = true
         }
         return changed
@@ -144,11 +147,11 @@ class AddonPreferences @Inject constructor(
             val orderedUrls = urls.map(::canonicalizeUrl)
             val currentUrls = getCurrentList(preferences).map(::canonicalizeUrl)
             if (orderedUrls == currentUrls) return@edit
-            preferences[orderedUrlsKey] = gson.toJson(orderedUrls)
+            preferences[orderedUrlsKey] = secretStore.encrypt(gson.toJson(orderedUrls))
             val currentStates = getCurrentEnabledStates(preferences)
-            preferences[addonEnabledStatesKey] = gson.toJson(
+            preferences[addonEnabledStatesKey] = secretStore.encrypt(gson.toJson(
                 orderedUrls.associateWith { url -> currentStates[url] ?: true }
-            )
+            ))
             changed = true
         }
         return changed
@@ -163,7 +166,7 @@ class AddonPreferences @Inject constructor(
             val normalizedUrl = canonicalizeUrl(url)
             if ((states[normalizedUrl] ?: true) == enabled) return@edit
             states[normalizedUrl] = enabled
-            preferences[addonEnabledStatesKey] = gson.toJson(states)
+            preferences[addonEnabledStatesKey] = secretStore.encrypt(gson.toJson(states))
             changed = true
         }
         return changed
@@ -173,14 +176,14 @@ class AddonPreferences @Inject constructor(
         val active = profileManager.activeProfile
         if (active != null && !active.isPrimary && active.usesPrimaryAddons) return
         store().edit { preferences ->
-            preferences[addonEnabledStatesKey] = gson.toJson(
+            preferences[addonEnabledStatesKey] = secretStore.encrypt(gson.toJson(
                 states.mapKeys { (url, _) -> canonicalizeUrl(url) }
-            )
+            ))
         }
     }
 
     private fun getCurrentList(preferences: Preferences): List<String> {
-        val json = preferences[orderedUrlsKey]
+        val json = preferences[orderedUrlsKey]?.let(secretStore::decrypt)
         return if (json != null) {
             parseUrlList(json)
         } else {
@@ -200,16 +203,16 @@ class AddonPreferences @Inject constructor(
 
     val userSetNames: Flow<Map<String, String>> = effectiveProfileIdFlow.flatMapLatest { pid ->
         factory.get(pid, FEATURE).data.map { preferences ->
-            val json = preferences[userSetNamesKey]
+            val json = preferences[userSetNamesKey]?.let(secretStore::decrypt)
             if (json != null) parseNameMap(json) else emptyMap()
         }
-    }
+    }.flowOn(Dispatchers.IO)
 
     suspend fun setUserSetNames(names: Map<String, String>) {
         store().edit { preferences ->
-            preferences[userSetNamesKey] = gson.toJson(
+            preferences[userSetNamesKey] = secretStore.encrypt(gson.toJson(
                 names.mapKeys { (url, _) -> canonicalizeUrl(url) }
-            )
+            ))
         }
     }
 
@@ -224,7 +227,7 @@ class AddonPreferences @Inject constructor(
     }
 
     private fun getCurrentEnabledStates(preferences: Preferences): Map<String, Boolean> {
-        val json = preferences[addonEnabledStatesKey] ?: return emptyMap()
+        val json = preferences[addonEnabledStatesKey]?.let(secretStore::decrypt) ?: return emptyMap()
         return parseEnabledStateMap(json)
     }
 

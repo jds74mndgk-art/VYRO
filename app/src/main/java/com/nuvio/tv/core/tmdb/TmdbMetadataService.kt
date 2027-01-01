@@ -1,6 +1,6 @@
 package com.nuvio.tv.core.tmdb
 
-import android.util.Log
+import com.nuvio.tv.core.logging.Log
 import com.nuvio.tv.BuildConfig
 import com.nuvio.tv.data.remote.api.TmdbAggregateCreditsResponse
 import com.nuvio.tv.data.remote.api.TmdbApi

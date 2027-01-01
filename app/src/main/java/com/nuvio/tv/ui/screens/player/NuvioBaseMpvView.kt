@@ -2,7 +2,7 @@ package com.nuvio.tv.ui.screens.player
 
 import android.content.Context
 import android.util.AttributeSet
-import android.util.Log
+import com.nuvio.tv.core.logging.Log
 import android.view.SurfaceHolder
 import android.view.SurfaceView
 import `is`.xyz.mpv.MPV

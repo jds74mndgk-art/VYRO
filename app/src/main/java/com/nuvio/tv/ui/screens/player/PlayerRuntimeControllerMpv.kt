@@ -1,6 +1,6 @@
 package com.nuvio.tv.ui.screens.player
 
-import android.util.Log
+import com.nuvio.tv.core.logging.Log
 import androidx.media3.exoplayer.SeekParameters
 import com.nuvio.tv.data.local.InternalPlayerEngine
 import kotlinx.coroutines.CancellationException

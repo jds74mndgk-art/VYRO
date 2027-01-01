@@ -1,6 +1,6 @@
 package com.nuvio.tv.data.local
 
-import android.util.Log
+import com.nuvio.tv.core.logging.Log
 import androidx.datastore.preferences.core.MutablePreferences
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.intPreferencesKey

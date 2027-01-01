@@ -1,6 +1,6 @@
 package com.nuvio.tv.core.player
 
-import android.util.Log
+import com.nuvio.tv.core.logging.Log
 import com.nuvio.tv.BuildConfig
 import java.util.concurrent.atomic.AtomicLong
 

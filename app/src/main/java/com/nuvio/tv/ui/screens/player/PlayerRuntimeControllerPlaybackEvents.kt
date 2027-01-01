@@ -3,7 +3,7 @@ package com.nuvio.tv.ui.screens.player
 import com.nuvio.tv.data.repository.AddonPlayerAction
 import com.nuvio.tv.data.repository.AddonPlayerEventTarget
 import android.net.Uri
-import android.util.Log
+import com.nuvio.tv.core.logging.Log
 import androidx.media3.common.Player
 import androidx.media3.exoplayer.SeekParameters
 import com.nuvio.tv.R

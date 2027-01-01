@@ -1,7 +1,7 @@
 package com.nuvio.tv.core.usenet
 
 import android.os.SystemClock
-import android.util.Log
+import com.nuvio.tv.core.logging.Log
 import androidx.media3.common.Player
 import androidx.media3.common.Tracks
 import androidx.media3.exoplayer.ExoPlayer
