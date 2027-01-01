@@ -9,6 +9,7 @@ import android.content.Context
 import android.os.Build
 import android.util.Log
 import com.nuvio.tv.BuildConfig
+import com.nuvio.tv.core.build.AppFeaturePolicy
 import com.nuvio.tv.core.util.hasPendingJob
 import com.nuvio.tv.core.util.scheduleSafely
 import dagger.hilt.EntryPoint
@@ -53,6 +54,13 @@ class UpdateJobService : JobService() {
         val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
         jobScope = scope
         scope.launch {
+            if (!AppFeaturePolicy.inAppUpdatesEnabled) {
+                // A job left over from a build that had updates on.
+                cancelPeriodicCheck(applicationContext)
+                cancelIdleInstall(applicationContext)
+                jobFinished(params, false)
+                return@launch
+            }
             // A failed check, download or install asks for a retry with backoff instead of waiting for the next run.
             var retry = false
             try {
