@@ -90,8 +90,6 @@ private const val CLASSIC_CATALOG_POSTER_SCALE = 1.35f
 private const val CLASSIC_SECONDARY_ROW_POSTER_SCALE = 1.2f
 private val CLASSIC_ROW_HEADER_FOCUS_INSET = 85.dp
 
-private const val POSTER_EXPAND_DELAY_SECONDS = 3
-
 @OptIn(ExperimentalTvMaterial3Api::class, ExperimentalFoundationApi::class)
 @Composable
 fun ClassicHomeContent(
@@ -421,7 +419,7 @@ fun ClassicHomeContent(
     val handleMetaFocus: (MetaPreview) -> Unit = remember(uiState.classicFocusGradientEnabled, uiState.focusedPosterBackdropExpandEnabled, uiState.focusedPosterBackdropTrailerEnabled, globalLandscape) {
         { item ->
             if (uiState.classicFocusGradientEnabled) {
-                focusedArtwork = item.toClassicFocusArtwork(true, useLandscape = globalLandscape)
+                focusedArtwork = item.toClassicFocusArtwork(false, useLandscape = globalLandscape)
             }
             if (uiState.focusedPosterBackdropTrailerEnabled) {
                 focusedCatalogItem = item
@@ -844,9 +842,8 @@ fun ClassicHomeContent(
                         showImdbRatings = uiState.homeImdbRatingsVisibility.showRatings,
                         showAddonName = uiState.catalogAddonNameEnabled,
                         showCatalogTypeSuffix = uiState.catalogTypeSuffixEnabled,
-                        // A focused poster widens into a landscape card with details below it.
-                        focusedPosterBackdropExpandEnabled = true,
-                        focusedPosterBackdropExpandDelaySeconds = POSTER_EXPAND_DELAY_SECONDS,
+                        // Posters keep their size on focus; details are behind a click.
+                        focusedPosterBackdropExpandEnabled = false,
                         focusedPosterBackdropTrailerEnabled = uiState.focusedPosterBackdropTrailerEnabled,
                         focusedPosterBackdropTrailerMuted = uiState.focusedPosterBackdropTrailerMuted,
                         descriptionAutoScrollEnabled = uiState.heroDescriptionAutoScrollEnabled,
@@ -921,7 +918,7 @@ fun ClassicHomeContent(
                             rowFocusedItemIndex[collectionKey] = itemIndex
                             if (uiState.classicFocusGradientEnabled) {
                                 focusedArtwork = homeRow.collection.folders.getOrNull(itemIndex)
-                                    ?.toClassicFocusArtwork(true)
+                                    ?.toClassicFocusArtwork(false)
                             }
                         }
                     )
