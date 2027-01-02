@@ -3333,4 +3333,5 @@
     <string name="setup_key_row_subtitle">Ange eller byt den med telefonen</string>
     <string name="settings_addons_subtitle">Din AIOStreams-adress, TMDB-nyckel och tillägg</string>
     <string name="about_subtitle_short">Version och licenser</string>
+    <string name="next_episode_watch_credits">Se eftertexterna</string>
 </resources>

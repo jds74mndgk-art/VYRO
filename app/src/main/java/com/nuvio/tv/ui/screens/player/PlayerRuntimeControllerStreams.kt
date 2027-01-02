@@ -1313,6 +1313,7 @@ internal fun PlayerRuntimeController.switchToEpisodeStream(
             skipIntervalDismissed = false,
             postPlayMode = null,
             postPlayDismissedForCurrentEpisode = true,
+            nextEpisodeCancelled = false,
             playbackEnded = false,
             isNextEpisodeMetadataResolved = false,
         )
@@ -1417,6 +1418,8 @@ internal fun PlayerRuntimeController.playNextEpisode(userInitiated: Boolean = fa
     if (activeAutoPlay != null &&
         (activeAutoPlay.searching || activeAutoPlay.countdownSec != null)
     ) {
+        // Pressing the button during the countdown ends the wait.
+        if (userInitiated) nextEpisodeCountdownJob?.cancel()
         return
     }
 
@@ -1426,13 +1429,27 @@ internal fun PlayerRuntimeController.playNextEpisode(userInitiated: Boolean = fa
             postPlayMode = PostPlayMode.AutoPlay(
                 nextEpisode = episodeForMode,
                 searching = true,
+                countdownSec = NEXT_EPISODE_COUNTDOWN_SEC.takeUnless { _ -> userInitiated },
             ),
+            nextEpisodeCancelled = false,
             playbackEnded = false,
         )
     }
 
     nextEpisodeAutoPlayJob?.cancel()
     nextEpisodeAutoPlayJob = scope.launch {
+        // Runs while the source is searched, so the viewer waits once.
+        val countdown = launch {
+            if (userInitiated) return@launch
+            for (remaining in NEXT_EPISODE_COUNTDOWN_SEC downTo 1) {
+                _uiState.update { current ->
+                    val mode = current.postPlayMode as? PostPlayMode.AutoPlay ?: return@update current
+                    current.copy(postPlayMode = mode.copy(countdownSec = remaining))
+                }
+                delay(1000)
+            }
+        }
+        nextEpisodeCountdownJob = countdown
         try {
             val playerSettings = if (hasObservedPlayerSettings) {
                 currentPlayerSettingsForReport
@@ -1695,20 +1712,11 @@ internal fun PlayerRuntimeController.playNextEpisode(userInitiated: Boolean = fa
             val streamToPlay = selectedStream
             if (streamToPlay != null) {
                 val sourceName = (streamToPlay.name?.takeIf { it.isNotBlank() } ?: streamToPlay.addonName).trim()
-                for (remaining in 3 downTo 1) {
-                    _uiState.update { current ->
-                        val episodeForMode = current.nextEpisode ?: nextInfo
-                        current.copy(
-                            postPlayMode = PostPlayMode.AutoPlay(
-                                nextEpisode = episodeForMode,
-                                searching = false,
-                                sourceName = sourceName,
-                                countdownSec = remaining,
-                            ),
-                        )
-                    }
-                    delay(1000)
+                _uiState.update { current ->
+                    val mode = current.postPlayMode as? PostPlayMode.AutoPlay ?: return@update current
+                    current.copy(postPlayMode = mode.copy(searching = false, sourceName = sourceName))
                 }
+                countdown.join()
                 _uiState.update {
                     it.copy(
                         postPlayMode = null,
@@ -1748,6 +1756,10 @@ internal fun PlayerRuntimeController.playNextEpisode(userInitiated: Boolean = fa
                 )
             }
             showEpisodeStreamPicker(video = nextVideo, forceRefresh = false)
+        } finally {
+            countdown.cancel()
         }
     }
 }
+
+private const val NEXT_EPISODE_COUNTDOWN_SEC = 10

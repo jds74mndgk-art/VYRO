@@ -3278,4 +3278,5 @@
     <string name="setup_key_row_subtitle">Invullen of vervangen met je telefoon</string>
     <string name="settings_addons_subtitle">Je AIOStreams-link, TMDB-sleutel en add-ons</string>
     <string name="about_subtitle_short">Versie en licenties</string>
+    <string name="next_episode_watch_credits">Aftiteling kijken</string>
 </resources>

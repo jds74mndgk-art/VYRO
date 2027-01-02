@@ -318,7 +318,7 @@ fun PlayerScreen(
             uiState.error == null &&
             (uiState.streamAutoPlayMode != StreamAutoPlayMode.MANUAL ||
                 uiState.streamAutoPlayPreferBingeGroupForNextEpisode) &&
-            !uiState.streamAutoPlayNextEpisodeEnabled &&
+            (!uiState.streamAutoPlayNextEpisodeEnabled || uiState.nextEpisodeCancelled) &&
             nextEpisodeForEndPrompt != null
     val returnToDetailsFromEndPrompt = {
         viewModel.stopAndRelease()
@@ -1439,6 +1439,7 @@ fun PlayerScreen(
             progressBarFocusRequester = if (uiState.showControls) progressBarFocusRequester else null,
             leftFocusRequester = if (skipButtonActuallyVisible) skipIntroFocusRequester else null,
             onPlayNext = { viewModel.onEvent(PlayerEvent.OnPlayNextEpisode) },
+            onWatchCredits = { viewModel.onEvent(PlayerEvent.OnDismissNextEpisodeCard) },
             onContinueStillWatching = { viewModel.onEvent(PlayerEvent.OnStillWatchingContinue) },
             onDismissStillWatching = { viewModel.onEvent(PlayerEvent.OnDismissStillWatchingPrompt) },
             modifier = Modifier

@@ -306,10 +306,10 @@ internal fun PlayerRuntimeController.resetPostPlayStateAfterPlaybackEnded() {
         return
     }
 
-    // If auto-play is enabled and the user dismissed the card earlier,
-    // still auto-play the next episode when playback ends naturally.
+    // Auto-play when playback ends without a countdown having run, unless the viewer cancelled it.
     val state = _uiState.value
     val autoPlayEligible = streamAutoPlayNextEpisodeEnabledSetting &&
+        !state.nextEpisodeCancelled &&
         state.nextEpisode?.hasAired == true &&
         nextEpisodeVideo != null
     if (autoPlayEligible && (state.postPlayDismissedForCurrentEpisode || state.postPlayMode == null)) {
@@ -1926,6 +1926,7 @@ fun PlayerRuntimeController.onEvent(
                 it.copy(
                     postPlayMode = null,
                     postPlayDismissedForCurrentEpisode = true,
+                    nextEpisodeCancelled = true,
                 )
             }
         }
