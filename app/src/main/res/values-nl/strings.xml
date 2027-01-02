@@ -3282,4 +3282,8 @@
     <string name="settings_addons_subtitle">Je AIOStreams-link, TMDB-sleutel en add-ons</string>
     <string name="about_subtitle_short">Versie en licenties</string>
     <string name="next_episode_watch_credits">Aftiteling kijken</string>
+    <string name="hero_season_from">Jouw serie gaat verder: seizoen %1$d vanaf %2$s</string>
+    <string name="hero_season_now">Jouw serie gaat verder: seizoen %1$d is er nu</string>
+    <string name="home_upcoming_note">S%1$d A%2$d · %3$s</string>
+    <string name="home_row_upcoming_for_you">Binnenkort voor jou</string>
 </resources>

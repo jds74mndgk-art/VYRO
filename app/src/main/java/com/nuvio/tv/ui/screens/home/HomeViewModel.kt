@@ -370,6 +370,9 @@ class HomeViewModel @Inject constructor(
     @Volatile internal var libraryPremiereEnrichmentStarted = false
     internal val libraryPremiereRefreshedKeys: MutableSet<String> = ConcurrentHashMap.newKeySet()
     internal var lastLibraryPremiereRefreshAtMs = 0L
+    val returningSeries by lazy {
+        returningSeriesFlow().stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), ReturningSeries())
+    }
     /** Tracks the active CW pipeline coroutine so it can be cancelled on profile switch. */
     internal var cwPipelineJob: Job? = null
     internal var cwSnapshotRestoreJob: Job? = null
@@ -455,6 +458,7 @@ class HomeViewModel @Inject constructor(
             loadContinueWatching(allowZeroInitialDebounce = true)
             observeContinueWatchingReleases()
             observeLibraryPremiereRefresh()
+            refreshFollowedSeriesOnStart()
             val initialProfileId = profileManager.activeProfileId.value
             initialWatchedSeriesLoadJob = viewModelScope.launch {
                 watchedSeriesStateHolder.loadFromDisk(profileId = initialProfileId)

@@ -317,5 +317,6 @@ internal fun HomeViewModel.refreshLibraryPremieresIfStale() {
     val nowMs = SystemClock.elapsedRealtime()
     if (lastLibraryPremiereRefreshAtMs == 0L || nowMs - lastLibraryPremiereRefreshAtMs < PREMIERE_REFRESH_TTL_MS) return
     lastLibraryPremiereRefreshAtMs = nowMs
-    viewModelScope.launch { calendarRepository.refresh(calendarRepository.premiereRefreshIds.first()) }
+    // Only series that are due are fetched again.
+    calendarRepository.refresh()
 }
