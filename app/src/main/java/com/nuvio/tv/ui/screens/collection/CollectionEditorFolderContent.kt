@@ -527,7 +527,7 @@ fun FolderEditorContent(
                                     modifier = Modifier
                                         .fillMaxSize()
                                         .clip(RoundedCornerShape(NuvioTheme.radii.md)),
-                                    contentScale = ContentScale.FillBounds
+                                    contentScale = ContentScale.Crop
                                 )
                             }
                         }
@@ -619,7 +619,7 @@ fun FolderEditorContent(
                                 modifier = Modifier
                                     .fillMaxSize()
                                     .clip(RoundedCornerShape(NuvioTheme.radii.md)),
-                                contentScale = ContentScale.FillBounds
+                                contentScale = ContentScale.Crop
                             )
                         }
                     }

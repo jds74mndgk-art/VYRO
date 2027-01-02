@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.detail
 
+import com.nuvio.tv.ui.components.withChosenArtwork
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -181,7 +182,7 @@ fun MediaCard(
 @Composable
 fun PosterTile(item: MetaPreview, onClick: () -> Unit, modifier: Modifier = Modifier, onLongClick: (() -> Unit)? = null) {
     MediaCard(
-        image = item.poster,
+        image = item.withChosenArtwork().poster,
         title = item.name,
         subtitle = listOfNotNull(item.releaseInfo, item.imdbRating?.let { "★ " + formatScore(it) })
             .joinToString(" · ").ifEmpty { null },

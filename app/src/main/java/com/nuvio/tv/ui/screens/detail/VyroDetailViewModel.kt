@@ -3,10 +3,13 @@ package com.nuvio.tv.ui.screens.detail
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.nuvio.tv.core.tmdb.TmdbService
+import com.nuvio.tv.data.local.ArtworkChoiceStore
+import com.nuvio.tv.domain.model.ArtworkChoice
 import com.nuvio.tv.domain.model.ContentType
 import com.nuvio.tv.domain.model.Meta
 import com.nuvio.tv.domain.model.TitleDetail
 import com.nuvio.tv.domain.model.Video
+import com.nuvio.tv.domain.model.artworkKey
 import com.nuvio.tv.domain.repository.DetailResult
 import com.nuvio.tv.domain.repository.TitleDetailRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -27,7 +30,8 @@ data class VyroDetailExtras(
 @HiltViewModel
 class VyroDetailViewModel @Inject constructor(
     private val repository: TitleDetailRepository,
-    private val tmdbService: TmdbService
+    private val tmdbService: TmdbService,
+    private val artworkChoices: ArtworkChoiceStore
 ) : ViewModel() {
 
     private val _state = MutableStateFlow(VyroDetailExtras())
@@ -60,6 +64,15 @@ class VyroDetailViewModel @Inject constructor(
         } else {
             season?.let(::loadSeason)
         }
+    }
+
+    /** Saved under every id the title goes by, so rows, search and Continue Watching all find it. */
+    fun chooseArtwork(meta: Meta, choice: ArtworkChoice) {
+        val detail = _state.value.detail
+        val keys = listOfNotNull(meta.id, meta.imdbId, detail?.imdbId, detail?.let { "tmdb:${it.tmdbId}" })
+            .distinct()
+            .map { artworkKey(meta.apiType, it) }
+        viewModelScope.launch { artworkChoices.set(keys, choice) }
     }
 
     private fun loadSeason(season: Int) {

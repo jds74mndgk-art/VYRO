@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.components
 
+import com.nuvio.tv.domain.model.artworkKey
 import com.nuvio.tv.ui.screens.home.continueWatchingItemKey
 
 import android.view.KeyEvent as AndroidKeyEvent
@@ -458,6 +459,8 @@ fun ContinueWatchingCard(
     posterTitleOverride: TextStyle? = null,
     showAiredBadge: Boolean = true
 ) {
+    @Suppress("NAME_SHADOWING")
+    val item = item.withChosenArtwork()
     val isPosterStyle = cardStyle == ContinueWatchingCardStyle.POSTER
     val isWideStyle = cardStyle == ContinueWatchingCardStyle.WIDE
     val effectiveEpisodeThumbnails =
@@ -1302,5 +1305,35 @@ internal fun formatRemainingTime(
         hours > 0 -> strHoursMinLeft.format(hours, minutes)
         minutes > 0 -> strMinLeft.format(minutes)
         else -> strAlmostDone
+    }
+}
+
+/** The images picked by hand for this title. An episode still stays, it belongs to the episode. */
+@Composable
+private fun ContinueWatchingItem.withChosenArtwork(): ContinueWatchingItem {
+    val choices = LocalArtworkChoices.current
+    return remember(this, choices) {
+        when (this) {
+            is ContinueWatchingItem.InProgress ->
+                choices[artworkKey(progress.contentType, progress.contentId)]?.let {
+                    copy(
+                        progress = progress.copy(
+                            poster = it.poster ?: progress.poster,
+                            backdrop = it.backdrop ?: progress.backdrop
+                        ),
+                        customLandscapePoster = it.backdrop ?: customLandscapePoster
+                    )
+                }
+            is ContinueWatchingItem.NextUp ->
+                choices[artworkKey(info.contentType, info.contentId)]?.let {
+                    copy(
+                        info = info.copy(
+                            poster = it.poster ?: info.poster,
+                            backdrop = it.backdrop ?: info.backdrop
+                        ),
+                        customLandscapePoster = it.backdrop ?: customLandscapePoster
+                    )
+                }
+        } ?: this
     }
 }

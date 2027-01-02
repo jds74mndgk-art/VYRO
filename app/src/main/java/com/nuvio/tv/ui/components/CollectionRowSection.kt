@@ -312,7 +312,7 @@ private fun FolderCard(
                         modifier = coverModifier
                             .fillMaxSize()
                             .clip(shape),
-                        contentScale = ContentScale.FillBounds,
+                        contentScale = ContentScale.Crop,
                         onSuccess = { loadedCover.value = it.result.image }
                     )
                 } else if (!folder.coverEmoji.isNullOrBlank()) {

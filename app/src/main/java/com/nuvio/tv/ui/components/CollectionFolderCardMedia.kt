@@ -51,7 +51,7 @@ internal inline fun CollectionFolderMedia(
             model = focusGifModel,
             contentDescription = null,
             modifier = Modifier.fillMaxSize(),
-            contentScale = ContentScale.FillBounds,
+            contentScale = ContentScale.Crop,
             onSuccess = { loaded = true },
             onError = { loaded = false }
         )

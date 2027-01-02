@@ -1,5 +1,7 @@
 package com.nuvio.tv.ui.screens.search
 
+import com.nuvio.tv.ui.components.LocalArtworkChoices
+import com.nuvio.tv.domain.model.artworkKey
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.focusGroup
@@ -284,12 +286,16 @@ private fun ResultCard(hit: SearchHit, onClick: () -> Unit, modifier: Modifier =
         scale = CardDefaults.scale(focusedScale = 1.06f)
     ) {
         Box(Modifier.fillMaxSize()) {
+            // A title without a backdrop keeps the plain card with its name: a cut up poster looks worse.
+            val isPerson = hit.kind == SearchKind.PERSON
+            val type = if (hit.kind == SearchKind.SERIES) "series" else "movie"
+            val chosen = LocalArtworkChoices.current[artworkKey(type, hit.id)]?.backdrop
             AsyncImage(
-                model = hit.backdrop ?: hit.poster,
+                model = if (isPerson) hit.poster else chosen ?: hit.backdrop,
                 contentDescription = null,
                 contentScale = ContentScale.Crop,
                 // Keep the face of a person and the top of a poster in view.
-                alignment = if (hit.backdrop == null) Alignment.TopCenter else Alignment.Center,
+                alignment = if (isPerson) Alignment.TopCenter else Alignment.Center,
                 modifier = Modifier.fillMaxSize()
             )
             Box(

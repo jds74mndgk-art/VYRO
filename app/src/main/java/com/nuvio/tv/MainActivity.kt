@@ -289,6 +289,9 @@ open class MainActivity : ComponentActivity() {
     lateinit var themeDataStore: ThemeDataStore
 
     @Inject
+    lateinit var artworkChoiceStore: com.nuvio.tv.data.local.ArtworkChoiceStore
+
+    @Inject
     lateinit var layoutPreferenceDataStore: LayoutPreferenceDataStore
 
     @Inject
@@ -751,7 +754,9 @@ open class MainActivity : ComponentActivity() {
                             if (showLibraryBadge) libraryRepository.membershipLookup else flowOf(noLibraryMembership)
                         }
                 }.collectAsState(initial = com.nuvio.tv.core.tracking.LibraryMembershipLookup { _, _ -> false })
+                val artworkChoices by remember { artworkChoiceStore.choices }.collectAsState(initial = emptyMap())
                 CompositionLocalProvider(
+                    com.nuvio.tv.ui.components.LocalArtworkChoices provides artworkChoices,
                     com.nuvio.tv.ui.components.LocalLibraryMembershipLookup provides libraryMembershipLookup,
                     LocalDensity provides tvWindow.density,
                     LocalConfiguration provides tvWindow.configuration,

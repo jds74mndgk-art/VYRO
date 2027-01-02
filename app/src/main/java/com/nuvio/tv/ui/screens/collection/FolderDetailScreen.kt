@@ -299,7 +299,7 @@ private fun FolderHeader(folder: com.nuvio.tv.domain.model.CollectionFolder) {
                     .width(iconWidth)
                     .height(iconHeight)
                     .clip(RoundedCornerShape(NuvioTheme.radii.sm)),
-                contentScale = ContentScale.FillBounds
+                contentScale = ContentScale.Crop
             )
         } else if (!folder.coverEmoji.isNullOrBlank()) {
             Text(
@@ -363,7 +363,7 @@ private fun TabbedGridContent(
                     .width(iconWidth)
                     .height(iconHeight)
                     .clip(RoundedCornerShape(NuvioTheme.radii.sm)),
-                contentScale = ContentScale.FillBounds
+                contentScale = ContentScale.Crop
             )
         } else if (!folder.coverEmoji.isNullOrBlank()) {
             Text(
