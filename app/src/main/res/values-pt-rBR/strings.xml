@@ -98,7 +98,7 @@
 
     <string name="home_no_addons">Nenhum addon instalado. Adicione um para começar.</string>
     <string name="home_no_catalog_addons">Nenhum addon de catálogo instalado. Instale um para ver conteúdos.</string>
-    <string name="auth_notice_nuvio_logged_out">Você foi desconectado do Nuvio. Faça login novamente.</string>
+    <string name="auth_notice_nuvio_logged_out">Você foi desconectado do VYRO. Faça login novamente.</string>
     <string name="auth_notice_trakt_logged_out">Você foi desconectado do Trakt. Reconecte-se.</string>
     <string name="error_generic">Ocorreu um erro</string>
 
@@ -386,7 +386,7 @@
     <string name="appearance_settings_style">Estilo das Configurações</string>
     <string name="appearance_settings_style_subtitle">Escolha como deseja visualizar as telas de configuração</string>
     <string name="appearance_launcher_artwork">Arte do App</string>
-    <string name="appearance_launcher_artwork_subtitle">Escolha como o Nuvio aparece na tela inicial da sua TV</string>
+    <string name="appearance_launcher_artwork_subtitle">Escolha como o VYRO aparece na tela inicial da sua TV</string>
     <string name="ambient_mode_title">Modo Ambiente</string>
     <string name="ambient_mode_subtitle">Exiba artes dos seus catálogos enquanto a TV estiver em espera</string>
     <string name="ambient_mode_enabled_subtitle">Preencha a tela com planos de fundo após um período sem usar o controle remoto</string>
@@ -406,7 +406,7 @@
     <string name="appearance_app_icon_picker_title">Escolher Ícone e Banner</string>
     <string name="appearance_app_icon_picker_subtitle">Cada estilo vem com um ícone quadrado e um banner para TV combinando</string>
     <string name="appearance_app_icon_confirmation_title">Trocar Ícone do App?</string>
-    <string name="appearance_app_icon_confirmation_message">Ao mudar para %1$s o Nuvio será fechado. O banner da TV pode precisar que você reinicie o aparelho para atualizar. Selecione OK para continuar.</string>
+    <string name="appearance_app_icon_confirmation_message">Ao mudar para %1$s o VYRO será fechado. O banner da TV pode precisar que você reinicie o aparelho para atualizar. Selecione OK para continuar.</string>
     <string name="appearance_app_icon_change_failed">Não foi possível trocar o ícone e o banner. Tente novamente.</string>
     <string name="appearance_app_icon_original">Original</string>
     <string name="appearance_app_icon_arctic_blue">Azul Ártico</string>
@@ -451,7 +451,7 @@
     <string name="about_licenses_attributions">Licenças e Atribuições</string>
     <string name="about_licenses_attributions_subtitle">Fontes de dados, agradecimentos e licenças Android</string>
     <string name="licenses_attributions_title">Licenças e Atribuições</string>
-    <string name="licenses_attributions_subtitle">Provedores de dados, créditos de serviços e licenças de reprodução Android usadas pelo Nuvio TV.</string>
+    <string name="licenses_attributions_subtitle">Provedores de dados, créditos de serviços e licenças de reprodução Android usadas pelo VYRO.</string>
     <string name="licenses_attributions_section_app">LICENÇA DO APP</string>
     <string name="licenses_attributions_section_data">DADOS e SERVIÇOS</string>
     <string name="licenses_attributions_section_playback">LICENÇAS DE REPRODUÇÃO ANDROID</string>
@@ -461,17 +461,17 @@
     <string name="licenses_attributions_nuvio_title">Nuvio TV</string>
     <string name="licenses_attributions_nuvio_body">Código-fonte e os termos de licença estão disponíveis no repositório do projeto. Licenciado sob a GNU General Public License v3.0.</string>
     <string name="licenses_attributions_tmdb_title">The Movie Database (TMDB)</string>
-    <string name="licenses_attributions_tmdb_body">O Nuvio utiliza a API do TMDB para metadados de filmes e séries, artes, trailers, elenco, detalhes de produção, coleções e recomendações. Este produto usa a API do TMDB, mas não é endossado ou certificado pelo TMDB.</string>
+    <string name="licenses_attributions_tmdb_body">O VYRO utiliza a API do TMDB para metadados de filmes e séries, artes, trailers, elenco, detalhes de produção, coleções e recomendações. Este produto usa a API do TMDB, mas não é endossado ou certificado pelo TMDB.</string>
     <string name="licenses_attributions_trakt_title">Trakt</string>
-    <string name="licenses_attributions_trakt_body">O Nuvio conecta-se ao Trakt para autenticação de contas, histórico de assistidos, sincronização de progresso, dados de biblioteca, avaliações, listas e comentários. O Nuvio não é afiliado nem endossado pelo Trakt.</string>
+    <string name="licenses_attributions_trakt_body">O VYRO conecta-se ao Trakt para autenticação de contas, histórico de assistidos, sincronização de progresso, dados de biblioteca, avaliações, listas e comentários. O VYRO não é afiliado nem endossado pelo Trakt.</string>
     <string name="licenses_attributions_simkl_title">Simkl</string>
-    <string name="licenses_attributions_simkl_body">O Nuvio conecta-se ao Simkl para autenticação de contas, listas de interesse, histórico de assistidos, progresso de reprodução e scrobbling. Os dados de acompanhamento de filmes, séries e animes são fornecidos pelo Simkl. O Nuvio não é afiliado nem endossado pelo Simkl.</string>
+    <string name="licenses_attributions_simkl_body">O VYRO conecta-se ao Simkl para autenticação de contas, listas de interesse, histórico de assistidos, progresso de reprodução e scrobbling. Os dados de acompanhamento de filmes, séries e animes são fornecidos pelo Simkl. O VYRO não é afiliado nem endossado pelo Simkl.</string>
     <string name="licenses_attributions_mdblist_title">MDBList</string>
-    <string name="licenses_attributions_mdblist_body">O Nuvio utiliza o MDBList para avaliações, histórico de assistidos e acompanhamento de reprodução. O Nuvio não é afiliado nem endossado pelo MDBList.</string>
+    <string name="licenses_attributions_mdblist_body">O VYRO utiliza o MDBList para avaliações, histórico de assistidos e acompanhamento de reprodução. O VYRO não é afiliado nem endossado pelo MDBList.</string>
     <string name="licenses_attributions_introdb_title">IntroDB</string>
-    <string name="licenses_attributions_introdb_body">O Nuvio utiliza a API do IntroDB para introduções, recaps, créditos e marcações de prévias fornecidas pela comunidade, usadas nos controles de pular. O Nuvio não é afiliado nem endossado pelo IntroDB.</string>
+    <string name="licenses_attributions_introdb_body">O VYRO utiliza a API do IntroDB para introduções, recaps, créditos e marcações de prévias fornecidas pela comunidade, usadas nos controles de pular. O VYRO não é afiliado nem endossado pelo IntroDB.</string>
     <string name="licenses_attributions_imdb_title">IMDb Non-Commercial Datasets</string>
-    <string name="licenses_attributions_imdb_body">O Nuvio utiliza conjuntos de dados não-comerciais do IMDb, incluindo title.ratings.tsv.gz, para avaliações e contagem de votos do IMDb. Informações cortesia do IMDb (https://www.imdb.com). Usado com permissão. Os dados do IMDb são para uso pessoal e não-comercial sob os termos do IMDb.</string>
+    <string name="licenses_attributions_imdb_body">O VYRO utiliza conjuntos de dados não-comerciais do IMDb, incluindo title.ratings.tsv.gz, para avaliações e contagem de votos do IMDb. Informações cortesia do IMDb (https://www.imdb.com). Usado com permissão. Os dados do IMDb são para uso pessoal e não-comercial sob os termos do IMDb.</string>
     <string name="licenses_attributions_exoplayer_title">AndroidX Media3 ExoPlayer 1.8.0</string>
     <string name="licenses_attributions_exoplayer_body">Usado como motor de reprodução Android. Licenciado sob a Apache License, Versão 2.0.</string>
     <string name="licenses_attributions_libmpv_title">libmpv / libmpv-android</string>
@@ -497,7 +497,7 @@
     <string name="tracking_accounts_title">Contas</string>
     <string name="tracking_accounts_subtitle">Conectar e gerenciar serviços de rastreamento</string>
     <string name="tracking_sources_title">Fontes</string>
-    <string name="tracking_sources_subtitle">Escolha de onde o Nuvio lê sua biblioteca e progresso de reprodução. O scrobbling é enviado para todos os serviços conectados.</string>
+    <string name="tracking_sources_subtitle">Escolha de onde o VYRO lê sua biblioteca e progresso de reprodução. O scrobbling é enviado para todos os serviços conectados.</string>
     <string name="tracking_trakt_features_title">Recursos do Trakt</string>
     <string name="tracking_trakt_features_subtitle">Histórico, avaliações e recomendações específicas do Trakt</string>
     <string name="tracking_simkl_features_title">Recursos do Simkl</string>
@@ -535,8 +535,8 @@
     <string name="tracking_status_connecting">Conectando</string>
     <string name="tracking_finish_connection">Finalizar aprovação da conexão</string>
     <string name="tracking_connecting_provider">Iniciando conexão com %1$s…</string>
-    <string name="tracking_watch_progress_dialog_subtitle">Escolha o serviço que o Nuvio usa para retomar e Continuar Assistindo. O scrobbling permanece ativo para todos os serviços conectados.</string>
-    <string name="tracking_library_source_dialog_subtitle">Escolha o serviço que o Nuvio usa para sua Biblioteca. O scrobbling de reprodução é enviado para todos os serviços conectados.</string>
+    <string name="tracking_watch_progress_dialog_subtitle">Escolha o serviço que o VYRO usa para retomar e Continuar Assistindo. O scrobbling permanece ativo para todos os serviços conectados.</string>
+    <string name="tracking_library_source_dialog_subtitle">Escolha o serviço que o VYRO usa para sua Biblioteca. O scrobbling de reprodução é enviado para todos os serviços conectados.</string>
     <string name="tracking_trakt_progress_required">Disponível quando o Trakt é a fonte de Progresso de Assistidos</string>
     <string name="trakt_name">Trakt</string>
     <string name="simkl_name">Simkl</string>
@@ -546,7 +546,7 @@
     <string name="settings_advanced_subtitle">Desempenho, navegação, cache e diagnósticos</string>
     <string name="experience_mode_essential">Essencial</string>
     <string name="experience_mode_advanced">Avançado</string>
-    <string name="experience_mode_choose_title">Escolha sua experiência Nuvio</string>
+    <string name="experience_mode_choose_title">Escolha sua experiência VYRO</string>
     <string name="experience_mode_choose_subtitle">Simples ou completo, mude a qualquer hora</string>
     <string name="experience_mode_essential_card_subtitle">Configurações básicas, addons e Trakt</string>
     <string name="experience_mode_advanced_card_subtitle">Configurações, layout, catálogo e diagnósticos</string>
@@ -636,8 +636,8 @@
     <string name="buffer_safe_status">Seguro: Dentro do limite recomendado para o seu dispositivo.</string>
     <string name="buffer_unsafe_warning">Aviso: Excede o limite seguro recomendado (%1$d MB) para seu dispositivo %2$s. Pode causar travamentos no aplicativo.</string>
     <string name="buffer_auto_limit_active">Limite seguro autoajustado: %d MB</string>
-    <string name="advanced_nuvio_focus_scroll">Rolagem de foco Nuvio</string>
-    <string name="advanced_nuvio_focus_scroll_subtitle">Usa animação de foco personalizada do Nuvio</string>
+    <string name="advanced_nuvio_focus_scroll">Rolagem de foco VYRO</string>
+    <string name="advanced_nuvio_focus_scroll_subtitle">Usa animação de foco personalizada do VYRO</string>
     <string name="advanced_rgb565">Decodificação de imagem RGB565</string>
     <string name="advanced_rgb565_subtitle">Usa cores de 16 bits que ocupam menos memória em imagens opacas compatíveis. Ao mudar essa opção, o app será reiniciado.</string>
     <string name="advanced_hardware_bitmaps">Decodificação de imagens por hardware</string>
@@ -758,7 +758,7 @@
     <string name="autoplay_fallback_next_source_blocked_by_engine_switch">Desative a troca automática de mecanismo em erro de inicialização para usar isto.</string>
     <string name="player_error_source_startup_timeout">A fonte não iniciou em %1$d segundos.</string>
     <string name="playback_release_decoder_on_background">Liberar o decodificador em segundo plano</string>
-    <string name="playback_release_decoder_on_background_sub">Libera o decodificador de vídeo quando o Nuvio vai para segundo plano. Ative se a reprodução falhar com um erro de decodificador ao voltar para o app. O player é recarregado ao voltar, também depois do protetor de tela</string>
+    <string name="playback_release_decoder_on_background_sub">Libera o decodificador de vídeo quando o VYRO vai para segundo plano. Ative se a reprodução falhar com um erro de decodificador ao voltar para o app. O player é recarregado ao voltar, também depois do protetor de tela</string>
     <string name="playback_external_forward_subtitles">Enviar legendas ao player externo</string>
     <string name="playback_external_forward_subtitles_sub">Carrega automaticamente as legendas no seu idioma quando você escolhe assistir usando outro aplicativo de vídeo.</string>
     <string name="playback_external_send_skip_segments">Enviar marcadores de tempo de introdução e créditos</string>
@@ -785,8 +785,8 @@
     <string name="playback_player_ask_desc">Escolher player sempre</string>
     <string name="playback_player_auto">Automático (conforme o conteúdo)</string>
     <string name="playback_player_auto_desc">Usa ExoPlayer para filmes e séries e MPV para animes</string>
-    <string name="playback_engine_exoplayer_desc">Compatível com recursos atuais do Nuvio</string>
-    <string name="playback_engine_mvplayer_desc">Usa libmpv com OSD do Nuvio (Experimental)</string>
+    <string name="playback_engine_exoplayer_desc">Compatível com recursos atuais do VYRO</string>
+    <string name="playback_engine_mvplayer_desc">Usa libmpv com OSD do VYRO (Experimental)</string>
 
     <string name="video_section">Vídeo</string>
     <string name="playback_true_black_letterbox">Barras pretas reais</string>
@@ -1441,21 +1441,21 @@
     <string name="trakt_watch_progress_title">Progresso de Reprodução</string>
     <string name="trakt_watch_progress_subtitle">Escolha qual fonte controla o progresso e o continuar assistindo</string>
     <string name="trakt_watch_progress_dialog_title">Progresso de Reprodução</string>
-    <string name="trakt_watch_progress_dialog_subtitle">Escolha se o progresso deve usar o Trakt ou o Nuvio Sync (o registro no Trakt continuará ativo).</string>
+    <string name="trakt_watch_progress_dialog_subtitle">Escolha se o progresso deve usar o Trakt ou o VYRO Sync (o registro no Trakt continuará ativo).</string>
     <string name="trakt_watch_progress_source_trakt">Trakt</string>
-    <string name="trakt_watch_progress_source_nuvio">Nuvio Sync</string>
+    <string name="trakt_watch_progress_source_nuvio">VYRO Sync</string>
     <string name="trakt_library_source_title">Fonte para Biblioteca</string>
-    <string name="trakt_library_source_subtitle">Escolha qual fonte o Nuvio usa para sua Biblioteca</string>
+    <string name="trakt_library_source_subtitle">Escolha qual fonte o VYRO usa para sua Biblioteca</string>
     <string name="trakt_library_source_dialog_title">Fonte para Biblioteca</string>
     <string name="trakt_library_source_dialog_subtitle">Escolha onde salvar e gerenciar os itens da sua biblioteca</string>
     <string name="trakt_library_source_trakt">Trakt</string>
-    <string name="trakt_library_source_nuvio">Nuvio</string>
+    <string name="trakt_library_source_nuvio">VYRO</string>
     <string name="trakt_library_source_trakt_selected">Biblioteca Trakt selecionada</string>
-    <string name="trakt_library_source_nuvio_selected">Biblioteca Nuvio selecionada</string>
+    <string name="trakt_library_source_nuvio_selected">Biblioteca VYRO selecionada</string>
     <string name="trakt_setting_on">Ativado</string>
     <string name="trakt_setting_off">Desativado</string>
     <string name="trakt_watch_progress_trakt_selected">Fonte de progresso definida para Trakt</string>
-    <string name="trakt_watch_progress_nuvio_selected">Fonte de progresso definida para Nuvio Sync</string>
+    <string name="trakt_watch_progress_nuvio_selected">Fonte de progresso definida para VYRO Sync</string>
     <string name="trakt_continue_watching_window">Janela Continuar assistindo</string>
     <string name="trakt_continue_watching_subtitle">Histórico Trakt para Continuar assistindo.</string>
     <string name="trakt_unaired_next_up">Próximos episódios não exibidos</string>
@@ -1484,7 +1484,7 @@
     <string name="trakt_stat_watched_hours">Horas assistidas</string>
     <string name="trakt_disconnect">Desconectar</string>
     <string name="trakt_disconnect_title">Desconectar Trakt?</string>
-    <string name="trakt_disconnect_subtitle">Isso removerá sua conta Trakt do Nuvio.</string>
+    <string name="trakt_disconnect_subtitle">Isso removerá sua conta Trakt do VYRO.</string>
     <string name="trakt_login">Login</string>
     <string name="trakt_retry">Tentar novamente</string>
     <string name="trakt_back">Voltar</string>
@@ -1556,11 +1556,11 @@
     <string name="profile_addons">addons</string>
     <string name="profile_plugins">plugins</string>
     <string name="profile_choose_avatar">Escolher Avatar</string>
-    <string name="profile_custom_avatar_web_panel_note">URLs de avatar personalizados podem ser configurados pelo painel web do Nuvio.</string>
+    <string name="profile_custom_avatar_web_panel_note">URLs de avatar personalizados podem ser configurados pelo painel web do VYRO.</string>
     <string name="profile_editor_tab_avatar">Avatar</string>
     <string name="profile_editor_tab_background">Plano de fundo</string>
     <string name="profile_choose_background">Escolher plano de fundo do perfil</string>
-    <string name="profile_background_member_note">URLs de plano de fundo personalizados podem ser configurados pelo painel web do Nuvio.</string>
+    <string name="profile_background_member_note">URLs de plano de fundo personalizados podem ser configurados pelo painel web do VYRO.</string>
     <string name="profile_background_normal">Normal</string>
     <string name="profile_background_custom">Personalizado</string>
     <string name="profile_avatar_none_selected">Nenhum avatar selecionado</string>
@@ -1628,7 +1628,7 @@
     <string name="profile_pin_overlay_set_support">Este PIN será solicitado sempre que abrir este perfil.</string>
     <string name="profile_pin_overlay_confirm_support">Digite os mesmos 4 dígitos novamente para finalizar.</string>
     <string name="profile_pin_overlay_mismatch">Os PINs não coincidem. Tente novamente.</string>
-    <string name="profile_pin_overlay_forgot_hint">Esqueceu o PIN? Redefina-o pelo site do Nuvio na sua conta.</string>
+    <string name="profile_pin_overlay_forgot_hint">Esqueceu o PIN? Redefina-o pelo site do VYRO na sua conta.</string>
     <string name="profile_pin_overlay_back_hint">Pressione "Voltar" para cancelar.</string>
 
 
@@ -1649,7 +1649,7 @@
     <string name="addon_install_btn">Instalar</string>
     <string name="addon_install_success">%1$s instalado com sucesso!</string>
     <string name="addon_tracking_consent_title">Addon de rastreamento</string>
-    <string name="addon_tracking_consent_body">%1$s é um addon de rastreamento. O Nuvio enviará a ele sua atividade: o que você reproduz, pausa e para, com a posição de reprodução, o que você adiciona ou remove da sua biblioteca e o que você marca como assistido ou não assistido. Esses dados saem do Nuvio e são tratados pelo desenvolvedor do addon e pelo serviço ao qual ele se conecta.</string>
+    <string name="addon_tracking_consent_body">%1$s é um addon de rastreamento. O VYRO enviará a ele sua atividade: o que você reproduz, pausa e para, com a posição de reprodução, o que você adiciona ou remove da sua biblioteca e o que você marca como assistido ou não assistido. Esses dados saem do VYRO e são tratados pelo desenvolvedor do addon e pelo serviço ao qual ele se conecta.</string>
     <string name="addon_tracking_consent_checkbox">Concordo em compartilhar minha atividade e minha biblioteca com este addon</string>
     <string name="addon_tracking_consent_checked">Marcado</string>
     <string name="addon_tracking_consent_unchecked">Não marcado</string>
@@ -2052,7 +2052,7 @@
     <string name="library_delete_subtitle">Isso removerá a lista e todos os seus itens do Trakt.</string>
     <string name="library_delete_confirm">Excluir</string>
     <string name="library_source_local">LOCAL</string>
-    <string name="library_source_nuvio">NUVIO</string>
+    <string name="library_source_nuvio">VYRO</string>
     <string name="library_source_trakt">TRAKT</string>
     <string name="library_watchlist">Minha Lista</string>
     <string name="library_status_watching">Assistindo</string>
@@ -2214,7 +2214,7 @@
     <string name="catalog_see_all_empty_title">Nada por aqui</string>
     <string name="catalog_see_all_empty_subtitle">Tente outro catálogo ou volte mais tarde</string>
 
-    <string name="layout_selection_welcome">Bem-vindo ao Nuvio</string>
+    <string name="layout_selection_welcome">Bem-vindo ao VYRO</string>
     <string name="layout_selection_subtitle">Escolha o layout da sua tela inicial</string>
     <string name="layout_selection_continue">Continuar</string>
 
@@ -2231,7 +2231,7 @@
     <string name="update_unknown_sources">Permita a instalação de fontes desconhecidas para continuar.</string>
     <!-- AccountScreen -->
     <string name="account_title">Conta</string>
-    <string name="account_sign_in_description">Acesse sua conta para manter sua biblioteca, progresso e addons sempre sincronizados entre os dispositivos. O Nuvio Sync gerencia sua biblioteca quando o Trakt não está conectado, e o progresso pode usar tanto o Trakt quanto o Nuvio Sync.</string>
+    <string name="account_sign_in_description">Acesse sua conta para manter sua biblioteca, progresso e addons sempre sincronizados entre os dispositivos. O VYRO Sync gerencia sua biblioteca quando o Trakt não está conectado, e o progresso pode usar tanto o Trakt quanto o VYRO Sync.</string>
     <string name="account_sync_code_title">Código de Sincronia</string>
     <string name="account_sync_code_description">Sincronize entre dispositivos sem precisar criar uma conta.</string>
     <string name="account_linked_devices">Aparelhos Vinculados (%1$d)</string>
@@ -2410,7 +2410,7 @@
     <string name="cd_trailer_controls">Controles do trailer</string>
     <string name="cd_seek_bar">Barra de reprodução</string>
     <string name="cd_unlink">Desvincular</string>
-    <string name="cd_nuvio_logo">NuvioTV</string>
+    <string name="cd_nuvio_logo">VYRO</string>
     <string name="cd_trakt_logo">Logo Trakt</string>
     <string name="cd_trakt_qr">QR de ativação Trakt</string>
     <string name="cd_imdb">IMDb</string>
@@ -2421,7 +2421,7 @@
     <string name="cd_expand">Expandir %1$s</string>
     <string name="cd_collapse">Recolher %1$s</string>
     <string name="cd_qr_login">Código QR de login</string>
-    <string name="cd_nuvio">Nuvio</string>
+    <string name="cd_nuvio">VYRO</string>
 
     <string name="debug_signin_success">Login realizado com sucesso</string>
     <string name="debug_generate_description">Item %1$s gerado em debug #%2$d</string>
@@ -2575,7 +2575,7 @@
     <string name="collections_editor_tmdb_list_helper">Exemplo: https://www.themoviedb.org/list/8504994 ou 8504994.</string>
     <string name="collections_editor_tmdb_person_id">ID da pessoa</string>
     <string name="collections_editor_tmdb_person_helper">Exemplo: https://www.themoviedb.org/person/31-tom-hanks ou 31.</string>
-    <string name="collections_editor_tmdb_title_helper">Exibido como o nome da fileira/aba. Se estiver em branco, o Nuvio criará um baseado na fonte.</string>
+    <string name="collections_editor_tmdb_title_helper">Exibido como o nome da fileira/aba. Se estiver em branco, o VYRO criará um baseado na fonte.</string>
     <string name="collections_editor_tmdb_quick_genres">Gêneros rápidos</string>
     <string name="collections_editor_tmdb_quick_languages">Idiomas rápidos</string>
     <string name="collections_editor_tmdb_quick_countries">Países rápidos</string>
@@ -2757,7 +2757,7 @@
     <string name="autoplay_regex_preset_no_remux_hdr">Sem REMUX/HDR</string>
 
     <!-- Playback settings sections -->
-    <string name="playback_player_internal_desc">Usar player interno do NuvioTV</string>
+    <string name="playback_player_internal_desc">Usar player interno do VYRO</string>
 
     <!-- Player runtime: tracks -->
     <string name="player_track_audio_fallback">Áudio %1$d</string>
@@ -2852,9 +2852,9 @@
     <string name="simkl_visit">Visitar Simkl</string>
     <string name="simkl_sync_info_action">Como funciona a sincronização</string>
     <string name="simkl_sync_info_title">Como funciona a sincronização do Simkl</string>
-    <string name="simkl_sync_info_description">O Nuvio verifica automaticamente o Simkl no máximo uma vez a cada %1$d minutos. Alterações feitas em outro app ou no site do Simkl podem levar esse tempo para aparecer.</string>
+    <string name="simkl_sync_info_description">O VYRO verifica automaticamente o Simkl no máximo uma vez a cada %1$d minutos. Alterações feitas em outro app ou no site do Simkl podem levar esse tempo para aparecer.</string>
     <string name="simkl_sync_info_activity">Cada atualização verifica primeiro se o Simkl reporta alguma mudança e baixa apenas as atualizações. Isso segue as regras da API do Simkl, reduz o uso desnecessário de dados e ajuda a manter o serviço estável.</string>
-    <string name="simkl_sync_info_manual">Alterações feitas no Nuvio são enviadas ao Simkl imediatamente. Use “Sincronizar agora” sempre que quiser que o Nuvio verifique mudanças remotas mais cedo.</string>
+    <string name="simkl_sync_info_manual">Alterações feitas no VYRO são enviadas ao Simkl imediatamente. Use “Sincronizar agora” sempre que quiser que o VYRO verifique mudanças remotas mais cedo.</string>
     <string name="simkl_sync_info_library_statuses">Séries colocadas nas listas “Em espera” ou “Abandonadas” do Simkl ficam ocultas em Continuar assistindo. Elas permanecem ocultas enquanto estiverem em uma dessas listas.</string>
     <string name="simkl_sync_info_docs">Leia o guia de sincronização do Simkl</string>
     <string name="error_open_browser_failed">Falha ao abrir o navegador</string>

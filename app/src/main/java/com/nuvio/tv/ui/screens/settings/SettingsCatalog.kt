@@ -1,5 +1,8 @@
 package com.nuvio.tv.ui.screens.settings
 
+/** VYRO shows no Nuvio sign-in. The account and sync code stays in place. */
+internal const val NUVIO_LOGIN_VISIBLE = false
+
 internal enum class SettingsRailGroup {
     YOU,
     LOOK,
@@ -29,7 +32,7 @@ internal fun visibleSettingsCategories(
     isDebugBuild: Boolean,
 ): List<SettingsCategory> = SettingsCategory.entries.filter { category ->
     when (category) {
-        SettingsCategory.ACCOUNT,
+        SettingsCategory.ACCOUNT -> NUVIO_LOGIN_VISIBLE && isPrimaryProfile
         SettingsCategory.PROFILES -> isPrimaryProfile
         SettingsCategory.DEBUG -> isDebugBuild && !isEssentialMode
         SettingsCategory.EXPERIENCE -> false
