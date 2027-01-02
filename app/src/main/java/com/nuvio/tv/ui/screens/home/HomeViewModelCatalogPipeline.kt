@@ -1,7 +1,9 @@
 package com.nuvio.tv.ui.screens.home
 
 import com.nuvio.tv.domain.model.withoutRepeatedTitles
+import com.nuvio.tv.domain.model.HERO_ITEM_COUNT
 import com.nuvio.tv.domain.model.isVyroHome
+import com.nuvio.tv.domain.model.vyroHeroItems
 import com.nuvio.tv.core.logging.Log
 import androidx.lifecycle.viewModelScope
 import com.nuvio.tv.R
@@ -47,7 +49,8 @@ private data class CatalogUpdateResult(
     val displayRows: List<CatalogRow>,
     val heroItems: List<com.nuvio.tv.domain.model.MetaPreview>,
     val gridItems: List<GridItem>,
-    val fullRows: List<CatalogRow>
+    val fullRows: List<CatalogRow>,
+    val heroRanked: Boolean
 )
 
 @OptIn(FlowPreview::class)
@@ -754,7 +757,7 @@ internal suspend fun HomeViewModel.updateCatalogRowsPipeline() {
     val hideUnreleased = _uiState.value.hideUnreleasedContent
     val titlesSnapshot = customCatalogTitles
 
-    val (displayRows, baseHeroItems, baseGridItems, fullRowsFiltered) = withContext(catalogUpdateComputeDispatcher) {
+    val (displayRows, baseHeroItems, baseGridItems, fullRowsFiltered, heroRanked) = withContext(catalogUpdateComputeDispatcher) {
         val rawRows = orderedKeys.mapNotNull { key ->
             val row = catalogSnapshot[key] ?: return@mapNotNull null
             val custom = titlesSnapshot[key]
@@ -797,8 +800,8 @@ internal suspend fun HomeViewModel.updateCatalogRowsPipeline() {
         }
         fun slotShuffled(rows: List<CatalogRow>, filter: (MetaPreview) -> Boolean, currentOrder: List<String>): List<MetaPreview> {
             val totalCatalogs = rows.size.coerceAtLeast(1)
-            val baseSlot = 7 / totalCatalogs
-            val remainder = 7 % totalCatalogs
+            val baseSlot = HERO_ITEM_COUNT / totalCatalogs
+            val remainder = HERO_ITEM_COUNT % totalCatalogs
             val seen = mutableSetOf<String>()
             val result = mutableListOf<MetaPreview>()
             rows.forEachIndexed { index, row ->
@@ -844,7 +847,9 @@ internal suspend fun HomeViewModel.updateCatalogRowsPipeline() {
             allHeroFallbackRows, { it.hasHeroArtwork() }, currentHeroOrder
         )
 
+        val rankedHeroItems = vyroHeroItems(orderedRows)
         val computedHeroItems = when {
+            rankedHeroItems.isNotEmpty() -> rankedHeroItems
             heroItemsFromSelectedCatalogs.isNotEmpty() -> heroItemsFromSelectedCatalogs
             fallbackHeroItemsFromSelectedCatalogs.isNotEmpty() -> fallbackHeroItemsFromSelectedCatalogs
             selectedHeroCatalogSet.isNotEmpty() -> emptyList()
@@ -881,7 +886,7 @@ internal suspend fun HomeViewModel.updateCatalogRowsPipeline() {
             }
         }
 
-        CatalogUpdateResult(computedDisplayRows, computedHeroItems, emptyList(), orderedRows)
+        CatalogUpdateResult(computedDisplayRows, computedHeroItems, emptyList(), orderedRows, rankedHeroItems.isNotEmpty())
     }
 
     _fullCatalogRows.update { rows ->
@@ -1077,6 +1082,7 @@ internal suspend fun HomeViewModel.updateCatalogRowsPipeline() {
         state.copy(
             catalogRows = if (state.catalogRows == displayRows) state.catalogRows else displayRows,
             heroItems = if (state.heroItems == resolvedHeroItems) state.heroItems else resolvedHeroItems,
+            heroRanked = heroRanked,
             gridItems = if (state.gridItems == resolvedGridItems) state.gridItems else resolvedGridItems,
             homeRows = if (state.homeRows == computedHomeRows) state.homeRows else computedHomeRows,
             isLoading = if (catalogsLoadInProgress && pendingCatalogLoads == 0) state.isLoading else false,

@@ -1,10 +1,22 @@
 package com.nuvio.tv.ui.components
 
-import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.onClick
-import androidx.compose.ui.semantics.role
-import androidx.compose.ui.semantics.semantics
+import com.nuvio.tv.ui.theme.accentBrush
+import com.nuvio.tv.R
+import androidx.tv.material3.Icon
+import androidx.tv.material3.CardDefaults
+import androidx.tv.material3.Card
+import androidx.tv.material3.Border
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.focus.focusRestorer
+import androidx.compose.ui.ExperimentalComposeUiApi
+import androidx.compose.material.icons.outlined.Info
+import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material.icons.Icons
+import androidx.compose.foundation.focusGroup
+import androidx.compose.foundation.BorderStroke
 
 import com.nuvio.tv.ui.theme.NuvioTheme
 
@@ -15,7 +27,6 @@ import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
-import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -104,16 +115,27 @@ internal fun resolveHeroNextIndex(activeIndex: Int, itemCount: Int, delta: Int):
     return target.takeIf { it in 0 until itemCount }
 }
 
-@OptIn(ExperimentalTvMaterial3Api::class)
+private val HERO_HEIGHT = 400.dp
+private val HERO_INFO_HEIGHT = 264.dp
+private const val HERO_INFO_WIDTH_FRACTION = 0.5f
+
+/**
+ * The featured titles on top of the homepage. Left and right on the buttons browse the titles,
+ * and they also rotate by themselves. Left on the first title leaves the carousel.
+ */
+@OptIn(ExperimentalTvMaterial3Api::class, ExperimentalComposeUiApi::class)
 @Composable
 fun HeroCarousel(
     items: StableList<MetaPreview>,
     onItemClick: (MetaPreview) -> Unit,
+    onPlayClick: (MetaPreview) -> Unit = onItemClick,
     onItemFocus: (MetaPreview) -> Unit = {},
     onActiveItemChanged: (MetaPreview) -> Unit = {},
+    onFocusChanged: (Boolean) -> Unit = {},
     focusRequester: FocusRequester? = null,
     showImdbRatings: Boolean = true,
     showBackdrop: Boolean = true,
+    showRank: Boolean = false,
     fullWidth: Dp = Dp.Unspecified,
     initialActiveIndex: Int = 0,
     mdbListShowOnHero: Boolean = false,
@@ -123,15 +145,16 @@ fun HeroCarousel(
 ) {
     if (items.isEmpty()) return
 
-    val currentOnItemClick by rememberUpdatedState(onItemClick)
     val currentOnItemFocus by rememberUpdatedState(onItemFocus)
     val currentOnActiveItemChanged by rememberUpdatedState(onActiveItemChanged)
+    val currentOnFocusChanged by rememberUpdatedState(onFocusChanged)
     var activeIndex by remember { mutableIntStateOf(resolveHeroActiveIndex(initialActiveIndex, items.size)) }
     val safeActiveIndex = resolveHeroActiveIndex(activeIndex, items.size)
     var isFocused by remember { mutableStateOf(false) }
     // Slide whose description is still on its first scroll pass, or -1.
     var descriptionScrollHoldIndex by remember { mutableIntStateOf(-1) }
     val isRtl = LocalLayoutDirection.current == LayoutDirection.Rtl
+    val playRequester = remember { FocusRequester() }
 
     LaunchedEffect(items.size) {
         val coerced = resolveHeroActiveIndex(activeIndex, items.size)
@@ -158,6 +181,8 @@ fun HeroCarousel(
         activeIndex = (safeActiveIndex + 1) % items.size
     }
 
+    fun activeItem(): MetaPreview? = items.getOrNull(resolveHeroActiveIndex(activeIndex, items.size))
+
     Box(
         modifier = modifier
             .then(
@@ -166,43 +191,11 @@ fun HeroCarousel(
                 else
                     Modifier.fillMaxWidth()
             )
-            .height(400.dp)
-            .then(if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier)
+            .height(HERO_HEIGHT)
             .onFocusChanged {
-                isFocused = it.hasFocus || it.isFocused
-            }
-            .focusable()
-            .semantics {
-                role = Role.Button
-                contentDescription = items.getOrNull(safeActiveIndex)?.name.orEmpty()
-                onClick {
-                    val item = items.getOrNull(resolveHeroActiveIndex(activeIndex, items.size)) ?: return@onClick false
-                    currentOnItemClick(item)
-                    true
-                }
-            }
-            .onPreviewKeyEvent { event ->
-                if (event.type == KeyEventType.KeyDown) {
-                    when (event.key) {
-                        Key.DirectionLeft -> {
-                            val next = resolveHeroNextIndex(activeIndex, items.size, delta = if (isRtl) 1 else -1)
-                            if (next != null) { activeIndex = next; true } else false
-                        }
-                        Key.DirectionRight -> {
-                            val next = resolveHeroNextIndex(activeIndex, items.size, delta = if (isRtl) -1 else 1)
-                            if (next != null) { activeIndex = next; true } else false
-                        }
-                        else -> false
-                    }
-                } else if (event.type == KeyEventType.KeyUp &&
-                    (event.key == Key.DirectionCenter || event.key == Key.Enter)
-                ) {
-                    val item = items.getOrNull(resolveHeroActiveIndex(activeIndex, items.size))
-                        ?: return@onPreviewKeyEvent false
-                    currentOnItemClick(item)
-                    true
-                } else {
-                    false
+                if (isFocused != it.hasFocus) {
+                    isFocused = it.hasFocus
+                    currentOnFocusChanged(it.hasFocus)
                 }
             }
     ) {
@@ -214,64 +207,149 @@ fun HeroCarousel(
             )
         }
 
-        // Crossfade between slides
-        Crossfade(
-            targetState = safeActiveIndex,
-            animationSpec = tween(300),
-            label = "heroSlide"
-        ) { index ->
-            val item = items.getOrNull(index) ?: return@Crossfade
-            HeroCarouselSlide(
-                item = item,
-                showImdbRatings = showImdbRatings,
-                mdbListShowOnHero = mdbListShowOnHero,
-                mdbListRatingOrder = mdbListRatingOrder,
-                descriptionAutoScrollEnabled = descriptionAutoScrollEnabled,
-                onDescriptionScrollHoldChanged = { hold ->
-                    // A slide can only clear its own hold, so the outgoing slide in the
-                    // crossfade can't release the new one, and a slide without a
-                    // description never blocks the advance.
-                    when {
-                        hold -> descriptionScrollHoldIndex = index
-                        descriptionScrollHoldIndex == index -> descriptionScrollHoldIndex = -1
-                    }
-                }
-            )
-        }
-
-        // Indicator dots — optimized to minimize recompositions and layout passes
-        val focusRingBrush = NuvioTheme.focusRing.brush()
-        val dotColorInactive = remember { Color.White.copy(alpha = 0.3f) }
-        val dotShape = remember { RoundedCornerShape(3.dp) }
-        Row(
+        Column(
             modifier = Modifier
-                .align(Alignment.BottomCenter)
-                .padding(bottom = NuvioTheme.spacing.lg),
-            horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)
+                .align(Alignment.BottomStart)
+                .padding(start = NuvioTheme.spacing.xxxl, bottom = NuvioTheme.spacing.lg)
+                .fillMaxWidth(HERO_INFO_WIDTH_FRACTION)
         ) {
-            repeat(items.size) { index ->
-                val isActive = index == safeActiveIndex
-                val useGradient = isActive
-                val dotColor = when {
-                    isActive -> null // use gradient brush
-                    else -> dotColorInactive
-                }
-                val dotWidth = when {
-                    isActive -> NuvioTheme.spacing.xxl
-                    else -> NuvioTheme.spacing.md
-                }
-                val dotHeight = if (isActive) 6.dp else NuvioTheme.spacing.xs
-                
-                Box(
-                    modifier = Modifier
-                        .size(width = dotWidth, height = dotHeight)
-                        .clip(dotShape)
-                        .then(
-                            if (useGradient) Modifier.background(focusRingBrush)
-                            else Modifier.background(dotColor!!)
-                        )
+            // A fixed height keeps the buttons in place while the titles change.
+            Crossfade(
+                targetState = safeActiveIndex,
+                animationSpec = tween(300),
+                label = "heroSlide",
+                modifier = Modifier.height(HERO_INFO_HEIGHT)
+            ) { index ->
+                val item = items.getOrNull(index) ?: return@Crossfade
+                HeroCarouselSlide(
+                    item = item,
+                    rank = if (showRank) index + 1 else null,
+                    showImdbRatings = showImdbRatings,
+                    mdbListShowOnHero = mdbListShowOnHero,
+                    mdbListRatingOrder = mdbListRatingOrder,
+                    descriptionAutoScrollEnabled = descriptionAutoScrollEnabled,
+                    onDescriptionScrollHoldChanged = { hold ->
+                        // A slide can only clear its own hold, so the outgoing slide in the
+                        // crossfade can't release the new one, and a slide without a
+                        // description never blocks the advance.
+                        when {
+                            hold -> descriptionScrollHoldIndex = index
+                            descriptionScrollHoldIndex == index -> descriptionScrollHoldIndex = -1
+                        }
+                    }
                 )
             }
+
+            Row(
+                modifier = Modifier
+                    .padding(top = NuvioTheme.spacing.lg)
+                    .focusRestorer(playRequester)
+                    .focusGroup(),
+                horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
+            ) {
+                HeroButton(
+                    label = stringResource(R.string.hero_play),
+                    icon = Icons.Default.PlayArrow,
+                    primary = true,
+                    onClick = { activeItem()?.let(onPlayClick) },
+                    modifier = Modifier
+                        .then(if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier)
+                        .focusRequester(playRequester)
+                        .onPreviewKeyEvent { event ->
+                            // Towards the start: the previous title. On the first one focus moves on.
+                            val back = if (isRtl) Key.DirectionRight else Key.DirectionLeft
+                            if (event.type != KeyEventType.KeyDown || event.key != back) {
+                                return@onPreviewKeyEvent false
+                            }
+                            val previous = resolveHeroNextIndex(activeIndex, items.size, delta = -1)
+                                ?: return@onPreviewKeyEvent false
+                            activeIndex = previous
+                            true
+                        }
+                )
+                HeroButton(
+                    label = stringResource(R.string.hero_more_info),
+                    icon = Icons.Outlined.Info,
+                    primary = false,
+                    onClick = { activeItem()?.let(onItemClick) },
+                    modifier = Modifier.onPreviewKeyEvent { event ->
+                        val forward = if (isRtl) Key.DirectionLeft else Key.DirectionRight
+                        if (event.type != KeyEventType.KeyDown || event.key != forward) {
+                            return@onPreviewKeyEvent false
+                        }
+                        activeIndex = resolveHeroNextIndex(activeIndex, items.size, delta = 1) ?: 0
+                        true
+                    }
+                )
+            }
+        }
+
+        if (items.size > 1) {
+            HeroIndicators(
+                count = items.size,
+                active = safeActiveIndex,
+                modifier = Modifier
+                    .align(Alignment.BottomEnd)
+                    .padding(end = NuvioTheme.spacing.xxxl, bottom = NuvioTheme.spacing.xl)
+            )
+        }
+    }
+}
+
+@OptIn(ExperimentalTvMaterial3Api::class)
+@Composable
+private fun HeroButton(
+    label: String,
+    icon: ImageVector,
+    primary: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val shape = RoundedCornerShape(percent = 50)
+    val content = if (primary) NuvioTheme.colors.OnSecondary else NuvioTheme.colors.TextPrimary
+    val fill = if (primary) {
+        Modifier.background(NuvioTheme.palette.accentBrush())
+    } else {
+        Modifier.background(Color.White.copy(alpha = 0.16f))
+    }
+    Card(
+        onClick = onClick,
+        modifier = modifier,
+        shape = CardDefaults.shape(shape = shape),
+        colors = CardDefaults.colors(containerColor = Color.Transparent, focusedContainerColor = Color.Transparent),
+        border = CardDefaults.border(
+            focusedBorder = Border(
+                border = BorderStroke(2.dp, NuvioTheme.colors.TextPrimary),
+                inset = (-3).dp,
+                shape = shape
+            )
+        ),
+        scale = CardDefaults.scale(focusedScale = 1.06f)
+    ) {
+        Row(
+            modifier = fill.height(40.dp).padding(horizontal = NuvioTheme.spacing.xl),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)
+        ) {
+            Icon(imageVector = icon, contentDescription = null, tint = content, modifier = Modifier.size(20.dp))
+            Text(text = label, style = MaterialTheme.typography.labelLarge, color = content, fontWeight = FontWeight.Bold)
+        }
+    }
+}
+
+@Composable
+private fun HeroIndicators(count: Int, active: Int, modifier: Modifier = Modifier) {
+    val activeBrush = NuvioTheme.palette.accentBrush()
+    val inactive = remember { Color.White.copy(alpha = 0.35f) }
+    val shape = remember { RoundedCornerShape(3.dp) }
+    Row(modifier = modifier, horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xs)) {
+        repeat(count) { index ->
+            Box(
+                modifier = Modifier
+                    .size(width = if (index == active) 22.dp else 12.dp, height = 5.dp)
+                    .clip(shape)
+                    .then(if (index == active) Modifier.background(activeBrush) else Modifier.background(inactive))
+            )
         }
     }
 }
@@ -280,6 +358,7 @@ fun HeroCarousel(
 @Composable
 private fun HeroCarouselSlide(
     item: MetaPreview,
+    rank: Int?,
     showImdbRatings: Boolean,
     mdbListShowOnHero: Boolean = false,
     mdbListRatingOrder: List<String> = com.nuvio.tv.domain.model.MDBListSettings.DEFAULT_RATING_ORDER,
@@ -349,10 +428,22 @@ private fun HeroCarouselSlide(
         Column(
             modifier = Modifier
                 .align(Alignment.BottomStart)
-                .padding(start = NuvioTheme.spacing.xxxl, bottom = NuvioTheme.spacing.xxxl, end = NuvioTheme.spacing.xxxl)
-                .fillMaxWidth(0.42f),
+                .fillMaxWidth(),
             verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)
         ) {
+            if (rank != null) {
+                val isSeries = item.apiType.equals("series", ignoreCase = true) || item.apiType.equals("tv", ignoreCase = true)
+                Text(
+                    text = stringResource(
+                        if (isSeries) R.string.hero_rank_series else R.string.hero_rank_movie,
+                        rank
+                    ).uppercase(),
+                    style = MaterialTheme.typography.labelMedium.copy(letterSpacing = 2.sp),
+                    fontWeight = FontWeight.ExtraBold,
+                    color = NuvioTheme.palette.accentGradient.last(),
+                    maxLines = 1
+                )
+            }
             if (showLogo) {
                 AsyncImage(
                     model = logoModel,
@@ -367,8 +458,8 @@ private fun HeroCarouselSlide(
                 )
             } else {
                 Text(
-                    text = item.name,
-                    style = MaterialTheme.typography.headlineLarge,
+                    text = item.name.uppercase(),
+                    style = MaterialTheme.typography.displaySmall.copy(fontWeight = FontWeight.ExtraBold),
                     color = NuvioTheme.colors.TextPrimary,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis
@@ -450,7 +541,7 @@ private fun HeroCarouselSlide(
                         textDirection = description.contentTextDirection()
                     ),
                     color = NuvioTheme.colors.TextPrimary,
-                    maxLines = 4,
+                    maxLines = 2,
                     autoScrollEnabled = descriptionAutoScrollEnabled,
                     onScrollHoldChanged = onDescriptionScrollHoldChanged
                 )

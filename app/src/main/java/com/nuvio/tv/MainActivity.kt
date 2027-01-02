@@ -1759,6 +1759,33 @@ private fun LegacySidebarScaffold(
                         }
                     }
 
+                    if (!isExpanded && !sidebarCollapsed) {
+                        // The closed rail: logo on top, the active profile at the bottom.
+                        Image(
+                            painter = painterResource(R.drawable.vyro_logo),
+                            contentDescription = stringResource(R.string.app_name),
+                            modifier = Modifier
+                                .align(Alignment.TopCenter)
+                                .padding(top = NuvioTheme.spacing.lg)
+                                .size(32.dp)
+                        )
+                        if (showProfileSelector && activeProfileName.isNotEmpty()) {
+                            Box(
+                                modifier = Modifier
+                                    .align(Alignment.BottomCenter)
+                                    .padding(bottom = NuvioTheme.spacing.lg)
+                            ) {
+                                ProfileAvatarCircle(
+                                    name = activeProfileName,
+                                    colorHex = activeProfileColorHex,
+                                    size = 32.dp,
+                                    avatarImageUrl = activeProfileAvatarImageUrl,
+                                    imageCrossfade = false
+                                )
+                            }
+                        }
+                    }
+
                     Column(
                         modifier = Modifier
                             .align(Alignment.CenterStart)
@@ -1890,6 +1917,7 @@ private fun LegacySidebarButton(
         targetValue = when {
             isFocused -> NuvioTheme.colors.FocusBackground
             expanded && selected -> NuvioTheme.colors.Secondary
+            selected -> NuvioTheme.colors.FocusBackground
             else -> Color.Transparent
         },
         label = "legacySidebarItemBackground"

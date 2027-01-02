@@ -286,6 +286,17 @@ private fun PlaybackNavHost(
                         )
                     )
                 },
+                onPlayTitle = { itemId, itemType, addonBaseUrl ->
+                    navController.navigate(
+                        Screen.Detail.createRoute(
+                            itemId = itemId,
+                            itemType = itemType,
+                            addonBaseUrl = addonBaseUrl,
+                            heroBackdropUrl = HeroBackdropState.consumeAndClear(),
+                            playOnLoad = true
+                        )
+                    )
+                },
                 onContinueWatchingDetails = { item ->
                     val episode = (item as? ContinueWatchingItem.NextUp)?.info
                     navController.navigate(

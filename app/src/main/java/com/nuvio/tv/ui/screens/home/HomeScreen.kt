@@ -72,6 +72,7 @@ private const val HOME_STABLE_GATE_TIMEOUT_MS = 5_000L
 fun HomeScreen(
     viewModel: HomeViewModel = hiltViewModel(),
     onNavigateToDetail: (String, String, String) -> Unit,
+    onPlayTitle: (String, String, String) -> Unit = onNavigateToDetail,
     onContinueWatchingDetails: (ContinueWatchingItem) -> Unit,
     onContinueWatchingClick: (ContinueWatchingItem) -> Unit = onContinueWatchingDetails,
     onContinueWatchingStartFromBeginning: (ContinueWatchingItem) -> Unit = onContinueWatchingClick,
@@ -151,6 +152,12 @@ fun HomeScreen(
         { itemId: String, itemType: String, addonBaseUrl: String ->
             viewModel.beginTrailerHandoff(itemId)
             onNavigateToDetail(itemId, itemType, addonBaseUrl)
+        }
+    }
+    val onPlayTitleStable = remember(onPlayTitle, viewModel) {
+        { itemId: String, itemType: String, addonBaseUrl: String ->
+            viewModel.beginTrailerHandoff(itemId)
+            onPlayTitle(itemId, itemType, addonBaseUrl)
         }
     }
     val latestContinueWatchingClickAction = androidx.compose.runtime.rememberUpdatedState(uiState.continueWatchingClickAction)
@@ -361,6 +368,7 @@ fun HomeScreen(
                                 uiState = uiState,
                                 posterCardStyle = posterCardStyle,
                                 onNavigateToDetail = onNavigateToDetailStable,
+                                onPlayTitle = onPlayTitleStable,
                                 onContinueWatchingClick = onContinueWatchingClickStable,
                                 onContinueWatchingDetails = onContinueWatchingDetailsFromMenu,
                                 onContinueWatchingStartFromBeginning = onContinueWatchingStartFromBeginningStable,
@@ -510,6 +518,7 @@ private fun ClassicHomeRoute(
     uiState: HomeUiState,
     posterCardStyle: PosterCardStyle,
     onNavigateToDetail: (String, String, String) -> Unit,
+    onPlayTitle: (String, String, String) -> Unit,
     onContinueWatchingClick: (ContinueWatchingItem) -> Unit,
     onContinueWatchingDetails: (ContinueWatchingItem) -> Unit,
     onContinueWatchingStartFromBeginning: (ContinueWatchingItem) -> Unit,
@@ -530,6 +539,7 @@ private fun ClassicHomeRoute(
         trailerPreviewUrls = viewModel.trailerPreviewUrls,
         trailerPreviewAudioUrls = viewModel.trailerPreviewAudioUrls,
         onNavigateToDetail = onNavigateToDetail,
+        onPlayTitle = onPlayTitle,
         onContinueWatchingClick = onContinueWatchingClick,
         onContinueWatchingDetails = onContinueWatchingDetails,
         onContinueWatchingStartFromBeginning = onContinueWatchingStartFromBeginning,
