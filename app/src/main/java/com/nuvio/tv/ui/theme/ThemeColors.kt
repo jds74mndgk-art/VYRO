@@ -27,6 +27,26 @@ data class ThemeColorPalette(
 )
 
 object ThemeColors {
+    /** VYRO default: logo gradient (pink-red, orange, yellow) on near-black. */
+    val Vyro = ThemeColorPalette(
+        secondary = Color(0xFFFF5A3C),
+        secondaryVariant = Color(0xFFFF2D55),
+        onSecondary = Color(0xFF07080C),
+        onSecondaryVariant = Color(0xFF07080C),
+        accentGradient = listOf(Color(0xFFFF2D55), Color(0xFFFF7A1F), Color(0xFFFFB800)),
+        focusRing = NuvioPrimitives.textPrimary,
+        focusBackground = Color(0xFF3A1D20),
+        background = Color(0xFF07080C),
+        backgroundElevated = Color(0xFF12141C),
+        backgroundCard = Color(0xFF171A23),
+        surface = Color(0xFF12141C),
+        surfaceVariant = Color(0xFF1E212C),
+        panel = Color(0xFF12141C),
+        field = Color(0xFF1A1D27),
+        menu = Color(0xFF12141C),
+        modal = Color(0xFF12141C)
+    )
+
     val Crimson = ThemeColorPalette(
         secondary = NuvioPrimitives.red500,
         secondaryVariant = NuvioPrimitives.red600,
@@ -97,6 +117,7 @@ object ThemeColors {
     ): ThemeColorPalette {
         return when (theme) {
             AppTheme.CUSTOM -> customColors.toColorPalette()
+            AppTheme.VYRO -> Vyro
             AppTheme.GOLD -> SupporterThemeColors.Gold
             AppTheme.JADE -> SupporterThemeColors.Jade
             AppTheme.ROSE_GOLD -> SupporterThemeColors.RoseGold

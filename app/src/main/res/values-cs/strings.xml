@@ -357,7 +357,6 @@
     <string name="about_privacy_policy">Zásady ochrany osobních údajů</string>
     <string name="about_privacy_policy_subtitle">Zobrazit naše zásady ochrany osobních údajů</string>
     <string name="about_supporters_contributors">Podporovatelé a přispěvatelé</string>
-    <string name="about_supporters_contributors_subtitle">Otevřít uznání a kredity projektu</string>
     <string name="about_licenses_attributions">Licence a atribuce</string>
     <string name="about_licenses_attributions_subtitle">Zdroje dat, poděkování a licence Android</string>
     <string name="licenses_attributions_title">Licence a atribuce</string>
@@ -393,7 +392,6 @@
     <string name="settings_layout">Rozvržení</string>
     <string name="settings_content_discovery">Obsah a objevování</string>
     <string name="settings_content_discovery_subtitle">Doplňky, pluginy, katalogy a zdroje objevování</string>
-    <string name="settings_content_discovery_plugins_subtitle">Spravovat repozitáře a poskytovatele streamů</string>
     <string name="settings_plugins">Pluginy</string>
     <string name="settings_plugins_subtitle">Repozitáře a poskytovatelé</string>
     <string name="settings_integration">Integrace</string>
@@ -483,23 +481,6 @@
     <string name="network_connection_offline">Offline</string>
     <string name="advanced_section_performance">Výkon a navigace</string>
     <string name="advanced_section_diagnostics">Diagnostika</string>
-    <string name="advanced_sentry_reports">Hlášení pádů Sentry</string>
-    <string name="advanced_sentry_reports_subtitle">Odesílat hlášení o pádech a ANR s bezpečným kontextem. Ve výchozím stavu zapnuto.</string>
-    <string name="advanced_playback_issue_reports">Hlášení problémů s přehráváním</string>
-    <string name="advanced_playback_issue_reports_subtitle">Zobrazit tlačítka hlášení během přehrávání, dlouhého načítání a chyb přehrávání</string>
-    <string name="sentry_enable_dialog_title">Zapnout hlášení pádů?</string>
-    <string name="sentry_enable_dialog_subtitle">Hlášení pádů pomáhají identifikovat chyby specifické pro zařízení, aniž byste museli problém reprodukovat pomocí ADB logů.</string>
-    <string name="sentry_disable_dialog_title">Vypnout hlášení pádů?</string>
-    <string name="sentry_disable_dialog_subtitle">Budoucí pády a aktuální ANR z tohoto zařízení nebudou hlášeny. To může výrazně ztížit opravu chyb specifických pro zařízení.</string>
-    <string name="sentry_help_title">Jak to pomáhá</string>
-    <string name="sentry_help_body">Hlášení jsou seskupena podle verze aplikace, modelu zařízení, verze Androidu a stack trace, aby bylo možné nejdřív opravit nejčastější skutečné pády.</string>
-    <string name="sentry_sent_title">Odesíláno</string>
-    <string name="sentry_sent_body">Pády, aktuální ANR, stack trace, verze aplikace, typ a varianta buildu, metadata zařízení a OS, plus bezpečné síťové záznamy s metodou, hostitelem, cestou, stavovým kódem, dobou trvání a typem výjimky.</string>
-    <string name="sentry_not_sent_title">Neodesíláno</string>
-    <string name="sentry_not_sent_body">Hesla, přístupové a obnovovací tokeny, těla požadavků a odpovědí, hlavičky, cookies, snímky obrazovky, hierarchie zobrazení, záznam relace, syrová diagnostika a hodnoty query nebo fragmentu v URL streamu.</string>
-    <string name="sentry_keep_enabled">Ponechat zapnuté</string>
-    <string name="sentry_turn_off">Vypnout</string>
-    <string name="sentry_turn_on">Zapnout</string>
     <string name="advanced_section_cache">Mezipaměť</string>
     <string name="advanced_section_dv_diagnostics" translatable="false">DV Diagnostics</string>
     <string name="advanced_fast_horizontal_navigation">Rychlá horizontální navigace</string>
@@ -560,29 +541,8 @@
     <string name="supporters_contributors_qr_title">Naskenujte pro darování</string>
     <string name="supporters_contributors_qr_subtitle">Otevřete odkaz na telefonu a podpořte Nuvio.</string>
     <string name="supporters_contributors_qr_hint">Namiřte fotoaparát na QR kód nebo použijte tlačítko níže.</string>
-    <string name="supporters_contributors_back_button">Zpět na podrobnosti</string>
-    <string name="supporters_tab">Podporovatelé</string>
-    <string name="sponsors_tab">Sponzoři</string>
-    <string name="contributors_tab">Přispěvatelé</string>
-    <string name="supporters_loading">Načítání podporovatelů…</string>
-    <string name="supporters_empty">Zatím žádní podporovatelé nenalezeni.</string>
-    <string name="supporters_error_title">Nepodařilo se načíst podporovatele</string>
     <string name="supporters_no_message">Žádná sdílená zpráva.</string>
-    <string name="supporters_open_donations">Otevřít stránku darů</string>
-    <string name="sponsors_loading">Načítání sponzorů…</string>
-    <string name="sponsors_empty">Zatím žádní sponzoři nenalezeni.</string>
-    <string name="sponsors_error_title">Nepodařilo se načíst sponzory</string>
-    <string name="sponsors_detail_copy">Sponzoři pomáhají posunout Nuvio vpřed podporou napříč různými částmi vývoje.</string>
-    <string name="sponsors_channel_unavailable">Kanál sponzora nedostupný.</string>
-    <string name="sponsors_open_channel">Otevřít kanál sponzora</string>
-    <string name="contributors_loading">Načítání GitHub přispěvatelů…</string>
-    <string name="contributors_empty">Zatím žádní přispěvatelé nenalezeni.</string>
-    <string name="contributors_error_title">Nepodařilo se načíst přispěvatele</string>
     <string name="contributors_total_contributions">%1$d celkových příspěvků</string>
-    <string name="contributors_open_github">Otevřít GitHub profil</string>
-    <string name="contributors_show_kofi_qr">Zobrazit Ko-fi QR</string>
-    <string name="contributors_hide_kofi_qr">Skrýt Ko-fi QR</string>
-    <string name="contributors_profile_unavailable">Odkaz na GitHub profil nedostupný.</string>
 
     <string name="playback_loading_overlay">Překryv načítání</string>
     <string name="playback_loading_overlay_sub">Zobrazit obrazovku načítání, dokud se neobjeví první snímek videa.</string>
@@ -775,7 +735,6 @@
     <string name="autoplay_threshold_min_sub">Náhradní řešení, když není k dispozici časová značka outra.</string>
     <string name="autoplay_scope_all">Všechny zdroje</string>
     <string name="autoplay_scope_addons">Pouze nainstalované doplňky</string>
-    <string name="autoplay_scope_plugins">Pouze povolené pluginy</string>
     <string name="autoplay_scope">Rozsah zdrojů pro automatické přehrávání</string>
     <string name="autoplay_timeout_title">Časový limit výběru streamu</string>
     <string name="autoplay_timeout_sub">Doba čekání na doplňky před výběrem.</string>
@@ -783,8 +742,6 @@
     <string name="autoplay_timeout_unlimited">Neomezeně</string>
     <string name="autoplay_allowed_addons">Povolené doplňky</string>
     <string name="autoplay_all_addons">Všechny nainstalované doplňky</string>
-    <string name="autoplay_allowed_plugins">Povolené pluginy</string>
-    <string name="autoplay_all_plugins">Všechny povolené pluginy</string>
     <string name="autoplay_regex_placeholder">Není nastaven žádný vzor. Příklad: 4K|2160p|Remux</string>
     <string name="autoplay_regex_title">Vzor regex</string>
     <string name="autoplay_no_items">Žádné položky nejsou k dispozici</string>
@@ -793,7 +750,6 @@
     <string name="autoplay_mode_regex_desc">Přehrát první zdroj, jehož text odpovídá vašemu vzoru regex.</string>
     <string name="autoplay_scope_all_desc">Automatické přehrávání může používat jak nainstalované doplňky, tak povolené pluginy.</string>
     <string name="autoplay_scope_addons_desc">Automatické přehrávání bere v úvahu pouze streamy pocházející z vašich nainstalovaných doplňků.</string>
-    <string name="autoplay_scope_plugins_desc">Automatické přehrávání bere v úvahu pouze streamy pocházející z povolených pluginů.</string>
     <string name="autoplay_threshold_pct_desc">Zobrazit podle procenta přehrávání, když není k dispozici časová značka outra.</string>
     <string name="autoplay_threshold_min_desc">Zobrazit tolik minut před koncem epizody, když není k dispozici časová značka outra.</string>
     <string name="autoplay_regex_matches">Porovnává se s názvem streamu/titulkem/popisem/doplňkem/url. Příklad: 4K|2160p|Remux</string>
@@ -1491,19 +1447,6 @@
     <string name="player_subtitle_delay">Zpoždění titulků</string>
     <string name="player_error_title">Chyba přehrávání</string>
     <string name="player_go_back">Jít zpět</string>
-    <string name="player_report_issue">Nahlásit problém</string>
-    <string name="player_report_issue_sending">Odesílání hlášení o přehrávání...</string>
-    <string name="player_report_issue_sending_button">Odesílání...</string>
-    <string name="player_report_issue_sent">Hlášení odesláno: %1$s</string>
-    <string name="player_report_issue_sent_button">Hlášení odesláno</string>
-    <string name="player_report_issue_failed">Hlášení se nepodařilo odeslat</string>
-    <string name="player_report_loading_issue">Nahlásit problém s načítáním</string>
-    <plurals name="player_report_loading_issue_prompt">
-        <item quantity="one">Stále se načítá po %1$d sekundě</item>
-        <item quantity="few">Stále se načítá po %1$d sekundách</item>
-        <item quantity="many">Stále se načítá po %1$d sekundách</item>
-        <item quantity="other">Stále se načítá po %1$d sekundách</item>
-    </plurals>
     <string name="player_speed_title">Rychlost přehrávání</string>
     <string name="player_more_actions_title">Další akce</string>
     <string name="player_more_speed">Rychlost přehrávání</string>
@@ -1801,7 +1744,6 @@
     <string name="auth_qr_code_label">Kód: %1$s</string>
     <string name="auth_qr_expires">Vyprší za %1$s</string>
     <string name="auth_qr_scan_instruction">Naskenujte QR, schvalte v prohlížeči a poté se sem vraťte.</string>
-    <string name="auth_qr_code_display">Kód: %1$s</string>
     <string name="auth_qr_refresh">Obnovit QR</string>
     <string name="auth_qr_continue_without_account">Pokračovat bez účtu</string>
     <string name="auth_qr_connected">Váš účet je na této TV připojen.</string>
@@ -1834,51 +1776,9 @@
     <string name="sync_claim_pin_placeholder">Zadejte PIN</string>
     <string name="sync_claim_linking">Propojování…</string>
 
-    <string name="plugin_readonly_notice">Používá pluginy primárního profilu a nelze je změnit</string>
-    <string name="plugin_repositories_section">Repozitáře (%1$d)</string>
-    <string name="plugin_providers_section">Poskytovatelé (%1$d)</string>
-    <string name="plugin_title">Pluginy</string>
     <string name="plugin_subtitle">Spravovat místní scrapers a poskytovatele</string>
-    <string name="plugin_enable_plugins_title">Globálně zapnout poskytovatele pluginů</string>
-    <string name="plugin_enable_plugins_subtitle">Používat poskytovatele pluginů při vyhledávání streamů</string>
-    <string name="plugin_group_by_repository_title">Seskupit poskytovatele pluginů podle repozitáře</string>
-    <string name="plugin_group_by_repository_subtitle">Ve Streamech zobrazit jednoho poskytovatele na repozitář místo jednoho na zdroj</string>
-    <string name="plugin_add_repository">Přidat repozitář</string>
-    <string name="plugin_add_btn">Přidat</string>
-    <string name="plugin_manage_from_phone_title">Spravovat z telefonu</string>
-    <string name="plugin_manage_from_phone_subtitle">Naskenujte QR kód pro přidání nebo odebrání repozitářů z telefonu</string>
-    <string name="plugin_qr_instruction">Naskenujte telefonem pro správu repozitářů</string>
-    <string name="plugin_qr_close">Zavřít</string>
-    <string name="plugin_confirm_title">Potvrdit změny repozitáře</string>
-    <string name="plugin_confirm_subtitle">Následující změny byly provedeny z vašeho telefonu:</string>
-    <string name="plugin_confirm_added">Přidáno:</string>
-    <string name="plugin_confirm_removed">Odebráno:</string>
-    <string name="plugin_confirm_no_changes">Nebyly zjištěny žádné změny</string>
-    <string name="plugin_confirm_total">Celkem repozitářů: %1$d</string>
-    <string name="plugin_confirm_reject">Odmítnout</string>
-    <string name="plugin_confirm_confirm">Potvrdit</string>
-    <string name="plugin_url_or_short_code_placeholder">URL nebo krátký kód</string>
-    <string name="plugin_diagnostics_collapse">Diagnostika (klepnutím sbalit)</string>
-    <string name="plugin_diagnostics_expand">Diagnostika (klepnutím rozbalit)</string>
-    <string name="plugin_risky_enable_title">Povolit poskytovatele?</string>
-    <string name="plugin_risky_enable_message">%1$s je známo, že způsobuje pády u některého obsahu. Přesto povolit?</string>
-    <string name="plugin_risky_enable_cancel">Zrušit</string>
-    <string name="plugin_risky_enable_confirm">Povolit</string>
-    <string name="plugin_updated_format">Aktualizováno: %1$s</string>
-    <string name="plugin_test_btn">Test</string>
-    <string name="plugin_test_results">Výsledky testu (%1$d streamů)</string>
-    <string name="plugin_and_more">... a %1$d dalších</string>
-    <string name="plugin_providers_count">%1$d poskytovatelů</string>
     <string name="plugin_enabled">Povoleno</string>
     <string name="plugin_disabled">Zakázáno</string>
-    <string name="plugin_no_repos">Zatím nebyly přidány žádné repozitáře.\nPro začátek přidejte repozitář.</string>
-    <string name="plugin_error_invalid_url">Zadejte prosím platnou URL</string>
-    <string name="plugin_error_add_repo">Nepodařilo se přidat repozitář: %1$s</string>
-    <string name="plugin_error_refresh">Nepodařilo se obnovit: %1$s</string>
-    <string name="plugin_error_test">Test selhal: %1$s</string>
-    <string name="plugin_test_no_results">Nebyly nalezeny žádné výsledky</string>
-    <string name="plugin_test_found_streams">Nalezeno %1$d streamů</string>
-    <string name="plugin_version">Verze %1$s</string>
 
     <string name="profile_selection_title">Kdo se dívá?</string>
     <string name="profile_selection_subtitle">Vyberte profil pro pokračování</string>
@@ -2001,9 +1901,6 @@
     <string name="error_server_ports_unavailable">Nepodařilo se spustit server. Všechny porty jsou obsazeny.</string>
 
     <!-- Plugin errors -->
-    <string name="plugin_repo_added_with_providers">Přidáno %1$s s %2$d poskytovateli</string>
-    <string name="plugin_repo_removed">Repozitář odebrán</string>
-    <string name="plugin_repo_refreshed">Repozitář obnoven</string>
 
     <!-- Trakt errors -->
 
@@ -2073,11 +1970,9 @@
     <string name="cd_edit">Upravit</string>
     <string name="cd_delete">Smazat</string>
     <string name="cd_qr_code">QR kód</string>
-    <string name="cd_add">Přidat</string>
     <string name="cd_refresh">Obnovit</string>
     <string name="cd_remove">Odebrat</string>
     <string name="cd_preview">Náhled</string>
-    <string name="cd_test">Test</string>
     <string name="cd_unlink">Odpojit</string>
     <string name="cd_nuvio_logo">NuvioTV</string>
     <string name="cd_trakt_logo">Logo Trakt</string>
@@ -2086,7 +1981,6 @@
     <string name="cd_open_discover">Otevřít objevování</string>
     <string name="cd_voice_search">Hlasové vyhledávání</string>
     <string name="cd_donation_qr">QR kód pro darování</string>
-    <string name="cd_contributor_qr">QR kód pro podporu přispěvatele</string>
     <string name="cd_expand">Rozbalit %1$s</string>
     <string name="cd_collapse">Sbalit %1$s</string>
     <string name="cd_qr_login">QR přihlašovací kód</string>
@@ -2522,16 +2416,10 @@
     <string name="language_english">Angličtina</string>
 
     <!-- Supporters / contributors / sponsors errors -->
-    <string name="supporters_error_load">Podporovatele se nepodařilo načíst.</string>
-    <string name="contributors_error_load">Přispěvatele se nepodařilo načíst.</string>
-    <string name="sponsors_error_load">Sponzory se nepodařilo načíst.</string>
     <string name="contributors_error_api_not_configured">API přispěvatelů není nastaveno.</string>
-    <string name="contributors_error_api_http">Chyba API přispěvatelů: %1$d</string>
-    <string name="supporters_error_api_http">Chyba API darů: %1$d</string>
     <string name="sponsors_error_api_http">Chyba API sponzorů: %1$d</string>
 
     <!-- Contributor role badges -->
-    <string name="contributor_role_translator">Překladatel</string>
 
     <!-- Network / safe API errors -->
     <string name="network_error_empty_response_body">Prázdné tělo odpovědi</string>

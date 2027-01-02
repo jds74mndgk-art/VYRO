@@ -35,12 +35,6 @@ internal fun PlayerRuntimeController.startInitialPlaybackIfNeeded() {
     val clickElapsedMs = launchStartedAtElapsedMs
         ?.let { (SystemClock.elapsedRealtime() - it).coerceAtLeast(0L) }
         ?: -1L
-    queuePlaybackRawEventLine(
-        "PLAYER_START_REQUEST: clickElapsedMs=$clickElapsedMs host=${initialStreamUrl.safeStartupHost()} " +
-            "contentId=${contentId ?: "n/a"} videoId=${currentVideoId ?: "n/a"} " +
-            "S${currentSeason ?: "-"}E${currentEpisode ?: "-"} infoHash=${infoHash != null} " +
-            "startFromBeginning=${navigationArgs.startFromBeginning} streamName=${streamName ?: "n/a"}"
-    )
     Log.d(
         "PlayerStartup",
         "startInitialPlayback: infoHash=$infoHash host=${currentStreamUrl.safeStartupHost()} " +
@@ -60,10 +54,6 @@ internal fun PlayerRuntimeController.startInitialPlaybackIfNeeded() {
                 Log.d("PlayerStartup", "Torrent stream ready: $localUrl")
                 currentStreamUrl = localUrl
                 currentHeaders = emptyMap()
-                recordDistinctPluginPlay(
-                    bingeGroup = navigationArgs.bingeGroup,
-                    playbackIdentity = infoHash
-                )
                 preparePlaybackBeforeStart(
                     url = localUrl,
                     headers = emptyMap(),
@@ -91,10 +81,6 @@ internal fun PlayerRuntimeController.startInitialPlaybackIfNeeded() {
         url = currentStreamUrl,
         headers = currentHeaders,
         loadSavedProgress = !navigationArgs.startFromBeginning
-    )
-    recordDistinctPluginPlay(
-        bingeGroup = navigationArgs.bingeGroup,
-        playbackIdentity = navigationArgs.infoHash ?: initialStreamUrl
     )
 }
 

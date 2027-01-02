@@ -430,9 +430,7 @@
     <string name="update_channel_beta_description">Atualizações antecipadas que podem conter erros, afetar funcionalidades ou ter um comportamento inesperado.</string>
     <string name="about_privacy_policy">Política de Privacidade</string>
     <string name="about_privacy_policy_subtitle">Ver a nossa política de privacidade</string>
-    <string name="support_nuvio_name">Apoiar o Nuvio</string>
     <string name="about_supporters_contributors">Apoiar o Nuvio</string>
-    <string name="about_supporters_contributors_subtitle">Apoia o projeto e vê os créditos da comunidade</string>
     <string name="about_licenses_attributions">Licenças e atribuições</string>
     <string name="about_licenses_attributions_subtitle">Fontes de dados, agradecimentos e licenças Android</string>
     <string name="licenses_attributions_title">Licenças e atribuições</string>
@@ -473,7 +471,6 @@
     <string name="settings_layout">Disposição</string>
     <string name="settings_content_discovery">Conteúdo e descoberta</string>
     <string name="settings_content_discovery_subtitle">Extensões, plugins, catálogos e fontes de descoberta</string>
-    <string name="settings_content_discovery_plugins_subtitle">Gere repositórios e fornecedores de fontes</string>
     <string name="settings_plugins">Plugins</string>
     <string name="settings_plugins_subtitle">Repositórios e fornecedores</string>
     <string name="settings_integration">Integrações</string>
@@ -590,25 +587,8 @@
     <string name="network_connection_offline">Sem ligação</string>
     <string name="advanced_section_performance">Desempenho e navegação</string>
     <string name="advanced_section_diagnostics">Diagnóstico</string>
-    <string name="advanced_sentry_reports">Relatórios de falhas Sentry</string>
-    <string name="advanced_sentry_reports_subtitle">Enviar relatórios de falhas e ANR com contexto seguro. Ativado por predefinição.</string>
-    <string name="advanced_playback_issue_reports">Relatórios de problemas de reprodução</string>
-    <string name="advanced_playback_issue_reports_subtitle">Mostrar botões para comunicar problemas durante a reprodução, carregamentos longos e erros de reprodução</string>
     <string name="advanced_player_stats_hud">Sobreposição de estatísticas de reprodução</string>
     <string name="advanced_player_stats_hud_subtitle">Mostrar um botão nas informações da fonte para alternar leituras em direto de CPU, memória, buffer, taxa de bits e temperatura durante a reprodução</string>
-    <string name="sentry_enable_dialog_title">Ativar relatórios de falhas?</string>
-    <string name="sentry_enable_dialog_subtitle">Os relatórios de falhas ajudam a identificar erros específicos do dispositivo sem pedir que reproduzas o problema com registos ADB.</string>
-    <string name="sentry_disable_dialog_title">Desativar relatórios de falhas?</string>
-    <string name="sentry_disable_dialog_subtitle">Futuras falhas e erros ANR deste dispositivo não serão comunicados. Isto pode tornar erros específicos do dispositivo muito mais difíceis de corrigir.</string>
-    <string name="sentry_help_title">Como ajuda</string>
-    <string name="sentry_help_body">Os relatórios são agrupados por versão da aplicação, modelo do dispositivo, versão do Android e registo de pilha para que as falhas reais mais comuns sejam corrigidas primeiro.</string>
-    <string name="sentry_sent_title">Enviado</string>
-    <string name="sentry_sent_body">Falhas, erros ANR atuais, registos de pilha, versão da aplicação, tipo de compilação, variante, metadados do dispositivo e do sistema operativo, além de rastos de rede seguros com método, anfitrião, caminho, estado, duração e tipo de exceção.</string>
-    <string name="sentry_not_sent_title">Não enviado</string>
-    <string name="sentry_not_sent_body">Palavras-passe, tokens de acesso, tokens de atualização, corpos de pedidos, corpos de respostas, cabeçalhos, cookies, capturas de ecrã, hierarquia de vistas, repetição de sessão, diagnósticos em bruto e parâmetros ou fragmentos de URLs das fontes.</string>
-    <string name="sentry_keep_enabled">Manter ativado</string>
-    <string name="sentry_turn_off">Desativar</string>
-    <string name="sentry_turn_on">Ativar</string>
     <string name="advanced_section_cache">Cache</string>
     <string name="advanced_section_startup">Arranque e saída</string>
     <string name="advanced_section_network_tests">Testes de rede</string>
@@ -679,53 +659,8 @@
     <string name="supporters_contributors_qr_title">Lê o código para apoiar</string>
     <string name="supporters_contributors_qr_subtitle">Abre a ligação no teu telemóvel para apoiar o Nuvio.</string>
     <string name="supporters_contributors_qr_hint">Aponta a câmara para o código QR ou usa o botão abaixo.</string>
-    <string name="supporters_contributors_back_button">Voltar aos detalhes</string>
-    <string name="supporter_membership_title">Subscrição de Apoiante Nuvio</string>
-    <string name="supporter_membership_description">Apoiar o Nuvio ajuda a cobrir a infraestrutura e o desenvolvimento contínuo, mantendo a experiência principal gratuita para todos.</string>
-    <string name="supporter_membership_view">Ver subscrição</string>
-    <string name="supporter_membership_manage">Gerir subscrição</string>
-    <string name="supporter_membership_refresh">Atualizar</string>
-    <string name="supporter_membership_refreshing">A atualizar</string>
-    <string name="supporter_membership_loading">A carregar subscrição…</string>
-    <string name="supporter_membership_unable_load">Não foi possível carregar o estado da subscrição. Tenta novamente.</string>
-    <string name="supporter_membership_you_are">És um</string>
-    <string name="supporter_membership_thank_you">Obrigado.</string>
-    <string name="supporter_membership_supporter_since">Apoiante desde %1$s.</string>
-    <string name="supporter_membership_tier_supporter">Apoiante</string>
-    <string name="supporter_membership_tier_supporter_plus">Apoiante Plus</string>
-    <string name="supporter_membership_connected_title">O Patreon está ligado</string>
-    <string name="supporter_membership_connected_description">Não foi encontrado nenhum nível ativo do Nuvio nesta conta Patreon. Vê as opções disponíveis ou atualiza após alterares a tua subscrição no Patreon.</string>
-    <string name="supporter_membership_scan_support">Lê o código para ver a subscrição</string>
-    <string name="supporter_membership_scan_support_description">Abre a página de Subscrição de Apoiante no teu telemóvel.</string>
-    <string name="supporter_membership_scan_manage">Lê o código para gerir a subscrição</string>
-    <string name="supporter_membership_scan_manage_description">Abre as definições da subscrição Patreon no teu telemóvel.</string>
-    <string name="cd_membership_qr">Código QR da página de subscrição</string>
-    <string name="supporters_tab">Apoiantes</string>
-    <string name="sponsors_tab">Patrocinadores</string>
-    <string name="contributors_tab">Colaboradores</string>
-    <string name="supporters_loading">A carregar apoiantes…</string>
-    <string name="supporters_empty">Ainda não foram encontrados apoiantes.</string>
-    <string name="supporters_error_title">Não foi possível carregar os apoiantes</string>
     <string name="supporters_no_message">Nenhuma mensagem partilhada.</string>
-    <string name="supporters_level_supporter">Apoiante</string>
-    <string name="supporters_level_supporter_plus">Apoiante+</string>
-    <string name="supporters_since">A apoiar o Nuvio desde %1$s</string>
-    <string name="supporters_since_unknown">A apoiar o Nuvio com orgulho</string>
-    <string name="supporters_open_donations">Abrir página de apoio</string>
-    <string name="sponsors_loading">A carregar patrocinadores…</string>
-    <string name="sponsors_empty">Ainda não foram encontrados patrocinadores.</string>
-    <string name="sponsors_error_title">Não foi possível carregar os patrocinadores</string>
-    <string name="sponsors_detail_copy">Os patrocinadores ajudam o Nuvio a avançar através do apoio às diferentes áreas de desenvolvimento.</string>
-    <string name="sponsors_channel_unavailable">Canal do patrocinador indisponível.</string>
-    <string name="sponsors_open_channel">Abrir canal do patrocinador</string>
-    <string name="contributors_loading">A carregar colaboradores do GitHub…</string>
-    <string name="contributors_empty">Ainda não foram encontrados colaboradores.</string>
-    <string name="contributors_error_title">Não foi possível carregar os colaboradores</string>
     <string name="contributors_total_contributions">%1$d contribuições no total</string>
-    <string name="contributors_open_github">Abrir perfil do GitHub</string>
-    <string name="contributors_show_kofi_qr">Mostrar QR do Ko-fi</string>
-    <string name="contributors_hide_kofi_qr">Ocultar QR do Ko-fi</string>
-    <string name="contributors_profile_unavailable">Ligação para o perfil do GitHub indisponível.</string>
 
     <string name="playback_section_player_title">Leitor</string>
     <string name="playback_section_player_title_desc">Leitor predefinido, motor interno e alternativa em caso de erro.</string>
@@ -1024,7 +959,6 @@
     <string name="autoplay_threshold_min_sub">Alternativa quando não existe marca temporal de encerramento.</string>
     <string name="autoplay_scope_all">Todas as fontes</string>
     <string name="autoplay_scope_addons">Apenas extensões instaladas</string>
-    <string name="autoplay_scope_plugins">Apenas plugins ativados</string>
     <string name="autoplay_scope">Âmbito das fontes de reprodução automática</string>
     <string name="autoplay_timeout_title">Tempo limite de seleção de fonte</string>
     <string name="autoplay_timeout_sub">Tempo de espera pelas extensões antes de selecionar.</string>
@@ -1032,8 +966,6 @@
     <string name="autoplay_timeout_unlimited">Ilimitado</string>
     <string name="autoplay_allowed_addons">Extensões permitidas</string>
     <string name="autoplay_all_addons">Todas as extensões instaladas</string>
-    <string name="autoplay_allowed_plugins">Plugins permitidos</string>
-    <string name="autoplay_all_plugins">Todos os plugins ativados</string>
     <string name="autoplay_regex_placeholder">Nenhum padrão definido. Exemplo: 4K|2160p|Remux</string>
     <string name="autoplay_regex_title">Padrão regex</string>
     <string name="autoplay_no_items">Nenhum item disponível</string>
@@ -1042,7 +974,6 @@
     <string name="autoplay_mode_regex_desc">Reproduzir a primeira fonte cujo texto corresponda ao teu padrão regex.</string>
     <string name="autoplay_scope_all_desc">A reprodução automática pode usar tanto extensões instaladas como plugins ativados.</string>
     <string name="autoplay_scope_addons_desc">A reprodução automática considera apenas fontes provenientes das tuas extensões instaladas.</string>
-    <string name="autoplay_scope_plugins_desc">A reprodução automática considera apenas fontes provenientes de plugins ativados.</string>
     <string name="autoplay_threshold_pct_desc">Mostrar por percentagem de reprodução quando não existir marca temporal de encerramento.</string>
     <string name="autoplay_threshold_min_desc">Mostrar estes minutos antes do fim do episódio quando não existir marca temporal de encerramento.</string>
     <string name="autoplay_regex_matches">Corresponde ao nome/título/descrição/extensão/URL da fonte. Exemplo: 4K|2160p|Remux</string>
@@ -1660,11 +1591,6 @@
     <string name="debug_account_tab_subtitle">Mostrar o separador Conta na navegação das Definições</string>
     <string name="debug_sync_code_title">Funcionalidades de código de sincronização</string>
     <string name="debug_sync_code_subtitle">Mostrar botões para Gerar/Introduzir código de sincronização nas definições da Conta</string>
-    <string name="debug_member_tier_title">Simular nível de apoiante</string>
-    <string name="debug_member_tier_subtitle">Escolhe o nível de apoiante verificado devolvido nesta compilação de depuração</string>
-    <string name="debug_member_tier_none">Nenhum</string>
-    <string name="debug_member_tier_one">Apoiante</string>
-    <string name="debug_member_tier_two">Apoiante+</string>
     <string name="debug_buffer_logs_title">Ativar registos de BUFFER</string>
     <string name="debug_buffer_logs_subtitle">Emitir diagnósticos periódicos do buffer do leitor para o logcat (desativado por predefinição)</string>
     <string name="debug_section_account">Conta</string>
@@ -1958,17 +1884,6 @@
     <string name="player_error_title">Erro de reprodução</string>
     <string name="player_go_back">Voltar atrás</string>
     <string name="player_switch_to_mpv">Mudar para o leitor MPV</string>
-    <string name="player_report_issue">Comunicar problema</string>
-    <string name="player_report_issue_sending">A enviar relatório de reprodução...</string>
-    <string name="player_report_issue_sending_button">A enviar...</string>
-    <string name="player_report_issue_sent">Relatório enviado: %1$s</string>
-    <string name="player_report_issue_sent_button">Relatório enviado</string>
-    <string name="player_report_issue_failed">Não foi possível enviar o relatório</string>
-    <string name="player_report_loading_issue">Comunicar problema de carregamento</string>
-    <plurals name="player_report_loading_issue_prompt">
-        <item quantity="one">Ainda a carregar após %1$d segundo</item>
-        <item quantity="other">Ainda a carregar após %1$d segundos</item>
-    </plurals>
     <string name="player_speed_title">Velocidade de reprodução</string>
     <string name="player_more_actions_title">Mais ações</string>
     <string name="player_more_speed">Velocidade de reprodução</string>
@@ -2364,7 +2279,6 @@
     <string name="auth_qr_code_label">Código: %1$s</string>
     <string name="auth_qr_expires">Expira em %1$s</string>
     <string name="auth_qr_scan_instruction">Lê o código QR ou introduz o código curto no teu navegador.</string>
-    <string name="auth_qr_code_display">Código: %1$s</string>
     <string name="auth_qr_manual_instruction">Ou vai a %1$s e introduz</string>
     <string name="auth_qr_refresh">Atualizar QR</string>
     <string name="auth_qr_continue_without_account">Continuar sem conta</string>
@@ -2398,51 +2312,9 @@
     <string name="sync_claim_pin_placeholder">Introduzir PIN</string>
     <string name="sync_claim_linking">A ligar\u2026</string>
 
-    <string name="plugin_readonly_notice">A usar os plugins do perfil principal, não é possível alterar</string>
-    <string name="plugin_repositories_section">Repositórios (%1$d)</string>
-    <string name="plugin_providers_section">Fornecedores (%1$d)</string>
-    <string name="plugin_title">Plugins</string>
     <string name="plugin_subtitle">Gerir scrapers e fornecedores locais</string>
-    <string name="plugin_enable_plugins_title">Ativar fornecedores de plugins globalmente</string>
-    <string name="plugin_enable_plugins_subtitle">Usar fornecedores de plugins durante a descoberta de fontes</string>
-    <string name="plugin_group_by_repository_title">Agrupar fornecedores de plugins por repositório</string>
-    <string name="plugin_group_by_repository_subtitle">Em Fontes, mostrar um fornecedor por repositório em vez de um por fonte</string>
-    <string name="plugin_add_repository">Adicionar repositório</string>
-    <string name="plugin_add_btn">Adicionar</string>
-    <string name="plugin_manage_from_phone_title">Gerir a partir do telemóvel</string>
-    <string name="plugin_manage_from_phone_subtitle">Lê um código QR para adicionar ou remover repositórios a partir do teu telemóvel</string>
-    <string name="plugin_qr_instruction">Lê com o teu telemóvel para gerir repositórios</string>
-    <string name="plugin_qr_close">Fechar</string>
-    <string name="plugin_confirm_title">Confirmar alterações de repositórios</string>
-    <string name="plugin_confirm_subtitle">As seguintes alterações foram feitas a partir do teu telemóvel:</string>
-    <string name="plugin_confirm_added">Adicionados:</string>
-    <string name="plugin_confirm_removed">Removidos:</string>
-    <string name="plugin_confirm_no_changes">Nenhuma alteração detetada</string>
-    <string name="plugin_confirm_total">Total de repositórios: %1$d</string>
-    <string name="plugin_confirm_reject">Rejeitar</string>
-    <string name="plugin_confirm_confirm">Confirmar</string>
-    <string name="plugin_url_or_short_code_placeholder">URL ou código curto</string>
-    <string name="plugin_diagnostics_collapse">Diagnóstico (toca para recolher)</string>
-    <string name="plugin_diagnostics_expand">Diagnóstico (toca para expandir)</string>
-    <string name="plugin_risky_enable_title">Ativar fornecedor?</string>
-    <string name="plugin_risky_enable_message">Sabe-se que o %1$s causa falhas em alguns conteúdos. Ativar na mesma?</string>
-    <string name="plugin_risky_enable_cancel">Cancelar</string>
-    <string name="plugin_risky_enable_confirm">Ativar</string>
-    <string name="plugin_updated_format">Atualizado: %1$s</string>
-    <string name="plugin_test_btn">Testar</string>
-    <string name="plugin_test_results">Resultados do teste (%1$d fontes)</string>
-    <string name="plugin_and_more">... e mais %1$d</string>
-    <string name="plugin_providers_count">%1$d fornecedores</string>
     <string name="plugin_enabled">Ativado</string>
     <string name="plugin_disabled">Desativado</string>
-    <string name="plugin_no_repos">Ainda nenhum repositório adicionado.\nAdiciona um repositório para começar.</string>
-    <string name="plugin_error_invalid_url">Por favor, introduz um URL válido</string>
-    <string name="plugin_error_add_repo">Falha ao adicionar o repositório: %1$s</string>
-    <string name="plugin_error_refresh">Falha ao atualizar: %1$s</string>
-    <string name="plugin_error_test">O teste falhou: %1$s</string>
-    <string name="plugin_test_no_results">Nenhum resultado encontrado</string>
-    <string name="plugin_test_found_streams">Encontradas %1$d fontes</string>
-    <string name="plugin_version">Versão %1$s</string>
 
     <string name="profile_selection_title">Quem está a ver?</string>
     <string name="profile_selection_subtitle">Seleciona um perfil para continuar</string>
@@ -2580,13 +2452,6 @@
     <string name="error_server_ports_unavailable">Não foi possível iniciar o servidor. Todas as portas estão em uso.</string>
 
     <!-- Plugin errors -->
-    <string name="plugin_repo_added_with_providers">%1$s adicionado com %2$d fornecedores</string>
-    <string name="plugin_repo_removed">Repositório removido</string>
-    <string name="plugin_repo_refreshed">Repositório atualizado</string>
-    <string name="plugin_repo_delete_confirm_title">Eliminar repositório?</string>
-    <string name="plugin_repo_delete_confirm_message">Tens a certeza de que pretendes eliminá-lo?</string>
-    <string name="plugin_repo_delete_no">Não</string>
-    <string name="plugin_repo_delete_yes">Sim</string>
 
     <!-- Trakt errors -->
 
@@ -2661,12 +2526,9 @@
     <string name="cd_edit">Editar</string>
     <string name="cd_delete">Eliminar</string>
     <string name="cd_qr_code">Código QR</string>
-    <string name="cd_add">Adicionar</string>
     <string name="cd_refresh">Atualizar</string>
     <string name="cd_remove">Remover</string>
     <string name="cd_preview">Pré-visualizar</string>
-    <string name="cd_test">Testar</string>
-    <string name="cd_enable_scraper">Ativar %1$s</string>
     <string name="cd_enable_addon">Ativar %1$s</string>
     <string name="cd_color_swatch">Cor %1$s</string>
     <string name="cd_emoji_option">Emoji %1$s</string>
@@ -2681,7 +2543,6 @@
     <string name="cd_clear_search">Limpar pesquisa</string>
     <string name="cd_voice_search">Pesquisa por voz</string>
     <string name="cd_donation_qr">Código QR de donativo</string>
-    <string name="cd_contributor_qr">Código QR de apoio a colaborador</string>
     <string name="cd_expand">Expandir %1$s</string>
     <string name="cd_collapse">Recolher %1$s</string>
     <string name="cd_qr_login">Código de início de sessão por QR</string>
@@ -3182,16 +3043,10 @@
     <string name="language_english">Inglês</string>
 
     <!-- Supporters / contributors / sponsors errors -->
-    <string name="supporters_error_load">Não foi possível carregar os apoiantes.</string>
-    <string name="contributors_error_load">Não foi possível carregar os colaboradores.</string>
-    <string name="sponsors_error_load">Não foi possível carregar os patrocinadores.</string>
     <string name="contributors_error_api_not_configured">A API de colaboradores não está configurada.</string>
-    <string name="contributors_error_api_http">Erro da API de colaboradores: %1$d</string>
-    <string name="supporters_error_api_http">Erro da API de donativos: %1$d</string>
     <string name="sponsors_error_api_http">Erro da API de patrocinadores: %1$d</string>
 
     <!-- Contributor role badges -->
-    <string name="contributor_role_translator">Tradutor</string>
 
     <!-- Network / safe API errors -->
     <string name="network_error_empty_response_body">Corpo da resposta vazio</string>

@@ -110,7 +110,6 @@ internal fun PlayerRuntimeController.initializeMpvPlayer(
     val view = mpvView
     if (view == null) {
         setLoadingStatus(
-            phase = "mpv_waiting_surface",
             message = context.getString(com.nuvio.tv.R.string.player_loading_building),
             showOverlay = true
         )
@@ -127,7 +126,6 @@ internal fun PlayerRuntimeController.initializeMpvPlayer(
 
     runCatching {
         setLoadingStatus(
-            phase = "mpv_starting",
             message = context.getString(com.nuvio.tv.R.string.player_loading_starting),
             showOverlay = true
         )
@@ -138,7 +136,6 @@ internal fun PlayerRuntimeController.initializeMpvPlayer(
         val initialResumePosition = resolvePendingInitialResumePosition()
             .takeIf { it > 0L }
             ?: (_uiState.value.pendingSeekPosition?.coerceAtLeast(0L) ?: 0L)
-        playbackAnalyticsDiagnostics.setStartupStartPosition(initialResumePosition)
         view.applyClearKeys(currentClearKeys)
         val effectiveHeaders = PlayerPlaybackNetworking.resolvePlaybackHeadersForUrl(url, headers)
         currentHeaders = effectiveHeaders
@@ -148,10 +145,6 @@ internal fun PlayerRuntimeController.initializeMpvPlayer(
         mpvLastRequestedStartPositionMs = initialResumePosition.coerceAtLeast(0L)
         mpvLastRequestedStartPercent = initialResumePercent
         view.setMedia(url, effectiveHeaders, initialResumePosition, initialResumePercent)
-        playbackAnalyticsDiagnostics.recordRawEventLine(
-            "PLAYER_INIT: engine=MPV host=${url.safeMpvTraceHost()} " +
-                "playbackSpeed=${_uiState.value.playbackSpeed} resumePositionMs=$initialResumePosition"
-        )
         if (initialResumePosition > 0L) {
             clearPendingInitialResumePosition()
             _uiState.update { it.copy(pendingSeekPosition = null) }

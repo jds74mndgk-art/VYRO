@@ -25,7 +25,6 @@ data class ProfileSyncStats(
 data class SyncOverview(
     val profileCount: Int = 0,
     val totalAddons: Int = 0,
-    val totalPlugins: Int = 0,
     val totalLibrary: Int = 0,
     val totalWatchProgress: Int = 0,
     val totalWatchedItems: Int = 0,

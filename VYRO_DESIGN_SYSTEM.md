@@ -55,11 +55,7 @@ Naam en logo van Nuvio gaan eruit. De interface is in het Engels.
 
 Marijn heeft op 1 januari 2027 dit logo gekozen als officieel VYRO-logo: [`assets/brand/vyro_logo_original.jpeg`](assets/brand/vyro_logo_original.jpeg). Het is een V met een afspeelpijl, in een verloop van roze-rood via oranje naar geel, op een bijna zwarte achtergrond. Het bestand is 1024 bij 1024 pixels, zonder transparantie.
 
-Het app-icoon en de banner zijn nog niet aangepast. In fase 4 komen er:
-
-- een vectorversie met transparante achtergrond;
-- een vereenvoudigd app-icoon dat klein leesbaar blijft;
-- een brede tv-banner met de naam VYRO.
+Stand fase 4: de interface gebruikt de logokleuren (roze-rood, oranje, geel) in een standaardthema "VYRO", met de achtergrond-, tekst- en focuswaarden hierboven. De transparante vectorversie staat in `assets/brand/vyro_logo.svg` en `res/drawable/vyro_logo.xml`; de opstartanimatie is opnieuw gemaakt (`assets/brand/make_vector_logo.py`). Nog open: beoordeling op een echte tv, `:vyro:designsystem` met previews, en de extra thema's verwijderen (groep G).
 
 ## Acceptatie en tests (fase 4)
 
@@ -71,7 +67,7 @@ Testen: schermafbeeldingstests, focustests, contrast en TalkBack.
 
 ## Open vragen
 
-Het accentverloop hierboven is violet naar blauw, maar het logo is roze-rood naar geel. Krijgt de interface de kleuren van het logo? Dat besluit valt in fase 4.
+Besloten: de interface volgt de kleuren van het logo in plaats van het violet-blauwe voorstel.
 
 De kleuren, maten en focusschaal moeten nog op een echte tv worden beoordeeld.
 

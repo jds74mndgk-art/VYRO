@@ -27,7 +27,6 @@ import io.mockk.every
 import io.mockk.mockk
 import io.mockk.mockkStatic
 import io.mockk.unmockkStatic
-import io.mockk.verify
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.runBlocking
@@ -86,8 +85,9 @@ class TrackingSourceNuvioSyncPullTest {
 
     private fun assertNuvioSyncLoads(sinceFullPullMs: Long) = runBlocking<Unit> {
         val controller = controller(startupSync())
-        // The startup pull reads this last, once its own time is recorded.
-        verify(timeout = 5_000) { auth.isAuthenticated }
+        // Wait for the startup pull, then give it a moment to record its own time.
+        coVerify(timeout = 5_000) { profileSettingsSync.pullCurrentProfileFromRemote() }
+        Thread.sleep(500)
         coVerify(exactly = 0) { watchProgressSync.syncSnapshotFromRemote(any()) }
         clock.addAndGet(sinceFullPullMs)
 
@@ -112,7 +112,6 @@ class TrackingSourceNuvioSyncPullTest {
 
     private fun startupSync() = StartupSyncService(
         authManager = auth,
-        pluginSyncService = mockk(relaxed = true),
         addonSyncService = mockk<AddonSyncService>(relaxed = true) {
             coEvery { getRemoteAddonUrls() } returns Result.success(emptyList())
         },
@@ -132,7 +131,6 @@ class TrackingSourceNuvioSyncPullTest {
         profileSyncService = mockk<ProfileSyncService>(relaxed = true) {
             coEvery { pullFromRemote(any()) } returns Result.success(emptyList())
         },
-        pluginManager = mockk(relaxed = true),
         addonRepository = mockk(relaxed = true),
         watchProgressRepository = mockk(relaxed = true),
         libraryRepository = mockk<LibraryRepositoryImpl>(relaxed = true) {

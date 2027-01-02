@@ -5,7 +5,6 @@ import com.nuvio.tv.data.local.StreamAutoPlayMode
 import com.nuvio.tv.data.local.StreamAutoPlaySource
 import com.nuvio.tv.domain.model.AddonStreams
 import com.nuvio.tv.domain.model.Stream
-import com.nuvio.tv.domain.model.pluginBingeGroup
 import com.nuvio.tv.domain.model.StreamBehaviorHints
 import com.nuvio.tv.domain.model.StreamDebridCacheState
 import com.nuvio.tv.domain.model.StreamDebridCacheStatus
@@ -82,7 +81,6 @@ class StreamAutoPlaySelectorTest {
             source = StreamAutoPlaySource.ALL_SOURCES,
             installedAddonNames = setOf("AddonA", "AddonB"),
             selectedAddons = emptySet(),
-            selectedPlugins = emptySet(),
             preferredBingeGroup = "same-group",
             preferBingeGroupInSelection = true
         )
@@ -112,40 +110,11 @@ class StreamAutoPlaySelectorTest {
             source = StreamAutoPlaySource.ALL_SOURCES,
             installedAddonNames = setOf("AddonA", "AddonB"),
             selectedAddons = emptySet(),
-            selectedPlugins = emptySet(),
             preferredBingeGroup = "missing-group",
             preferBingeGroupInSelection = true
         )
 
         assertEquals(first, selected)
-    }
-
-    @Test
-    fun `bingeGroup-first ignores source and addon plugin filters`() {
-        val filteredOutAddonMatch = stream(
-            addonName = "AddonFilteredOut",
-            url = "https://example.com/addon-match.m3u8",
-            bingeGroup = "same-group"
-        )
-        val allowedPluginMatch = stream(
-            addonName = "PluginAllowed",
-            url = "https://example.com/plugin-match.m3u8",
-            bingeGroup = "same-group"
-        )
-
-        val selected = StreamAutoPlaySelector.selectAutoPlayStream(
-            streams = listOf(filteredOutAddonMatch, allowedPluginMatch),
-            mode = StreamAutoPlayMode.FIRST_STREAM,
-            regexPattern = "",
-            source = StreamAutoPlaySource.ENABLED_PLUGINS_ONLY,
-            installedAddonNames = setOf("AddonFilteredOut"),
-            selectedAddons = emptySet(),
-            selectedPlugins = setOf("PluginAllowed"),
-            preferredBingeGroup = "same-group",
-            preferBingeGroupInSelection = true
-        )
-
-        assertEquals(filteredOutAddonMatch, selected)
     }
 
     @Test
@@ -168,7 +137,6 @@ class StreamAutoPlaySelectorTest {
             source = StreamAutoPlaySource.ALL_SOURCES,
             installedAddonNames = setOf("AddonA", "AddonB"),
             selectedAddons = emptySet(),
-            selectedPlugins = emptySet(),
             preferredBingeGroup = "unmatched-group",
             preferBingeGroupInSelection = true
         )
@@ -196,7 +164,6 @@ class StreamAutoPlaySelectorTest {
             source = StreamAutoPlaySource.ALL_SOURCES,
             installedAddonNames = setOf("AddonA", "AddonB"),
             selectedAddons = emptySet(),
-            selectedPlugins = emptySet(),
             preferredBingeGroup = "   ",
             preferBingeGroupInSelection = true
         )
@@ -221,7 +188,6 @@ class StreamAutoPlaySelectorTest {
             source = StreamAutoPlaySource.ALL_SOURCES,
             installedAddonNames = setOf("AddonA"),
             selectedAddons = emptySet(),
-            selectedPlugins = emptySet(),
             preferredBingeGroup = "same-group",
             preferBingeGroupInSelection = true
         )
@@ -245,7 +211,6 @@ class StreamAutoPlaySelectorTest {
             source = StreamAutoPlaySource.INSTALLED_ADDONS_ONLY,
             installedAddonNames = setOf("ExampleAddon"),
             selectedAddons = emptySet(),
-            selectedPlugins = emptySet(),
             preferredBingeGroup = "local-plugin-example-plugin|480",
             preferBingeGroupInSelection = true
         )
@@ -275,61 +240,11 @@ class StreamAutoPlaySelectorTest {
             source = StreamAutoPlaySource.ALL_SOURCES,
             installedAddonNames = emptySet(),
             selectedAddons = emptySet(),
-            selectedPlugins = emptySet(),
             preferredBingeGroup = "local-plugin-example|720p",
             preferBingeGroupInSelection = true
         )
 
         assertEquals(hd, selected)
-    }
-
-    @Test
-    fun `plugin binge group keeps the source and label when the episode title and host change`() {
-        val saved = pluginBingeGroup(
-            scraperId = "src",
-            url = "https://cdn-a.example.net/ep1.m3u8",
-            name = "ExampleHost",
-            title = "Episode 1 Dual Audio",
-            quality = "720p"
-        )
-        val otherLabel = pluginBingeGroup(
-            scraperId = "src",
-            url = "https://cdn-b.example.net/ep2.m3u8",
-            name = "ExampleHost",
-            title = "Episode 2 Original",
-            quality = "720p"
-        )
-        val sameLabel = pluginBingeGroup(
-            scraperId = "src",
-            url = "https://cdn-c.example.net/ep2.m3u8",
-            name = "ExampleHost",
-            title = "Episode 2 Dual Audio",
-            quality = "720p"
-        )
-        val original = stream(
-            addonName = "Example",
-            url = "https://example.com/original.m3u8",
-            bingeGroup = otherLabel
-        )
-        val dual = stream(
-            addonName = "Example",
-            url = "https://example.com/dual.m3u8",
-            bingeGroup = sameLabel
-        )
-
-        val selected = StreamAutoPlaySelector.selectAutoPlayStream(
-            streams = listOf(original, dual),
-            mode = StreamAutoPlayMode.FIRST_STREAM,
-            regexPattern = "",
-            source = StreamAutoPlaySource.ALL_SOURCES,
-            installedAddonNames = emptySet(),
-            selectedAddons = emptySet(),
-            selectedPlugins = emptySet(),
-            preferredBingeGroup = saved,
-            preferBingeGroupInSelection = true
-        )
-
-        assertEquals(dual, selected)
     }
 
     @Test
@@ -347,40 +262,11 @@ class StreamAutoPlaySelectorTest {
             source = StreamAutoPlaySource.ALL_SOURCES,
             installedAddonNames = emptySet(),
             selectedAddons = emptySet(),
-            selectedPlugins = emptySet(),
             preferredBingeGroup = "local-plugin-example|720p",
             preferBingeGroupInSelection = true
         )
 
         assertEquals(fullHd, selected)
-    }
-
-    @Test
-    fun `legacy plugin binge group still matches the same provider`() {
-        val other = stream(
-            addonName = "Other",
-            url = "https://example.com/other.m3u8",
-            bingeGroup = "local-plugin-other|1080p"
-        )
-        val provider = stream(
-            addonName = "Example",
-            url = "https://example.com/1080.m3u8",
-            bingeGroup = "local-plugin-example|1080p"
-        )
-
-        val selected = StreamAutoPlaySelector.selectAutoPlayStream(
-            streams = listOf(other, provider),
-            mode = StreamAutoPlayMode.FIRST_STREAM,
-            regexPattern = "",
-            source = StreamAutoPlaySource.ALL_SOURCES,
-            installedAddonNames = emptySet(),
-            selectedAddons = emptySet(),
-            selectedPlugins = emptySet(),
-            preferredBingeGroup = "local-plugin-example",
-            preferBingeGroupInSelection = true
-        )
-
-        assertEquals(provider, selected)
     }
 
     @Test
@@ -453,8 +339,7 @@ class StreamAutoPlaySelectorTest {
             regexPattern = "",
             source = StreamAutoPlaySource.ALL_SOURCES,
             installedAddonNames = setOf("AddonA"),
-            selectedAddons = emptySet(),
-            selectedPlugins = emptySet()
+            selectedAddons = emptySet()
         )
 
         assertEquals(cached, selected)
@@ -470,8 +355,7 @@ class StreamAutoPlaySelectorTest {
             regexPattern = "",
             source = StreamAutoPlaySource.ALL_SOURCES,
             installedAddonNames = setOf("AddonA"),
-            selectedAddons = emptySet(),
-            selectedPlugins = emptySet()
+            selectedAddons = emptySet()
         )
 
         assertEquals(link, selected)
@@ -494,8 +378,7 @@ class StreamAutoPlaySelectorTest {
             regexPattern = "",
             source = StreamAutoPlaySource.ALL_SOURCES,
             installedAddonNames = setOf("AddonA"),
-            selectedAddons = emptySet(),
-            selectedPlugins = emptySet()
+            selectedAddons = emptySet()
         )
 
         if (AppFeaturePolicy.youTubeTrailerPlaybackEnabled) {
@@ -517,8 +400,7 @@ class StreamAutoPlaySelectorTest {
             regexPattern = "",
             source = StreamAutoPlaySource.ALL_SOURCES,
             installedAddonNames = setOf("AddonA"),
-            selectedAddons = emptySet(),
-            selectedPlugins = emptySet()
+            selectedAddons = emptySet()
         )
 
         assertEquals(direct, selected)
@@ -535,8 +417,7 @@ class StreamAutoPlaySelectorTest {
             regexPattern = "youtube",
             source = StreamAutoPlaySource.ALL_SOURCES,
             installedAddonNames = setOf("AddonA"),
-            selectedAddons = emptySet(),
-            selectedPlugins = emptySet()
+            selectedAddons = emptySet()
         )
 
         if (AppFeaturePolicy.youTubeTrailerPlaybackEnabled) {
@@ -570,31 +451,6 @@ class StreamAutoPlaySelectorTest {
         )
 
         assertEquals(listOf(regular, cachedDebrid), ordered)
-    }
-
-    @Test
-    fun `built-in Usenet is an addon source for the auto-play scope`() {
-        val usenet = stream(addonName = com.nuvio.tv.core.usenet.BuiltInUsenetService.GROUP_NAME, name = "4K • Usenet • A")
-            .copy(nzbUrl = "https://indexer.test/nzb/1", servers = listOf("nntps://news.test:563/20"))
-        val plugin = stream(addonName = "Plugin", url = "https://example.com/plugin.m3u8")
-        fun select(source: StreamAutoPlaySource, addons: Set<String> = emptySet(), plugins: Set<String> = emptySet()) =
-            StreamAutoPlaySelector.selectAutoPlayStream(
-                streams = listOf(usenet, plugin),
-                mode = StreamAutoPlayMode.FIRST_STREAM,
-                regexPattern = "",
-                source = source,
-                installedAddonNames = setOf("AddonA"),
-                selectedAddons = addons,
-                selectedPlugins = plugins
-            )
-        assertEquals(usenet, select(StreamAutoPlaySource.INSTALLED_ADDONS_ONLY))
-        if (AppFeaturePolicy.pluginsEnabled) {
-            assertEquals(plugin, select(StreamAutoPlaySource.ENABLED_PLUGINS_ONLY))
-        }
-        // Allowed like an addon; a plugin selection no longer leaves it out.
-        assertEquals(plugin, select(StreamAutoPlaySource.ALL_SOURCES, addons = setOf("AddonA")))
-        assertEquals(usenet, select(StreamAutoPlaySource.ALL_SOURCES,
-            addons = setOf(com.nuvio.tv.core.usenet.BuiltInUsenetService.GROUP_NAME), plugins = setOf("Other")))
     }
 
     private fun stream(

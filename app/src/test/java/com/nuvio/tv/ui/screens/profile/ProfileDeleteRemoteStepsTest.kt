@@ -8,8 +8,6 @@ import com.nuvio.tv.core.sync.ProfileSyncService
 import com.nuvio.tv.data.local.ProfileLockStateDataStore
 import com.nuvio.tv.data.local.ThemeDataStore
 import com.nuvio.tv.data.remote.supabase.ProfileBackgroundRepository
-import com.nuvio.tv.data.repository.MemberAccessRepository
-import com.nuvio.tv.domain.model.MemberAccess
 import com.nuvio.tv.domain.model.UserProfile
 import com.nuvio.tv.ui.screens.settings.ProfileSettingsViewModel
 import io.mockk.coEvery
@@ -54,7 +52,6 @@ class ProfileDeleteRemoteStepsTest {
             val viewModel = ProfileSelectionViewModel(
                 profileManager, profileSyncService, mockk(relaxed = true), mockk(relaxed = true),
                 mockk<ProfileBackgroundRepository>(relaxed = true) { every { catalog } returns MutableStateFlow(emptyList()) },
-                mockk<MemberAccessRepository>(relaxed = true) { every { access } returns MutableStateFlow(MemberAccess.None) },
                 mockk<ProfileLockStateDataStore>(relaxed = true) { every { pinEnabled } returns flowOf(emptyMap()) },
                 mockk<ThemeDataStore>(relaxed = true) { every { observeThemeForProfile(any()) } returns flowOf(null) }
             )

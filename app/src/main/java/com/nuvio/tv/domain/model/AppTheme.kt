@@ -2,6 +2,7 @@ package com.nuvio.tv.domain.model
 
 enum class AppTheme(val displayName: String) {
     CUSTOM("Custom"),
+    VYRO("VYRO"),
     GOLD("Gold"),
     JADE("Jade"),
     ROSE_GOLD("Rose Gold"),

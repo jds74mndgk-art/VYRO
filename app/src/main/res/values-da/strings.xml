@@ -343,7 +343,6 @@
     <string name="about_privacy_policy">Privatlivspolitik</string>
     <string name="about_privacy_policy_subtitle">Se vores privatlivspolitik</string>
     <string name="about_supporters_contributors">Støtter &amp; bidragydere</string>
-    <string name="about_supporters_contributors_subtitle">Åben anerkendelse og projektkreditter</string>
     <string name="about_licenses_attributions">Licenser &amp; attributioner</string>
     <string name="about_licenses_attributions_subtitle">Datakilder, anerkendelser og Android-licenser</string>
     <string name="licenses_attributions_title">Licenser &amp; attributioner</string>
@@ -379,7 +378,6 @@
     <string name="settings_layout">Layout</string>
     <string name="settings_content_discovery">Indhold &amp; Opdagelse</string>
     <string name="settings_content_discovery_subtitle">Add-ons, plugins, kataloger og opdagelseskilder</string>
-    <string name="settings_content_discovery_plugins_subtitle">Administrer repositories og stream-udbydere</string>
     <string name="settings_plugins">Plugins</string>
     <string name="settings_plugins_subtitle">Repositories og udbydere</string>
     <string name="settings_integration">Integrationer</string>
@@ -517,29 +515,8 @@
     <string name="supporters_contributors_qr_title">Skan for at donere</string>
     <string name="supporters_contributors_qr_subtitle">Åbn linket på din telefon for at støtte Nuvio.</string>
     <string name="supporters_contributors_qr_hint">Peg dit kamera mod QR-koden eller brug knappen nedenfor.</string>
-    <string name="supporters_contributors_back_button">Tilbage til detaljer</string>
-    <string name="supporters_tab">Støtter</string>
-    <string name="sponsors_tab">Sponsorer</string>
-    <string name="contributors_tab">Bidragydere</string>
-    <string name="supporters_loading">Indlæser støtter…</string>
-    <string name="supporters_empty">Ingen støtter fundet endnu.</string>
-    <string name="supporters_error_title">Kunne ikke indlæse støtter</string>
     <string name="supporters_no_message">Ingen besked delt.</string>
-    <string name="supporters_open_donations">Åbn donationsside</string>
-    <string name="sponsors_loading">Indlæser sponsorer…</string>
-    <string name="sponsors_empty">Ingen sponsorer fundet endnu.</string>
-    <string name="sponsors_error_title">Kunne ikke indlæse sponsorer</string>
-    <string name="sponsors_detail_copy">Sponsorer hjælper med at drive Nuvio fremad gennem støtte på tværs af de forskellige dele af udviklingen.</string>
-    <string name="sponsors_channel_unavailable">Sponsorkanal utilgængelig.</string>
-    <string name="sponsors_open_channel">Åbn sponsorkanal</string>
-    <string name="contributors_loading">Indlæser GitHub-bidragydere…</string>
-    <string name="contributors_empty">Ingen bidragydere fundet endnu.</string>
-    <string name="contributors_error_title">Kunne ikke indlæse bidragydere</string>
     <string name="contributors_total_contributions">%1$d bidrag i alt</string>
-    <string name="contributors_open_github">Åbn GitHub-profil</string>
-    <string name="contributors_show_kofi_qr">Vis Ko-fi QR</string>
-    <string name="contributors_hide_kofi_qr">Skjul Ko-fi QR</string>
-    <string name="contributors_profile_unavailable">GitHub-profillink utilgængeligt.</string>
 
     <string name="playback_loading_overlay">Indlæsningsoverlay</string>
     <string name="playback_loading_overlay_sub">Vis indlæsningsskærm indtil første videobillede vises.</string>
@@ -730,7 +707,6 @@
     <string name="autoplay_threshold_min_sub">Fallback når der ikke findes noget outro-tidsstempel.</string>
     <string name="autoplay_scope_all">Alle kilder</string>
     <string name="autoplay_scope_addons">Kun installerede addons</string>
-    <string name="autoplay_scope_plugins">Kun aktiverede plugins</string>
     <string name="autoplay_scope">Omfang for autoplay-kilder</string>
     <string name="autoplay_timeout_title">Timeout for streamvalg</string>
     <string name="autoplay_timeout_sub">Ventetid for addons før valg.</string>
@@ -738,8 +714,6 @@
     <string name="autoplay_timeout_unlimited">Ubegrænset</string>
     <string name="autoplay_allowed_addons">Tilladte addons</string>
     <string name="autoplay_all_addons">Alle installerede addons</string>
-    <string name="autoplay_allowed_plugins">Tilladte plugins</string>
-    <string name="autoplay_all_plugins">Alle aktiverede plugins</string>
     <string name="autoplay_regex_placeholder">Intet mønster angivet. Eksempel: 4K|2160p|Remux</string>
     <string name="autoplay_regex_title">Regex-mønster</string>
     <string name="autoplay_no_items">Ingen elementer tilgængelige</string>
@@ -748,7 +722,6 @@
     <string name="autoplay_mode_regex_desc">Afspil første kilde hvis tekst matcher dit regex-mønster.</string>
     <string name="autoplay_scope_all_desc">Automatisk afspilning kan bruge både installerede addons og aktiverede plugins.</string>
     <string name="autoplay_scope_addons_desc">Automatisk afspilning tager kun streams fra dine installerede addons i betragtning.</string>
-    <string name="autoplay_scope_plugins_desc">Automatisk afspilning tager kun streams fra aktiverede plugins i betragtning.</string>
     <string name="autoplay_threshold_pct_desc">Vis efter afspilningsprocent når intet outro-tidsstempel er tilgængeligt.</string>
     <string name="autoplay_threshold_min_desc">Vis dette antal minutter før episodens afslutning når intet outro-tidsstempel er tilgængeligt.</string>
     <string name="autoplay_regex_matches">Matcher mod stream-navn/titel/beskrivelse/addon/url. Eksempel: 4K|2160p|Remux</string>
@@ -1698,7 +1671,6 @@
     <string name="auth_qr_code_label">Kode: %1$s</string>
     <string name="auth_qr_expires">Udløber om %1$s</string>
     <string name="auth_qr_scan_instruction">Scan QR, godkend i browseren, og vend tilbage hertil.</string>
-    <string name="auth_qr_code_display">Kode: %1$s</string>
     <string name="auth_qr_refresh">Opdater QR</string>
     <string name="auth_qr_continue_without_account">Fortsæt uden konto</string>
     <string name="auth_qr_connected">Din konto er forbundet på dette TV.</string>
@@ -1729,51 +1701,9 @@
     <string name="sync_claim_pin_placeholder">Indtast PIN-kode</string>
     <string name="sync_claim_linking">Tilknytter\u2026</string>
 
-    <string name="plugin_readonly_notice">Bruger primær profils plugins og kan ikke ændres</string>
-    <string name="plugin_repositories_section">Repositories (%1$d)</string>
-    <string name="plugin_providers_section">Udbydere (%1$d)</string>
-    <string name="plugin_title">Plugins</string>
     <string name="plugin_subtitle">Administrer lokale scrapere og udbydere</string>
-    <string name="plugin_enable_plugins_title">Aktivér plugin-udbydere globalt</string>
-    <string name="plugin_enable_plugins_subtitle">Brug plugin-udbydere i streamsøgning</string>
-    <string name="plugin_group_by_repository_title">Gruppér plugin-udbydere efter repository</string>
-    <string name="plugin_group_by_repository_subtitle">I streams, vis én udbyder pr. repository i stedet for én pr. kilde</string>
-    <string name="plugin_add_repository">Tilføj repository</string>
-    <string name="plugin_add_btn">Tilføj</string>
-    <string name="plugin_manage_from_phone_title">Administrer fra telefon</string>
-    <string name="plugin_manage_from_phone_subtitle">Scan en QR-kode for at tilføje eller fjerne repositories fra din telefon</string>
-    <string name="plugin_qr_instruction">Scan med din telefon for at administrere repositories</string>
-    <string name="plugin_qr_close">Luk</string>
-    <string name="plugin_confirm_title">Bekræft ændringer i repository</string>
-    <string name="plugin_confirm_subtitle">Følgende ændringer blev foretaget fra din telefon:</string>
-    <string name="plugin_confirm_added">Tilføjet:</string>
-    <string name="plugin_confirm_removed">Fjernet:</string>
-    <string name="plugin_confirm_no_changes">Ingen ændringer registreret</string>
-    <string name="plugin_confirm_total">Antal repositories: %1$d</string>
-    <string name="plugin_confirm_reject">Afvis</string>
-    <string name="plugin_confirm_confirm">Bekræft</string>
-    <string name="plugin_url_or_short_code_placeholder">URL eller kortkode</string>
-    <string name="plugin_diagnostics_collapse">Diagnostik (tryk for at skjule)</string>
-    <string name="plugin_diagnostics_expand">Diagnostik (tryk for at udvide)</string>
-    <string name="plugin_risky_enable_title">Aktivér denne udbyder?</string>
-    <string name="plugin_risky_enable_message">%1$s er kendt for at forårsage nedbrud på noget indhold. Aktivér alligevel?</string>
-    <string name="plugin_risky_enable_cancel">Annuller</string>
-    <string name="plugin_risky_enable_confirm">Aktivér</string>
-    <string name="plugin_updated_format">Opdateret: %1$s</string>
-    <string name="plugin_test_btn">Test</string>
-    <string name="plugin_test_results">Testresultater (%1$d streams)</string>
-    <string name="plugin_and_more">... og %1$d mere</string>
-    <string name="plugin_providers_count">%1$d udbydere</string>
     <string name="plugin_enabled">Aktiveret</string>
     <string name="plugin_disabled">Deaktiveret</string>
-    <string name="plugin_no_repos">Ingen repositories tilføjet endnu.\nTilføj et repository for at komme i gang.</string>
-    <string name="plugin_error_invalid_url">Indtast venligst en gyldig URL</string>
-    <string name="plugin_error_add_repo">Kunne ikke tilføje repository: %1$s</string>
-    <string name="plugin_error_refresh">Opdatering mislykkedes: %1$s</string>
-    <string name="plugin_error_test">Test mislykkedes: %1$s</string>
-    <string name="plugin_test_no_results">Ingen resultater fundet</string>
-    <string name="plugin_test_found_streams">Fandt %1$d streams</string>
-    <string name="plugin_version">Version %1$s</string>
 
     <string name="profile_selection_title">Hvem ser med?</string>
     <string name="profile_selection_subtitle">Vælg en profil for at fortsætte</string>
@@ -1896,9 +1826,6 @@
     <string name="error_server_ports_unavailable">Kunne ikke starte server. Alle porte er i brug.</string>
 
     <!-- Plugin errors -->
-    <string name="plugin_repo_added_with_providers">Tilføjede %1$s med %2$d udbydere</string>
-    <string name="plugin_repo_removed">Repository fjernet</string>
-    <string name="plugin_repo_refreshed">Repository opdateret</string>
 
     <!-- Trakt errors -->
 
@@ -1968,11 +1895,9 @@
     <string name="cd_edit">Rediger</string>
     <string name="cd_delete">Slet</string>
     <string name="cd_qr_code">QR-kode</string>
-    <string name="cd_add">Tilføj</string>
     <string name="cd_refresh">Opdater</string>
     <string name="cd_remove">Fjern</string>
     <string name="cd_preview">Forhåndsvisning</string>
-    <string name="cd_test">Test</string>
     <string name="cd_unlink">Fjern tilknytning</string>
     <string name="cd_nuvio_logo">NuvioTV</string>
     <string name="cd_trakt_logo">Trakt-logo</string>
@@ -1981,7 +1906,6 @@
     <string name="cd_open_discover">Åbn Opdag</string>
     <string name="cd_voice_search">Stemmesøgning</string>
     <string name="cd_donation_qr">Donerings-QR-kode</string>
-    <string name="cd_contributor_qr">Bidragsyder-support-QR-kode</string>
     <string name="cd_expand">Udvid %1$s</string>
     <string name="cd_collapse">Skjul %1$s</string>
     <string name="cd_qr_login">QR-loginkode</string>
@@ -2417,16 +2341,10 @@
     <string name="language_english">Engelsk</string>
 
     <!-- Supporters / contributors / sponsors errors -->
-    <string name="supporters_error_load">Kunne ikke indlæse støtter.</string>
-    <string name="contributors_error_load">Kunne ikke indlæse bidragsydere.</string>
-    <string name="sponsors_error_load">Kunne ikke indlæse sponsorer.</string>
     <string name="contributors_error_api_not_configured">Bidragsyder-API er ikke konfigureret.</string>
-    <string name="contributors_error_api_http">Bidragsyder-API-fejl: %1$d</string>
-    <string name="supporters_error_api_http">Donationer-API-fejl: %1$d</string>
     <string name="sponsors_error_api_http">Sponsor-API-fejl: %1$d</string>
 
     <!-- Contributor role badges -->
-    <string name="contributor_role_translator">Oversætter</string>
 
     <!-- Network / safe API errors -->
     <string name="network_error_empty_response_body">Tom svartekst</string>

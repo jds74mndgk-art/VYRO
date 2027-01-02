@@ -433,9 +433,7 @@
     <string name="update_channel_beta_description">Hata içerebilen, özellikleri bozabilen veya beklenmedik şekilde davranabilen erken güncellemeler.</string>
     <string name="about_privacy_policy">Gizlilik Politikası</string>
     <string name="about_privacy_policy_subtitle">Gizlilik politikamızı görüntüleyin</string>
-    <string name="support_nuvio_name">Nuvio\'yu Destekle</string>
     <string name="about_supporters_contributors">Destekleyenler ve Katkıda Bulunanlar</string>
-    <string name="about_supporters_contributors_subtitle">Projede emeği geçenler ve açık kaynak destekçileri</string>
     <string name="about_licenses_attributions">Lisanslar ve Atıflar</string>
     <string name="about_licenses_attributions_subtitle">Veri kaynakları, teşekkürler ve Android lisansları</string>
     <string name="licenses_attributions_title">Lisanslar ve Atıflar</string>
@@ -476,7 +474,6 @@
     <string name="settings_layout">Düzen</string>
     <string name="settings_content_discovery">İçerik ve Keşif</string>
     <string name="settings_content_discovery_subtitle">Eklentiler, eklenti paketleri, kataloglar ve içerik bulma kaynakları</string>
-    <string name="settings_content_discovery_plugins_subtitle">Depoları ve yayın sağlayıcılarını yönetin</string>
     <string name="settings_plugins">Uzantılar</string>
     <string name="settings_plugins_subtitle">Depolar ve sağlayıcılar</string>
     <string name="settings_integration">Entegrasyonlar</string>
@@ -595,25 +592,8 @@
     <string name="network_connection_offline">Çevrimdışı</string>
     <string name="advanced_section_performance">Performans</string>
     <string name="advanced_section_diagnostics">Teşhis</string>
-    <string name="advanced_sentry_reports">Sentry çökme raporları</string>
-    <string name="advanced_sentry_reports_subtitle">Güvenli bağlamla çökme ve ANR raporları gönder. Varsayılan olarak açık.</string>
-    <string name="advanced_playback_issue_reports">Oynatma sorunu raporları</string>
-    <string name="advanced_playback_issue_reports_subtitle">Oynatma sırasında, uzun yüklemelerde ve oynatma hatalarında sorun bildirme butonlarını göster</string>
     <string name="advanced_player_stats_hud">Oynatma istatistikleri katmanı</string>
     <string name="advanced_player_stats_hud_subtitle">Oynatma sırasında canlı CPU, bellek, tampon, bit hızı ve sıcaklık okumalarını açıp kapatmak için yayın bilgisine bir düğme ekler</string>
-    <string name="sentry_enable_dialog_title">Çökme raporları açılsın mı?</string>
-    <string name="sentry_enable_dialog_subtitle">Çökme raporları, ADB günlükleriyle yeniden üretmene gerek kalmadan cihaza özel sorunları bulmaya yardımcı olur.</string>
-    <string name="sentry_disable_dialog_title">Çökme raporları kapatılsın mı?</string>
-    <string name="sentry_disable_dialog_subtitle">Bu cihazdaki gelecekteki çökmeler ve mevcut ANR\'ler raporlanmaz. Bu, cihaza özel hataların düzeltilmesini oldukça zorlaştırabilir.</string>
-    <string name="sentry_help_title">Ne işe yarar</string>
-    <string name="sentry_help_body">Raporlar uygulama sürümü, cihaz modeli, Android sürümü ve yığın izine göre gruplanır; böylece en sık görülen gerçek çökmeler önce düzeltilebilir.</string>
-    <string name="sentry_sent_title">Gönderilir</string>
-    <string name="sentry_sent_body">Çökmeler, mevcut ANR\'ler, yığın izleri, uygulama sürümü, derleme türü, flavor, cihaz ve işletim sistemi bilgileri; ayrıca yöntem, host, yol, durum, süre ve istisna türünü içeren güvenli ağ izleri.</string>
-    <string name="sentry_not_sent_title">Gönderilmez</string>
-    <string name="sentry_not_sent_body">Şifreler, erişim jetonları, yenileme jetonları, istek gövdeleri, yanıt gövdeleri, başlıklar, çerezler, ekran görüntüleri, görünüm hiyerarşisi, oturum tekrarı, ham tanılama verileri ve yayın URL\'lerindeki sorgu ya da fragment değerleri.</string>
-    <string name="sentry_keep_enabled">Açık kalsın</string>
-    <string name="sentry_turn_off">Kapat</string>
-    <string name="sentry_turn_on">Aç</string>
     <string name="advanced_section_cache">Önbellek</string>
     <string name="advanced_section_startup">Başlangıç ve Çıkış</string>
     <string name="advanced_section_network_tests">Ağ Testleri</string>
@@ -684,53 +664,8 @@
     <string name="supporters_contributors_qr_title">Bağış yapmak için kodu taratın</string>
     <string name="supporters_contributors_qr_subtitle">Nuvio\'ya destek olmak için bağlantıyı telefonunuzda açın.</string>
     <string name="supporters_contributors_qr_hint">Kameranızı ekrandaki QR koda doğru tutun veya aşağıdaki butona tıklayın.</string>
-    <string name="supporters_contributors_back_button">Ayrıntılara Dön</string>
-    <string name="supporter_membership_title">Nuvio Destekçi Üyeliği</string>
-    <string name="supporter_membership_description">Nuvio\'yu desteklemek, temel deneyimi herkes için ücretsiz tutarken altyapı ve geliştirme masraflarını karşılamaya yardımcı olur.</string>
-    <string name="supporter_membership_view">Üyeliği Görüntüle</string>
-    <string name="supporter_membership_manage">Üyeliği yönet</string>
-    <string name="supporter_membership_refresh">Yenile</string>
-    <string name="supporter_membership_refreshing">Yenileniyor</string>
-    <string name="supporter_membership_loading">Üyelik yükleniyor…</string>
-    <string name="supporter_membership_unable_load">Üyelik durumu yüklenemedi. Lütfen tekrar deneyin.</string>
-    <string name="supporter_membership_you_are">Seviyeniz:</string>
-    <string name="supporter_membership_thank_you">Teşekkür ederiz.</string>
-    <string name="supporter_membership_supporter_since">%1$s tarihinden beri destekçi.</string>
-    <string name="supporter_membership_tier_supporter">Destekçi</string>
-    <string name="supporter_membership_tier_supporter_plus">Destekçi Plus</string>
-    <string name="supporter_membership_connected_title">Patreon bağlandı</string>
-    <string name="supporter_membership_connected_description">Bu Patreon hesabında aktif bir Nuvio seviyesi bulunamadı. Mevcut seçenekleri görüntüleyin veya Patreon üyeliğinizi değiştirdikten sonra yenileyin.</string>
-    <string name="supporter_membership_scan_support">Üyeliği görüntülemek için taratın</string>
-    <string name="supporter_membership_scan_support_description">Telefonunuzda Destekçi Üyeliği sayfasını açın.</string>
-    <string name="supporter_membership_scan_manage">Üyeliği yönetmek için taratın</string>
-    <string name="supporter_membership_scan_manage_description">Telefonunuzda Patreon üyelik ayarlarını açın.</string>
-    <string name="cd_membership_qr">Üyelik sayfası QR kodu</string>
-    <string name="supporters_tab">Destekleyenler</string>
-    <string name="sponsors_tab">Sponsorlar</string>
-    <string name="contributors_tab">Katkıda Bulunanlar</string>
-    <string name="supporters_loading">Destekleyenler yükleniyor…</string>
-    <string name="supporters_empty">Henüz bir bağışçımız görünmüyor.</string>
-    <string name="supporters_error_title">Destekleyenler paneli yüklenemedi</string>
     <string name="supporters_no_message">Herhangi bir mesaj bırakılmamış.</string>
-    <string name="supporters_level_supporter">Destekçi</string>
-    <string name="supporters_level_supporter_plus">Destekçi+</string>
-    <string name="supporters_since">%1$s tarihinden beri Nuvio\'yu destekliyor</string>
-    <string name="supporters_since_unknown">Nuvio\'yu gururla destekliyor</string>
-    <string name="supporters_open_donations">Bağış Sayfasına Git</string>
-    <string name="sponsors_loading">Sponsorlar yükleniyor...</string>
-    <string name="sponsors_empty">Sponsor bulunamadı</string>
-    <string name="sponsors_error_title">Sponsorlar Yüklenemedi</string>
-    <string name="sponsors_detail_copy">ID Kopyala</string>
-    <string name="sponsors_channel_unavailable">Kanal kullanılamıyor</string>
-    <string name="sponsors_open_channel">Kanalı Aç</string>
-    <string name="contributors_loading">GitHub katkıda bulunanları yükleniyor…</string>
-    <string name="contributors_empty">Şu an için katkıda bulunan kimse yok.</string>
-    <string name="contributors_error_title">Katkıda bulunanlar listesi yüklenemedi</string>
     <string name="contributors_total_contributions">Toplam %1$d katkı</string>
-    <string name="contributors_open_github">GitHub Profiline Git</string>
-    <string name="contributors_show_kofi_qr">Ko-fi QR Kodunu Göster</string>
-    <string name="contributors_hide_kofi_qr">Ko-fi QR Kodunu Gizle</string>
-    <string name="contributors_profile_unavailable">Bu kişinin GitHub profiline ulaşılamıyor.</string>
     <string name="playback_section_player_title">Oynatıcı</string>
     <string name="playback_section_player_title_desc">Varsayılan oynatıcı, dahili motor ve hata durumunda alternatif oynatıcı.</string>
     <string name="playback_section_stream_selection">Yayın Seçimi</string>
@@ -1035,7 +970,6 @@
     <string name="autoplay_threshold_min_sub">Bitiş zaman damgası olmadığında kullanılacak alternatif süre.</string>
     <string name="autoplay_scope_all">Tüm kaynaklar</string>
     <string name="autoplay_scope_addons">Yalnızca kurulu eklentiler</string>
-    <string name="autoplay_scope_plugins">Yalnızca etkin uzantılar</string>
     <string name="autoplay_scope">Otomatik Oynatma Kaynak Kapsamı</string>
     <string name="autoplay_timeout_title">Kaynak Seçim Zaman Aşımı</string>
     <string name="autoplay_timeout_sub">Seçim yapılmadan önce eklentiler için beklenecek süre.</string>
@@ -1043,8 +977,6 @@
     <string name="autoplay_timeout_unlimited">Sınırsız</string>
     <string name="autoplay_allowed_addons">İzin Verilen Eklentiler</string>
     <string name="autoplay_all_addons">Tüm kurulu eklentiler</string>
-    <string name="autoplay_allowed_plugins">İzin Verilen Uzantılar</string>
-    <string name="autoplay_all_plugins">Tüm etkin uzantılar</string>
     <string name="autoplay_regex_placeholder">Desen ayarlanmadı. Örnek: 4K|2160p|Remux</string>
     <string name="autoplay_regex_title">Regex Deseni</string>
     <string name="autoplay_no_items">Öğe bulunamadı</string>
@@ -1053,7 +985,6 @@
     <string name="autoplay_mode_regex_desc">Metni regex deseninizle eşleşen ilk kaynağı oynat.</string>
     <string name="autoplay_scope_all_desc">Otomatik oynatma, hem kurulu eklentileri hem de etkin uzantıları kullanabilir.</string>
     <string name="autoplay_scope_addons_desc">Otomatik oynatma yalnızca kurulu eklentilerinizden gelen yayınları dikkate alır.</string>
-    <string name="autoplay_scope_plugins_desc">Otomatik oynatma yalnızca etkin uzantılarınızdan gelen yayınları dikkate alır.</string>
     <string name="autoplay_threshold_pct_desc">Bitiş zaman damgası mevcut olmadığında yüzdeye göre göster.</string>
     <string name="autoplay_threshold_min_desc">Bitiş zaman damgası mevcut olmadığında bölümün bitmesine bu kadar dakika kala göster.</string>
     <string name="autoplay_regex_matches">Yayın adı/başlık/açıklama/eklenti/url ile eşleşir. Örnek: 4K|2160p|Remux</string>
@@ -1656,11 +1587,6 @@
     <string name="debug_account_tab_subtitle">Ayarlar gezintisinde Hesap sekmesini göster</string>
     <string name="debug_sync_code_title">Senkronizasyon Kodu Özellikleri</string>
     <string name="debug_sync_code_subtitle">Hesap ayarlarında Senkronizasyon Kodu Oluştur/Gir düğmelerini göster</string>
-    <string name="debug_member_tier_title">Destekçi Seviyesini Simüle Et</string>
-    <string name="debug_member_tier_subtitle">Bu hata ayıklama sürümünde döndürülen doğrulanmış destekçi seviyesini seçin</string>
-    <string name="debug_member_tier_none">Yok</string>
-    <string name="debug_member_tier_one">Destekçi</string>
-    <string name="debug_member_tier_two">Destekçi+</string>
     <string name="debug_buffer_logs_title">BUFFER Günlüklerini Etkinleştir</string>
     <string name="debug_buffer_logs_subtitle">Oynatıcı arabellek tanılamalarını düzenli olarak logcat\'e yazar (varsayılan olarak kapalıdır)</string>
     <string name="debug_section_account">Hesap</string>
@@ -1955,17 +1881,6 @@
     <string name="player_error_title">Oynatma Hatası</string>
     <string name="player_go_back">Geri Git</string>
     <string name="player_switch_to_mpv">MPV Oynatıcıya Geç</string>
-    <string name="player_report_issue">Sorun Bildir</string>
-    <string name="player_report_issue_sending">Oynatma raporu gönderiliyor...</string>
-    <string name="player_report_issue_sending_button">Gönderiliyor...</string>
-    <string name="player_report_issue_sent">Rapor gönderildi: %1$s</string>
-    <string name="player_report_issue_sent_button">Rapor Gönderildi</string>
-    <string name="player_report_issue_failed">Rapor gönderilemedi</string>
-    <string name="player_report_loading_issue">Yükleme Sorununu Bildir</string>
-    <plurals name="player_report_loading_issue_prompt">
-            <item quantity="one">%1$d saniye geçmesine rağmen hala yükleniyor</item>
-            <item quantity="other">%1$d saniye geçmesine rağmen hala yükleniyor</item>
-        </plurals>
     <string name="player_speed_title">Oynatma Hızı</string>
     <string name="player_more_actions_title">Daha Fazla</string>
     <string name="player_more_speed">Oynatma Hızı</string>
@@ -2354,7 +2269,6 @@
     <string name="auth_qr_code_label">Kodunuz: %1$s</string>
     <string name="auth_qr_expires">Geçerlilik süresi doluyor: %1$s</string>
     <string name="auth_qr_scan_instruction">QR kodunu tarayın, tarayıcıda onaylayın ve ardından buraya dönün.</string>
-    <string name="auth_qr_code_display">Kod: %1$s</string>
     <string name="auth_qr_manual_instruction">Veya %1$s adresine gidin ve şunu girin</string>
     <string name="auth_qr_refresh">QR Kodunu Yenile</string>
     <string name="auth_qr_continue_without_account">Hesapsız devam et</string>
@@ -2388,39 +2302,7 @@
     <string name="sync_claim_pin_placeholder">PIN numarasını gir</string>
 
     <!-- PluginScreen -->
-    <string name="plugin_readonly_notice">Birincil profilin uzantıları eşleştirildi. Başka değişiklik yapmanız kısıtlanmıştır</string>
-    <string name="plugin_repositories_section">Depolar (%1$d)</string>
-    <string name="plugin_providers_section">Sağlayıcılar (%1$d)</string>
-    <string name="plugin_title">Uzantılar</string>
     <string name="plugin_subtitle">Sağlayıcıları ve bağımsız geliştirici depolarını yönet</string>
-    <string name="plugin_add_repository">Depo ekle</string>
-    <string name="plugin_add_btn">Ekle</string>
-    <string name="plugin_manage_from_phone_title">Telefondan Yönet</string>
-    <string name="plugin_manage_from_phone_subtitle">Yeni bir uzantı deposu eklemek ya da silmek için telefondan kodu tarayın</string>
-    <string name="plugin_qr_instruction">Depoları yönetmek için bu adresi açıp kontrol edin</string>
-    <string name="plugin_qr_close">Kapat</string>
-    <string name="plugin_confirm_title">Depo Değişikliklerini Uygula</string>
-    <string name="plugin_confirm_subtitle">Telefon aracılığıyla aşağıdaki eşitleme başlatıldı:</string>
-    <string name="plugin_confirm_added">Gelenler:</string>
-    <string name="plugin_confirm_removed">Silinenler:</string>
-    <string name="plugin_confirm_no_changes">Durum: Güncel</string>
-    <string name="plugin_confirm_total">Listeye kayıtlı toplam depo: %1$d</string>
-    <string name="plugin_confirm_reject">Reddet</string>
-    <string name="plugin_confirm_confirm">Tamam, Uygula</string>
-    <string name="plugin_url_or_short_code_placeholder">URL veya kısa kod</string>
-    <string name="plugin_diagnostics_collapse">Tanılama (daraltmak için seçin)</string>
-    <string name="plugin_diagnostics_expand">Tanılama (genişletmek için seçin)</string>
-    <string name="plugin_risky_enable_title">Sağlayıcı etkinleştirilsin mi?</string>
-    <string name="plugin_risky_enable_message">%1$s bazı içeriklerde çökmeye yol açabileceği bilinmektedir. Yine de etkinleştirmek istiyor musunuz?</string>
-    <string name="plugin_risky_enable_cancel">İptal</string>
-    <string name="plugin_risky_enable_confirm">Etkinleştir</string>
-    <string name="plugin_updated_format">Güncellenme: %1$s</string>
-    <string name="plugin_test_btn">Test Et</string>
-    <string name="plugin_test_results">Deneme Sonucu (%1$d Bağlantı bulundu)</string>
-    <string name="plugin_enable_plugins_title">Uzantı sağlayıcılarını etkinleştir</string>
-    <string name="plugin_enable_plugins_subtitle">Yayın keşfinde uzantı sağlayıcılarını kullan</string>
-    <string name="plugin_group_by_repository_title">Uzantıları depoya göre gruplandır</string>
-    <string name="plugin_group_by_repository_subtitle">Yayınlarda kaynak başına değil depo başına bir sağlayıcı göster</string>
 
     <!-- ProfileSelectionScreen -->
     <string name="profile_selection_title">Kim izliyor?</string>
@@ -2499,11 +2381,8 @@
     <string name="addon_catalogs_types">%1$d Katalog | Tür: %2$s</string>
 
     <!-- PluginScreen -->
-    <string name="plugin_and_more">... ve %1$d daha</string>
-    <string name="plugin_providers_count">%1$d sağlayıcı</string>
     <string name="plugin_enabled">Etkin</string>
     <string name="plugin_disabled">Devre Dışı</string>
-    <string name="plugin_no_repos">Henüz depo eklenmedi.\nBaşlamak için bir depo ekleyin.</string>
 
     <!-- ProfileSettingsContent -->
     <string name="profile_edit_title_id">Profili Düzenle: %1$d</string>
@@ -2797,19 +2676,6 @@
     <string name="error_server_ports_unavailable">Sunucu başlatılamadı. Tüm portlar kullanımda.</string>
 
     <!-- Plugin errors -->
-    <string name="plugin_error_invalid_url">Lütfen geçerli bir URL girin</string>
-    <string name="plugin_error_add_repo">Depo eklenemedi: %1$s</string>
-    <string name="plugin_error_refresh">Yenilenemedi: %1$s</string>
-    <string name="plugin_error_test">Test başarısız: %1$s</string>
-    <string name="plugin_test_no_results">Sonuç bulunamadı</string>
-    <string name="plugin_test_found_streams">%1$d yayın bulundu</string>
-    <string name="plugin_repo_added_with_providers">%1$s, %2$d sağlayıcı ile eklendi</string>
-    <string name="plugin_repo_removed">Uzantı deposu kaldırıldı</string>
-    <string name="plugin_repo_refreshed">Uzantı deposu yenilendi</string>
-    <string name="plugin_repo_delete_confirm_title">Depo silinsin mi?</string>
-    <string name="plugin_repo_delete_confirm_message">Silmek istediğinizden emin misiniz?</string>
-    <string name="plugin_repo_delete_no">Hayır</string>
-    <string name="plugin_repo_delete_yes">Evet</string>
 
     <!-- Trakt errors -->
     <string name="trakt_error_code_expired">Cihaz kodunun süresi doldu. Yeniden başlayın.</string>
@@ -2867,7 +2733,6 @@
     <string name="subtitle_style_weight">Kalınlık</string>
 
     <!-- Plugin screen -->
-    <string name="plugin_version">Sürüm %1$s</string>
 
     <!-- Stream screen -->
     <string name="stream_episode_label">S%1$d B%2$d</string>
@@ -2905,12 +2770,9 @@
     <string name="cd_edit">Düzenle</string>
     <string name="cd_delete">Sil</string>
     <string name="cd_qr_code">QR kod</string>
-    <string name="cd_add">Ekle</string>
     <string name="cd_refresh">Yenile</string>
     <string name="cd_remove">Kaldır</string>
     <string name="cd_preview">Önizle</string>
-    <string name="cd_test">Test et</string>
-    <string name="cd_enable_scraper">%1$s sağlayıcısını etkinleştir</string>
     <string name="cd_enable_addon">%1$s eklentisini etkinleştir</string>
     <string name="cd_color_swatch">Renk %1$s</string>
     <string name="cd_emoji_option">Emoji %1$s</string>
@@ -2927,7 +2789,6 @@
     <string name="cd_clear_search">Aramayı temizle</string>
     <string name="cd_voice_search">Sesli arama</string>
     <string name="cd_donation_qr">Bağış QR kodu</string>
-    <string name="cd_contributor_qr">Katkıda bulunanlar için destek QR kodu</string>
     <string name="cd_expand">%1$s öğesini genişlet</string>
     <string name="cd_collapse">%1$s öğesini daralt</string>
     <string name="cd_qr_login">QR giriş kodu</string>
@@ -3464,13 +3325,7 @@
     <string name="language_english">İngilizce</string>
 
     <!-- Supporters / contributors / sponsors errors -->
-    <string name="contributor_role_translator">Çevirmen</string>
-    <string name="supporters_error_load">Destekleyenler yüklenemedi.</string>
-    <string name="contributors_error_load">Katkıda bulunanlar yüklenemedi.</string>
-    <string name="sponsors_error_load">Sponsorlar yüklenemedi.</string>
     <string name="contributors_error_api_not_configured">Katkıda bulunanlar API\'si yapılandırılmamış.</string>
-    <string name="contributors_error_api_http">Katkıda bulunanlar API hatası: %1$d</string>
-    <string name="supporters_error_api_http">Bağış API hatası: %1$d</string>
     <string name="sponsors_error_api_http">Sponsor API hatası: %1$d</string>
 
     <!-- Stream Throughput Speed & Chunk Diagnostic Test -->

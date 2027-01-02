@@ -409,9 +409,7 @@
     <string name="update_channel_beta_description">早期更新，可能包含錯誤、破壞功能或出現異常行為。</string>
     <string name="about_privacy_policy">隱私權政策</string>
     <string name="about_privacy_policy_subtitle">檢視我們的隱私權政策</string>
-    <string name="support_nuvio_name">支持 Nuvio</string>
     <string name="about_supporters_contributors">支持 Nuvio</string>
-    <string name="about_supporters_contributors_subtitle">支持專案並查看社群致謝</string>
     <string name="about_licenses_attributions">授權與出處</string>
     <string name="about_licenses_attributions_subtitle">資料來源、致謝與 Android 授權</string>
     <string name="licenses_attributions_title">授權與出處</string>
@@ -452,7 +450,6 @@
     <string name="settings_layout">佈局</string>
     <string name="settings_content_discovery">內容與探索</string>
     <string name="settings_content_discovery_subtitle">擴充套件、外掛、目錄與探索來源</string>
-    <string name="settings_content_discovery_plugins_subtitle">管理倉庫和串流提供者</string>
     <string name="settings_plugins">外掛</string>
     <string name="settings_plugins_subtitle">倉庫與提供者</string>
     <string name="settings_integration">整合</string>
@@ -569,25 +566,8 @@
     <string name="network_connection_offline">離線</string>
     <string name="advanced_section_performance">效能與導航</string>
     <string name="advanced_section_diagnostics">診斷</string>
-    <string name="advanced_sentry_reports">Sentry 崩潰報告</string>
-    <string name="advanced_sentry_reports_subtitle">傳送包含安全內容的崩潰和 ANR 報告。預設開啟。</string>
-    <string name="advanced_playback_issue_reports">播放問題報告</string>
-    <string name="advanced_playback_issue_reports_subtitle">在播放期間、長時間載入和播放錯誤時顯示報告按鈕</string>
     <string name="advanced_player_stats_hud">播放統計覆蓋層</string>
     <string name="advanced_player_stats_hud_subtitle">在串流資訊中顯示一個按鈕，用於在播放期間切換即時 CPU、記憶體、緩衝、位元率和溫度讀數</string>
-    <string name="sentry_enable_dialog_title">開啟崩潰報告？</string>
-    <string name="sentry_enable_dialog_subtitle">崩潰報告有助於識別特定於裝置的故障，無需您透過 ADB 日誌重現問題。</string>
-    <string name="sentry_disable_dialog_title">關閉崩潰報告？</string>
-    <string name="sentry_disable_dialog_subtitle">此裝置未來的崩潰和目前的 ANR 將不再報告。這可能會使特定於裝置的錯誤更難修復。</string>
-    <string name="sentry_help_title">它如何提供幫助</string>
-    <string name="sentry_help_body">報告按應用程式版本、裝置型號、Android 版本和堆疊追蹤分組，以便優先修復最常見的實際崩潰。</string>
-    <string name="sentry_sent_title">已傳送</string>
-    <string name="sentry_sent_body">崩潰、目前 ANR、堆疊追蹤、應用程式版本、建置類型、變體、裝置和作業系統中繼資料，以及包含方法、主機、路徑、狀態、持續時間和異常類型的安全網路麵包屑。</string>
-    <string name="sentry_not_sent_title">不傳送</string>
-    <string name="sentry_not_sent_body">密碼、存取權杖、重新整理權杖、請求主體、回應主體、標頭、Cookie、螢幕截圖、檢視階層、工作階段重播、原始診斷資料以及串流 URL 查詢或片段值。</string>
-    <string name="sentry_keep_enabled">保持開啟</string>
-    <string name="sentry_turn_off">關閉</string>
-    <string name="sentry_turn_on">開啟</string>
     <string name="advanced_section_cache">快取</string>
     <string name="advanced_section_dv_diagnostics" translatable="false">DV Diagnostics</string>
     <string name="advanced_fast_horizontal_navigation">快速水平導航</string>
@@ -654,53 +634,8 @@
     <string name="supporters_contributors_qr_title">掃描以支持</string>
     <string name="supporters_contributors_qr_subtitle">在手機上開啟連結以支持 Nuvio。</string>
     <string name="supporters_contributors_qr_hint">將相機對準 QR 碼或使用下方的按鈕。</string>
-    <string name="supporters_contributors_back_button">返回詳情</string>
-    <string name="supporter_membership_title">Nuvio 支持者會員</string>
-    <string name="supporter_membership_description">支持 Nuvio 有助於支付基礎設施和持續開發的費用，同時讓核心體驗對所有人保持免費。</string>
-    <string name="supporter_membership_view">檢視會員</string>
-    <string name="supporter_membership_manage">管理會員</string>
-    <string name="supporter_membership_refresh">重新整理</string>
-    <string name="supporter_membership_refreshing">重新整理中</string>
-    <string name="supporter_membership_loading">正在載入會員資訊…</string>
-    <string name="supporter_membership_unable_load">無法載入會員狀態。請重試。</string>
-    <string name="supporter_membership_you_are">您是</string>
-    <string name="supporter_membership_thank_you">謝謝您。</string>
-    <string name="supporter_membership_supporter_since">自 %1$s 起成為支持者。</string>
-    <string name="supporter_membership_tier_supporter">支持者</string>
-    <string name="supporter_membership_tier_supporter_plus">支持者 Plus</string>
-    <string name="supporter_membership_connected_title">Patreon 已連線</string>
-    <string name="supporter_membership_connected_description">在此 Patreon 帳戶上未找到有效的 Nuvio 會員等級。檢視可用選項，或在變更 Patreon 會員後重新整理。</string>
-    <string name="supporter_membership_scan_support">掃描以檢視會員</string>
-    <string name="supporter_membership_scan_support_description">在手機上開啟支持者會員頁面。</string>
-    <string name="supporter_membership_scan_manage">掃描以管理會員</string>
-    <string name="supporter_membership_scan_manage_description">在手機上開啟 Patreon 會員設定。</string>
-    <string name="cd_membership_qr">會員頁面 QR 碼</string>
-    <string name="supporters_tab">支持者</string>
-    <string name="sponsors_tab">贊助商</string>
-    <string name="contributors_tab">貢獻者</string>
-    <string name="supporters_loading">正在載入支持者…</string>
-    <string name="supporters_empty">尚未找到支持者。</string>
-    <string name="supporters_error_title">無法載入支持者</string>
     <string name="supporters_no_message">未分享訊息。</string>
-    <string name="supporters_level_supporter">支持者</string>
-    <string name="supporters_level_supporter_plus">支持者+</string>
-    <string name="supporters_since">自 %1$s 起支持 Nuvio</string>
-    <string name="supporters_since_unknown">自豪地支持 Nuvio</string>
-    <string name="supporters_open_donations">開啟支持頁面</string>
-    <string name="sponsors_loading">正在載入贊助商…</string>
-    <string name="sponsors_empty">尚未找到贊助商。</string>
-    <string name="sponsors_error_title">無法載入贊助商</string>
-    <string name="sponsors_detail_copy">贊助商透過支持開發的各個方面來幫助 Nuvio 前進。</string>
-    <string name="sponsors_channel_unavailable">贊助商頻道無法使用。</string>
-    <string name="sponsors_open_channel">開啟贊助商頻道</string>
-    <string name="contributors_loading">正在載入 GitHub 貢獻者…</string>
-    <string name="contributors_empty">尚未找到貢獻者。</string>
-    <string name="contributors_error_title">無法載入貢獻者</string>
     <string name="contributors_total_contributions">共 %1$d 次貢獻</string>
-    <string name="contributors_open_github">開啟 GitHub 個人檔案</string>
-    <string name="contributors_show_kofi_qr">顯示 Ko-fi QR 碼</string>
-    <string name="contributors_hide_kofi_qr">隱藏 Ko-fi QR 碼</string>
-    <string name="contributors_profile_unavailable">GitHub 個人檔案連結無法使用。</string>
 
     <string name="playback_loading_overlay">載入覆蓋層</string>
     <string name="playback_loading_overlay_sub">在出現第一個影片畫面之前顯示載入畫面。</string>
@@ -908,7 +843,6 @@
     <string name="autoplay_threshold_min_sub">當沒有片尾時間戳時的備用方案。</string>
     <string name="autoplay_scope_all">所有來源</string>
     <string name="autoplay_scope_addons">僅已安裝的擴充套件</string>
-    <string name="autoplay_scope_plugins">僅已啟用的外掛</string>
     <string name="autoplay_scope">自動播放來源範圍</string>
     <string name="autoplay_timeout_title">串流選擇逾時</string>
     <string name="autoplay_timeout_sub">選擇前等待擴充套件的時間。</string>
@@ -916,8 +850,6 @@
     <string name="autoplay_timeout_unlimited">無限制</string>
     <string name="autoplay_allowed_addons">允許的擴充套件</string>
     <string name="autoplay_all_addons">所有已安裝的擴充套件</string>
-    <string name="autoplay_allowed_plugins">允許的外掛</string>
-    <string name="autoplay_all_plugins">所有已啟用的外掛</string>
     <string name="autoplay_regex_placeholder">未設定模式。例如：4K|2160p|Remux</string>
     <string name="autoplay_regex_title">正規表示式模式</string>
     <string name="autoplay_no_items">沒有可用的項目</string>
@@ -926,7 +858,6 @@
     <string name="autoplay_mode_regex_desc">播放文字符合您正規表示式模式的第一個來源。</string>
     <string name="autoplay_scope_all_desc">自動播放可以使用已安裝的擴充套件和已啟用的外掛。</string>
     <string name="autoplay_scope_addons_desc">自動播放僅考慮來自已安裝擴充套件的串流。</string>
-    <string name="autoplay_scope_plugins_desc">自動播放僅考慮來自已啟用外掛的串流。</string>
     <string name="autoplay_threshold_pct_desc">當沒有片尾時間戳時，依播放百分比觸發。</string>
     <string name="autoplay_threshold_min_desc">當沒有片尾時間戳時，在集數結束前此分鐘數觸發。</string>
     <string name="autoplay_regex_matches">匹配串流名稱/標題/描述/擴充套件/網址。例如：4K|2160p|Remux</string>
@@ -1477,11 +1408,6 @@
     <string name="debug_account_tab_subtitle">在設定導航中顯示帳戶標籤</string>
     <string name="debug_sync_code_title">同步碼功能</string>
     <string name="debug_sync_code_subtitle">在帳戶設定中顯示「產生/輸入同步碼」按鈕</string>
-    <string name="debug_member_tier_title">模擬支持者等級</string>
-    <string name="debug_member_tier_subtitle">選擇此除錯版本中回傳的已驗證支持者等級</string>
-    <string name="debug_member_tier_none">無</string>
-    <string name="debug_member_tier_one">支持者</string>
-    <string name="debug_member_tier_two">支持者+</string>
     <string name="debug_buffer_logs_title">啟用 BUFFER 日誌</string>
     <string name="debug_buffer_logs_subtitle">將週期性播放器緩衝診斷輸出到 logcat (預設為停用)</string>
     <string name="debug_section_account">帳戶</string>
@@ -1741,17 +1667,6 @@
     <string name="player_error_title">播放錯誤</string>
     <string name="player_go_back">返回</string>
     <string name="player_switch_to_mpv">切換到 MPV 播放器</string>
-    <string name="player_report_issue">報告問題</string>
-    <string name="player_report_issue_sending">正在傳送播放報告...</string>
-    <string name="player_report_issue_sending_button">傳送中...</string>
-    <string name="player_report_issue_sent">報告已傳送：%1$s</string>
-    <string name="player_report_issue_sent_button">已傳送</string>
-    <string name="player_report_issue_failed">無法傳送報告</string>
-    <string name="player_report_loading_issue">報告載入問題</string>
-    <plurals name="player_report_loading_issue_prompt">
-        <item quantity="one">已載入 %1$d 秒</item>
-        <item quantity="other">已載入 %1$d 秒</item>
-    </plurals>
     <string name="player_speed_title">播放速度</string>
     <string name="player_more_actions_title">更多操作</string>
     <string name="player_more_speed">播放速度</string>
@@ -2131,7 +2046,6 @@
     <string name="auth_qr_code_label">代碼：%1$s</string>
     <string name="auth_qr_expires">將在 %1$s 後過期</string>
     <string name="auth_qr_scan_instruction">掃描 QR 碼或在瀏覽器中輸入短代碼。</string>
-    <string name="auth_qr_code_display">代碼：%1$s</string>
     <string name="auth_qr_manual_instruction">或前往 %1$s 並輸入</string>
     <string name="auth_qr_refresh">重新整理 QR</string>
     <string name="auth_qr_continue_without_account">不使用帳戶繼續</string>
@@ -2165,51 +2079,9 @@
     <string name="sync_claim_pin_placeholder">輸入 PIN</string>
     <string name="sync_claim_linking">連結中…</string>
 
-    <string name="plugin_readonly_notice">使用主要使用者的外掛，無法變更</string>
-    <string name="plugin_repositories_section">倉庫 (%1$d)</string>
-    <string name="plugin_providers_section">提供者 (%1$d)</string>
-    <string name="plugin_title">外掛</string>
     <string name="plugin_subtitle">管理本地爬蟲和提供者</string>
-    <string name="plugin_enable_plugins_title">全域啟用外掛提供者</string>
-    <string name="plugin_enable_plugins_subtitle">在串流探索期間使用外掛提供者</string>
-    <string name="plugin_group_by_repository_title">依倉庫分組外掛提供者</string>
-    <string name="plugin_group_by_repository_subtitle">在串流中，每個倉庫顯示一個提供者，而非每個來源一個</string>
-    <string name="plugin_add_repository">新增倉庫</string>
-    <string name="plugin_add_btn">新增</string>
-    <string name="plugin_manage_from_phone_title">從手機管理</string>
-    <string name="plugin_manage_from_phone_subtitle">掃描 QR 碼以從手機新增或移除倉庫</string>
-    <string name="plugin_qr_instruction">用手機掃描以管理倉庫</string>
-    <string name="plugin_qr_close">關閉</string>
-    <string name="plugin_confirm_title">確認倉庫變更</string>
-    <string name="plugin_confirm_subtitle">已從您的手機進行以下變更：</string>
-    <string name="plugin_confirm_added">已新增：</string>
-    <string name="plugin_confirm_removed">已移除：</string>
-    <string name="plugin_confirm_no_changes">未偵測到變更</string>
-    <string name="plugin_confirm_total">倉庫總數：%1$d</string>
-    <string name="plugin_confirm_reject">拒絕</string>
-    <string name="plugin_confirm_confirm">確認</string>
-    <string name="plugin_url_or_short_code_placeholder">網址或短代碼</string>
-    <string name="plugin_diagnostics_collapse">診斷 (點擊摺疊)</string>
-    <string name="plugin_diagnostics_expand">診斷 (點擊展開)</string>
-    <string name="plugin_risky_enable_title">啟用提供者？</string>
-    <string name="plugin_risky_enable_message">已知 %1$s 會在某些內容上導致當機。仍要啟用嗎？</string>
-    <string name="plugin_risky_enable_cancel">取消</string>
-    <string name="plugin_risky_enable_confirm">啟用</string>
-    <string name="plugin_updated_format">更新時間：%1$s</string>
-    <string name="plugin_test_btn">測試</string>
-    <string name="plugin_test_results">測試結果 (%1$d 個串流)</string>
-    <string name="plugin_and_more">... 還有 %1$d 個</string>
-    <string name="plugin_providers_count">%1$d 個提供者</string>
     <string name="plugin_enabled">已啟用</string>
     <string name="plugin_disabled">已停用</string>
-    <string name="plugin_no_repos">尚未新增倉庫。\n新增倉庫以開始使用。</string>
-    <string name="plugin_error_invalid_url">請輸入有效的網址</string>
-    <string name="plugin_error_add_repo">新增倉庫失敗：%1$s</string>
-    <string name="plugin_error_refresh">重新整理失敗：%1$s</string>
-    <string name="plugin_error_test">測試失敗：%1$s</string>
-    <string name="plugin_test_no_results">找不到結果</string>
-    <string name="plugin_test_found_streams">找到 %1$d 個串流</string>
-    <string name="plugin_version">版本 %1$s</string>
 
     <string name="profile_selection_title">誰在觀看？</string>
     <string name="profile_selection_subtitle">選擇個人資料以繼續</string>
@@ -2339,9 +2211,6 @@
     <string name="error_server_ports_unavailable">無法啟動伺服器。所有連接埠皆被佔用。</string>
 
     <!-- 外掛錯誤 -->
-    <string name="plugin_repo_added_with_providers">已新增 %1$s，包含 %2$d 個提供者</string>
-    <string name="plugin_repo_removed">倉庫已移除</string>
-    <string name="plugin_repo_refreshed">倉庫已重新整理</string>
 
     <!-- Trakt 錯誤 -->
 
@@ -2411,11 +2280,9 @@
     <string name="cd_edit">編輯</string>
     <string name="cd_delete">刪除</string>
     <string name="cd_qr_code">QR 碼</string>
-    <string name="cd_add">新增</string>
     <string name="cd_refresh">重新整理</string>
     <string name="cd_remove">移除</string>
     <string name="cd_preview">預覽</string>
-    <string name="cd_test">測試</string>
     <string name="cd_unlink">取消連結</string>
     <string name="cd_nuvio_logo">NuvioTV</string>
     <string name="cd_trakt_logo">Trakt 標誌</string>
@@ -2425,7 +2292,6 @@
     <string name="cd_clear_search">清除搜尋</string>
     <string name="cd_voice_search">語音搜尋</string>
     <string name="cd_donation_qr">贊助 QR 碼</string>
-    <string name="cd_contributor_qr">貢獻者支持 QR 碼</string>
     <string name="cd_expand">展開 %1$s</string>
     <string name="cd_collapse">摺疊 %1$s</string>
     <string name="cd_qr_login">QR 碼登入</string>
@@ -2910,16 +2776,10 @@
     <string name="language_english">英語</string>
 
     <!-- 支持者 / 貢獻者 / 贊助商錯誤 -->
-    <string name="supporters_error_load">無法載入支持者。</string>
-    <string name="contributors_error_load">無法載入貢獻者。</string>
-    <string name="sponsors_error_load">無法載入贊助商。</string>
     <string name="contributors_error_api_not_configured">貢獻者 API 未配置。</string>
-    <string name="contributors_error_api_http">貢獻者 API 錯誤：%1$d</string>
-    <string name="supporters_error_api_http">捐贈 API 錯誤：%1$d</string>
     <string name="sponsors_error_api_http">贊助商 API 錯誤：%1$d</string>
 
     <!-- 貢獻者角色標章 -->
-    <string name="contributor_role_translator">翻譯者</string>
 
     <!-- 網路 / 安全 API 錯誤 -->
     <string name="network_error_empty_response_body">空回應主體</string>

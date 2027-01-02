@@ -177,7 +177,6 @@
     <string name="about_privacy_policy">Privatumo politika</string>
     <string name="about_privacy_policy_subtitle">Peržiūrėti mūsų privatumo politiką</string>
     <string name="about_supporters_contributors">Paremti „Nuvio“</string>
-    <string name="about_supporters_contributors_subtitle">Paremkite projektą ir peržiūrėkite bendruomenės narius</string>
 
     <!-- SettingsScreen categories -->
     <string name="settings_account">Paskyra</string>
@@ -220,22 +219,8 @@
     <string name="supporters_contributors_qr_title">Nuskaitykite, kad paremtumėte</string>
     <string name="supporters_contributors_qr_subtitle">Atidarykite nuorodą telefone ir paremkite „Nuvio“.</string>
     <string name="supporters_contributors_qr_hint">Nukreipkite kamerą į QR kodą arba naudokite žemiau esantį mygtuką.</string>
-    <string name="supporters_contributors_back_button">Grįžti į informaciją</string>
-    <string name="supporters_tab">Rėmėjai</string>
-    <string name="contributors_tab">Pagalbininkai</string>
-    <string name="supporters_loading">Įkeliami rėmėjai…</string>
-    <string name="supporters_empty">Rėmėjų dar nerasta.</string>
-    <string name="supporters_error_title">Nepavyko įkelti rėmėjų</string>
     <string name="supporters_no_message">Žinutė nepalikta.</string>
-    <string name="supporters_open_donations">Atidaryti paramos puslapį</string>
-    <string name="contributors_loading">Įkeliami „GitHub“ pagalbininkai…</string>
-    <string name="contributors_empty">Pagalbininkų dar nerasta.</string>
-    <string name="contributors_error_title">Nepavyko įkelti pagalbininkų</string>
     <string name="contributors_total_contributions">Iš viso prisidėta: %1$d</string>
-    <string name="contributors_open_github">Atidaryti „GitHub“ profilį</string>
-    <string name="contributors_show_kofi_qr">Rodyti „Ko-fi“ QR</string>
-    <string name="contributors_hide_kofi_qr">Slėpti „Ko-fi“ QR</string>
-    <string name="contributors_profile_unavailable">„GitHub“ profilio nuoroda nepasiekiama.</string>
 
     <!-- PlaybackSettingsSections -->
     <string name="playback_loading_overlay">Įkėlimo perdanga</string>
@@ -339,7 +324,6 @@
     <string name="autoplay_threshold_min_sub">Naudojama, kai nėra pabaigos kadrų (outro) laiko žymos.</string>
     <string name="autoplay_scope_all">Visi šaltiniai</string>
     <string name="autoplay_scope_addons">Tik įdiegti priedai</string>
-    <string name="autoplay_scope_plugins">Tik įjungti įskiepiai</string>
     <string name="autoplay_scope">Automatinio paleidimo šaltinių apimtis</string>
     <string name="autoplay_timeout_title">Srauto pasirinkimo laikas</string>
     <string name="autoplay_timeout_sub">Laukimo laikas priedams prieš pasirenkant.</string>
@@ -347,8 +331,6 @@
     <string name="autoplay_timeout_unlimited">Neribotas</string>
     <string name="autoplay_allowed_addons">Leidžiami priedai</string>
     <string name="autoplay_all_addons">Visi įdiegti priedai</string>
-    <string name="autoplay_allowed_plugins">Leidžiami įskiepiai</string>
-    <string name="autoplay_all_plugins">Visi įjungti įskiepiai</string>
     <string name="autoplay_regex_placeholder">Šablonas nenustatytas. Pavyzdys: 4K|2160p|Remux</string>
     <string name="autoplay_regex_title">Regex šablonas</string>
     <string name="autoplay_no_items">Elementų nėra</string>
@@ -357,7 +339,6 @@
     <string name="autoplay_mode_regex_desc">Paleisti pirmą šaltinį, kurio tekstas atitinka jūsų „Regex“ šabloną.</string>
     <string name="autoplay_scope_all_desc">Automatinis paleidimas gali naudoti tiek įdiegtus priedus, tiek įjungtus įskiepius.</string>
     <string name="autoplay_scope_addons_desc">Automatinis paleidimas atsižvelgia tik į srautus iš jūsų įdiegtų priedų.</string>
-    <string name="autoplay_scope_plugins_desc">Automatinis paleidimas atsižvelgia tik į srautus iš jūsų įjungtų įskiepių.</string>
     <string name="autoplay_threshold_pct_desc">Rodyti pagal atkūrimo procentą, kai pabaigos kadrų žymų nėra.</string>
     <string name="autoplay_threshold_min_desc">Rodyti likus tam tikram skaičiui minučių iki serijos pabaigos, kai pabaigos kadrų žymų nėra.</string>
     <string name="autoplay_regex_matches">Tikrinama pagal srauto pavadinimą/antraštę/aprašymą/priedą/URL. Pavyzdys: 4K|2160p|Remux</string>
@@ -837,7 +818,6 @@
     <string name="auth_qr_code_label">Kodas: %1$s</string>
     <string name="auth_qr_expires">Kodas baigsis po %1$s</string>
     <string name="auth_qr_scan_instruction">Nuskenuokite QR kodą arba įveskite trumpąjį kodą naršyklėje.</string>
-    <string name="auth_qr_code_display">Kodas: %1$s</string>
     <string name="auth_qr_refresh">Atnaujinti kodą</string>
     <string name="auth_qr_continue_without_account">Tęsti be paskyros</string>
     <string name="auth_qr_connected">Jūsų paskyra prijungta šiame televizoriuje.</string>
@@ -868,28 +848,7 @@
     <string name="sync_claim_pin_placeholder">Įveskite PIN kodą</string>
 
     <!-- PluginScreen -->
-    <string name="plugin_readonly_notice">Naudojami pagrindinio profilio įskiepiai; jų pakeisti negalima</string>
-    <string name="plugin_repositories_section">Repozitorijos (%1$d)</string>
-    <string name="plugin_providers_section">Teikėjai (%1$d)</string>
-    <string name="plugin_title">Įskiepiai</string>
     <string name="plugin_subtitle">Tvarkykite vietinius paieškos įrankius ir teikėjus</string>
-    <string name="plugin_add_repository">Pridėti repozitoriją</string>
-    <string name="plugin_add_btn">Pridėti</string>
-    <string name="plugin_manage_from_phone_title">Valdyti iš telefono</string>
-    <string name="plugin_manage_from_phone_subtitle">Nuskenuokite QR kodą, kad pridėtumėte arba pašalintumėte repozitorijas telefonu</string>
-    <string name="plugin_qr_instruction">Nuskenuokite telefonu, kad tvarkytumėte repozitorijas</string>
-    <string name="plugin_qr_close">Uždaryti</string>
-    <string name="plugin_confirm_title">Patvirtinti repozitorijų pakeitimus</string>
-    <string name="plugin_confirm_subtitle">Padaryti šie pakeitimai:</string>
-    <string name="plugin_confirm_added">Pridėta:</string>
-    <string name="plugin_confirm_removed">Pašalinta:</string>
-    <string name="plugin_confirm_no_changes">Pakeitimų neaptikta</string>
-    <string name="plugin_confirm_total">Iš viso repozitorijų: %1$d</string>
-    <string name="plugin_confirm_reject">Atmesti</string>
-    <string name="plugin_confirm_confirm">Patvirtinti</string>
-    <string name="plugin_updated_format">Atnaujinta: %1$s</string>
-    <string name="plugin_test_btn">Testuoti</string>
-    <string name="plugin_test_results">Testo rezultatai (srautų: %1$d)</string>
 
     <!-- ProfileSelectionScreen -->
     <string name="profile_selection_title">Kas žiūri?</string>
@@ -959,11 +918,8 @@
     <string name="addon_catalogs_types">Katalogai: %1$d - Tipai: %2$s</string>
 
     <!-- PluginScreen -->
-    <string name="plugin_and_more">ir dar %1$d</string>
-    <string name="plugin_providers_count">Teikėjų: %1$d</string>
     <string name="plugin_enabled">Įjungta</string>
     <string name="plugin_disabled">Išjungta</string>
-    <string name="plugin_no_repos">Repozitorijų dar nepridėta.\nPridėkite repozitoriją, kad pradėtumėte.</string>
 
     <!-- ProfileSettingsContent -->
     <string name="profile_edit_title_id">Redaguoti profilį #%1$d</string>
@@ -1245,7 +1201,6 @@
     <string name="update_channel_dialog_subtitle">Pasirinkite gaunamų atnaujinimų tipą</string>
     <string name="update_channel_stable_description">Skirtas kasdieniam naudojimui.</string>
     <string name="update_channel_beta_description">Ankstyvi atnaujinimai, kuriuose gali būti klaidų, neveikti funkcijos arba pasitaikyti netikėto veikimo.</string>
-    <string name="support_nuvio_name">Paremti „Nuvio“</string>
     <string name="about_licenses_attributions">Licencijos ir šaltiniai</string>
     <string name="about_licenses_attributions_subtitle">Duomenų šaltiniai, padėkos ir „Android“ licencijos</string>
     <string name="licenses_attributions_title">Licencijos ir šaltiniai</string>
@@ -1281,7 +1236,6 @@
     <string name="settings_experience">Naudojimo režimas</string>
     <string name="settings_content_discovery">Turinys ir atradimas</string>
     <string name="settings_content_discovery_subtitle">Priedai, įskiepiai, katalogai ir atradimo šaltiniai</string>
-    <string name="settings_content_discovery_plugins_subtitle">Tvarkyti repozitorijas ir srautų teikėjus</string>
     <string name="settings_tracking_title">Stebėjimas</string>
     <string name="settings_tracking_description">Prijunkite stebėjimo paslaugas ir pasirinkite, kuri naudojama bibliotekai ir „Tęsti žiūrėjimą“.</string>
     <string name="tracking_accounts_title">Paskyros</string>
@@ -1392,25 +1346,8 @@
     <string name="network_connection_offline">Neprisijungta</string>
     <string name="advanced_section_performance">Našumas ir naršymas</string>
     <string name="advanced_section_diagnostics">Diagnostika</string>
-    <string name="advanced_sentry_reports">„Sentry“ strigčių ataskaitos</string>
-    <string name="advanced_sentry_reports_subtitle">Siųsti strigčių ir ANR ataskaitas su saugiu kontekstu. Pagal numatytuosius nustatymus įjungta.</string>
-    <string name="advanced_playback_issue_reports">Atkūrimo problemų ataskaitos</string>
-    <string name="advanced_playback_issue_reports_subtitle">Rodyti pranešimo mygtukus atkuriant, ilgai įkeliant ir įvykus atkūrimo klaidai</string>
     <string name="advanced_player_stats_hud">Atkūrimo statistikos sluoksnis</string>
     <string name="advanced_player_stats_hud_subtitle">Srauto informacijoje rodyti mygtuką, kuriuo atkuriant įjungiami arba išjungiami CPU, atminties, buferio, bitų spartos ir temperatūros rodmenys</string>
-    <string name="sentry_enable_dialog_title">Įjungti strigčių ataskaitas?</string>
-    <string name="sentry_enable_dialog_subtitle">Strigčių ataskaitos padeda nustatyti konkretaus įrenginio klaidas neprašant jūsų atkartoti problemos su ADB žurnalais.</string>
-    <string name="sentry_disable_dialog_title">Išjungti strigčių ataskaitas?</string>
-    <string name="sentry_disable_dialog_subtitle">Apie būsimas šio įrenginio strigtis ir dabartinius ANR nebus pranešama. Dėl to konkretaus įrenginio klaidas gali būti daug sunkiau ištaisyti.</string>
-    <string name="sentry_help_title">Kaip tai padeda</string>
-    <string name="sentry_help_body">Ataskaitos grupuojamos pagal programos versiją, įrenginio modelį, „Android“ versiją ir steko pėdsaką, kad dažniausias strigtis būtų galima ištaisyti pirmiausia.</string>
-    <string name="sentry_sent_title">Siunčiama</string>
-    <string name="sentry_sent_body">Strigtys, dabartiniai ANR, steko pėdsakai, programos versija, komponavimo tipas ir variantas, įrenginio bei OS metaduomenys ir saugūs tinklo įvykių duomenys: metodas, serveris, kelias, būsena, trukmė ir išimties tipas.</string>
-    <string name="sentry_not_sent_title">Nesiunčiama</string>
-    <string name="sentry_not_sent_body">Slaptažodžiai, prieigos ir atnaujinimo prieigos raktai, užklausų ir atsakymų turinys, antraštės, slapukai, ekrano kopijos, rodinių hierarchija, seanso įrašas, neapdorota diagnostika ir srauto URL užklausos arba fragmento reikšmės.</string>
-    <string name="sentry_keep_enabled">Palikti įjungtą</string>
-    <string name="sentry_turn_off">Išjungti</string>
-    <string name="sentry_turn_on">Įjungti</string>
     <string name="advanced_section_cache">Podėlis</string>
     <string name="advanced_section_startup">Paleidimas ir išėjimas</string>
     <string name="advanced_section_network_tests">Tinklo testai</string>
@@ -1458,37 +1395,6 @@
     <string name="supporters_contributors_donation_progress_complete">Padengta. Papildoma parama skiriama kūrimui.</string>
     <string name="supporters_contributors_donation_progress_remaining">Pasiekus 100%, papildoma parama skiriama kūrimui.</string>
     <string name="supporters_contributors_loading_donation_progress">Įkeliama finansavimo eiga...</string>
-    <string name="supporter_membership_title">„Nuvio“ rėmėjo narystė</string>
-    <string name="supporter_membership_description">Parama „Nuvio“ padeda padengti infrastruktūros ir tolesnio kūrimo išlaidas, o pagrindinės funkcijos visiems lieka nemokamos.</string>
-    <string name="supporter_membership_view">Peržiūrėti narystę</string>
-    <string name="supporter_membership_manage">Tvarkyti narystę</string>
-    <string name="supporter_membership_refresh">Atnaujinti</string>
-    <string name="supporter_membership_refreshing">Atnaujinama</string>
-    <string name="supporter_membership_loading">Įkeliama narystė…</string>
-    <string name="supporter_membership_unable_load">Nepavyko įkelti narystės būsenos. Bandykite dar kartą.</string>
-    <string name="supporter_membership_you_are">Jūsų narystė:</string>
-    <string name="supporter_membership_thank_you">Ačiū.</string>
-    <string name="supporter_membership_supporter_since">Rėmėjas nuo %1$s.</string>
-    <string name="supporter_membership_tier_supporter">Rėmėjas</string>
-    <string name="supporter_membership_tier_supporter_plus">Rėmėjas Plus</string>
-    <string name="supporter_membership_connected_title">„Patreon“ prijungta</string>
-    <string name="supporter_membership_connected_description">Šioje „Patreon“ paskyroje aktyvaus „Nuvio“ narystės lygio nerasta. Peržiūrėkite galimus pasirinkimus arba atnaujinkite pakeitę „Patreon“ narystę.</string>
-    <string name="supporter_membership_scan_support">Nuskaitykite norėdami peržiūrėti narystę</string>
-    <string name="supporter_membership_scan_support_description">Atidarykite rėmėjo narystės puslapį telefone.</string>
-    <string name="supporter_membership_scan_manage">Nuskaitykite norėdami tvarkyti narystę</string>
-    <string name="supporter_membership_scan_manage_description">Atidarykite „Patreon“ narystės nustatymus telefone.</string>
-    <string name="cd_membership_qr">Narystės puslapio QR kodas</string>
-    <string name="sponsors_tab">Paramos teikėjai</string>
-    <string name="supporters_level_supporter">Rėmėjas</string>
-    <string name="supporters_level_supporter_plus">Rėmėjas+</string>
-    <string name="supporters_since">Remia „Nuvio“ nuo %1$s</string>
-    <string name="supporters_since_unknown">Remia „Nuvio“</string>
-    <string name="sponsors_loading">Įkeliami paramos teikėjai…</string>
-    <string name="sponsors_empty">Paramos teikėjų dar nerasta.</string>
-    <string name="sponsors_error_title">Nepavyko įkelti paramos teikėjų</string>
-    <string name="sponsors_detail_copy">Paramos teikėjai padeda „Nuvio“ projektui remdami įvairias jo kūrimo sritis.</string>
-    <string name="sponsors_channel_unavailable">Paramos teikėjo kanalas nepasiekiamas.</string>
-    <string name="sponsors_open_channel">Atidaryti paramos teikėjo kanalą</string>
     <string name="playback_section_player_title">Grotuvas</string>
     <string name="playback_section_player_title_desc">Numatytasis grotuvas, vidinis variklis ir atsarginis pasirinkimas įvykus klaidai.</string>
     <string name="playback_section_stream_selection">Srauto pasirinkimas</string>
@@ -2008,11 +1914,6 @@
     <string name="debug_progress_indicator_small">Mažas</string>
     <string name="debug_progress_indicator_default">Numatytasis</string>
     <string name="debug_progress_indicator_large">Didelis</string>
-    <string name="debug_member_tier_title">Imituoti rėmėjo lygį</string>
-    <string name="debug_member_tier_subtitle">Pasirinkite patvirtinto rėmėjo lygį, grąžinamą šioje derinimo versijoje</string>
-    <string name="debug_member_tier_none">Nėra</string>
-    <string name="debug_member_tier_one">Rėmėjas</string>
-    <string name="debug_member_tier_two">Rėmėjas+</string>
     <string name="debug_buffer_logs_title">Įjungti BUFFER žurnalus</string>
     <string name="debug_buffer_logs_subtitle">Periodiškai įrašyti grotuvo buferio diagnostiką į logcat (pagal nutylėjimą išjungta)</string>
     <string name="debug_section_library">Biblioteka</string>
@@ -2183,13 +2084,6 @@
     <string name="player_live_watched">TIESIOGIAI  %1$s</string>
     <string name="season_episode_format">S%1$d E%2$d</string>
     <string name="player_switch_to_mpv">Perjungti į MPV grotuvą</string>
-    <string name="player_report_issue">Pranešti apie problemą</string>
-    <string name="player_report_issue_sending">Siunčiamas atkūrimo pranešimas...</string>
-    <string name="player_report_issue_sending_button">Siunčiama...</string>
-    <string name="player_report_issue_sent">Pranešimas išsiųstas: %1$s</string>
-    <string name="player_report_issue_sent_button">Pranešimas išsiųstas</string>
-    <string name="player_report_issue_failed">Nepavyko išsiųsti pranešimo</string>
-    <string name="player_report_loading_issue">Pranešti apie įkėlimo problemą</string>
     <string name="player_error_no_stream_url">Nenurodytas srauto URL</string>
     <string name="stream_info_section_source">ŠALTINIS</string>
     <string name="stream_info_section_file">FAILAS</string>
@@ -2244,12 +2138,6 @@
     <string name="subtitle_style_text_opacity_hdr">Teksto nepermatomumas (HDR)</string>
     <string name="subtitle_style_brightness_hdr">Ryškumas (HDR)</string>
     <string name="subtitle_style_weight">Storis</string>
-    <plurals name="player_report_loading_issue_prompt">
-        <item quantity="one">Vis dar įkeliama po %1$d sekundės</item>
-        <item quantity="few">Vis dar įkeliama po %1$d sekundžių</item>
-        <item quantity="many">Vis dar įkeliama po %1$d sekundės</item>
-        <item quantity="other">Vis dar įkeliama po %1$d sekundžių</item>
-    </plurals>
 
     <string name="player_next_episode_prompt_title">Tęsti žiūrėjimą?</string>
     <string name="player_next_episode_prompt_message">Ar norite paleisti kitą seriją?</string>
@@ -2449,24 +2337,6 @@
     <string name="sync_generate_generating">Generuojama…</string>
     <string name="sync_generate_code_btn">Generuoti kodą</string>
     <string name="sync_claim_linking">Susiejama…</string>
-    <string name="plugin_enable_plugins_title">Įjungti įskiepių teikėjus visur</string>
-    <string name="plugin_enable_plugins_subtitle">Naudoti įskiepių teikėjus ieškant srautų</string>
-    <string name="plugin_group_by_repository_title">Grupuoti įskiepių teikėjus pagal repozitoriją</string>
-    <string name="plugin_group_by_repository_subtitle">Srautuose rodyti po vieną teikėją kiekvienai repozitorijai, o ne kiekvienam šaltiniui</string>
-    <string name="plugin_url_or_short_code_placeholder">URL arba trumpasis kodas</string>
-    <string name="plugin_diagnostics_collapse">Diagnostika (palieskite, kad suskleistumėte)</string>
-    <string name="plugin_diagnostics_expand">Diagnostika (palieskite, kad išskleistumėte)</string>
-    <string name="plugin_risky_enable_title">Įjungti teikėją?</string>
-    <string name="plugin_risky_enable_message">Žinoma, kad %1$s gali sukelti programos strigčių leidžiant tam tikrą turinį. Vis tiek įjungti?</string>
-    <string name="plugin_risky_enable_cancel">Atšaukti</string>
-    <string name="plugin_risky_enable_confirm">Įjungti</string>
-    <string name="plugin_error_invalid_url">Įveskite galiojantį URL</string>
-    <string name="plugin_error_add_repo">Nepavyko pridėti repozitorijos: %1$s</string>
-    <string name="plugin_error_refresh">Nepavyko atnaujinti: %1$s</string>
-    <string name="plugin_error_test">Testas nepavyko: %1$s</string>
-    <string name="plugin_test_no_results">Rezultatų nerasta</string>
-    <string name="plugin_test_found_streams">Rasta srautų: %1$d</string>
-    <string name="plugin_version">Versija %1$s</string>
     <string name="cast_detail_born">Gimė: %1$s</string>
     <string name="cast_detail_born_died">Gimė: %1$s — †%2$s</string>
     <string name="cast_detail_age">amžius: %1$d</string>
@@ -2499,9 +2369,6 @@
     <string name="discover_disabled_subtitle">Įjunkite skiltį „Atrasti“ išdėstymo nustatymuose</string>
     <string name="error_network_required">Norėdami naudoti šią funkciją, prisijunkite prie „Wi-Fi“ arba eterneto tinklo</string>
     <string name="error_server_ports_unavailable">Nepavyko paleisti serverio. Visi prievadai užimti.</string>
-    <string name="plugin_repo_added_with_providers">Pridėta %1$s, teikėjų: %2$d</string>
-    <string name="plugin_repo_removed">Repozitorija pašalinta</string>
-    <string name="plugin_repo_refreshed">Repozitorija atnaujinta</string>
     <string name="trakt_error_code_expired">Įrenginio kodas nebegalioja. Pradėkite iš naujo.</string>
     <string name="trakt_error_code_used">Įrenginio kodas jau panaudotas. Pradėkite iš naujo.</string>
     <string name="trakt_error_denied">„Trakt“ prieiga nesuteikta.</string>
@@ -2558,12 +2425,9 @@
     <string name="cd_edit">Redaguoti</string>
     <string name="cd_delete">Ištrinti</string>
     <string name="cd_qr_code">QR kodas</string>
-    <string name="cd_add">Pridėti</string>
     <string name="cd_refresh">Atnaujinti</string>
     <string name="cd_remove">Pašalinti</string>
     <string name="cd_preview">Peržiūra</string>
-    <string name="cd_test">Testuoti</string>
-    <string name="cd_enable_scraper">Įjungti %1$s</string>
     <string name="cd_enable_addon">Įjungti %1$s</string>
     <string name="cd_color_swatch">Spalva %1$s</string>
     <string name="cd_emoji_option">Jaustukas %1$s</string>
@@ -2578,7 +2442,6 @@
     <string name="cd_clear_search">Išvalyti paiešką</string>
     <string name="cd_voice_search">Paieška balsu</string>
     <string name="cd_donation_qr">Paramos QR kodas</string>
-    <string name="cd_contributor_qr">Pagalbininko paramos QR kodas</string>
     <string name="cd_expand">Išskleisti %1$s</string>
     <string name="cd_collapse">Suskleisti %1$s</string>
     <string name="cd_qr_login">Prisijungimo QR kodas</string>
@@ -3033,14 +2896,8 @@
     <string name="web_tmdb_collection_fallback">TMDB kolekcija %1$d</string>
     <string name="web_error_invalid_request_body">Netinkamas užklausos turinys</string>
     <string name="language_english">Anglų</string>
-    <string name="supporters_error_load">Nepavyko įkelti rėmėjų.</string>
-    <string name="contributors_error_load">Nepavyko įkelti prisidėjusiųjų.</string>
-    <string name="sponsors_error_load">Nepavyko įkelti paramos teikėjų.</string>
     <string name="contributors_error_api_not_configured">Prisidėjusiųjų API nesukonfigūruota.</string>
-    <string name="contributors_error_api_http">Prisidėjusiųjų API klaida: %1$d</string>
-    <string name="supporters_error_api_http">Aukų API klaida: %1$d</string>
     <string name="sponsors_error_api_http">Paramos teikėjų API klaida: %1$d</string>
-    <string name="contributor_role_translator">Vertėjas</string>
     <string name="network_error_empty_response_body">Tuščias atsakymo turinys</string>
     <string name="network_error_unknown">Įvyko nežinoma klaida</string>
     <string name="network_fast_error_script_path_missing">fast.com: scenarijaus kelias nerastas</string>

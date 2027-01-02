@@ -263,7 +263,6 @@
     <string name="about_privacy_policy">Politika Privatnosti</string>
     <string name="about_privacy_policy_subtitle">Pogledajte našu politiku privatnosti</string>
     <string name="about_supporters_contributors">Podržavaoci i Saradnici</string>
-    <string name="about_supporters_contributors_subtitle">Priznanja i zasluge za projekt</string>
 
     <!-- SettingsScreen categories -->
     <string name="settings_account">Račun</string>
@@ -323,22 +322,8 @@
     <string name="supporters_contributors_qr_title">Skenirajte za donaciju</string>
     <string name="supporters_contributors_qr_subtitle">Otvorite link na telefonu kako biste podržali Nuvio.</string>
     <string name="supporters_contributors_qr_hint">Usmjerite kameru na QR kod ili koristite dugme ispod.</string>
-    <string name="supporters_contributors_back_button">Nazad na detalje</string>
-    <string name="supporters_tab">Podržavaoci</string>
-    <string name="contributors_tab">Saradnici</string>
-    <string name="supporters_loading">Učitavanje podržavalaca…</string>
-    <string name="supporters_empty">Još nema podržavalaca.</string>
-    <string name="supporters_error_title">Nije moguće učitati podržavaoce</string>
     <string name="supporters_no_message">Nema podijeljene poruke.</string>
-    <string name="supporters_open_donations">Otvori stranicu za donacije</string>
-    <string name="contributors_loading">Učitavanje GitHub saradnika…</string>
-    <string name="contributors_empty">Još nema saradnika.</string>
-    <string name="contributors_error_title">Nije moguće učitati saradnike</string>
     <string name="contributors_total_contributions">%1$d ukupno doprinosa</string>
-    <string name="contributors_open_github">Otvori GitHub Profil</string>
-    <string name="contributors_show_kofi_qr">Prikaži Ko-fi QR</string>
-    <string name="contributors_hide_kofi_qr">Sakrij Ko-fi QR</string>
-    <string name="contributors_profile_unavailable">GitHub profil link je nedostupan.</string>
 
     <!-- PlaybackSettingsSections -->
     <string name="playback_loading_overlay">Ekran Učitavanja</string>
@@ -463,7 +448,6 @@
     <string name="autoplay_threshold_min_sub">Fallback kada ne postoji outro timestamp.</string>
     <string name="autoplay_scope_all">Svi izvori</string>
     <string name="autoplay_scope_addons">Samo instalirani addoni</string>
-    <string name="autoplay_scope_plugins">Samo omogućeni plugini</string>
     <string name="autoplay_scope">Opseg Izvora za Auto-play</string>
     <string name="autoplay_timeout_title">Timeout za Odabir Streama</string>
     <string name="autoplay_timeout_sub">Vrijeme čekanja na addone prije odabira.</string>
@@ -471,8 +455,6 @@
     <string name="autoplay_timeout_unlimited">Neograničeno</string>
     <string name="autoplay_allowed_addons">Dozvoljeni Addoni</string>
     <string name="autoplay_all_addons">Svi instalirani addoni</string>
-    <string name="autoplay_allowed_plugins">Dozvoljeni Plugini</string>
-    <string name="autoplay_all_plugins">Svi omogućeni plugini</string>
     <string name="autoplay_regex_placeholder">Nema postavljenog patterna. Primjer: 4K|2160p|Remux</string>
     <string name="autoplay_regex_title">Regex Pattern</string>
     <string name="autoplay_no_items">Nema dostupnih stavki</string>
@@ -481,7 +463,6 @@
     <string name="autoplay_mode_regex_desc">Pusti prvi izvor čiji tekst odgovara tvom regex patternu.</string>
     <string name="autoplay_scope_all_desc">Auto-play može koristiti i instalirane addone i omogućene plugine.</string>
     <string name="autoplay_scope_addons_desc">Auto-play uzima u obzir samo streamove iz instaliranih addona.</string>
-    <string name="autoplay_scope_plugins_desc">Auto-play uzima u obzir samo streamove iz omogućenih plugina.</string>
     <string name="autoplay_threshold_pct_desc">Prikaži prema procentu reprodukcije kada outro timestamp nije dostupan.</string>
     <string name="autoplay_threshold_min_desc">Prikaži ovoliko minuta prije kraja epizode kada outro timestamp nije dostupan.</string>
     <string name="autoplay_regex_matches">Podudara se sa nazivom/naslovom/opisom/addonom/url-om streama. Primjer: 4K|2160p|Remux</string>
@@ -1118,7 +1099,6 @@
     <string name="auth_qr_code_label">Kod: %1$s</string>
     <string name="auth_qr_expires">Ističe za %1$s</string>
     <string name="auth_qr_scan_instruction">Skeniraj QR, odobri u pretraživaču, pa se vrati ovdje.</string>
-    <string name="auth_qr_code_display">Kod: %1$s</string>
     <string name="auth_qr_refresh">Osvježi QR</string>
     <string name="auth_qr_continue_without_account">Nastavi bez računa</string>
     <string name="auth_qr_connected">Tvoj račun je povezan na ovom TV-u.</string>
@@ -1149,32 +1129,7 @@
     <string name="sync_claim_pin_placeholder">Unesi PIN</string>
 
     <!-- PluginScreen -->
-    <string name="plugin_readonly_notice">Koriste se plugini primarnog profila i ne mogu se mijenjati</string>
-    <string name="plugin_repositories_section">Repozitoriji (%1$d)</string>
-    <string name="plugin_providers_section">Provajderi (%1$d)</string>
-    <string name="plugin_title">Plugini</string>
     <string name="plugin_subtitle">Upravljaj lokalnim scraperima i provajderima</string>
-    <string name="plugin_add_repository">Dodaj repozitorij</string>
-    <string name="plugin_add_btn">Dodaj</string>
-    <string name="plugin_manage_from_phone_title">Upravljaj preko telefona</string>
-    <string name="plugin_manage_from_phone_subtitle">Skeniraj QR kod da dodaš ili ukloniš repozitorije sa svog telefona</string>
-    <string name="plugin_qr_instruction">Skeniraj sa svojim telefonom da upravljaš repozitorijima</string>
-    <string name="plugin_qr_close">Zatvori</string>
-    <string name="plugin_confirm_title">Potvrdi promjene repozitorija</string>
-    <string name="plugin_confirm_subtitle">Sljedeće promjene su napravljene sa tvog telefona:</string>
-    <string name="plugin_confirm_added">Dodano:</string>
-    <string name="plugin_confirm_removed">Uklonjeno:</string>
-    <string name="plugin_confirm_no_changes">Promjene nisu detektovane</string>
-    <string name="plugin_confirm_total">Ukupno repozitorija: %1$d</string>
-    <string name="plugin_confirm_reject">Odbij</string>
-    <string name="plugin_confirm_confirm">Potvrdi</string>
-    <string name="plugin_risky_enable_title">Omogući provajdera?</string>
-    <string name="plugin_risky_enable_message">%1$s je poznat po tome da uzrokuje padove aplikacije na nekom sadržaju. Ipak omogućiti?</string>
-    <string name="plugin_risky_enable_cancel">Otkaži</string>
-    <string name="plugin_risky_enable_confirm">Omogući</string>
-    <string name="plugin_updated_format">Ažurirano: %1$s</string>
-    <string name="plugin_test_btn">Testiraj</string>
-    <string name="plugin_test_results">Rezultati Testa (%1$d streamova)</string>
 
     <!-- ProfileSelectionScreen -->
     <string name="profile_selection_title">Ko gleda?</string>
@@ -1248,11 +1203,8 @@
     <string name="addon_catalogs_types">Katalozi: %1$d - Tipovi: %2$s</string>
 
     <!-- PluginScreen -->
-    <string name="plugin_and_more">... i još %1$d</string>
-    <string name="plugin_providers_count">%1$d provajdera</string>
     <string name="plugin_enabled">Omogućeno</string>
     <string name="plugin_disabled">Onemogućeno</string>
-    <string name="plugin_no_repos">Još nema dodanih repozitorija.\nDodaj repozitorij za početak.</string>
 
     <!-- ProfileSettingsContent -->
     <string name="profile_edit_title_id">Uredi Profil %1$d</string>
@@ -1319,12 +1271,6 @@
     <string name="error_server_ports_unavailable">Nije moguće pokrenuti server. Svi portovi su u upotrebi.</string>
 
     <!-- Plugin errors -->
-    <string name="plugin_error_invalid_url">Molimo unesi ispravan URL</string>
-    <string name="plugin_error_add_repo">Nije uspjelo dodavanje repozitorija: %1$s</string>
-    <string name="plugin_error_refresh">Nije uspjelo osvježavanje: %1$s</string>
-    <string name="plugin_error_test">Test nije uspio: %1$s</string>
-    <string name="plugin_test_no_results">Nema pronađenih rezultata</string>
-    <string name="plugin_test_found_streams">Pronađeno %1$d streamova</string>
 
     <!-- Trakt errors -->
     <string name="trakt_error_code_expired">Kod uređaja je istekao. Pokreni ponovo.</string>
@@ -1348,7 +1294,6 @@
     <string name="subtitle_style_weight">Debljina</string>
 
     <!-- Plugin screen -->
-    <string name="plugin_version">Verzija %1$s</string>
 
     <!-- Stream screen -->
     <string name="stream_episode_label">S%1$d E%2$d</string>
@@ -1381,11 +1326,9 @@
     <string name="cd_edit">Uredi</string>
     <string name="cd_delete">Izbriši</string>
     <string name="cd_qr_code">QR Kod</string>
-    <string name="cd_add">Dodaj</string>
     <string name="cd_refresh">Osvježi</string>
     <string name="cd_remove">Ukloni</string>
     <string name="cd_preview">Pregled</string>
-    <string name="cd_test">Testiraj</string>
     <string name="cd_unlink">Odspoji</string>
     <string name="cd_nuvio_logo">NuvioTV</string>
     <string name="cd_trakt_logo">Trakt Logo</string>
@@ -1394,7 +1337,6 @@
     <string name="cd_open_discover">Otvori Otkrij</string>
     <string name="cd_voice_search">Glasovna pretraga</string>
     <string name="cd_donation_qr">QR kod za donaciju</string>
-    <string name="cd_contributor_qr">QR kod za podršku saradnicima</string>
     <string name="cd_expand">Proširi %1$s</string>
     <string name="cd_collapse">Skupi %1$s</string>
     <string name="cd_qr_login">QR kod za prijavu</string>

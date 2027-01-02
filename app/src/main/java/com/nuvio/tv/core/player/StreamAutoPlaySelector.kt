@@ -7,8 +7,6 @@ import com.nuvio.tv.data.local.StreamAutoPlaySource
 import com.nuvio.tv.domain.model.AddonStreams
 import com.nuvio.tv.domain.model.Stream
 import com.nuvio.tv.domain.model.StreamDebridCacheState
-import com.nuvio.tv.domain.model.indexOfPluginBingeMatch
-import com.nuvio.tv.domain.model.scraperIdFromPluginBingeGroup
 
 object StreamAutoPlaySelector {
     fun orderAddonStreams(
@@ -43,9 +41,9 @@ object StreamAutoPlaySelector {
             if (group.streams.isNotEmpty() && group.streams.all { it.builtInUsenetRank != null }) {
                 BuiltInUsenetService.GROUP_NAME
             } else group.addonName
-        val (addonEntries, pluginEntries) = remainingEntries.partition { orderName(it) in addonRankByName }
+        val (addonEntries, otherEntries) = remainingEntries.partition { orderName(it) in addonRankByName }
         val orderedAddons = addonEntries.sortedBy { addonRankByName.getValue(orderName(it)) }
-        return directDebridEntries + orderedAddons + pluginEntries
+        return directDebridEntries + orderedAddons + otherEntries
     }
 
     fun isFromAddon(group: AddonStreams, name: String): Boolean =
@@ -73,40 +71,23 @@ object StreamAutoPlaySelector {
             (AppFeaturePolicy.youTubeTrailerPlaybackEnabled && stream.youTubeIdToResolve() != null)
     }
 
-    /**
-     * Exact binge group for addons. For a local plugin, the stream whose identity tokens
-     * still match after the next episode's own shared words are removed.
-     * Only playable streams are considered, matching the autoplay selector.
-     */
+    /** Only playable streams are considered, matching the autoplay selector. */
     fun selectBingeGroupMatch(streams: List<Stream>, targetBingeGroup: String): Stream? {
         if (targetBingeGroup.isBlank()) return null
         val playableStreams = streams.filter { !it.isExternal() && isPlayable(it) }
         if (playableStreams.isEmpty()) return null
 
-        val exact = playableStreams.firstOrNull { it.behaviorHints?.bingeGroup == targetBingeGroup }
-        if (exact != null) return exact
-        if (scraperIdFromPluginBingeGroup(targetBingeGroup) == null) return null
-
-        val index = indexOfPluginBingeMatch(
-            targetBingeGroup,
-            playableStreams.map { it.behaviorHints?.bingeGroup }
-        )
-        return index?.let { playableStreams[it] }
+        return playableStreams.firstOrNull { it.behaviorHints?.bingeGroup == targetBingeGroup }
     }
 
     /**
      * Filename and info-hash binge matches run as soon as a stream arrives, before a
-     * torrent's debrid check finishes. Addon groups stay an exact string and are not
-     * required to be playable yet. Plugin groups fall back to identity tokens, and
-     * that fallback only considers streams that are already playable.
+     * torrent's debrid check finishes, so they are not required to be playable yet.
      */
     fun selectEarlyBingeGroupMatch(streams: List<Stream>, targetBingeGroup: String): Stream? {
         if (targetBingeGroup.isBlank()) return null
         val visible = streams.filter { !it.isExternal() }
-        val exact = visible.firstOrNull { it.behaviorHints?.bingeGroup == targetBingeGroup }
-        if (exact != null) return exact
-        if (scraperIdFromPluginBingeGroup(targetBingeGroup) == null) return null
-        return selectBingeGroupMatch(visible, targetBingeGroup)
+        return visible.firstOrNull { it.behaviorHints?.bingeGroup == targetBingeGroup }
     }
 
     fun selectAutoPlayStream(
@@ -116,37 +97,24 @@ object StreamAutoPlaySelector {
         source: StreamAutoPlaySource,
         installedAddonNames: Set<String>,
         selectedAddons: Set<String>,
-        selectedPlugins: Set<String>,
         preferredBingeGroup: String? = null,
         preferBingeGroupInSelection: Boolean = false,
         bingeGroupOnly: Boolean = false
     ): Stream? {
         if (streams.isEmpty()) return null
 
-        val effectiveSource = if (!AppFeaturePolicy.pluginsEnabled && source == StreamAutoPlaySource.ENABLED_PLUGINS_ONLY) {
-            StreamAutoPlaySource.INSTALLED_ADDONS_ONLY
-        } else {
-            source
-        }
-
-        // Built-in Usenet is a source the user set up like an addon, not a plugin.
+        // Built-in Usenet is a source the user set up like an addon, not an extra source.
         fun sourceName(stream: Stream) =
             if (stream.builtInUsenetRank != null) BuiltInUsenetService.GROUP_NAME else stream.addonName
         fun isAddonStream(stream: Stream) =
             sourceName(stream) in installedAddonNames || sourceName(stream) == BuiltInUsenetService.GROUP_NAME
-        val sourceScopedStreams = when (effectiveSource) {
+        val sourceScopedStreams = when (source) {
             StreamAutoPlaySource.ALL_SOURCES -> streams
             StreamAutoPlaySource.INSTALLED_ADDONS_ONLY -> streams.filter { it.serverTarget != null || isAddonStream(it) }
-            StreamAutoPlaySource.ENABLED_PLUGINS_ONLY -> streams.filter { !isAddonStream(it) }
         }
         val candidateStreams = sourceScopedStreams.filter { stream ->
-            if (stream.serverTarget != null) {
-                true
-            } else if (isAddonStream(stream)) {
+            stream.serverTarget != null || !isAddonStream(stream) ||
                 selectedAddons.isEmpty() || sourceName(stream) in selectedAddons
-            } else {
-                selectedPlugins.isEmpty() || stream.addonName in selectedPlugins
-            }
         }
         // Binge group matching takes priority over mode and source filters — even in MANUAL mode,
         // a persisted binge group should auto-play without showing the picker.

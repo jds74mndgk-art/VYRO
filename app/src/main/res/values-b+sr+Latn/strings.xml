@@ -450,9 +450,7 @@
     <string name="update_channel_beta_description">Rana ažuriranja koja mogu da sadrže greške, poremete funkcije ili se ponašaju neočekivano.</string>
     <string name="about_privacy_policy">Politika privatnosti</string>
     <string name="about_privacy_policy_subtitle">Pogledajte našu politiku privatnosti</string>
-    <string name="support_nuvio_name">Podržite Nuvio</string>
     <string name="about_supporters_contributors">Podržite Nuvio</string>
-    <string name="about_supporters_contributors_subtitle">Podržite projekat i pogledajte zasluge zajednice</string>
     <string name="about_licenses_attributions">Licence i pripisivanja</string>
     <string name="about_licenses_attributions_subtitle">Izvori podataka, zahvalnice i Android licence</string>
     <string name="licenses_attributions_title">Licence i pripisivanja</string>
@@ -493,7 +491,6 @@
     <string name="settings_layout">Raspored</string>
     <string name="settings_content_discovery">Sadržaj i otkrivanje</string>
     <string name="settings_content_discovery_subtitle">Dodaci, priključci, katalozi i izvori otkrivanja</string>
-    <string name="settings_content_discovery_plugins_subtitle">Upravljanje spremištima i provajderima strimova</string>
     <string name="settings_plugins">Priključci (Plugins)</string>
     <string name="settings_plugins_subtitle">Spremišta i provajderi</string>
     <string name="settings_integration">Integracije</string>
@@ -631,25 +628,8 @@
     <string name="network_connection_offline">Bez interneta</string>
     <string name="advanced_section_performance">Performanse i navigacija</string>
     <string name="advanced_section_diagnostics">Dijagnostika</string>
-    <string name="advanced_sentry_reports">Sentry izveštaji o rušenju</string>
-    <string name="advanced_sentry_reports_subtitle">Šaljite izveštaje o rušenju i ANR-u sa bezbednim kontekstom. Uključeno po podrazumevanoj vrednosti.</string>
-    <string name="advanced_playback_issue_reports">Izveštaji o problemima sa reprodukcijom</string>
-    <string name="advanced_playback_issue_reports_subtitle">Prikaži dugmad za izveštaj tokom reprodukcije, dugog učitavanja i grešaka u reprodukciji</string>
     <string name="advanced_player_stats_hud">Preklop sa statistikama reprodukcije</string>
     <string name="advanced_player_stats_hud_subtitle">Prikaži dugme u informacijama o strimu za uključivanje/isključivanje live CPU, memorije, bafera, bitrejta i termalnih očitavanja tokom reprodukcije</string>
-    <string name="sentry_enable_dialog_title">Uključiti izveštaje o rušenju?</string>
-    <string name="sentry_enable_dialog_subtitle">Izveštaji o rušenju pomažu u identifikaciji otkazivanja specifičnih za uređaj bez traženja od vas da reprodukujete problem sa ADB dnevnicima.</string>
-    <string name="sentry_disable_dialog_title">Isključiti izveštaje o rušenju?</string>
-    <string name="sentry_disable_dialog_subtitle">Buduća rušenja i trenutni ANR-ovi sa ovog uređaja neće biti prijavljeni. Ovo može znatno otežati popravku grešaka specifičnih za uređaj.</string>
-    <string name="sentry_help_title">Kako to pomaže</string>
-    <string name="sentry_help_body">Izveštaji se grupišu po verziji aplikacije, modelu uređaja, Android verziji i tragovima steka kako bi se najčešća stvarna rušenja prvo popravila.</string>
-    <string name="sentry_sent_title">Poslato</string>
-    <string name="sentry_sent_body">Rušenja, trenutni ANR-ovi, tragovi steka, verzija aplikacije, tip izrade, varijanta, metapodaci uređaja i OS-a, plus bezbedne mrežne mrvice sa metodom, hostom, putanjom, statusom, trajanjem i tipom izuzetka.</string>
-    <string name="sentry_not_sent_title">Nije poslato</string>
-    <string name="sentry_not_sent_body">Lozinke, pristupni tokeni, tokeni za osvežavanje, tela zahteva, tela odgovora, zaglavlja, kolačići, snimci ekrana, hijerarhija prikaza, ponovni snimak sesije, sirova dijagnostika i vrednosti upita ili fragmenata URL-a strima.</string>
-    <string name="sentry_keep_enabled">Zadrži uključeno</string>
-    <string name="sentry_turn_off">Isključi</string>
-    <string name="sentry_turn_on">Uključi</string>
     <string name="advanced_section_cache">Keš memorija</string>
     <string name="advanced_section_startup">Pokretanje i izlaz</string>
     <string name="advanced_section_network_tests">Mrežni testovi</string>
@@ -721,53 +701,8 @@
     <string name="supporters_contributors_qr_title">Skenirajte da podržite</string>
     <string name="supporters_contributors_qr_subtitle">Otvori vezu na telefonu da podržiš Nuvio.</string>
     <string name="supporters_contributors_qr_hint">Usmerite kameru prema QR kodu ili koristite dugme ispod.</string>
-    <string name="supporters_contributors_back_button">Nazad na detalje</string>
-    <string name="supporter_membership_title">Nuvio Supporter članstvo</string>
-    <string name="supporter_membership_description">Podrška Nuvio-u pomaže u pokrivanju troškova infrastrukture i tekućeg razvoja, dok osnovno iskustvo ostaje besplatno za sve.</string>
-    <string name="supporter_membership_view">Pogledaj članstvo</string>
-    <string name="supporter_membership_manage">Upravljaj članstvom</string>
-    <string name="supporter_membership_refresh">Osveži</string>
-    <string name="supporter_membership_refreshing">Osvežavanje</string>
-    <string name="supporter_membership_loading">Učitavanje članstva…</string>
-    <string name="supporter_membership_unable_load">Nije moguće učitati status članstva. Pokušajte ponovo.</string>
-    <string name="supporter_membership_you_are">Vi ste</string>
-    <string name="supporter_membership_thank_you">Hvala vam.</string>
-    <string name="supporter_membership_supporter_since">Podržavalac od %1$s.</string>
-    <string name="supporter_membership_tier_supporter">Supporter</string>
-    <string name="supporter_membership_tier_supporter_plus">Supporter Plus</string>
-    <string name="supporter_membership_connected_title">Patreon je povezan</string>
-    <string name="supporter_membership_connected_description">Na ovom Patreon nalogu nije pronađen aktivan Nuvio nivo. Pogledajte dostupne opcije ili osvežite nakon promene Patreon članstva.</string>
-    <string name="supporter_membership_scan_support">Skenirajte da vidite članstvo</string>
-    <string name="supporter_membership_scan_support_description">Otvorite stranicu Supporter članstva na vašem telefonu.</string>
-    <string name="supporter_membership_scan_manage">Skenirajte da upravljate članstvom</string>
-    <string name="supporter_membership_scan_manage_description">Otvorite podešavanja Patreon članstva na vašem telefonu.</string>
-    <string name="cd_membership_qr">QR kod stranice članstva</string>
-    <string name="supporters_tab">Podržavaoci</string>
-    <string name="sponsors_tab">Sponzori</string>
-    <string name="contributors_tab">Saradnici</string>
-    <string name="supporters_loading">Učitavanje podržavalaca…</string>
-    <string name="supporters_empty">Još nema pronađenih podržavalaca.</string>
-    <string name="supporters_error_title">Učitavanje podržavalaca nije uspelo</string>
     <string name="supporters_no_message">Nema podeljene poruke.</string>
-    <string name="supporters_level_supporter">Supporter</string>
-    <string name="supporters_level_supporter_plus">Supporter+</string>
-    <string name="supporters_since">Podržava Nuvio od %1$s</string>
-    <string name="supporters_since_unknown">Ponosno podržava Nuvio</string>
-    <string name="supporters_open_donations">Otvori stranicu za podršku</string>
-    <string name="sponsors_loading">Učitavanje sponzora…</string>
-    <string name="sponsors_empty">Još nema pronađenih sponzora.</string>
-    <string name="sponsors_error_title">Učitavanje sponzora nije uspelo</string>
-    <string name="sponsors_detail_copy">Sponzori pomažu u napretku Nuvio-a kroz podršku u različitim delovima razvoja.</string>
-    <string name="sponsors_channel_unavailable">Kanal sponzora je nedostupan.</string>
-    <string name="sponsors_open_channel">Otvori kanal sponzora</string>
-    <string name="contributors_loading">Učitavanje GitHub saradnika…</string>
-    <string name="contributors_empty">Još nema pronađenih saradnika.</string>
-    <string name="contributors_error_title">Učitavanje saradnika nije uspelo</string>
     <string name="contributors_total_contributions">%1$d ukupno doprinosa</string>
-    <string name="contributors_open_github">Otvori GitHub profil</string>
-    <string name="contributors_show_kofi_qr">Prikaži Ko-fi QR</string>
-    <string name="contributors_hide_kofi_qr">Sakrij Ko-fi QR</string>
-    <string name="contributors_profile_unavailable">Veza za GitHub profil je nedostupna.</string>
     <string name="playback_section_player_title">Plejer</string>
     <string name="playback_section_player_title_desc">Podrazumevani plejer, interni mehanizam i rezervna opcija pri grešci.</string>
     <string name="playback_section_stream_selection">Izbor strima</string>
@@ -1069,7 +1004,6 @@
     <string name="autoplay_threshold_min_sub">Rezervna opcija kada ne postoji vremenska oznaka odjavne špice.</string>
     <string name="autoplay_scope_all">Svi izvori</string>
     <string name="autoplay_scope_addons">Samo instalirani dodaci</string>
-    <string name="autoplay_scope_plugins">Samo omogućeni priključci</string>
     <string name="autoplay_scope">Opseg izvora automatskog puštanja</string>
     <string name="autoplay_timeout_title">Vreme isteka za izbor strima</string>
     <string name="autoplay_timeout_sub">Vreme čekanja na dodatke pre izbora.</string>
@@ -1077,8 +1011,6 @@
     <string name="autoplay_timeout_unlimited">Neograničeno</string>
     <string name="autoplay_allowed_addons">Dozvoljeni dodaci</string>
     <string name="autoplay_all_addons">Svi instalirani dodaci</string>
-    <string name="autoplay_allowed_plugins">Dozvoljeni priključci</string>
-    <string name="autoplay_all_plugins">Svi omogućeni priključci</string>
     <string name="autoplay_regex_placeholder">Nije podešen obrazac. Primer: 4K|2160p|Remux</string>
     <string name="autoplay_regex_title">Regex obrazac</string>
     <string name="autoplay_no_items">Nema dostupnih stavki</string>
@@ -1087,7 +1019,6 @@
     <string name="autoplay_mode_regex_desc">Pusti prvi izvor čiji se tekst podudara sa vašim regex obrascem.</string>
     <string name="autoplay_scope_all_desc">Automatsko puštanje može koristiti i instalirane dodatke i omogućene priključke.</string>
     <string name="autoplay_scope_addons_desc">Automatsko puštanje uzima u obzir samo strimove koji dolaze iz vaših instaliranih dodataka.</string>
-    <string name="autoplay_scope_plugins_desc">Automatsko puštanje uzima u obzir samo strimove koji dolaze iz omogućenih priključaka.</string>
     <string name="autoplay_threshold_pct_desc">Prikaži prema procentu reprodukcije kada vremenska oznaka odjavne špice nije dostupna.</string>
     <string name="autoplay_threshold_min_desc">Prikaži ovoliko minuta pre kraja epizode kada vremenska oznaka odjavne špice nije dostupna.</string>
     <string name="autoplay_regex_matches">Poređenje sa nazivom/naslovom/opisom/dodatkom/URL-om strima. Primer: 4K|2160p|Remux</string>
@@ -1714,11 +1645,6 @@
     <string name="debug_account_tab_subtitle">Prikaži karticu Nalog u navigaciji podešavanja</string>
     <string name="debug_sync_code_title">Funkcije koda za sinhronizaciju</string>
     <string name="debug_sync_code_subtitle">Prikaži dugmad Generiši/Unesi kod za sinhronizaciju u podešavanjima Naloga</string>
-    <string name="debug_member_tier_title">Simuliraj nivo podržavaoca</string>
-    <string name="debug_member_tier_subtitle">Izaberite verifikovani nivo podržavaoca vraćen u ovoj verziji za otklanjanje grešaka</string>
-    <string name="debug_member_tier_none">Nijedan</string>
-    <string name="debug_member_tier_one">Podrška</string>
-    <string name="debug_member_tier_two">Podrška+</string>
     <string name="debug_buffer_logs_title">Omogući BUFFER dnevnike</string>
     <string name="debug_buffer_logs_subtitle">Emituj povremenu dijagnostiku bafera plejera u logcat (onemogućeno po podrazumevanoj vrednosti)</string>
     <string name="debug_section_account">Nalog</string>
@@ -2014,18 +1940,6 @@
     <string name="player_error_title">Greška pri reprodukciji</string>
     <string name="player_go_back">Idi nazad</string>
     <string name="player_switch_to_mpv">Prebaci na MPV plejer</string>
-    <string name="player_report_issue">Prijavi problem</string>
-    <string name="player_report_issue_sending">Slanje izveštaja o reprodukciji...</string>
-    <string name="player_report_issue_sending_button">Slanje...</string>
-    <string name="player_report_issue_sent">Izveštaj poslat: %1$s</string>
-    <string name="player_report_issue_sent_button">Izveštaj je poslat</string>
-    <string name="player_report_issue_failed">Nije moguće poslati izveštaj</string>
-    <string name="player_report_loading_issue">Prijavi problem sa učitavanjem</string>
-    <plurals name="player_report_loading_issue_prompt">
-        <item quantity="one">I dalje se učitava nakon %1$d sekunde</item>
-        <item quantity="few">I dalje se učitava nakon %1$d sekunde</item>
-        <item quantity="other">I dalje se učitava nakon %1$d sekundi</item>
-    </plurals>
     <string name="player_speed_title">Brzina reprodukcije</string>
     <string name="player_more_actions_title">Više akcija</string>
     <string name="player_more_speed">Brzina reprodukcije</string>
@@ -2445,7 +2359,6 @@
     <string name="auth_qr_code_label">Kod: %1$s</string>
     <string name="auth_qr_expires">Ističe za %1$s</string>
     <string name="auth_qr_scan_instruction">Skenirajte QR kod ili unesite kratki kod u vašem pregledaču.</string>
-    <string name="auth_qr_code_display">Kod: %1$s</string>
     <string name="auth_qr_manual_instruction">Ili idite na %1$s i unesite</string>
     <string name="auth_qr_refresh">Osveži QR</string>
     <string name="auth_qr_continue_without_account">Nastavi bez naloga</string>
@@ -2479,51 +2392,9 @@
     <string name="sync_claim_pin_placeholder">Unesite PIN</string>
     <string name="sync_claim_linking">Povezivanje\u2026</string>
 
-    <string name="plugin_readonly_notice">Koriste se priključci primarnog profila i ne mogu se menjati</string>
-    <string name="plugin_repositories_section">Repozitorijumi (%1$d)</string>
-    <string name="plugin_providers_section">Provajderi (%1$d)</string>
-    <string name="plugin_title">Priključci</string>
     <string name="plugin_subtitle">Upravljajte lokalnim skraperima i provajderima</string>
-    <string name="plugin_enable_plugins_title">Omogući provajdere priključaka globalno</string>
-    <string name="plugin_enable_plugins_subtitle">Koristi provajdere priključaka tokom pronalaženja strimova</string>
-    <string name="plugin_group_by_repository_title">Grupiši provajdere priključaka po repozitorijumu</string>
-    <string name="plugin_group_by_repository_subtitle">U Strimovima, prikaži jednog provajdera po repozitorijumu umesto jednog po izvoru</string>
-    <string name="plugin_add_repository">Dodaj repozitorijum</string>
-    <string name="plugin_add_btn">Dodaj</string>
-    <string name="plugin_manage_from_phone_title">Upravljajte sa telefona</string>
-    <string name="plugin_manage_from_phone_subtitle">Skenirajte QR kod da biste dodali ili uklonili repozitorijume sa svog telefona</string>
-    <string name="plugin_qr_instruction">Skenirajte telefonom za upravljanje repozitorijumima</string>
-    <string name="plugin_qr_close">Zatvori</string>
-    <string name="plugin_confirm_title">Potvrdite izmene repozitorijuma</string>
-    <string name="plugin_confirm_subtitle">Načinjene su sledeće izmene sa vašeg telefona:</string>
-    <string name="plugin_confirm_added">Dodato:</string>
-    <string name="plugin_confirm_removed">Uklonjeno:</string>
-    <string name="plugin_confirm_no_changes">Nisu detektovane izmene</string>
-    <string name="plugin_confirm_total">Ukupno repozitorijuma: %1$d</string>
-    <string name="plugin_confirm_reject">Odbij</string>
-    <string name="plugin_confirm_confirm">Potvrdi</string>
-    <string name="plugin_url_or_short_code_placeholder">URL ili kratki kod</string>
-    <string name="plugin_diagnostics_collapse">Dijagnostika (dodirnite da skupite)</string>
-    <string name="plugin_diagnostics_expand">Dijagnostika (dodirnite da proširite)</string>
-    <string name="plugin_risky_enable_title">Omogućiti provajdera?</string>
-    <string name="plugin_risky_enable_message">Poznato je da %1$s izaziva rušenje aplikacije na nekim sadržajima. Želite li ipak da ga omogućite?</string>
-    <string name="plugin_risky_enable_cancel">Otkaži</string>
-    <string name="plugin_risky_enable_confirm">Omogući</string>
-    <string name="plugin_updated_format">Ažurirano: %1$s</string>
-    <string name="plugin_test_btn">Testiraj</string>
-    <string name="plugin_test_results">Rezultati testa (%1$d strimova)</string>
-    <string name="plugin_and_more">... i još %1$d</string>
-    <string name="plugin_providers_count">%1$d provajdera</string>
     <string name="plugin_enabled">Omogućeno</string>
     <string name="plugin_disabled">Onemogućeno</string>
-    <string name="plugin_no_repos">Još nema dodatih repozitorijuma.\nDodajte repozitorijum da biste započeli.</string>
-    <string name="plugin_error_invalid_url">Unesite validan URL</string>
-    <string name="plugin_error_add_repo">Dodavanje repozitorijuma nije uspelo: %1$s</string>
-    <string name="plugin_error_refresh">Osvežavanje nije uspelo: %1$s</string>
-    <string name="plugin_error_test">Testiranje nije uspelo: %1$s</string>
-    <string name="plugin_test_no_results">Nisu pronađeni rezultati</string>
-    <string name="plugin_test_found_streams">Pronađeno strimova: %1$d</string>
-    <string name="plugin_version">Verzija %1$s</string>
 
     <string name="profile_selection_title">Ko gleda?</string>
     <string name="profile_selection_subtitle">Izaberite profil da biste nastavili</string>
@@ -2662,13 +2533,6 @@
     <string name="error_server_ports_unavailable">Nije moguće pokrenuti server. Svi portovi su u upotrebi.</string>
 
     <!-- Plugin errors -->
-    <string name="plugin_repo_added_with_providers">Dodat %1$s sa %2$d provajdera</string>
-    <string name="plugin_repo_removed">Repozitorijum je uklonjen</string>
-    <string name="plugin_repo_refreshed">Repozitorijum je osvežen</string>
-    <string name="plugin_repo_delete_confirm_title">Obrisati repozitorijum?</string>
-    <string name="plugin_repo_delete_confirm_message">Da li ste sigurni da želite da ga obrišete?</string>
-    <string name="plugin_repo_delete_no">Ne</string>
-    <string name="plugin_repo_delete_yes">Da</string>
 
     <!-- Trakt errors -->
 
@@ -2743,12 +2607,9 @@
     <string name="cd_edit">Uredi</string>
     <string name="cd_delete">Obriši</string>
     <string name="cd_qr_code">QR kod</string>
-    <string name="cd_add">Dodaj</string>
     <string name="cd_refresh">Osveži</string>
     <string name="cd_remove">Ukloni</string>
     <string name="cd_preview">Pregled</string>
-    <string name="cd_test">Testiraj</string>
-    <string name="cd_enable_scraper">Omogući %1$s</string>
     <string name="cd_enable_addon">Omogući %1$s</string>
     <string name="cd_color_swatch">Boja %1$s</string>
     <string name="cd_emoji_option">Emodži %1$s</string>
@@ -2763,7 +2624,6 @@
     <string name="cd_clear_search">Očisti pretragu</string>
     <string name="cd_voice_search">Glasovna pretraga</string>
     <string name="cd_donation_qr">QR kod za donaciju</string>
-    <string name="cd_contributor_qr">QR kod za podršku saradnicima</string>
     <string name="cd_expand">Proširi %1$s</string>
     <string name="cd_collapse">Skupi %1$s</string>
     <string name="cd_qr_login">QR kod za prijavu</string>
@@ -3264,16 +3124,10 @@
     <string name="language_english">Engleski</string>
 
     <!-- Supporters / contributors / sponsors errors -->
-    <string name="supporters_error_load">Učitavanje podržavalaca nije uspelo.</string>
-    <string name="contributors_error_load">Učitavanje saradnika nije uspelo.</string>
-    <string name="sponsors_error_load">Učitavanje sponzora nije uspelo.</string>
     <string name="contributors_error_api_not_configured">API za saradnike nije podešen.</string>
-    <string name="contributors_error_api_http">Greška API-ja za saradnike: %1$d</string>
-    <string name="supporters_error_api_http">Greška API-ja za donacije: %1$d</string>
     <string name="sponsors_error_api_http">Greška API-ja za sponzore: %1$d</string>
 
     <!-- Contributor role badges -->
-    <string name="contributor_role_translator">Prevodilac</string>
 
     <!-- Network / safe API errors -->
     <string name="network_error_empty_response_body">Prazno telo odgovora</string>

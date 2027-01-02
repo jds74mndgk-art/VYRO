@@ -173,7 +173,7 @@ class BuiltInUsenetServiceTest {
             stream("Silo.S01E02.Holstons.Pick.2160p.ATVp.WEB-DL.DDP5.1.HDR.H.265-NTb"))
         val picked = com.nuvio.tv.core.player.StreamAutoPlaySelector.selectAutoPlayStream(next,
             com.nuvio.tv.data.local.StreamAutoPlayMode.MANUAL, "", com.nuvio.tv.data.local.StreamAutoPlaySource.ALL_SOURCES,
-            emptySet(), emptySet(), emptySet(), preferredBingeGroup = e01, preferBingeGroupInSelection = true, bingeGroupOnly = true)
+            emptySet(), emptySet(), preferredBingeGroup = e01, preferBingeGroupInSelection = true, bingeGroupOnly = true)
         assertEquals(next[1], picked)
     }
 
@@ -940,7 +940,7 @@ class BuiltInUsenetServiceTest {
         // Opened again with the binge group reused, the release that played is picked, not the first listed.
         val picked = com.nuvio.tv.core.player.StreamAutoPlaySelector.selectAutoPlayStream(streams,
             com.nuvio.tv.data.local.StreamAutoPlayMode.MANUAL, "", com.nuvio.tv.data.local.StreamAutoPlaySource.ALL_SOURCES,
-            emptySet(), emptySet(), emptySet(), preferredBingeGroup = played.behaviorHints?.bingeGroup,
+            emptySet(), emptySet(), preferredBingeGroup = played.behaviorHints?.bingeGroup,
             preferBingeGroupInSelection = true, bingeGroupOnly = true)
         assertEquals(played.title, picked?.title)
         // A kept link opened again carries the same group.

@@ -121,7 +121,6 @@ import com.nuvio.tv.ui.components.StartupLoadingState
 import com.nuvio.tv.ui.components.StartupDestination
 import com.nuvio.tv.ui.components.shouldShowStartupSplash
 import com.nuvio.tv.ui.components.startupDestinationForRoute
-import com.nuvio.tv.core.runtime.PluginRuntimeHooks
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -156,7 +155,6 @@ import com.nuvio.tv.data.repository.TrackingAddonConsentController
 import com.nuvio.tv.ui.components.TrackingAddonConsentDialog
 import com.nuvio.tv.core.deeplink.DeepLinkParser
 import com.nuvio.tv.core.player.PlayerWindowBackdrop
-import com.nuvio.tv.core.party.PartyRepository
 import com.nuvio.tv.core.profile.ProfileManager
 import com.nuvio.tv.core.sync.ProfileSyncService
 import com.nuvio.tv.core.sync.StartupSyncService
@@ -168,7 +166,6 @@ import com.nuvio.tv.data.local.ExperienceModeDataStore
 import com.nuvio.tv.data.local.LayoutPreferenceDataStore
 import com.nuvio.tv.data.local.StartupAuthNotice
 import com.nuvio.tv.data.local.ThemeDataStore
-import com.nuvio.tv.data.repository.MemberAccessRepository
 import com.nuvio.tv.data.remote.supabase.AvatarRepository
 import com.nuvio.tv.data.simkl.SimklRewatchConsentRepository
 import com.nuvio.tv.domain.model.AppFont
@@ -176,16 +173,12 @@ import com.nuvio.tv.domain.model.AppTheme
 import com.nuvio.tv.domain.model.CustomThemeColors
 import com.nuvio.tv.domain.model.AuthState
 import com.nuvio.tv.domain.model.CardDepthStyle
-import com.nuvio.tv.domain.model.CosmeticEntitlement
 import com.nuvio.tv.domain.model.DiscoverLocation
 import com.nuvio.tv.domain.model.ExperienceMode
-import com.nuvio.tv.domain.model.MemberAccess
 import com.nuvio.tv.domain.model.ProfileBackgroundSelection
 import com.nuvio.tv.domain.model.resolveProfileBackgroundSelection
 import com.nuvio.tv.domain.model.SettingsUiStyle
 import com.nuvio.tv.domain.model.SidebarGlass
-import com.nuvio.tv.domain.model.resolveAppTheme
-import com.nuvio.tv.domain.model.resolveCustomThemeColors
 import com.nuvio.tv.domain.deeplink.AppDeepLink
 import com.nuvio.tv.domain.repository.AddonRepository
 import com.nuvio.tv.ui.components.NuvioScrollDefaults
@@ -199,8 +192,6 @@ import com.nuvio.tv.ui.navigation.LocalNavViewModelStoreOwner
 import com.nuvio.tv.ui.navigation.NuvioNavHost
 import com.nuvio.tv.ui.navigation.Screen
 import com.nuvio.tv.ui.navigation.rememberNavSessionViewModelStoreOwner
-import com.nuvio.tv.ui.screens.party.PartyEffects
-import com.nuvio.tv.ui.membership.LocalMemberAccess
 import com.nuvio.tv.ui.screens.account.AuthQrSignInScreen
 import com.nuvio.tv.ui.screens.addon.EssentialAddonSetupScreen
 import com.nuvio.tv.ui.screens.home.HeroArtworkState
@@ -262,9 +253,8 @@ data class DrawerItem(
 )
 
 private data class MainUiPrefs(
-    val theme: AppTheme = AppTheme.WHITE,
+    val theme: AppTheme = AppTheme.VYRO,
     val customThemeColors: CustomThemeColors = CustomThemeColors.Default,
-    val memberAccess: MemberAccess = MemberAccess.None,
     val font: AppFont = AppFont.INTER,
     val amoledMode: Boolean = false,
     val amoledSurfacesMode: Boolean = false,
@@ -297,9 +287,6 @@ open class MainActivity : ComponentActivity() {
 
     @Inject
     lateinit var experienceModeDataStore: ExperienceModeDataStore
-
-    @Inject
-    lateinit var memberAccessRepository: MemberAccessRepository
 
     @Inject
     lateinit var libraryRepository: com.nuvio.tv.domain.repository.LibraryRepository
@@ -351,9 +338,6 @@ open class MainActivity : ComponentActivity() {
 
     @Inject
     lateinit var trackingAddonConsentController: TrackingAddonConsentController
-
-    @Inject
-    lateinit var partyRepository: PartyRepository
 
     /*
      * Held in the activity, not in the player screen: the rewatch question has to survive navigation,
@@ -412,8 +396,6 @@ open class MainActivity : ComponentActivity() {
 
         // Wire the Activity-level launcher to the tracker
         externalPlaybackTracker.activityLauncher = externalPlayerLauncher
-
-        PluginRuntimeHooks.onActivityCreate(this)
 
         window?.decorView?.post {
             val snapshot = com.nuvio.tv.core.player.DisplayCapabilities.detect(this)
@@ -496,10 +478,6 @@ open class MainActivity : ComponentActivity() {
                 postStartupReady = true
             }
 
-            if (postStartupReady) {
-                PartyEffects(partyRepository)
-            }
-
             LaunchedEffect(hasSeenAuthQrOnFirstLaunch, authState) {
                 if (hasSeenAuthQrOnFirstLaunch == false && authState is AuthState.FullAccount) {
                     appOnboardingDataStore.setHasSeenAuthQrOnFirstLaunch(true)
@@ -550,15 +528,12 @@ open class MainActivity : ComponentActivity() {
             }
 
             var avatarCatalog by remember { mutableStateOf(emptyList<com.nuvio.tv.data.remote.supabase.AvatarCatalogItem>()) }
-            val avatarMemberAccess by memberAccessRepository.access.collectAsState()
-            val hasProfileAvatarAccess = avatarMemberAccess.entitlements
-                .includes(CosmeticEntitlement.PROFILE_AVATARS)
 
-            LaunchedEffect(postStartupReady, hasProfileAvatarAccess) {
+            LaunchedEffect(postStartupReady) {
                 if (!postStartupReady) return@LaunchedEffect
                 avatarCatalog = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
                     runCatching {
-                        avatarRepository.getAvatarCatalog(hasProfileAvatarAccess)
+                        avatarRepository.getAvatarCatalog()
                     }.getOrDefault(emptyList())
                 }
             }
@@ -574,17 +549,8 @@ open class MainActivity : ComponentActivity() {
                 themeDataStore,
                 layoutPreferenceDataStore,
                 experienceModeDataStore,
-                memberAccessRepository
             ) {
-                val activeThemeFlow = combine(
-                    themeDataStore.themeSelection,
-                    memberAccessRepository.access
-                ) { selection, memberAccess ->
-                    selection.copy(
-                        theme = resolveAppTheme(selection.theme, memberAccess.entitlements),
-                        customColors = resolveCustomThemeColors(selection.customColors, memberAccess.tier)
-                    ) to memberAccess
-                }
+                val activeThemeFlow = themeDataStore.themeSelection
                 // Group flows into two batches to reduce intermediate flow allocations.
                 // Each batch uses a single combine() instead of chaining .combine() calls,
                 // which avoids N intermediate flow objects and redundant emissions on startup.
@@ -594,11 +560,10 @@ open class MainActivity : ComponentActivity() {
                     themeDataStore.amoledMode,
                     themeDataStore.amoledSurfacesMode,
                     experienceModeDataStore.mode,
-                ) { themeAndAccess, font, amoledMode, amoledSurfacesMode, experienceMode ->
+                ) { themeSelection, font, amoledMode, amoledSurfacesMode, experienceMode ->
                     MainUiPrefs(
-                        theme = themeAndAccess.first.theme ?: AppTheme.WHITE,
-                        customThemeColors = themeAndAccess.first.customColors,
-                        memberAccess = themeAndAccess.second,
+                        theme = themeSelection.theme ?: AppTheme.VYRO,
+                        customThemeColors = themeSelection.customColors,
                         font = font,
                         amoledMode = amoledMode,
                         amoledSurfacesMode = amoledSurfacesMode,
@@ -699,10 +664,7 @@ open class MainActivity : ComponentActivity() {
                 val tvWindow = rememberTvWindowMetrics()
                 val highlighterEnabled = BuildConfig.IS_DEBUG_BUILD && mainUiPrefs.composeHighlighterEnabled
                 com.nuvio.tv.ui.util.RecompositionHighlighterFlag.enabled = highlighterEnabled
-                val profileBgSelection = resolveProfileBackgroundSelection(
-                    profile = activeProfile,
-                    entitlements = mainUiPrefs.memberAccess.entitlements
-                )
+                val profileBgSelection = resolveProfileBackgroundSelection(activeProfile)
                 val profileBgCatalog by profileBackgroundRepository.catalog.collectAsState()
                 // Cache splash background in SharedPreferences so the splash
                 // can show the correct background on cold start when
@@ -740,7 +702,7 @@ open class MainActivity : ComponentActivity() {
                             .apply()
                     }
                     val activeTheme = mainUiPrefs.theme
-                    if (splashPreferencesReady && activeTheme != AppTheme.WHITE) {
+                    if (splashPreferencesReady && activeTheme != AppTheme.VYRO) {
                         splashPrefs.edit().putString("theme_$activeProfileId", activeTheme.name).apply()
                     } else if (splashPreferencesReady) {
                         splashPrefs.edit().remove("theme_$activeProfileId").apply()
@@ -759,7 +721,7 @@ open class MainActivity : ComponentActivity() {
                         ?: activeTheme.takeIf { splashPreferencesReady }
                         ?: splashPrefs.getString("theme_$activeProfileId", null)
                             ?.let { name -> AppTheme.entries.firstOrNull { it.name == name } }
-                        ?: AppTheme.WHITE
+                        ?: AppTheme.VYRO
                     SplashBackground(
                         profileColorHex = if (hasFocusedOverride) focusedSplashColor else (colorHex ?: fallbackColor),
                         backgroundUrl = resolvedBgUrl,
@@ -793,7 +755,6 @@ open class MainActivity : ComponentActivity() {
                     LocalCardDepthStyle provides mainUiPrefs.cardDepthStyle,
                     LocalLandscapePosterMode provides mainUiPrefs.landscapePosterMode,
                     LocalAlwaysBackdropWithLogo provides mainUiPrefs.alwaysBackdropWithLogo,
-                    LocalMemberAccess provides mainUiPrefs.memberAccess,
                     LocalAmbientIdleController provides ambientIdleController,
                     com.nuvio.tv.core.player.LocalTrailerPlayerPool provides trailerPlayerPool,
                     com.nuvio.tv.core.player.LocalBackgroundTrailerController provides backgroundTrailerController,
@@ -1131,12 +1092,6 @@ open class MainActivity : ComponentActivity() {
                                     launchSingleTop = true
                                 }
                             }
-                            is AppDeepLink.Party -> {
-                                pendingDeepLinkUrl.value = null
-                                navController.navigate(Screen.WatchParty.createRoute(deepLink.code)) {
-                                    launchSingleTop = true
-                                }
-                            }
                             is AppDeepLink.AddonInstall -> {
                                 navController.navigate(Screen.AddonManager.route) {
                                     launchSingleTop = true
@@ -1450,7 +1405,6 @@ open class MainActivity : ComponentActivity() {
 
     private fun runForegroundResumeSync() {
         (application as? NuvioApplication)?.startDeferredServices()
-        memberAccessRepository.refreshIfStale()
         startupSyncService.requestForegroundSync()
         lifecycleScope.launch(kotlinx.coroutines.Dispatchers.Default) {
             deviceSessionRegistration.requestForegroundRegistration()
@@ -1566,7 +1520,6 @@ open class MainActivity : ComponentActivity() {
 
     override fun onDestroy() {
         super.onDestroy()
-        PluginRuntimeHooks.onActivityDestroy()
     }
 }
 

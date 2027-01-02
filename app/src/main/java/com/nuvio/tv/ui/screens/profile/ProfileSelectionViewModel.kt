@@ -13,8 +13,6 @@ import com.nuvio.tv.data.remote.supabase.AvatarRepository
 import com.nuvio.tv.data.remote.supabase.ProfileBackgroundCatalogItem
 import com.nuvio.tv.data.remote.supabase.ProfileBackgroundRepository
 import com.nuvio.tv.data.remote.supabase.SupabaseProfilePinVerifyResult
-import com.nuvio.tv.data.repository.MemberAccessRepository
-import com.nuvio.tv.domain.model.CosmeticEntitlement
 import com.nuvio.tv.domain.model.UserProfile
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CancellationException
@@ -51,7 +49,6 @@ class ProfileSelectionViewModel @Inject constructor(
     private val profileSettingsSyncService: ProfileSettingsSyncService,
     private val avatarRepository: AvatarRepository,
     private val profileBackgroundRepository: ProfileBackgroundRepository,
-    memberAccessRepository: MemberAccessRepository,
     private val profileLockStateDataStore: ProfileLockStateDataStore,
     private val themeDataStore: com.nuvio.tv.data.local.ThemeDataStore
 ) : ViewModel() {
@@ -64,21 +61,7 @@ class ProfileSelectionViewModel @Inject constructor(
     private val _avatarCatalog = MutableStateFlow<List<AvatarCatalogItem>>(emptyList())
     val avatarCatalog: StateFlow<List<AvatarCatalogItem>> = _avatarCatalog.asStateFlow()
 
-    val hasProfileAvatarAccess: StateFlow<Boolean> = memberAccessRepository.access
-        .map { access -> access.entitlements.includes(CosmeticEntitlement.PROFILE_AVATARS) }
-        .distinctUntilChanged()
-        .stateIn(viewModelScope, SharingStarted.Eagerly, false)
-
-    val hasProfileBackgroundAccess: StateFlow<Boolean> = memberAccessRepository.access
-        .map { access -> access.entitlements.includes(CosmeticEntitlement.PROFILE_BACKGROUNDS) }
-        .distinctUntilChanged()
-        .stateIn(viewModelScope, SharingStarted.Eagerly, false)
-
-    val profileBackgroundCatalog: StateFlow<List<ProfileBackgroundCatalogItem>> = combine(
-        profileBackgroundRepository.catalog,
-        hasProfileBackgroundAccess
-    ) { catalog, hasAccess -> if (hasAccess) catalog else emptyList() }
-        .stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
+    val profileBackgroundCatalog: StateFlow<List<ProfileBackgroundCatalogItem>> = profileBackgroundRepository.catalog
 
     private val _isCreating = MutableStateFlow(false)
     val isCreating: StateFlow<Boolean> = _isCreating.asStateFlow()
@@ -102,19 +85,11 @@ class ProfileSelectionViewModel @Inject constructor(
 
     init {
         refreshProfilePinStates()
+        loadAvatarCatalog()
+        viewModelScope.launch { profileBackgroundRepository.ensureLoaded() }
         viewModelScope.launch {
-            hasProfileAvatarAccess.collectLatest { hasAccess ->
-                loadAvatarCatalog(hasAccess)
-            }
         }
         viewModelScope.launch {
-            hasProfileBackgroundAccess.collectLatest { hasAccess ->
-                if (hasAccess) {
-                    profileBackgroundRepository.ensureLoaded()
-                } else {
-                    profileBackgroundRepository.invalidateCache()
-                }
-            }
         }
         viewModelScope.launch {
             profiles.flatMapLatest { profileList ->
@@ -124,7 +99,7 @@ class ProfileSelectionViewModel @Inject constructor(
                     combine(
                         profileList.map { profile ->
                             themeDataStore.observeThemeForProfile(profile.id)
-                                .map { theme -> profile.id to (theme ?: com.nuvio.tv.domain.model.AppTheme.WHITE) }
+                                .map { theme -> profile.id to (theme ?: com.nuvio.tv.domain.model.AppTheme.VYRO) }
                         }
                     ) { entries -> entries.toMap() }
                 }
@@ -136,17 +111,13 @@ class ProfileSelectionViewModel @Inject constructor(
 
     fun loadAvatarCatalog() {
         viewModelScope.launch {
-            loadAvatarCatalog(hasProfileAvatarAccess.value)
-        }
-    }
-
-    private suspend fun loadAvatarCatalog(hasMemberAccess: Boolean) {
-        try {
-            _avatarCatalog.value = avatarRepository.getAvatarCatalog(hasMemberAccess)
-        } catch (error: CancellationException) {
-            throw error
-        } catch (error: Exception) {
-            Log.e("ProfileSelectionVM", "Failed to load avatar catalog", error)
+            try {
+                _avatarCatalog.value = avatarRepository.getAvatarCatalog()
+            } catch (error: CancellationException) {
+                throw error
+            } catch (error: Exception) {
+                Log.e("ProfileSelectionVM", "Failed to load avatar catalog", error)
+            }
         }
     }
 
@@ -156,11 +127,11 @@ class ProfileSelectionViewModel @Inject constructor(
     }
 
     fun loadProfileBackground(id: String) {
-        if (hasProfileBackgroundAccess.value) profileBackgroundRepository.loadSelectedAndPreload(id)
+        profileBackgroundRepository.loadSelectedAndPreload(id)
     }
 
     fun preloadProfileBackgrounds() {
-        if (hasProfileBackgroundAccess.value) profileBackgroundRepository.preloadImages()
+        profileBackgroundRepository.preloadImages()
     }
 
     var isSelectingProfile = false
@@ -211,6 +182,8 @@ class ProfileSelectionViewModel @Inject constructor(
                         )
                     }
                     refreshProfilePinStates()
+        loadAvatarCatalog()
+        viewModelScope.launch { profileBackgroundRepository.ensureLoaded() }
                     CreateProfileResult.Created(profile, copyResult)
                 } else {
                     CreateProfileResult.Failed
@@ -256,6 +229,8 @@ class ProfileSelectionViewModel @Inject constructor(
             profileManager.updateProfile(profile)
             profileSyncService.pushToRemote()
             refreshProfilePinStates()
+        loadAvatarCatalog()
+        viewModelScope.launch { profileBackgroundRepository.ensureLoaded() }
             _isSaving.value = false
         }
     }
@@ -270,6 +245,8 @@ class ProfileSelectionViewModel @Inject constructor(
                 profileSyncService.pushToRemote()
             }
             refreshProfilePinStates()
+        loadAvatarCatalog()
+        viewModelScope.launch { profileBackgroundRepository.ensureLoaded() }
         }
     }
 

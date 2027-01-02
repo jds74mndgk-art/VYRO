@@ -59,7 +59,6 @@ internal suspend fun PlayerRuntimeController.resolveSelectedStreamWithFallback(
         if (session == null || !session.canAdvance) throw error
         session.resolveNext { candidate, attempt ->
             setLoadingStatus(
-                "stream_fallback",
                 com.nuvio.tv.core.player.nextStreamMessage(context, attempt, session.lastFailureReason),
                 showOverlay = true
             )
@@ -102,10 +101,9 @@ internal fun PlayerRuntimeController.tryNextStream(detailedError: String): Boole
         yield()
         try {
             showRecoveryOverlay()
-            setLoadingStatus("stream_fallback", context.getString(R.string.player_finding_next_stream), showOverlay = true)
+            setLoadingStatus(context.getString(R.string.player_finding_next_stream), showOverlay = true)
             val resolved = session.resolveNext { candidate, attempt ->
                 setLoadingStatus(
-                    "stream_fallback",
                     com.nuvio.tv.core.player.nextStreamMessage(context, attempt, session.lastFailureReason),
                     showOverlay = true
                 )

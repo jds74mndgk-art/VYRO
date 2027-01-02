@@ -5,6 +5,8 @@ import androidx.compose.ui.graphics.Color
 object NuvioPrimitives {
     val transparent = Color.Transparent
     val black = Color(0xFF000000)
+    val textPrimary = Color(0xFFF5F6FA)
+    val textSecondary = Color(0xFFA6ABBA)
     val white = Color(0xFFFFFFFF)
     val neutral950 = Color(0xFF0D0D0D)
     val neutral925 = Color(0xFF111111)

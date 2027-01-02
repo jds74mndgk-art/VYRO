@@ -23,7 +23,6 @@ internal suspend fun PlayerRuntimeController.startTorrentStream(
     currentFileIdx = fileIdx
 
     setLoadingStatus(
-        phase = "torrent_starting_engine",
         message = context.getString(R.string.player_torrent_starting_engine),
         showOverlay = true
     )
@@ -97,10 +96,6 @@ private fun PlayerRuntimeController.onTorrentConnecting(torrentState: TorrentSta
             formatSpeed(context, torrentState.downloadSpeed)
         )
     }
-    recordLoadingDiagnosticEvent(
-        phase = "torrent_connecting_peers",
-        message = message
-    )
     _uiState.update {
         it.copy(
             showLoadingOverlay = true,
@@ -135,12 +130,6 @@ private fun PlayerRuntimeController.onTorrentStreaming(torrentState: TorrentStat
                 speed
             )
         }
-        recordLoadingDiagnosticEvent(
-            phase = "torrent_preloading",
-            message = message,
-            progress = progress,
-            detail = "${torrentState.seeds}/${torrentState.peers}"
-        )
         _uiState.update {
             it.copy(
                 showLoadingOverlay = true,
@@ -198,10 +187,6 @@ internal fun PlayerRuntimeController.launchTorrentSourceStream(
             currentHeaders = emptyMap()
             currentClearKeys = null
             currentStreamMimeType = null
-            recordDistinctPluginPlay(
-                bingeGroup = stream.behaviorHints?.bingeGroup ?: currentStreamBingeGroup,
-                playbackIdentity = infoHash
-            )
 
             preparePlaybackBeforeStart(
                 url = localUrl,

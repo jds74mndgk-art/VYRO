@@ -447,9 +447,7 @@
     <string name="update_channel_beta_description">Cập nhật sớm, có thể còn lỗi, làm hỏng tính năng hoặc hoạt động không như mong đợi.</string>
     <string name="about_privacy_policy">Chính sách quyền riêng tư</string>
     <string name="about_privacy_policy_subtitle">Xem chính sách quyền riêng tư của chúng tôi</string>
-    <string name="support_nuvio_name">Tài trợ Nuvio</string>
     <string name="about_supporters_contributors">Tài trợ Nuvio</string>
-    <string name="about_supporters_contributors_subtitle">Tài trợ dự án và xem danh sách ghi nhận những người đóng góp</string>
     <string name="about_licenses_attributions">Giấy phép &amp; Ghi công</string>
     <string name="about_licenses_attributions_subtitle">Nguồn dữ liệu, lời cảm ơn và giấy phép Android</string>
     <string name="licenses_attributions_title">Giấy phép &amp; Ghi công</string>
@@ -493,7 +491,6 @@
     <string name="settings_content_discovery_addons_list_subtitle">Cài đặt, xóa và sắp xếp các tiện ích</string>
     <string name="settings_content_discovery_section_sources">Nguồn</string>
     <string name="settings_content_discovery_section_home">Trang chủ</string>
-    <string name="settings_content_discovery_plugins_subtitle">Quản lý kho lưu trữ và nhà cung cấp luồng phát</string>
     <string name="settings_plugins">Trình mở rộng</string>
     <string name="settings_plugins_subtitle">Kho lưu trữ và nhà cung cấp</string>
     <string name="settings_integration">Tích hợp</string>
@@ -631,25 +628,8 @@
     <string name="network_connection_offline">Ngoại tuyến</string>
     <string name="advanced_section_performance">Hiệu năng &amp; điều hướng</string>
     <string name="advanced_section_diagnostics">Chẩn đoán</string>
-    <string name="advanced_sentry_reports">Báo cáo sự cố Sentry</string>
-    <string name="advanced_sentry_reports_subtitle">Gửi báo cáo sự cố và lỗi ứng dụng không phản hồi kèm thông tin an toàn. Bật theo mặc định.</string>
-    <string name="advanced_playback_issue_reports">Báo cáo vấn đề phát lại</string>
-    <string name="advanced_playback_issue_reports_subtitle">Hiển thị các nút báo cáo trong khi phát lại, tải lâu và khi phát lại bị lỗi</string>
     <string name="advanced_player_stats_hud">Lớp phủ thống kê phát lại</string>
     <string name="advanced_player_stats_hud_subtitle">Hiển thị nút trong thông tin luồng để bật hoặc tắt các chỉ số CPU, bộ nhớ, bộ đệm, bitrate và nhiệt độ theo thời gian thực khi phát lại</string>
-    <string name="sentry_enable_dialog_title">Bật báo cáo sự cố?</string>
-    <string name="sentry_enable_dialog_subtitle">Báo cáo sự cố giúp xác định các lỗi chỉ xảy ra trên thiết bị mà không yêu cầu bạn tái hiện sự cố bằng nhật ký ADB.</string>
-    <string name="sentry_disable_dialog_title">Tắt báo cáo sự cố?</string>
-    <string name="sentry_disable_dialog_subtitle">Các sự cố trong tương lai và các lỗi ứng dụng không phản hồi hiện tại trên thiết bị này sẽ không được báo cáo. Điều này có thể khiến các lỗi chỉ xảy ra trên thiết bị này khó khắc phục hơn nhiều.</string>
-    <string name="sentry_help_title">Cách thức hoạt động</string>
-    <string name="sentry_help_body">Báo cáo được nhóm theo phiên bản ứng dụng, dòng máy, phiên bản Android và lỗi hệ thống để chúng tôi có thể sửa chữa các sự cố thường gặp một cách dễ dàng hơn</string>
-    <string name="sentry_sent_title">Thông tin được gửi</string>
-    <string name="sentry_sent_body">Sự cố, các lỗi ứng dụng không phản hồi hiện tại, dấu vết ngăn xếp, phiên bản ứng dụng, loại bản dựng, biến thể, siêu dữ liệu về thiết bị và hệ điều hành, cùng các dấu vết mạng an toàn gồm phương thức, máy chủ, đường dẫn, trạng thái, thời lượng và loại ngoại lệ.</string>
-    <string name="sentry_not_sent_title">Thông tin không được gửi</string>
-    <string name="sentry_not_sent_body">Mật khẩu, token truy cập, token làm mới, nội dung yêu cầu, nội dung phản hồi, tiêu đề, cookie, ảnh chụp màn hình, cấu trúc phân cấp giao diện, bản phát lại phiên, dữ liệu chẩn đoán thô và các giá trị tham số truy vấn hoặc phân đoạn của URL luồng.</string>
-    <string name="sentry_keep_enabled">Tiếp tục bật</string>
-    <string name="sentry_turn_off">Tắt</string>
-    <string name="sentry_turn_on">Bật</string>
     <string name="advanced_section_cache">Bộ nhớ đệm</string>
     <string name="advanced_section_startup">Khởi động &amp; thoát</string>
     <string name="advanced_section_network_tests">Kiểm tra mạng</string>
@@ -721,53 +701,8 @@
     <string name="supporters_contributors_qr_title">Quét để quyên góp</string>
     <string name="supporters_contributors_qr_subtitle">Mở liên kết trên điện thoại của bạn để tài trợ Nuvio.</string>
     <string name="supporters_contributors_qr_hint">Hướng camera vào mã QR hoặc sử dụng nút bên dưới.</string>
-    <string name="supporters_contributors_back_button">Quay lại chi tiết</string>
-    <string name="supporter_membership_title">Gói thành viên của người tài trợ Nuvio</string>
-    <string name="supporter_membership_description">Việc tài trợ Nuvio giúp chi trả cho cơ sở hạ tầng và hoạt động phát triển liên tục, đồng thời duy trì trải nghiệm cốt lõi miễn phí cho mọi người.</string>
-    <string name="supporter_membership_view">Xem gói thành viên</string>
-    <string name="supporter_membership_manage">Quản lý gói thành viên</string>
-    <string name="supporter_membership_refresh">Làm mới</string>
-    <string name="supporter_membership_refreshing">Đang làm mới</string>
-    <string name="supporter_membership_loading">Đang tải thông tin gói thành viên…</string>
-    <string name="supporter_membership_unable_load">Không thể tải trạng thái gói thành viên. Vui lòng thử lại.</string>
-    <string name="supporter_membership_you_are">Bạn là một</string>
-    <string name="supporter_membership_thank_you">Cảm ơn.</string>
-    <string name="supporter_membership_supporter_since">Người tài trợ từ %1$s.</string>
-    <string name="supporter_membership_tier_supporter">Người tài trợ</string>
-    <string name="supporter_membership_tier_supporter_plus">Người tài trợ cao cấp</string>
-    <string name="supporter_membership_connected_title">Patreon đã được kết nối</string>
-    <string name="supporter_membership_connected_description">Không tìm thấy gói Nuvio đang hoạt động nào trên tài khoản Patreon này. Vui lòng xem các tùy chọn hiện có hoặc làm mới sau khi thay đổi gói thành viên Patreon.</string>
-    <string name="supporter_membership_scan_support">Quét để xem gói thành viên</string>
-    <string name="supporter_membership_scan_support_description">Mở trang Gói thành viên của người tài trợ trên điện thoại của bạn.</string>
-    <string name="supporter_membership_scan_manage">Quét để quản lý gói thành viên</string>
-    <string name="supporter_membership_scan_manage_description">Mở phần cài đặt gói thành viên Patreon trên điện thoại của bạn.</string>
-    <string name="cd_membership_qr">Mã QR của trang gói thành viên</string>
-    <string name="supporters_tab">Người tài trợ</string>
-    <string name="sponsors_tab">Nhà tài trợ</string>
-    <string name="contributors_tab">Người đóng góp</string>
-    <string name="supporters_loading">Đang tải danh sách người tài trợ…</string>
-    <string name="supporters_empty">Không tìm thấy người tài trợ nào.</string>
-    <string name="supporters_error_title">Không thể tải danh sách người tài trợ</string>
     <string name="supporters_no_message">Không có tin nhắn đã chia sẻ.</string>
-    <string name="supporters_level_supporter">Người tài trợ</string>
-    <string name="supporters_level_supporter_plus">Người tài trợ cao cấp</string>
-    <string name="supporters_since">Đã tài trợ Nuvio từ %1$s</string>
-    <string name="supporters_since_unknown">Tự hào tài trợ Nuvio</string>
-    <string name="supporters_open_donations">Mở trang quyên góp</string>
-    <string name="sponsors_loading">Đang tải danh sách nhà tài trợ…</string>
-    <string name="sponsors_empty">Không tìm thấy nhà tài trợ nào.</string>
-    <string name="sponsors_error_title">Không thể tải danh sách nhà tài trợ</string>
-    <string name="sponsors_detail_copy">Nhà tài trợ giúp Nuvio phát triển thông qua sự hỗ trợ nhiều khía cạnh khác nhau trong quá trình phát triển.</string>
-    <string name="sponsors_channel_unavailable">Kênh nhà tài trợ không có sẵn.</string>
-    <string name="sponsors_open_channel">Mở kênh nhà tài trợ</string>
-    <string name="contributors_loading">Đang tải danh sách người đóng góp trên GitHub…</string>
-    <string name="contributors_empty">Không tìm thấy người đóng góp nào.</string>
-    <string name="contributors_error_title">Không thể tải danh sách người đóng góp</string>
     <string name="contributors_total_contributions">Tổng cộng %1$d lượt đóng góp</string>
-    <string name="contributors_open_github">Mở hồ sơ GitHub</string>
-    <string name="contributors_show_kofi_qr">Hiển thị mã QR Ko-fi</string>
-    <string name="contributors_hide_kofi_qr">Ẩn mã QR Ko-fi</string>
-    <string name="contributors_profile_unavailable">Liên kết hồ sơ GitHub không có sẵn.</string>
 
     <string name="playback_section_player_title">Trình phát</string>
     <string name="playback_section_player_title_desc">Trình phát mặc định, lõi bên trong và xử lý khi có lỗi.</string>
@@ -1070,7 +1005,6 @@
     <string name="autoplay_threshold_min_sub">Dự phòng nếu không có mốc thời gian đoạn kết.</string>
     <string name="autoplay_scope_all">Tất cả nguồn</string>
     <string name="autoplay_scope_addons">Chỉ tiện ích đã cài đặt</string>
-    <string name="autoplay_scope_plugins">Chỉ trình mở rộng đã bật</string>
     <string name="autoplay_scope">Phạm vi nguồn tự động phát</string>
     <string name="autoplay_timeout_title">Thời gian chờ khi chọn luồng</string>
     <string name="autoplay_timeout_sub">Thời gian chờ các tiện ích trước khi chọn luồng</string>
@@ -1078,8 +1012,6 @@
     <string name="autoplay_timeout_unlimited">Không giới hạn</string>
     <string name="autoplay_allowed_addons">Tiện ích được phép</string>
     <string name="autoplay_all_addons">Tất cả tiện ích đã cài đặt</string>
-    <string name="autoplay_allowed_plugins">Trình mở rộng được phép</string>
-    <string name="autoplay_all_plugins">Tất cả trình mở rộng đã bật</string>
     <string name="autoplay_regex_placeholder">Chưa đặt mẫu. Ví dụ: 4K|2160p|Remux</string>
     <string name="autoplay_regex_title">Mẫu biểu thức chính quy</string>
     <string name="autoplay_no_items">Không có mục nào</string>
@@ -1088,7 +1020,6 @@
     <string name="autoplay_mode_regex_desc">Phát nguồn đầu tiên có văn bản khớp với mẫu biểu thức chính quy.</string>
     <string name="autoplay_scope_all_desc">Tự động phát có thể dùng cả tiện ích đã cài đặt và trình mở rộng đã bật.</string>
     <string name="autoplay_scope_addons_desc">Tự động phát chỉ xem xét các luồng từ tiện ích đã cài đặt.</string>
-    <string name="autoplay_scope_plugins_desc">Tự động phát chỉ xem xét các luồng từ trình mở rộng đã bật.</string>
     <string name="autoplay_threshold_pct_desc">Hiển thị theo phần trăm thời lượng phát khi không có mốc thời gian đoạn kết.</string>
     <string name="autoplay_threshold_min_desc">Hiển thị trước khi tập phim kết thúc bao nhiêu phút khi không có mốc thời gian đoạn kết.</string>
     <string name="autoplay_regex_matches">Khớp với tên/tiêu đề/mô tả/tiện ích/url luồng. Ví dụ: 4K|2160p|Remux</string>
@@ -1734,11 +1665,6 @@
     <string name="debug_account_tab_subtitle">Hiển thị thẻ Tài khoản trong Cài đặt điều hướng</string>
     <string name="debug_sync_code_title">Tính năng mã đồng bộ</string>
     <string name="debug_sync_code_subtitle">Hiển thị nút Tạo/Nhập mã đồng bộ trong cài đặt Tài khoản</string>
-    <string name="debug_member_tier_title">Mô phỏng cấp người tài trợ</string>
-    <string name="debug_member_tier_subtitle">Chọn cấp người tài trợ đã xác thực được trả về trong bản dựng gỡ lỗi này</string>
-    <string name="debug_member_tier_none">Không có</string>
-    <string name="debug_member_tier_one">Người tài trợ</string>
-    <string name="debug_member_tier_two">Người tài trợ cao cấp</string>
     <string name="debug_buffer_logs_title">Bật nhật ký BỘ ĐỆM</string>
     <string name="debug_buffer_logs_subtitle">Ghi định kỳ thông tin chẩn đoán bộ đệm của trình phát vào logcat (đã tắt theo mặc định)</string>
     <string name="debug_section_account">Tài khoản</string>
@@ -2036,17 +1962,6 @@
     <string name="player_switch_to_mpv">Chuyển sang trình phát MPV</string>
     <string name="player_play_without_audio">Phát không có âm thanh</string>
     <string name="player_audio_unavailable_hint">Âm thanh của luồng này không thể giải mã vì thiếu khóa DRM. Bạn vẫn có thể xem video không có âm thanh.</string>
-    <string name="player_report_issue">Báo cáo lỗi</string>
-    <string name="player_report_issue_sending">Đang gửi báo cáo phát lại...</string>
-    <string name="player_report_issue_sending_button">Đang gửi...</string>
-    <string name="player_report_issue_sent">Đã gửi báo cáo: %1$s</string>
-    <string name="player_report_issue_sent_button">Báo cáo đã gửi</string>
-    <string name="player_report_issue_failed">Không thể gửi báo cáo</string>
-    <string name="player_report_loading_issue">Báo cáo lỗi khi tải</string>
-    <plurals name="player_report_loading_issue_prompt">
-        <item quantity="one">Vẫn đang tải sau %1$d giây</item>
-        <item quantity="other">Vẫn đang tải sau %1$d giây</item>
-    </plurals>
     <string name="player_speed_title">Tốc độ phát lại</string>
     <string name="player_more_actions_title">Thêm thao tác</string>
     <string name="player_more_speed">Tốc độ phát lại</string>
@@ -2465,7 +2380,6 @@
     <string name="auth_qr_code_label">Mã: %1$s</string>
     <string name="auth_qr_expires">Hết hạn sau %1$s</string>
     <string name="auth_qr_scan_instruction">Quét mã QR, xác nhận trên trình duyệt, sau đó quay lại đây.</string>
-    <string name="auth_qr_code_display">Mã: %1$s</string>
     <string name="auth_qr_manual_instruction">Hoặc truy cập %1$s và nhập</string>
     <string name="auth_qr_refresh">Làm mới mã QR</string>
     <string name="auth_qr_continue_without_account">Tiếp tục không cần tài khoản</string>
@@ -2499,51 +2413,9 @@
     <string name="sync_claim_pin_placeholder">Nhập mã PIN</string>
     <string name="sync_claim_linking">Đang liên kết\u2026</string>
 
-    <string name="plugin_readonly_notice">Đang dùng trình mở rộng của hồ sơ chính và không thể thay đổi</string>
-    <string name="plugin_repositories_section">Kho lưu trữ (%1$d)</string>
-    <string name="plugin_providers_section">Nhà cung cấp (%1$d)</string>
-    <string name="plugin_title">Trình mở rộng</string>
     <string name="plugin_subtitle">Quản lý các trình thu thập dữ liệu và nhà cung cấp nguồn cục bộ</string>
-    <string name="plugin_enable_plugins_title">Bật nhà cung cấp trình mở rộng trên toàn hệ thống</string>
-    <string name="plugin_enable_plugins_subtitle">Dùng các nhà cung cấp trình mở rộng trong quá trình tìm kiếm luồng phát</string>
-    <string name="plugin_group_by_repository_title">Nhóm các nhà cung cấp theo kho lưu trữ</string>
-    <string name="plugin_group_by_repository_subtitle">Trong danh sách nguồn phát, hiển thị một nhà cung cấp cho mỗi kho lưu trữ thay vì từng nguồn</string>
-    <string name="plugin_add_repository">Thêm kho lưu trữ</string>
-    <string name="plugin_add_btn">Thêm</string>
-    <string name="plugin_manage_from_phone_title">Quản lý từ điện thoại</string>
-    <string name="plugin_manage_from_phone_subtitle">Quét mã QR để thêm hoặc xóa kho lưu trữ từ điện thoại</string>
-    <string name="plugin_qr_instruction">Quét bằng điện thoại để quản lý kho lưu trữ</string>
-    <string name="plugin_qr_close">Đóng</string>
-    <string name="plugin_confirm_title">Xác nhận thay đổi kho lưu trữ</string>
-    <string name="plugin_confirm_subtitle">Những thay đổi sau đây được thực hiện từ điện thoại của bạn:</string>
-    <string name="plugin_confirm_added">Đã thêm:</string>
-    <string name="plugin_confirm_removed">Đã xóa:</string>
-    <string name="plugin_confirm_no_changes">Không phát hiện thay đổi nào</string>
-    <string name="plugin_confirm_total">Tổng số kho lưu trữ: %1$d</string>
-    <string name="plugin_confirm_reject">Từ chối</string>
-    <string name="plugin_confirm_confirm">Xác nhận</string>
-    <string name="plugin_url_or_short_code_placeholder">URL hoặc mã ngắn</string>
-    <string name="plugin_diagnostics_collapse">Chẩn đoán (nhấn để thu gọn)</string>
-    <string name="plugin_diagnostics_expand">Chẩn đoán (nhấn để mở rộng)</string>
-    <string name="plugin_risky_enable_title">Bật nhà cung cấp?</string>
-    <string name="plugin_risky_enable_message">%1$s được biết là có thể gây lỗi ứng dụng khi phát một số nội dung. Bạn vẫn muốn bật?</string>
-    <string name="plugin_risky_enable_cancel">Hủy</string>
-    <string name="plugin_risky_enable_confirm">Bật</string>
-    <string name="plugin_updated_format">Cập nhật: %1$s</string>
-    <string name="plugin_test_btn">Kiểm tra</string>
-    <string name="plugin_test_results">Kết quả kiểm tra (%1$d luồng)</string>
-    <string name="plugin_and_more">... và %1$d nữa</string>
-    <string name="plugin_providers_count">%1$d nhà cung cấp</string>
     <string name="plugin_enabled">Đã bật</string>
     <string name="plugin_disabled">Đã tắt</string>
-    <string name="plugin_no_repos">Chưa thêm kho lưu trữ nào.\nThêm kho lưu trữ để bắt đầu.</string>
-    <string name="plugin_error_invalid_url">Vui lòng nhập URL hợp lệ</string>
-    <string name="plugin_error_add_repo">Không thể thêm kho lưu trữ: %1$s</string>
-    <string name="plugin_error_refresh">Không thể làm mới: %1$s</string>
-    <string name="plugin_error_test">Kiểm tra thất bại: %1$s</string>
-    <string name="plugin_test_no_results">Không tìm thấy kết quả nào</string>
-    <string name="plugin_test_found_streams">Đã tìm thấy %1$d luồng</string>
-    <string name="plugin_version">Phiên bản %1$s</string>
 
     <string name="profile_selection_title">Ai đang xem?</string>
     <string name="profile_selection_subtitle">Chọn hồ sơ để tiếp tục</string>
@@ -2682,13 +2554,6 @@
     <string name="error_server_ports_unavailable">Không thể khởi động máy chủ. Tất cả các cổng đều đang được sử dụng.</string>
 
     <!-- Plugin errors -->
-    <string name="plugin_repo_added_with_providers">Đã thêm %1$s với %2$d nhà cung cấp</string>
-    <string name="plugin_repo_removed">Kho lưu trữ đã bị xóa</string>
-    <string name="plugin_repo_refreshed">Kho lưu trữ đã làm mới</string>
-    <string name="plugin_repo_delete_confirm_title">Xóa kho lưu trữ?</string>
-    <string name="plugin_repo_delete_confirm_message">Bạn có chắc chắn muốn xóa không?</string>
-    <string name="plugin_repo_delete_no">Không</string>
-    <string name="plugin_repo_delete_yes">Có</string>
 
     <!-- Trakt errors -->
 
@@ -2763,12 +2628,9 @@
     <string name="cd_edit">Sửa</string>
     <string name="cd_delete">Xóa</string>
     <string name="cd_qr_code">Mã QR</string>
-    <string name="cd_add">Thêm</string>
     <string name="cd_refresh">Làm mới</string>
     <string name="cd_remove">Xóa</string>
     <string name="cd_preview">Xem trước</string>
-    <string name="cd_test">Kiểm tra</string>
-    <string name="cd_enable_scraper">Bật %1$s</string>
     <string name="cd_enable_addon">Bật %1$s</string>
     <string name="cd_color_swatch">Màu %1$s</string>
     <string name="cd_emoji_option">Biểu tượng cảm xúc %1$s</string>
@@ -2783,7 +2645,6 @@
     <string name="cd_clear_search">Xóa tìm kiếm</string>
     <string name="cd_voice_search">Tìm kiếm bằng giọng nói</string>
     <string name="cd_donation_qr">Mã QR quyên góp</string>
-    <string name="cd_contributor_qr">Mã QR ủng hộ người đóng góp</string>
     <string name="cd_expand">Mở rộng %1$s</string>
     <string name="cd_collapse">Thu gọn %1$s</string>
     <string name="cd_qr_login">Mã QR đăng nhập</string>
@@ -3284,16 +3145,10 @@
     <string name="language_english">Tiếng Anh</string>
 
     <!-- Supporters / contributors / sponsors errors -->
-    <string name="supporters_error_load">Không thể tải danh sách người tài trợ</string>
-    <string name="contributors_error_load">Không thể tải danh sách người đóng góp</string>
-    <string name="sponsors_error_load">Không thể tải danh sách nhà tài trợ.</string>
     <string name="contributors_error_api_not_configured">API người đóng góp chưa được cấu hình.</string>
-    <string name="contributors_error_api_http">Lỗi API người đóng góp: %1$d</string>
-    <string name="supporters_error_api_http">Lỗi API quyên góp: %1$d</string>
     <string name="sponsors_error_api_http">Lỗi API nhà tài trợ: %1$d</string>
 
     <!-- Contributor role badges -->
-    <string name="contributor_role_translator">Người dịch</string>
 
     <!-- Network / safe API errors -->
     <string name="network_error_empty_response_body">Nội dung phản hồi trống</string>

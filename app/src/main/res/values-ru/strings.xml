@@ -285,9 +285,7 @@
     <string name="update_channel_beta_description">Ранние обновления, которые могут содержать ошибки, нарушать работу функций или вести себя непредсказуемо.</string>
     <string name="about_privacy_policy">Политика конфиденциальности</string>
     <string name="about_privacy_policy_subtitle">Посмотреть политику конфиденциальности</string>
-    <string name="support_nuvio_name">Поддержать Nuvio</string>
     <string name="about_supporters_contributors">Спонсоры и участники</string>
-    <string name="about_supporters_contributors_subtitle">Признание и титры проекта</string>
 
     <!-- SettingsScreen categories -->
     <string name="settings_account">Аккаунт</string>
@@ -295,7 +293,6 @@
     <string name="settings_layout">Интерфейс</string>
     <string name="settings_content_discovery">Контент и поиск</string>
     <string name="settings_content_discovery_subtitle">Аддоны, плагины, каталоги и источники поиска контента</string>
-    <string name="settings_content_discovery_plugins_subtitle">Управление репозиториями и провайдерами потоков</string>
     <string name="settings_plugins">Плагины</string>
     <string name="settings_plugins_subtitle">Репозитории и провайдеры</string>
     <string name="settings_integration">Интеграции</string>
@@ -382,46 +379,8 @@
     <string name="supporters_contributors_qr_title">Отсканируйте для пожертвования</string>
     <string name="supporters_contributors_qr_subtitle">Откройте ссылку на телефоне, чтобы поддержать Nuvio.</string>
     <string name="supporters_contributors_qr_hint">Наведите камеру на QR-код или используйте кнопку ниже.</string>
-    <string name="supporters_contributors_back_button">Назад к деталям</string>
-    <string name="supporter_membership_title">Членство спонсора Nuvio</string>
-    <string name="supporter_membership_description">Поддержка Nuvio помогает покрывать расходы на инфраструктуру и дальнейшую разработку, оставляя основной функционал бесплатным для всех.</string>
-    <string name="supporter_membership_view">Просмотреть членство</string>
-    <string name="supporter_membership_manage">Управление членством</string>
-    <string name="supporter_membership_refresh">Обновить</string>
-    <string name="supporter_membership_refreshing">Обновление</string>
-    <string name="supporter_membership_loading">Загрузка данных о членстве…</string>
-    <string name="supporter_membership_unable_load">Не удалось загрузить статус членства. Попробуйте ещё раз.</string>
-    <string name="supporter_membership_you_are">Вы —</string>
-    <string name="supporter_membership_thank_you">Спасибо.</string>
-    <string name="supporter_membership_supporter_since">Спонсор с %1$s.</string>
-    <string name="supporter_membership_tier_supporter">Спонсор</string>
-    <string name="supporter_membership_tier_supporter_plus">Спонсор Plus</string>
-    <string name="supporter_membership_connected_title">Patreon подключён</string>
-    <string name="supporter_membership_connected_description">На этом аккаунте Patreon не найден активный уровень Nuvio. Просмотрите доступные варианты или обновите данные после изменения членства Patreon.</string>
-    <string name="supporter_membership_scan_support">Отсканируйте, чтобы просмотреть членство</string>
-    <string name="supporter_membership_scan_support_description">Откройте страницу членства спонсора на телефоне.</string>
-    <string name="supporter_membership_scan_manage">Отсканируйте, чтобы управлять членством</string>
-    <string name="supporter_membership_scan_manage_description">Откройте настройки членства Patreon на телефоне.</string>
-    <string name="cd_membership_qr">QR-код страницы членства</string>
-    <string name="supporters_tab">Спонсоры</string>
-    <string name="contributors_tab">Участники</string>
-    <string name="supporters_loading">Загрузка спонсоров…</string>
-    <string name="supporters_empty">Пока нет спонсоров.</string>
-    <string name="supporters_error_title">Не удалось загрузить спонсоров</string>
     <string name="supporters_no_message">Сообщение не оставлено.</string>
-    <string name="supporters_level_supporter">Спонсор</string>
-    <string name="supporters_level_supporter_plus">Спонсор+</string>
-    <string name="supporters_since">Поддерживает Nuvio с %1$s</string>
-    <string name="supporters_since_unknown">С гордостью поддерживает Nuvio</string>
-    <string name="supporters_open_donations">Открыть страницу пожертвований</string>
-    <string name="contributors_loading">Загрузка участников GitHub…</string>
-    <string name="contributors_empty">Пока нет участников.</string>
-    <string name="contributors_error_title">Не удалось загрузить участников</string>
     <string name="contributors_total_contributions">Всего вкладов: %1$d</string>
-    <string name="contributors_open_github">Открыть профиль GitHub</string>
-    <string name="contributors_show_kofi_qr">Показать Ko-fi QR</string>
-    <string name="contributors_hide_kofi_qr">Скрыть Ko-fi QR</string>
-    <string name="contributors_profile_unavailable">Ссылка на профиль GitHub недоступна.</string>
 
     <!-- PlaybackSettingsSections -->
     <string name="playback_loading_overlay">Экран загрузки</string>
@@ -556,7 +515,6 @@
     <string name="autoplay_threshold_min_sub">Резервный вариант, когда нет таймкода окончания (outro).</string>
     <string name="autoplay_scope_all">Все источники</string>
     <string name="autoplay_scope_addons">Только установленные аддоны</string>
-    <string name="autoplay_scope_plugins">Только включенные плагины</string>
     <string name="autoplay_scope">Область поиска автовоспроизведения</string>
     <string name="autoplay_timeout_title">Таймаут выбора потока</string>
     <string name="autoplay_timeout_sub">Время ожидания аддонов перед выбором.</string>
@@ -564,8 +522,6 @@
     <string name="autoplay_timeout_unlimited">Неограниченно</string>
     <string name="autoplay_allowed_addons">Разрешенные аддоны</string>
     <string name="autoplay_all_addons">Все установленные аддоны</string>
-    <string name="autoplay_allowed_plugins">Разрешенные плагины</string>
-    <string name="autoplay_all_plugins">Все включенные плагины</string>
     <string name="autoplay_regex_placeholder">Паттерн не задан. Пример: 4K|2160p|Remux</string>
     <string name="autoplay_regex_title">Regex паттерн</string>
     <string name="autoplay_no_items">Нет доступных элементов</string>
@@ -574,7 +530,6 @@
     <string name="autoplay_mode_regex_desc">Воспроизводить первый источник, текст которого совпадает с вашим паттерном Regex.</string>
     <string name="autoplay_scope_all_desc">Автовоспроизведение может использовать как установленные аддоны, так и включенные плагины.</string>
     <string name="autoplay_scope_addons_desc">Автовоспроизведение учитывает только потоки из ваших установленных аддонов.</string>
-    <string name="autoplay_scope_plugins_desc">Автовоспроизведение учитывает только потоки из включенных плагинов.</string>
     <string name="autoplay_threshold_pct_desc">Показывать по проценту воспроизведения, когда нет таймкода окончания.</string>
     <string name="autoplay_threshold_min_desc">Показывать за столько минут до конца эпизода, когда нет таймкода окончания.</string>
     <string name="autoplay_regex_matches">Сопоставляется с названием потока/описанием/аддоном/url. Пример: 4K|2160p|Remux</string>
@@ -863,11 +818,6 @@
     <string name="debug_account_tab_subtitle">Показывать вкладку Аккаунт в настройках навигации</string>
     <string name="debug_sync_code_title">Функции кода синхронизации</string>
     <string name="debug_sync_code_subtitle">Показывать кнопки генерации/ввода кода синхронизации в настройках аккаунта</string>
-    <string name="debug_member_tier_title">Имитация уровня спонсора</string>
-    <string name="debug_member_tier_subtitle">Выберите подтверждённый уровень спонсора, возвращаемый в этой отладочной сборке</string>
-    <string name="debug_member_tier_none">Нет</string>
-    <string name="debug_member_tier_one">Спонсор</string>
-    <string name="debug_member_tier_two">Спонсор+</string>
     <string name="debug_section_account">Аккаунт</string>
     <string name="debug_manual_signin_title">Ручной вход</string>
     <string name="debug_manual_signin_subtitle">Вход с Email и паролем (Supabase auth)</string>
@@ -1065,19 +1015,6 @@
     <string name="player_subtitle_delay">Задержка субтитров</string>
     <string name="player_error_title">Ошибка воспроизведения</string>
     <string name="player_go_back">Назад</string>
-    <string name="player_report_issue">Сообщить о проблеме</string>
-    <string name="player_report_issue_sending">Отправка отчёта о воспроизведении…</string>
-    <string name="player_report_issue_sending_button">Отправка…</string>
-    <string name="player_report_issue_sent">Отчёт отправлен: %1$s</string>
-    <string name="player_report_issue_sent_button">Отчёт отправлен</string>
-    <string name="player_report_issue_failed">Не удалось отправить отчёт</string>
-    <string name="player_report_loading_issue">Сообщить о проблеме загрузки</string>
-    <plurals name="player_report_loading_issue_prompt">
-        <item quantity="one">Всё ещё загружается спустя %1$d секунду</item>
-        <item quantity="few">Всё ещё загружается спустя %1$d секунды</item>
-        <item quantity="many">Всё ещё загружается спустя %1$d секунд</item>
-        <item quantity="other">Всё ещё загружается спустя %1$d секунд</item>
-    </plurals>
     <string name="player_speed_title">Скорость воспроизведения</string>
     <string name="player_more_actions_title">Дополнительные действия</string>
     <string name="player_more_speed">Скорость воспроизведения</string>
@@ -1372,7 +1309,6 @@
     <string name="auth_qr_code_label">Код: %1$s</string>
     <string name="auth_qr_expires">Истекает через %1$s</string>
     <string name="auth_qr_scan_instruction">Отсканируйте QR, подтвердите в браузере, затем вернитесь сюда.</string>
-    <string name="auth_qr_code_display">Код: %1$s</string>
     <string name="auth_qr_manual_instruction">Или перейдите на %1$s и введите</string>
     <string name="auth_qr_refresh">Обновить QR</string>
     <string name="auth_qr_continue_without_account">Продолжить без аккаунта</string>
@@ -1406,32 +1342,7 @@
     <string name="sync_claim_pin_placeholder">Введите PIN</string>
 
     <!-- PluginScreen -->
-    <string name="plugin_readonly_notice">Используются плагины основного профиля, их нельзя изменить</string>
-    <string name="plugin_repositories_section">Репозитории (%1$d)</string>
-    <string name="plugin_providers_section">Провайдеры (%1$d)</string>
-    <string name="plugin_title">Плагины</string>
     <string name="plugin_subtitle">Управление локальными скрейперами и провайдерами</string>
-    <string name="plugin_add_repository">Добавить репозиторий</string>
-    <string name="plugin_add_btn">Добавить</string>
-    <string name="plugin_manage_from_phone_title">Управлять с телефона</string>
-    <string name="plugin_manage_from_phone_subtitle">Отсканируйте QR-код для добавления или удаления репозиториев с вашего телефона</string>
-    <string name="plugin_qr_instruction">Отсканируйте с помощью телефона для управления репозиториями</string>
-    <string name="plugin_qr_close">Закрыть</string>
-    <string name="plugin_confirm_title">Подтвердить изменения репозиториев</string>
-    <string name="plugin_confirm_subtitle">С вашего телефона были сделаны следующие изменения:</string>
-    <string name="plugin_confirm_added">Добавлено:</string>
-    <string name="plugin_confirm_removed">Удалено:</string>
-    <string name="plugin_confirm_no_changes">Изменений не обнаружено</string>
-    <string name="plugin_confirm_total">Всего репозиториев: %1$d</string>
-    <string name="plugin_confirm_reject">Отклонить</string>
-    <string name="plugin_confirm_confirm">Подтвердить</string>
-    <string name="plugin_risky_enable_title">Включить провайдер?</string>
-    <string name="plugin_risky_enable_message">%1$s известен тем, что вызывает сбои на некотором контенте. Все равно включить?</string>
-    <string name="plugin_risky_enable_cancel">Отмена</string>
-    <string name="plugin_risky_enable_confirm">Включить</string>
-    <string name="plugin_updated_format">Обновлено: %1$s</string>
-    <string name="plugin_test_btn">Тест</string>
-    <string name="plugin_test_results">Результаты теста (%1$d потоков)</string>
 
     <!-- ProfileSelectionScreen -->
     <string name="profile_selection_title">Кто смотрит?</string>
@@ -1510,11 +1421,8 @@
     <string name="addon_catalogs_types">Каталоги: %1$d - Типы: %2$s</string>
 
     <!-- PluginScreen -->
-    <string name="plugin_and_more">... и еще %1$d</string>
-    <string name="plugin_providers_count">%1$d провайдеров</string>
     <string name="plugin_enabled">Включено</string>
     <string name="plugin_disabled">Отключено</string>
-    <string name="plugin_no_repos">Репозитории еще не добавлены.\nДобавьте репозиторий для начала работы.</string>
 
     <!-- ProfileSettingsContent -->
     <string name="profile_edit_title_id">Редактировать профиль %1$d</string>
@@ -1582,12 +1490,6 @@
     <string name="error_server_ports_unavailable">Не удалось запустить сервер. Все порты заняты.</string>
 
     <!-- Plugin errors -->
-    <string name="plugin_error_invalid_url">Пожалуйста, введите действительный URL</string>
-    <string name="plugin_error_add_repo">Не удалось добавить репозиторий: %1$s</string>
-    <string name="plugin_error_refresh">Не удалось обновить: %1$s</string>
-    <string name="plugin_error_test">Тест не пройден: %1$s</string>
-    <string name="plugin_test_no_results">Нет результатов</string>
-    <string name="plugin_test_found_streams">Найдено %1$d потоков</string>
 
     <!-- Trakt errors -->
     <string name="trakt_error_code_expired">Код устройства устарел. Начните заново.</string>
@@ -1611,7 +1513,6 @@
     <string name="subtitle_style_weight">Вес</string>
 
     <!-- Plugin screen -->
-    <string name="plugin_version">Версия %1$s</string>
 
     <!-- Stream screen -->
     <string name="stream_episode_label">С%1$d Э%2$d</string>
@@ -1644,11 +1545,9 @@
     <string name="cd_edit">Редактировать</string>
     <string name="cd_delete">Удалить</string>
     <string name="cd_qr_code">QR Код</string>
-    <string name="cd_add">Добавить</string>
     <string name="cd_refresh">Обновить</string>
     <string name="cd_remove">Удалить</string>
     <string name="cd_preview">Предпросмотр</string>
-    <string name="cd_test">Тест</string>
     <string name="cd_unlink">Отвязать</string>
     <string name="cd_nuvio_logo">NuvioTV</string>
     <string name="cd_trakt_logo">Логотип Trakt</string>
@@ -1658,7 +1557,6 @@
     <string name="cd_clear_search">Очистить поиск</string>
     <string name="cd_voice_search">Голосовой поиск</string>
     <string name="cd_donation_qr">QR-код для доната</string>
-    <string name="cd_contributor_qr">QR-код поддержки участника</string>
     <string name="cd_expand">Развернуть %1$s</string>
     <string name="cd_collapse">Свернуть %1$s</string>
     <string name="cd_qr_login">QR-код входа</string>
@@ -1961,25 +1859,8 @@
     <string name="experience_mode_confirm_advanced_subtitle">Откроет полный набор настроек, включая расширенную конфигурацию, каталоги, коллекции и элементы тонкой настройки.</string>
     <string name="advanced_section_performance">Производительность и навигация</string>
     <string name="advanced_section_diagnostics">Диагностика</string>
-    <string name="advanced_sentry_reports">Отчёты о сбоях Sentry</string>
-    <string name="advanced_sentry_reports_subtitle">Отправлять отчёты о сбоях и зависаниях (ANR) с безопасным контекстом. Включено по умолчанию.</string>
-    <string name="advanced_playback_issue_reports">Отчёты о проблемах воспроизведения</string>
-    <string name="advanced_playback_issue_reports_subtitle">Показывать кнопки отправки отчёта при воспроизведении, долгой загрузке и ошибках воспроизведения</string>
     <string name="advanced_player_stats_hud">Оверлей статистики воспроизведения</string>
     <string name="advanced_player_stats_hud_subtitle">Показать в информации о потоке кнопку для переключения показателей ЦП, памяти, буфера, битрейта и температуры в реальном времени во время воспроизведения</string>
-    <string name="sentry_enable_dialog_title">Включить отчёты о сбоях?</string>
-    <string name="sentry_enable_dialog_subtitle">Отчёты о сбоях помогают выявлять проблемы конкретных устройств без необходимости воспроизводить их через логи ADB.</string>
-    <string name="sentry_disable_dialog_title">Отключить отчёты о сбоях?</string>
-    <string name="sentry_disable_dialog_subtitle">Будущие сбои и текущие зависания (ANR) с этого устройства не будут отправляться. Это может значительно усложнить исправление ошибок, характерных для устройства.</string>
-    <string name="sentry_help_title">Чем это помогает</string>
-    <string name="sentry_help_body">Отчёты группируются по версии приложения, модели устройства, версии Android и трассировке стека, чтобы в первую очередь исправлять самые распространённые реальные сбои.</string>
-    <string name="sentry_sent_title">Отправляется</string>
-    <string name="sentry_sent_body">Сбои, текущие зависания (ANR), трассировки стека, версия приложения, тип и вариант сборки, метаданные устройства и ОС, а также безопасные сетевые данные: метод, хост, путь, статус, длительность и тип исключения.</string>
-    <string name="sentry_not_sent_title">Не отправляется</string>
-    <string name="sentry_not_sent_body">Пароли, токены доступа, refresh-токены, тела запросов и ответов, заголовки, cookies, скриншоты, иерархия представлений, запись сессии, необработанная диагностика, а также параметры запроса и фрагменты URL потоков.</string>
-    <string name="sentry_keep_enabled">Оставить включённым</string>
-    <string name="sentry_turn_off">Отключить</string>
-    <string name="sentry_turn_on">Включить</string>
     <string name="advanced_section_cache">Кэш</string>
     <string name="advanced_fast_horizontal_navigation">Быстрая горизонтальная навигация</string>
     <string name="advanced_fast_horizontal_navigation_subtitle">Увеличить скорость повторения D-pad в строках при сохранении дросселирования повторений.</string>
@@ -2009,13 +1890,6 @@
     <string name="settings_debrid_subtitle">Экспериментальные облачные источники аккаунтов</string>
     <string name="action_apply">Применить</string>
     <string name="sub_opacity">Прозрачность</string>
-    <string name="sponsors_tab">Спонсоры</string>
-    <string name="sponsors_loading">Загрузка спонсоров…</string>
-    <string name="sponsors_empty">Пока нет спонсоров.</string>
-    <string name="sponsors_error_title">Не удалось загрузить спонсоров</string>
-    <string name="sponsors_detail_copy">Спонсоры помогают развивать Nuvio через поддержку различных аспектов разработки.</string>
-    <string name="sponsors_channel_unavailable">Канал спонсора недоступен.</string>
-    <string name="sponsors_open_channel">Открыть канал спонсора</string>
     <!-- Batch 4: playback parental/skip/AFR, video/audio DV7, cache duration -->
     <string name="playback_parental_guide">Предупреждения о контенте</string>
     <string name="playback_parental_guide_sub">Показывать наложение с рекомендациями для родителей при начале воспроизведения.</string>
@@ -2421,13 +2295,6 @@
     <string name="cloud_library_error_provider_unavailable">Облачная библиотека недоступна для %1$s.</string>
     <string name="cloud_library_error_disabled">Облачная библиотека отключена.</string>
     <!-- Batch 8: plugin, nav, update errors, trakt errors, general errors, collections -->
-    <string name="plugin_enable_plugins_title">Включить плагины глобально</string>
-    <string name="plugin_enable_plugins_subtitle">Использовать плагины при поиске потоков</string>
-    <string name="plugin_group_by_repository_title">Группировать плагины по репозиторию</string>
-    <string name="plugin_group_by_repository_subtitle">В Потоках показывать одного провайдера на репозиторий, а не на источник</string>
-    <string name="plugin_url_or_short_code_placeholder">URL или короткий код</string>
-    <string name="plugin_diagnostics_collapse">Диагностика (нажмите для сворачивания)</string>
-    <string name="plugin_diagnostics_expand">Диагностика (нажмите для разворачивания)</string>
     <string name="audio_dv_sub">Преобразовать Dolby Vision Profile 7 в стандартный HEVC для устройств без аппаратной поддержки DV</string>
     <string name="nav_movies">Фильмы</string>
     <string name="nav_series">Сериалы</string>
@@ -2436,9 +2303,6 @@
     <string name="update_error_download_failed">Загрузка не удалась</string>
     <string name="update_error_apk_missing">Загруженный файл отсутствует</string>
     <string name="profile_pin_current_required">У этого профиля уже есть PIN. Введите текущий PIN для изменения.</string>
-    <string name="plugin_repo_added_with_providers">Добавлен %1$s с %2$d провайдерами</string>
-    <string name="plugin_repo_removed">Репозиторий удалён</string>
-    <string name="plugin_repo_refreshed">Репозиторий обновлён</string>
     <string name="trakt_error_missing_credentials">Отсутствуют учётные данные Trakt</string>
     <string name="trakt_error_network_retry">Ошибка сети, попробуйте ещё раз</string>
     <string name="trakt_error_network_will_retry">Ошибка сети, повтор...</string>
@@ -2834,14 +2698,8 @@
     <string name="web_tmdb_collection_fallback">Коллекция TMDB %1$d</string>
     <string name="web_error_invalid_request_body">Неверное тело запроса</string>
     <string name="language_english">Английский</string>
-    <string name="supporters_error_load">Не удалось загрузить спонсоров.</string>
-    <string name="contributors_error_load">Не удалось загрузить участников.</string>
-    <string name="sponsors_error_load">Не удалось загрузить спонсоров.</string>
     <string name="contributors_error_api_not_configured">API участников не настроен.</string>
-    <string name="contributors_error_api_http">Ошибка API участников: %1$d</string>
-    <string name="supporters_error_api_http">Ошибка API пожертвований: %1$d</string>
     <string name="sponsors_error_api_http">Ошибка API спонсоров: %1$d</string>
-    <string name="contributor_role_translator">Переводчик</string>
     <string name="network_error_empty_response_body">Пустое тело ответа</string>
     <string name="network_error_unknown">Неизвестная ошибка сети</string>
     <string name="network_fast_error_script_path_missing">Отсутствует путь скрипта fast.com</string>

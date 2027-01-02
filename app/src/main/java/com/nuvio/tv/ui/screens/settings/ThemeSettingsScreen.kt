@@ -109,7 +109,7 @@ fun ThemeSettingsContent(
     var showFontDialog by remember { mutableStateOf(false) }
     var showLanguageDialog by remember { mutableStateOf(false) }
     var showAppIconDialog by remember { mutableStateOf(false) }
-    var showCustomThemeDialog by remember(uiState.customThemeGradientEnabled) { mutableStateOf(false) }
+    var showCustomThemeDialog by remember { mutableStateOf(false) }
     var restoreCustomThemeFocus by remember { mutableStateOf(false) }
     var appIconConfirmation by remember { mutableStateOf<AppIconOption?>(null) }
     var pendingLanguageRestart by remember { mutableStateOf(false) }
@@ -340,7 +340,6 @@ fun ThemeSettingsContent(
     if (showCustomThemeDialog && AppTheme.CUSTOM in uiState.availableThemes) {
         CustomThemeDialog(
             initialColors = uiState.customThemeColors,
-            allowGradient = uiState.customThemeGradientEnabled,
             onSave = { colors ->
                 viewModel.onEvent(ThemeSettingsEvent.SaveCustomTheme(colors))
                 showCustomThemeDialog = false
@@ -604,6 +603,7 @@ private fun AppTheme.localizedName(): String = when (this) {
     AppTheme.ROSE_GOLD -> stringResource(R.string.theme_color_rose_gold)
     AppTheme.ARCTIC_BLUE -> stringResource(R.string.theme_color_arctic_blue)
     AppTheme.GRAPHITE -> stringResource(R.string.theme_color_graphite)
+    AppTheme.VYRO -> "VYRO"
     AppTheme.CRIMSON -> stringResource(R.string.theme_color_crimson)
     AppTheme.OCEAN -> stringResource(R.string.theme_color_ocean)
     AppTheme.VIOLET -> stringResource(R.string.theme_color_violet)

@@ -1,11 +1,11 @@
 package com.nuvio.tv.core.usenet
 
+import com.nuvio.tv.core.streams.absoluteAnimeEpisodeNumber
 import android.content.Context
 import com.nuvio.tv.BuildConfig
 import com.nuvio.tv.R
 import com.nuvio.tv.core.debrid.DebridStreamFormatter
 import com.nuvio.tv.core.network.NetworkResult
-import com.nuvio.tv.core.plugin.absoluteAnimeEpisodeNumber
 import com.nuvio.tv.core.streams.StreamRankingProfile
 import com.nuvio.tv.core.tmdb.TmdbService
 import com.nuvio.tv.core.util.parseRuntimeMinutes

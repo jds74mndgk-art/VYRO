@@ -81,7 +81,6 @@ import com.nuvio.tv.data.local.SUBTITLE_LANGUAGE_FORCED
 import com.nuvio.tv.data.local.InternalPlayerEngine
 import com.nuvio.tv.data.local.LibassRenderMode
 import com.nuvio.tv.data.local.PlayerSettings
-import com.nuvio.tv.data.repository.PlaybackIssueErrorInput
 import com.nuvio.tv.domain.model.Subtitle
 import kotlinx.coroutines.async
 import kotlinx.coroutines.delay
@@ -213,14 +212,8 @@ internal fun PlayerRuntimeController.initializePlayer(
             hasScannedTextTracksOnce = false
             lastPlaybackDiagnosticsForReport = LastPlaybackDiagnostics.EMPTY
             currentVideoDecoderName = null
-            lastPlaybackIssueError = null
-            playbackIssueReportRequestVersion.incrementAndGet()
-            playbackAnalyticsDiagnostics.reset()
             _uiState.update {
                 it.copy(
-                    playbackIssueReportStatus = PlaybackIssueReportStatus.Idle,
-                    playbackIssueReportId = null,
-                    playbackIssueReportError = null
                 )
             }
             resetLoadingOverlayForNewStream()
@@ -287,16 +280,6 @@ internal fun PlayerRuntimeController.initializePlayer(
                 resolvedAutoPlayerEngine = null
             }
             currentInternalPlayerEngine = effectiveInternalPlayerEngine
-            playbackAnalyticsDiagnostics.setTraceContext(
-                host = url.safeHost(),
-                engine = effectiveInternalPlayerEngine.name
-            )
-            playbackAnalyticsDiagnostics.setStartupContext(
-                launchStartedAtElapsedMs = launchStartedAtElapsedMs,
-                initializationStartedAtWallTimeMs = playerInitializationStartedAtMs,
-                startPositionMs = null
-            )
-            flushPendingPlaybackRawEventLines()
             val deviceAspectMode = deviceLocalPlayerPreferences.aspectMode.first()
             val tunneledSurfaceFill = deviceLocalPlayerPreferences.tunneledSurfaceFill.first()
             _uiState.update {
@@ -306,7 +289,6 @@ internal fun PlayerRuntimeController.initializePlayer(
                     resizeMode = playerSettings.resizeMode,
                     aspectMode = deviceAspectMode,
                     tunneledSurfaceFill = tunneledSurfaceFill,
-                    playbackIssueReportsEnabled = playerSettings.playbackIssueReportsEnabled,
                     tunnelingEnabled = tunnelingActive &&
                             effectiveInternalPlayerEngine != InternalPlayerEngine.MVP_PLAYER
                 )
@@ -314,7 +296,6 @@ internal fun PlayerRuntimeController.initializePlayer(
 
 
             setLoadingStatus(
-                phase = "detecting_format",
                 message = context.getString(R.string.player_loading_detecting_format)
             )
 
@@ -351,7 +332,6 @@ internal fun PlayerRuntimeController.initializePlayer(
                         delay(MPV_AFR_SETTLE_DELAY_MS)
                     }
                     setLoadingStatus(
-                        phase = "mpv_buffering",
                         message = context.getString(R.string.player_loading_buffering)
                     )
                     if (!afrPreflightGate.isCurrent(afrPreflightToken)) return@launch
@@ -1048,7 +1028,6 @@ internal fun PlayerRuntimeController.initializePlayer(
             configureBdavAutoSync() // AutoSync hook for Blu-ray clips
 
             setLoadingStatus(
-                phase = "building_player",
                 message = context.getString(R.string.player_loading_building)
             )
             // ── Build ExoPlayer ──
@@ -1176,14 +1155,6 @@ internal fun PlayerRuntimeController.initializePlayer(
                 applyStartupSubtitlePreparation(startupSubtitlePreparation)
                 val startupSubtitleConfigurations = buildStartupSubtitleConfigurations(startupSubtitlePreparation)
                 val initialResumePosition = resolvePendingInitialResumePosition()
-                playbackAnalyticsDiagnostics.setStartupStartPosition(initialResumePosition)
-                playbackAnalyticsDiagnostics.recordRawEventLine(
-                    "PLAYER_INIT: engine=EXOPLAYER host=${url.safeHost()} " +
-                        "playbackSpeed=${_uiState.value.playbackSpeed} " +
-                        "resumePositionMs=$initialResumePosition mime=${currentStreamMimeType ?: "unknown"} " +
-                        "bufferEngine=${playerSettings.bufferEngineEnabled} parallel=${mediaSourceFactory.useParallelConnections} " +
-                        "vodCache=${mediaSourceFactory.vodCacheEnabled} tunneling=$tunnelingActive"
-                )
                 val initialMediaSource = mediaSourceFactory.createMediaSource(
                     context = context,
                     url = url,
@@ -1209,7 +1180,6 @@ internal fun PlayerRuntimeController.initializePlayer(
                 }
 
                 setLoadingStatus(
-                    phase = "starting_stream",
                     message = context.getString(R.string.player_loading_starting)
                 )
                 val isTunneledPlayback = tunnelingActive
@@ -1307,7 +1277,6 @@ internal fun PlayerRuntimeController.initializePlayer(
                             if (hasRenderedFirstFrame && rebufferStartedAtMs == 0L) {
                                 rebufferCount += 1
                                 rebufferStartedAtMs = SystemClock.elapsedRealtime()
-                                playbackAnalyticsDiagnostics.onRebufferStarted(this@apply, rebufferCount)
                                 Log.i(
                                     PlayerRuntimeController.TAG,
                                     "REBUFFER: count=$rebufferCount totalRebufferMs=$rebufferTotalMs " +
@@ -1320,7 +1289,6 @@ internal fun PlayerRuntimeController.initializePlayer(
                             val lastRebufferMs = (SystemClock.elapsedRealtime() - rebufferStartedAtMs).coerceAtLeast(0L)
                             rebufferTotalMs += lastRebufferMs
                             rebufferStartedAtMs = 0L
-                            playbackAnalyticsDiagnostics.onRebufferEnded(this@apply, rebufferTotalMs, lastRebufferMs)
                         }
 
                         if (isScrubbingModeActive) {
@@ -1333,17 +1301,8 @@ internal fun PlayerRuntimeController.initializePlayer(
                         if (playbackState == Player.STATE_BUFFERING && !hasRenderedFirstFrame) {
                             _uiState.update { state ->
                                 if (state.loadingOverlayEnabled && !state.showLoadingOverlay) {
-                                    recordLoadingDiagnosticEvent(
-                                        phase = "buffering_before_first_frame",
-                                        message = context.getString(R.string.player_loading_buffering),
-                                        detail = "overlay_reopened"
-                                    )
                                     state.copy(showLoadingOverlay = true, showControls = false, loadingMessage = context.getString(R.string.player_loading_buffering))
                                 } else {
-                                    recordLoadingDiagnosticEvent(
-                                        phase = "buffering_before_first_frame",
-                                        message = context.getString(R.string.player_loading_buffering)
-                                    )
                                     state.copy(loadingMessage = context.getString(R.string.player_loading_buffering))
                                 }
                             }
@@ -1392,7 +1351,6 @@ internal fun PlayerRuntimeController.initializePlayer(
                             when (val action = readyTransition.action) {
                                 is PlayerStartupPlaybackPolicy.ReadyAction.TunneledFirstReady -> {
                                     mediaSourceFactory.unlockStartupPrefetch()
-                                    playbackAnalyticsDiagnostics.onSyntheticFirstFrame(this@apply)
                                     if (_uiState.value.postPlayDismissedForCurrentEpisode) {
                                         _uiState.update { it.copy(postPlayDismissedForCurrentEpisode = false) }
                                     }
@@ -1402,7 +1360,6 @@ internal fun PlayerRuntimeController.initializePlayer(
                                     if (action.callPlay) {
                                         play()
                                     }
-                                    finishLoadingDiagnostics("first_frame_ready")
                                     currentDiagnostics = recordFirstFrameDiagnostics(this@apply, currentDiagnostics, playerSettings)
                                     _uiState.update {
                                         it.copy(
@@ -1561,8 +1518,6 @@ internal fun PlayerRuntimeController.initializePlayer(
                                     showLoadingOverlay = false,
                                     loadingMessage = null,
                                     loadingProgress = if (it.loadingProgress != null) 1f else null,
-                                    loadingIssueReportVisible = false,
-                                    loadingIssueElapsedMs = 0L,
                                     showPlayerEngineSwitchInfo = false
                                 )
                             }
@@ -1575,7 +1530,6 @@ internal fun PlayerRuntimeController.initializePlayer(
                         }
                         refreshStableProgressResetGate()
                         cancelFirstFrameWatchdog()
-                        finishLoadingDiagnostics("first_frame_rendered")
 
                         if (isFirstFrame) {
                             currentDiagnostics = recordFirstFrameDiagnostics(this@apply, currentDiagnostics, playerSettings)
@@ -1792,7 +1746,6 @@ internal fun PlayerRuntimeController.initializePlayer(
                             val lastRebufferMs = (SystemClock.elapsedRealtime() - rebufferStartedAtMs).coerceAtLeast(0L)
                             rebufferTotalMs += lastRebufferMs
                             rebufferStartedAtMs = 0L
-                            playbackAnalyticsDiagnostics.onRebufferEnded(this@apply, rebufferTotalMs, lastRebufferMs)
                         }
 
                         val errorDiagnostics = currentDiagnostics.copy(
@@ -1801,15 +1754,6 @@ internal fun PlayerRuntimeController.initializePlayer(
                             result = "Error: $detailedError"
                         )
                         lastPlaybackDiagnosticsForReport = errorDiagnostics
-                        lastPlaybackIssueError = PlaybackIssueErrorInput(
-                            displayMessage = detailedError,
-                            errorCode = error.errorCode,
-                            errorCodeName = error.errorCodeName,
-                            exceptionClass = error.javaClass.name,
-                            causeClass = error.cause?.javaClass?.name,
-                            causeMessage = error.cause?.message,
-                            httpStatus = error.findInvalidResponseCodeException()?.responseCode
-                        )
                         scope.launch {
                             runCatching {
                                 playerSettingsDataStore.setLastPlaybackDiagnostics(errorDiagnostics)
@@ -1835,8 +1779,6 @@ internal fun PlayerRuntimeController.initializePlayer(
                                 showSwitchToMpvErrorAction = canSwitchToMpvOnFatal,
                                 showLoadingOverlay = false,
                                 showPauseOverlay = false,
-                                loadingIssueReportVisible = false,
-                                loadingIssueElapsedMs = 0L,
                                 playbackEnded = false,
                                 postPlayMode = null
                             )
@@ -1848,7 +1790,6 @@ internal fun PlayerRuntimeController.initializePlayer(
 
                 addAnalyticsListener(object : AnalyticsListener {
                     override fun onPlaybackStateChanged(eventTime: AnalyticsListener.EventTime, state: Int) {
-                        playbackAnalyticsDiagnostics.onPlaybackStateChanged(eventTime, state)
                     }
 
                     override fun onPlayWhenReadyChanged(
@@ -1856,22 +1797,18 @@ internal fun PlayerRuntimeController.initializePlayer(
                         playWhenReady: Boolean,
                         reason: Int
                     ) {
-                        playbackAnalyticsDiagnostics.onPlayWhenReadyChanged(eventTime, playWhenReady, reason)
                     }
 
                     override fun onIsPlayingChanged(eventTime: AnalyticsListener.EventTime, isPlaying: Boolean) {
-                        playbackAnalyticsDiagnostics.onIsPlayingChanged(eventTime, isPlaying)
                     }
 
                     override fun onIsLoadingChanged(eventTime: AnalyticsListener.EventTime, isLoading: Boolean) {
-                        playbackAnalyticsDiagnostics.onIsLoadingChanged(eventTime, isLoading)
                     }
 
                     override fun onPlaybackParametersChanged(
                         eventTime: AnalyticsListener.EventTime,
                         playbackParameters: PlaybackParameters
                     ) {
-                        playbackAnalyticsDiagnostics.onPlaybackParametersChanged(eventTime, playbackParameters)
                     }
 
                     override fun onRenderedFirstFrame(
@@ -1879,11 +1816,9 @@ internal fun PlayerRuntimeController.initializePlayer(
                         output: Any,
                         renderTimeMs: Long
                     ) {
-                        playbackAnalyticsDiagnostics.onRenderedFirstFrame(eventTime)
                     }
 
                     override fun onPlayerError(eventTime: AnalyticsListener.EventTime, error: PlaybackException) {
-                        playbackAnalyticsDiagnostics.onPlayerError(eventTime, error)
                     }
 
                     override fun onVideoDecoderInitialized(
@@ -1894,11 +1829,6 @@ internal fun PlayerRuntimeController.initializePlayer(
                     ) {
                         currentVideoDecoderName = decoderName
                         currentDiagnostics = currentDiagnostics.copy(dv81DecoderName = decoderName)
-                        playbackAnalyticsDiagnostics.onVideoDecoderInitialized(
-                            eventTime = eventTime,
-                            decoderName = decoderName,
-                            initializationDurationMs = initializationDurationMs
-                        )
                         Log.i(
                             PlayerRuntimeController.TAG,
                             "VIDEO_DECODER: name=$decoderName " +
@@ -1911,7 +1841,6 @@ internal fun PlayerRuntimeController.initializePlayer(
                         if (currentVideoDecoderName == decoderName) {
                             currentVideoDecoderName = null
                         }
-                        playbackAnalyticsDiagnostics.onVideoDecoderReleased(eventTime, decoderName)
                     }
 
                     override fun onVideoInputFormatChanged(
@@ -1919,16 +1848,10 @@ internal fun PlayerRuntimeController.initializePlayer(
                         format: Format,
                         decoderReuseEvaluation: DecoderReuseEvaluation?
                     ) {
-                        playbackAnalyticsDiagnostics.onVideoInputFormatChanged(
-                            eventTime = eventTime,
-                            format = format,
-                            reuseEvaluation = decoderReuseEvaluation
-                        )
                         onVideoInputFormatForHdr(format)
                     }
 
                     override fun onVideoSizeChanged(eventTime: AnalyticsListener.EventTime, videoSize: androidx.media3.common.VideoSize) {
-                        playbackAnalyticsDiagnostics.onVideoSizeChanged(eventTime, videoSize)
                     }
 
                     override fun onDroppedVideoFrames(
@@ -1936,7 +1859,6 @@ internal fun PlayerRuntimeController.initializePlayer(
                         droppedFrames: Int,
                         elapsedMs: Long
                     ) {
-                        playbackAnalyticsDiagnostics.onDroppedVideoFrames(eventTime, droppedFrames, elapsedMs)
                     }
 
                     override fun onVideoFrameProcessingOffset(
@@ -1944,15 +1866,9 @@ internal fun PlayerRuntimeController.initializePlayer(
                         totalProcessingOffsetUs: Long,
                         frameCount: Int
                     ) {
-                        playbackAnalyticsDiagnostics.onVideoFrameProcessingOffset(
-                            eventTime = eventTime,
-                            totalProcessingOffsetUs = totalProcessingOffsetUs,
-                            frameCount = frameCount
-                        )
                     }
 
                     override fun onVideoDisabled(eventTime: AnalyticsListener.EventTime, decoderCounters: DecoderCounters) {
-                        playbackAnalyticsDiagnostics.onVideoDisabled(eventTime, decoderCounters)
                     }
 
                     override fun onAudioDecoderInitialized(
@@ -1961,15 +1877,9 @@ internal fun PlayerRuntimeController.initializePlayer(
                         initializedTimestampMs: Long,
                         initializationDurationMs: Long
                     ) {
-                        playbackAnalyticsDiagnostics.onAudioDecoderInitialized(
-                            eventTime = eventTime,
-                            decoderName = decoderName,
-                            initializationDurationMs = initializationDurationMs
-                        )
                     }
 
                     override fun onAudioDecoderReleased(eventTime: AnalyticsListener.EventTime, decoderName: String) {
-                        playbackAnalyticsDiagnostics.onAudioDecoderReleased(eventTime, decoderName)
                     }
 
                     override fun onAudioInputFormatChanged(
@@ -1977,11 +1887,6 @@ internal fun PlayerRuntimeController.initializePlayer(
                         format: Format,
                         decoderReuseEvaluation: DecoderReuseEvaluation?
                     ) {
-                        playbackAnalyticsDiagnostics.onAudioInputFormatChanged(
-                            eventTime = eventTime,
-                            format = format,
-                            reuseEvaluation = decoderReuseEvaluation
-                        )
                     }
 
                     override fun onAudioUnderrun(
@@ -1990,12 +1895,6 @@ internal fun PlayerRuntimeController.initializePlayer(
                         bufferSizeMs: Long,
                         elapsedSinceLastFeedMs: Long
                     ) {
-                        playbackAnalyticsDiagnostics.onAudioUnderrun(
-                            eventTime = eventTime,
-                            bufferSize = bufferSize,
-                            bufferSizeMs = bufferSizeMs,
-                            elapsedSinceLastFeedMs = elapsedSinceLastFeedMs
-                        )
                     }
 
                     override fun onBandwidthEstimate(
@@ -2004,12 +1903,6 @@ internal fun PlayerRuntimeController.initializePlayer(
                         totalBytesLoaded: Long,
                         bitrateEstimate: Long
                     ) {
-                        playbackAnalyticsDiagnostics.onBandwidthEstimate(
-                            eventTime = eventTime,
-                            totalLoadTimeMs = totalLoadTimeMs,
-                            totalBytesLoaded = totalBytesLoaded,
-                            bitrateEstimate = bitrateEstimate
-                        )
                     }
 
                     override fun onLoadStarted(
@@ -2017,7 +1910,6 @@ internal fun PlayerRuntimeController.initializePlayer(
                         loadEventInfo: LoadEventInfo,
                         mediaLoadData: MediaLoadData
                     ) {
-                        playbackAnalyticsDiagnostics.onLoadStarted(eventTime, loadEventInfo, mediaLoadData)
                     }
 
                     override fun onLoadCompleted(
@@ -2025,7 +1917,6 @@ internal fun PlayerRuntimeController.initializePlayer(
                         loadEventInfo: LoadEventInfo,
                         mediaLoadData: MediaLoadData
                     ) {
-                        playbackAnalyticsDiagnostics.onLoadCompleted(eventTime, loadEventInfo, mediaLoadData)
                     }
 
                     override fun onLoadCanceled(
@@ -2033,7 +1924,6 @@ internal fun PlayerRuntimeController.initializePlayer(
                         loadEventInfo: LoadEventInfo,
                         mediaLoadData: MediaLoadData
                     ) {
-                        playbackAnalyticsDiagnostics.onLoadCanceled(eventTime, loadEventInfo, mediaLoadData)
                     }
 
                     override fun onLoadError(
@@ -2043,13 +1933,6 @@ internal fun PlayerRuntimeController.initializePlayer(
                         error: java.io.IOException,
                         wasCanceled: Boolean
                     ) {
-                        playbackAnalyticsDiagnostics.onLoadError(
-                            eventTime = eventTime,
-                            loadEventInfo = loadEventInfo,
-                            mediaLoadData = mediaLoadData,
-                            error = error,
-                            wasCanceled = wasCanceled
-                        )
                     }
                 })
             }
@@ -2079,15 +1962,6 @@ internal fun PlayerRuntimeController.initializePlayer(
                 result = "Error: $displayError"
             )
             lastPlaybackDiagnosticsForReport = diagnostics
-            lastPlaybackIssueError = PlaybackIssueErrorInput(
-                displayMessage = displayError,
-                errorCode = null,
-                errorCodeName = null,
-                exceptionClass = e.javaClass.name,
-                causeClass = e.cause?.javaClass?.name,
-                causeMessage = e.cause?.message ?: e.message,
-                httpStatus = null
-            )
             scope.launch {
                 runCatching { playerSettingsDataStore.setLastPlaybackDiagnostics(diagnostics) }
             }
@@ -2095,8 +1969,6 @@ internal fun PlayerRuntimeController.initializePlayer(
                 it.copy(
                     error = displayError,
                     showLoadingOverlay = false,
-                    loadingIssueReportVisible = false,
-                    loadingIssueElapsedMs = 0L
                 )
             }
         }
@@ -2252,11 +2124,6 @@ internal fun PlayerRuntimeController.resetLoadingOverlayForNewStream() {
     cancelStallWatchdog()
     scheduleSourceStartupTimeout()
     val preparingMessage = context.getString(R.string.player_loading_preparing)
-    resetLoadingDiagnostics(
-        phase = "preparing",
-        message = preparingMessage,
-        progress = null
-    )
     hasRenderedFirstFrame = false
     heldPercentResumeFrameRelease = null
     tunneledFirstFrameAssumed = false
@@ -2303,8 +2170,6 @@ internal fun PlayerRuntimeController.resetLoadingOverlayForNewStream() {
             showControls = false,
             isExoBufferingWithPlayIntent = false,
             loadingMessage = preparingMessage,
-            loadingIssueReportVisible = false,
-            loadingIssueElapsedMs = 0L,
             loadingProgress = null,
             isHdrVideo = false
         )
@@ -2938,30 +2803,6 @@ private fun PlayerRuntimeController.recordFirstFrameDiagnostics(
     val clickToFirstFrameMs = launchStartedAtElapsedMs
         ?.let { (SystemClock.elapsedRealtime() - it).coerceAtLeast(0L) }
         ?: -1L
-    val playbackSnapshot = playbackAnalyticsDiagnostics.snapshot(
-        player = player,
-        hasRenderedFirstFrame = true,
-        rebufferCount = rebufferCount,
-        rebufferTotalMs = rebufferTotalMs,
-        rebufferStartedAtMs = rebufferStartedAtMs
-    )
-    playbackAnalyticsDiagnostics.recordRawEventLine(
-        "PLAYBACK_STARTUP: clickToFirstFrameMs=$clickToFirstFrameMs " +
-            "initToFirstFrameMs=$startupMs playbackSpeed=${player.playbackParameters.speed} " +
-            "pitch=${player.playbackParameters.pitch} startPositionMs=${player.currentPosition.coerceAtLeast(0L)} " +
-            "currentPositionMs=${player.currentPosition.coerceAtLeast(0L)} bufferedMs=${player.bufferedPosition.coerceAtLeast(0L)} " +
-            "durationMs=${player.duration.takeIf { it > 0L } ?: -1L} " +
-            "video=${playbackSnapshot.videoFormat?.sampleMimeType ?: currentVideoTrackMimeType ?: "n/a"} " +
-            "codecs=${playbackSnapshot.videoFormat?.codecs ?: currentVideoTrackCodecs ?: "n/a"} " +
-            "size=${playbackSnapshot.videoFormat?.width ?: currentVideoTrackWidth}x${playbackSnapshot.videoFormat?.height ?: currentVideoTrackHeight} " +
-            "frameRate=${playbackSnapshot.videoFormat?.frameRate ?: -1f} " +
-            "bitrate=${playbackSnapshot.videoFormat?.bitrate ?: -1} " +
-            "bandwidthBps=${playbackSnapshot.bandwidthEstimateBps ?: -1L} " +
-            "loads=${playbackSnapshot.loadCompletedCount}/${playbackSnapshot.loadStartedCount} " +
-            "bytesLoaded=${playbackSnapshot.totalBytesLoaded} droppedFrames=${playbackSnapshot.droppedFrames} " +
-            "audioUnderruns=${playbackSnapshot.audioUnderrunCount} rebufferCount=$rebufferCount " +
-            "host=${currentStreamUrl.safeHost()} engine=$currentInternalPlayerEngine"
-    )
 
     val dvConversionOccurred = conversionSucceeded > 0 ||
         signalingRewrites > 0 ||

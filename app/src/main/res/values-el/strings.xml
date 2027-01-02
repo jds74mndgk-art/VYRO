@@ -418,7 +418,6 @@
   <string name="about_privacy_policy">Πολιτική απορρήτου</string>
   <string name="about_privacy_policy_subtitle">Δείτε την πολιτική απορρήτου μας</string>
   <string name="about_supporters_contributors">Υποστηρικτές &amp; Συνεισφέροντες</string>
-  <string name="about_supporters_contributors_subtitle">Αναγνώριση και συντελεστές έργου</string>
   <string name="about_licenses_attributions">Άδειες &amp; αναγνώριση</string>
   <string name="about_licenses_attributions_subtitle">Πηγές δεδομένων, ευχαριστίες και άδειες Android</string>
   <string name="licenses_attributions_title">Άδειες &amp; αναγνώριση</string>
@@ -596,55 +595,9 @@
   <string name="supporters_contributors_qr_title">Σάρωση για δωρεά</string>
   <string name="supporters_contributors_qr_subtitle">Ανοίξτε τον σύνδεσμο στο κινητό σας για να υποστηρίξετε το Nuvio.</string>
   <string name="supporters_contributors_qr_hint">Στρέψτε την κάμερα στο QR code ή χρησιμοποιήστε το κουμπί παρακάτω.</string>
-  <string name="supporters_contributors_back_button">Επιστροφή σε λεπτομέρειες</string>
-  <string name="supporters_tab">Υποστηρικτές</string>
-  <string name="sponsors_tab">Χορηγοί</string>
-  <string name="contributors_tab">Συνεισφέροντες</string>
-  <string name="supporters_loading">Φόρτωση υποστηρικτών…</string>
-  <string name="supporters_empty">Δεν βρέθηκαν ακόμα υποστηρικτές.</string>
-  <string name="supporters_error_title">Δεν ήταν δυνατή η φόρτωση υποστηρικτών</string>
   <string name="supporters_no_message">Δεν έχει κοινοποιηθεί μήνυμα.</string>
-  <string name="supporters_open_donations">Άνοιγμα σελίδας δωρεών</string>
-  <string name="sponsors_loading">Φόρτωση χορηγών…</string>
-  <string name="sponsors_empty">Δεν βρέθηκαν ακόμα χορηγοί.</string>
-  <string name="sponsors_error_title">Δεν ήταν δυνατή η φόρτωση χορηγών</string>
-  <string name="sponsors_detail_copy">Οι χορηγοί βοηθούν την πρόοδο του Nuvio με υποστήριξη σε διαφορετικά μέρη της ανάπτυξης.</string>
-  <string name="sponsors_channel_unavailable">Το κανάλι χορηγών δεν είναι διαθέσιμο.</string>
-  <string name="sponsors_open_channel">Άνοιγμα καναλιού χορηγών</string>
-  <string name="contributors_loading">Φόρτωση συνεισφερόντων από GitHub…</string>
-  <string name="contributors_empty">Δεν βρέθηκαν ακόμα συνεισφέροντες.</string>
-  <string name="contributors_error_title">Δεν ήταν δυνατή η φόρτωση συνεισφερόντων</string>
   <string name="contributors_total_contributions">%1$d συνολικές συνεισφορές</string>
-  <string name="contributors_open_github">Άνοιγμα προφίλ GitHub</string>
-  <string name="contributors_show_kofi_qr">Εμφάνιση QR Ko-fi</string>
-  <string name="contributors_hide_kofi_qr">Απόκρυψη QR Ko-fi</string>
-  <string name="contributors_profile_unavailable">Ο σύνδεσμος προφίλ GitHub δεν είναι διαθέσιμος.</string>
   <!-- SupporterMembershipPanel -->
-  <string name="support_nuvio_name">Υποστήριξη Nuvio</string>
-  <string name="supporter_membership_title">Συνδρομή υποστηρικτή Nuvio</string>
-  <string name="supporter_membership_description">Η υποστήριξη του Nuvio βοηθά στην κάλυψη της υποδομής και της συνεχούς ανάπτυξης, διατηρώντας παράλληλα τη βασική εμπειρία δωρεάν για όλους.</string>
-  <string name="supporter_membership_view">Προβολή συνδρομής</string>
-  <string name="supporter_membership_manage">Διαχείριση συνδρομής</string>
-  <string name="supporter_membership_refresh">Ανανέωση</string>
-  <string name="supporter_membership_refreshing">Ανανέωση…</string>
-  <string name="supporter_membership_loading">Φόρτωση συνδρομής…</string>
-  <string name="supporter_membership_unable_load">Δεν ήταν δυνατή η φόρτωση της κατάστασης συνδρομής. Δοκιμάστε ξανά.</string>
-  <string name="supporter_membership_you_are">Είστε</string>
-  <string name="supporter_membership_thank_you">Σας ευχαριστούμε.</string>
-  <string name="supporter_membership_supporter_since">Υποστηρικτής από %1$s.</string>
-  <string name="supporter_membership_tier_supporter">Υποστηρικτής</string>
-  <string name="supporter_membership_tier_supporter_plus">Υποστηρικτής Plus</string>
-  <string name="supporter_membership_connected_title">Το Patreon είναι συνδεδεμένο</string>
-  <string name="supporter_membership_connected_description">Δεν βρέθηκε ενεργή βαθμίδα Nuvio σε αυτόν τον λογαριασμό Patreon. Δείτε τις διαθέσιμες επιλογές ή ανανεώστε μετά την αλλαγή της συνδρομής σας στο Patreon.</string>
-  <string name="supporter_membership_scan_support">Σάρωση για προβολή συνδρομής</string>
-  <string name="supporter_membership_scan_support_description">Ανοίξτε τη σελίδα Συνδρομή υποστηρικτή στο κινητό σας.</string>
-  <string name="supporter_membership_scan_manage">Σάρωση για διαχείριση συνδρομής</string>
-  <string name="supporter_membership_scan_manage_description">Ανοίξτε τις ρυθμίσεις συνδρομής Patreon στο κινητό σας.</string>
-  <string name="cd_membership_qr">QR code σελίδας συνδρομής</string>
-  <string name="supporters_level_supporter">Υποστηρικτής</string>
-  <string name="supporters_level_supporter_plus">Υποστηρικτής+</string>
-  <string name="supporters_since">Υποστηρίζει το Nuvio από %1$s</string>
-  <string name="supporters_since_unknown">Υποστηρίζει με υπερηφάνεια το Nuvio</string>
   <!-- PlaybackSettingsSections -->
   <string name="playback_section_player_title">Πρόγραμμα αναπαραγωγής</string>
   <string name="playback_section_player_title_desc">Προεπιλεγμένο πρόγραμμα αναπαραγωγής, εσωτερική μηχανή και εφεδρική εναλλαγή σε περίπτωση σφάλματος.</string>
@@ -904,7 +857,6 @@
   <string name="autoplay_threshold_min_sub">Εναλλακτική όταν δεν υπάρχει χρονοσήμανση επιλόγου.</string>
   <string name="autoplay_scope_all">Όλες οι πηγές</string>
   <string name="autoplay_scope_addons">Μόνο εγκατεστημένα πρόσθετα</string>
-  <string name="autoplay_scope_plugins">Μόνο ενεργοποιημένα πρόσθετα</string>
   <string name="autoplay_scope">Εύρος πηγών αυτόματης αναπαραγωγής</string>
   <string name="autoplay_timeout_title">Χρονικό όριο επιλογής ροής</string>
   <string name="autoplay_timeout_sub">Χρόνος αναμονής για πρόσθετα πριν την επιλογή.</string>
@@ -912,8 +864,6 @@
   <string name="autoplay_timeout_unlimited">Απεριόριστο</string>
   <string name="autoplay_allowed_addons">Επιτρεπόμενα πρόσθετα</string>
   <string name="autoplay_all_addons">Όλα τα εγκατεστημένα πρόσθετα</string>
-  <string name="autoplay_allowed_plugins">Επιτρεπόμενα πρόσθετα</string>
-  <string name="autoplay_all_plugins">Όλα τα ενεργοποιημένα πρόσθετα</string>
   <string name="autoplay_regex_placeholder">Δεν έχει οριστεί μοτίβο. Παράδειγμα: 4K|2160p|Remux</string>
   <string name="autoplay_regex_title">Μοτίβο κανονικής έκφρασης</string>
   <string name="autoplay_no_items">Δεν υπάρχουν διαθέσιμα στοιχεία</string>
@@ -922,7 +872,6 @@
   <string name="autoplay_mode_regex_desc">Αυτόματη αναπαραγωγή της πρώτης πηγής που ταιριάζει στο μοτίβο κανονικής έκφρασης.</string>
   <string name="autoplay_scope_all_desc">Η αυτόματη αναπαραγωγή μπορεί να χρησιμοποιεί τόσο εγκατεστημένα πρόσθετα όσο και ενεργοποιημένα πρόσθετα.</string>
   <string name="autoplay_scope_addons_desc">Η αυτόματη αναπαραγωγή λαμβάνει υπόψη μόνο ροές από εγκατεστημένα πρόσθετα.</string>
-  <string name="autoplay_scope_plugins_desc">Η αυτόματη αναπαραγωγή λαμβάνει υπόψη μόνο ροές από ενεργοποιημένα πρόσθετα.</string>
   <string name="autoplay_threshold_pct_desc">Εμφάνιση βάσει ποσοστού αναπαραγωγής όταν δεν υπάρχει χρονοσήμανση επιλόγου.</string>
   <string name="autoplay_threshold_min_desc">Εμφάνιση τόσων λεπτών πριν το τέλος επεισοδίου όταν δεν υπάρχει χρονοσήμανση επιλόγου.</string>
   <string name="autoplay_regex_matches">Αντιστοίχιση με όνομα/τίτλο/περιγραφή/πρόσθετο/URL ροής. Παράδειγμα: 4K|2160p|Remux</string>
@@ -1555,11 +1504,6 @@
   <string name="debug_account_tab_subtitle">Εμφάνιση καρτέλας Λογαριασμός στην πλοήγηση Ρυθμίσεων</string>
   <string name="debug_sync_code_title">Λειτουργίες Sync Code</string>
   <string name="debug_sync_code_subtitle">Εμφάνιση κουμπιών Generate/Enter Sync Code στις Ρυθμίσεις λογαριασμού</string>
-  <string name="debug_member_tier_title">Προσομοίωση βαθμίδας υποστηρικτή</string>
-  <string name="debug_member_tier_subtitle">Επιλέξτε την επαληθευμένη βαθμίδα υποστηρικτή που επιστρέφεται σε αυτό το debug build</string>
-  <string name="debug_member_tier_none">Κανένα</string>
-  <string name="debug_member_tier_one">Υποστηρικτής</string>
-  <string name="debug_member_tier_two">Υποστηρικτής+</string>
   <string name="debug_section_account">Λογαριασμός</string>
   <string name="debug_manual_signin_title">Χειροκίνητη σύνδεση</string>
   <string name="debug_manual_signin_subtitle">Σύνδεση με email και κωδικό πρόσβασης (Supabase auth)</string>
@@ -2236,7 +2180,6 @@
   <string name="auth_qr_code_label">Κωδικός: %1$s</string>
   <string name="auth_qr_expires">Λήγει σε %1$s</string>
   <string name="auth_qr_scan_instruction">Σαρώστε QR, εγκρίνετε στον browser και επιστρέψτε εδώ.</string>
-  <string name="auth_qr_code_display">Κωδικός: %1$s</string>
   <string name="auth_qr_manual_instruction">Ή μεταβείτε στο %1$s και εισάγετε τον κωδικό</string>
   <string name="auth_qr_refresh">Ανανέωση QR</string>
   <string name="auth_qr_continue_without_account">Συνέχεια χωρίς λογαριασμό</string>
@@ -2265,39 +2208,7 @@
   <string name="sync_claim_pin_label">PIN</string>
   <string name="sync_claim_pin_placeholder">Εισάγετε PIN</string>
   <!-- PluginScreen -->
-  <string name="plugin_readonly_notice">Χρησιμοποιείτε τα πρόσθετα του κύριου προφίλ και δεν μπορούν να αλλάξουν</string>
-  <string name="plugin_repositories_section">Αποθετήρια (%1$d)</string>
-  <string name="plugin_providers_section">Πάροχοι (%1$d)</string>
-  <string name="plugin_title">Αποθετήρια πρόσθετων</string>
   <string name="plugin_subtitle">Διαχείριση τοπικών ανιχνευτών και παρόχων</string>
-  <string name="plugin_enable_plugins_title">Καθολική ενεργοποίηση παρόχων πρόσθετων</string>
-  <string name="plugin_enable_plugins_subtitle">Χρήση παρόχων πρόσθετων κατά την αναζήτηση ροών</string>
-  <string name="plugin_group_by_repository_title">Ομαδοποίηση παρόχων πρόσθετων ανά αποθετήριο</string>
-  <string name="plugin_group_by_repository_subtitle">Στις Ροές, εμφάνιση ενός παρόχου ανά αποθετήριο αντί για έναν ανά πηγή</string>
-  <string name="plugin_add_repository">Προσθήκη αποθετηρίου</string>
-  <string name="plugin_add_btn">Προσθήκη</string>
-  <string name="plugin_manage_from_phone_title">Διαχείριση από κινητό</string>
-  <string name="plugin_manage_from_phone_subtitle">Σαρώστε QR code για προσθήκη ή αφαίρεση αποθετηρίων από το κινητό σας</string>
-  <string name="plugin_qr_instruction">Σαρώστε με το κινητό σας για διαχείριση αποθετηρίων</string>
-  <string name="plugin_qr_close">Κλείσιμο</string>
-  <string name="plugin_confirm_title">Επιβεβαίωση αλλαγών αποθετηρίων</string>
-  <string name="plugin_confirm_subtitle">Έγιναν οι ακόλουθες αλλαγές από το κινητό σας:</string>
-  <string name="plugin_confirm_added">Προστέθηκαν:</string>
-  <string name="plugin_confirm_removed">Αφαιρέθηκαν:</string>
-  <string name="plugin_confirm_no_changes">Δεν εντοπίστηκαν αλλαγές</string>
-  <string name="plugin_confirm_total">Σύνολο αποθετηρίων: %1$d</string>
-  <string name="plugin_confirm_reject">Απόρριψη</string>
-  <string name="plugin_confirm_confirm">Επιβεβαίωση</string>
-  <string name="plugin_url_or_short_code_placeholder">URL ή σύντομος κωδικός</string>
-  <string name="plugin_diagnostics_collapse">Διαγνωστικά (πατήστε για σύμπτυξη)</string>
-  <string name="plugin_diagnostics_expand">Διαγνωστικά (πατήστε για ανάπτυξη)</string>
-  <string name="plugin_risky_enable_title">Ενεργοποίηση παρόχου;</string>
-  <string name="plugin_risky_enable_message">Το %1$s είναι γνωστό ότι προκαλεί κρασαρίσματα σε κάποιο περιεχόμενο. Να ενεργοποιηθεί παρ’ όλα αυτά;</string>
-  <string name="plugin_risky_enable_cancel">Ακύρωση</string>
-  <string name="plugin_risky_enable_confirm">Ενεργοποίηση</string>
-  <string name="plugin_updated_format">Ενημερώθηκε: %1$s</string>
-  <string name="plugin_test_btn">Δοκιμή</string>
-  <string name="plugin_test_results">Αποτελέσματα δοκιμής (%1$d ροές)</string>
   <!-- ProfileSelectionScreen -->
   <string name="profile_selection_title">Ποιος παρακολουθεί;</string>
   <string name="profile_selection_subtitle">Επιλέξτε προφίλ για να συνεχίσετε</string>
@@ -2368,11 +2279,8 @@
   <string name="addon_confirm_total_catalogs">Σύνολο καταλόγων: %1$d</string>
   <string name="addon_catalogs_types">Κατάλογοι: %1$d - Τύποι: %2$s</string>
   <!-- PluginScreen -->
-  <string name="plugin_and_more">… και %1$d ακόμα</string>
-  <string name="plugin_providers_count">%1$d πάροχοι</string>
   <string name="plugin_enabled">Ενεργό</string>
   <string name="plugin_disabled">Απενεργοποιημένο</string>
-  <string name="plugin_no_repos">Δεν έχουν προστεθεί ακόμα αποθετήρια.\nΠροσθέστε ένα αποθετήριο για να ξεκινήσετε.</string>
   <!-- ProfileSettingsContent -->
   <string name="profile_edit_title_id">Επεξεργασία προφίλ %1$d</string>
   <!-- PlaybackAudioSettings -->
@@ -2441,20 +2349,7 @@
   <string name="error_network_required">Συνδεθείτε σε Wi-Fi ή Ethernet για να χρησιμοποιήσετε αυτή τη δυνατότητα</string>
   <string name="error_server_ports_unavailable">Δεν ήταν δυνατή η εκκίνηση του διακομιστή. Όλες οι θύρες χρησιμοποιούνται.</string>
   <!-- Plugin errors -->
-  <string name="plugin_error_invalid_url">Εισαγάγετε ένα έγκυρο URL</string>
-  <string name="plugin_error_add_repo">Αποτυχία προσθήκης αποθετηρίου: %1$s</string>
-  <string name="plugin_error_refresh">Αποτυχία ανανέωσης: %1$s</string>
-  <string name="plugin_error_test">Η δοκιμή απέτυχε: %1$s</string>
-  <string name="plugin_test_no_results">Δεν βρέθηκαν αποτελέσματα</string>
-  <string name="plugin_test_found_streams">Βρέθηκαν %1$d ροές</string>
-  <string name="plugin_repo_added_with_providers">Προστέθηκε το %1$s με %2$d παρόχους</string>
-  <string name="plugin_repo_removed">Το αποθετήριο αφαιρέθηκε</string>
-  <string name="plugin_repo_refreshed">Το αποθετήριο ανανεώθηκε</string>
   <!-- Trakt errors -->
-  <string name="plugin_repo_delete_confirm_title">Διαγραφή αποθετηρίου;</string>
-  <string name="plugin_repo_delete_confirm_message">Είστε σίγουροι ότι θέλετε να το διαγράψετε;</string>
-  <string name="plugin_repo_delete_no">Όχι</string>
-  <string name="plugin_repo_delete_yes">Ναι</string>
   <string name="trakt_error_code_expired">Ο κωδικός συσκευής έληξε. Ξεκινήστε ξανά.</string>
   <string name="trakt_error_code_used">Ο κωδικός συσκευής έχει ήδη χρησιμοποιηθεί. Ξεκινήστε ξανά.</string>
   <string name="trakt_error_denied">Η εξουσιοδότηση απορρίφθηκε στο Trakt.</string>
@@ -2493,7 +2388,6 @@
   <!-- Playback subtitle settings -->
   <string name="subtitle_style_weight">Πάχος</string>
   <!-- Plugin screen -->
-  <string name="plugin_version">Έκδοση %1$s</string>
   <!-- Stream screen -->
   <string name="stream_episode_label">S%1$d E%2$d</string>
   <!-- Episode ratings -->
@@ -2528,13 +2422,10 @@
   <string name="cd_edit">Επεξεργασία</string>
   <string name="cd_delete">Διαγραφή</string>
   <string name="cd_qr_code">Κωδικός QR</string>
-  <string name="cd_add">Προσθήκη</string>
   <string name="cd_refresh">Ανανέωση</string>
   <string name="cd_remove">Αφαίρεση</string>
   <string name="cd_preview">Προεπισκόπηση</string>
-  <string name="cd_test">Δοκιμή</string>
   <string name="cd_clear_search">Εκκαθάριση αναζήτησης</string>
-  <string name="cd_enable_scraper">Ενεργοποίηση %1$s</string>
   <string name="cd_enable_addon">Ενεργοποίηση %1$s</string>
   <string name="cd_color_swatch">Χρώμα %1$s</string>
   <string name="cd_emoji_option">Emoji %1$s</string>
@@ -2548,7 +2439,6 @@
   <string name="cd_open_discover">Άνοιγμα Ανακάλυψης</string>
   <string name="cd_voice_search">Φωνητική αναζήτηση</string>
   <string name="cd_donation_qr">Κωδικός QR δωρεάς</string>
-  <string name="cd_contributor_qr">Κωδικός QR υποστήριξης συνεισφερόντων</string>
   <string name="cd_expand">Ανάπτυξη %1$s</string>
   <string name="cd_collapse">Σύμπτυξη %1$s</string>
   <string name="cd_qr_login">Κωδικός σύνδεσης QR</string>
@@ -2985,15 +2875,9 @@
   <!-- Subtitle preferred language fallback -->
   <string name="language_english">Αγγλικά</string>
   <!-- Supporters / contributors / sponsors errors -->
-  <string name="supporters_error_load">Δεν ήταν δυνατή η φόρτωση των υποστηρικτών.</string>
-  <string name="contributors_error_load">Δεν ήταν δυνατή η φόρτωση των συντελεστών.</string>
-  <string name="sponsors_error_load">Δεν ήταν δυνατή η φόρτωση των χορηγών.</string>
   <string name="contributors_error_api_not_configured">Το API συντελεστών δεν είναι ρυθμισμένο.</string>
-  <string name="contributors_error_api_http">Σφάλμα API συντελεστών: %1$d</string>
-  <string name="supporters_error_api_http">Σφάλμα API δωρητών: %1$d</string>
   <string name="sponsors_error_api_http">Σφάλμα API χορηγών: %1$d</string>
   <!-- Contributor role badges -->
-  <string name="contributor_role_translator">Μεταφραστής</string>
   <!-- Network / safe API errors -->
   <string name="network_error_empty_response_body">Κενό σώμα απάντησης</string>
   <string name="network_error_unknown">Προέκυψε άγνωστο σφάλμα</string>
@@ -3249,7 +3133,6 @@
   <string name="web_debrid_template_fields">Πεδία προτύπου</string>
   <string name="diag_label_first_frame">Πρώτο καρέ</string>
   <string name="audio_force_optical_passthrough_sub">Μετακωδικοποιεί πολυκάναλες μορφές (TrueHD, DTS, AAC κ.λπ.) σε Dolby Digital 5.1 σε πραγματικό χρόνο για συνδέσεις Οπτικής/SPDIF.</string>
-  <string name="player_report_issue_sending_button">Αποστολή...</string>
   <string name="settings_stream_badge_position_bottom">Κάτω</string>
   <string name="web_stream_badge_deleted">Το URL σημάτων διαγράφηκε.</string>
   <string name="dv7_libdovi_mode_none_sub">Καμία παράκαμψη. Χρησιμοποιεί την αυτόματα επιλεγμένη λειτουργία μετατροπής.</string>
@@ -3261,12 +3144,6 @@
   <string name="settings_stream_player_badges_same">Ίδια με τα σήματα ροών</string>
   <string name="settings_stream_addon_logo_title">Λογότυπο πρόσθετου</string>
   <string name="diag_value_not_available">Μη διαθέσιμο</string>
-  <string name="player_report_loading_issue">Αναφορά προβλήματος φόρτωσης</string>
-  <plurals name="player_report_loading_issue_prompt">
-    <item quantity="one">Ακόμα φορτώνει μετά από %1$d δευτερόλεπτο</item>
-    <item quantity="other">Ακόμα φορτώνει μετά από %1$d δευτερόλεπτα</item>
-  </plurals>
-  <string name="advanced_playback_issue_reports_subtitle">Εμφάνιση κουμπιών αναφοράς κατά την αναπαραγωγή, σε παρατεταμένη φόρτωση και σε σφάλματα αναπαραγωγής</string>
   <string name="advanced_player_stats_hud">Οθόνη στατιστικών αναπαραγωγής</string>
   <string name="advanced_player_stats_hud_subtitle">Εμφάνιση κουμπιού στις πληροφορίες ροής για εναλλαγή ζωντανών ενδείξεων CPU, μνήμης, buffer, ρυθμού μετάδοσης και θερμοκρασίας κατά την αναπαραγωγή</string>
   <string name="settings_stream_badge_position_top">Πάνω</string>
@@ -3277,8 +3154,6 @@
   <string name="advanced_nuvio_performance_mode_subtitle">Ενεργοποιεί εγγενή εκχωρητή υψηλής απόδοσης, μνήμη εκτός σωρού και βελτιστοποιήσεις δικτύου για πιο ομαλή αναπαραγωγή</string>
   <string name="diag_value_decoder_hidden">%1$s (κρυφό)</string>
   <string name="web_debrid_tab_formatter">Διαμορφωτής</string>
-  <string name="player_report_issue_sending">Αποστολή αναφοράς αναπαραγωγής...</string>
-  <string name="player_report_issue_sent_button">Η αναφορά στάλθηκε</string>
   <string name="dv7_libdovi_mode_4_title">Λειτουργία 4 — 8.4 (στατικό)</string>
   <string name="diag_label_conversions">Μετατροπές</string>
   <string name="stream_test_label_parallel16">Παράλληλη σύνδεση (16 συνδέσεις)</string>
@@ -3289,10 +3164,8 @@
   <string name="stream_test_btn_measuring_parallel4">Μέτρηση παράλληλης (4 συνδέσεις)...</string>
   <string name="diag_label_source_profile">Προφίλ πηγής</string>
   <string name="web_debrid_per_quality">Ανά ποιότητα</string>
-  <string name="advanced_playback_issue_reports">Αναφορές προβλημάτων αναπαραγωγής</string>
   <string name="buffer_device_ram_info">RAM συσκευής: %s</string>
   <string name="diag_value_on">Ενεργό</string>
-  <string name="player_report_issue_sent">Η αναφορά στάλθηκε: %1$s</string>
   <string name="hero_synopsis_dismiss_hint">Πατήστε πίσω για κλείσιμο</string>
   <string name="player_error_play_stream_failed">Αποτυχία αναπαραγωγής της επιλεγμένης ροής</string>
   <string name="stream_test_section_header">Διαγνωστικά ταχύτητας ροής</string>
@@ -3347,7 +3220,6 @@
   <string name="settings_content_discovery_addons_list_subtitle">Εγκατάσταση, αφαίρεση και αναδιάταξη των πρόσθετων σας</string>
   <string name="settings_content_discovery_section_sources">Πηγές</string>
   <string name="settings_content_discovery_section_home">Αρχική</string>
-  <string name="settings_content_discovery_plugins_subtitle">Διαχείριση αποθετηρίων και παρόχων ροών</string>
   <string name="diag_section_source_hardware">Πηγή &amp; Υλικό</string>
   <string name="stream_test_label_baseline">Τυπική μονή σύνδεση (βάση αναφοράς)</string>
   <string name="supporters_contributors_donation_progress_title">Διακομιστής &amp; συντήρηση αυτού του μήνα</string>
@@ -3366,7 +3238,6 @@
   <string name="diag_label_rebuffers">Επαναφορτίσεις buffer</string>
   <string name="player_play_without_audio">Αναπαραγωγή χωρίς ήχο</string>
   <string name="player_audio_unavailable_hint">Το κομμάτι ήχου αυτής της ροής δεν μπορεί να αποκρυπτογραφηθεί επειδή λείπει το κλειδί DRM. Μπορείτε να παρακολουθήσετε το βίντεο χωρίς ήχο.</string>
-  <string name="player_report_issue">Αναφορά προβλήματος</string>
   <string name="unit_size_gb">%1$s GB</string>
   <string name="supporters_contributors_donation_progress_remaining">Μετά το 100%, η επιπλέον υποστήριξη διατίθεται στην ανάπτυξη.</string>
   <string name="stream_test_btn_measuring_parallel1">Μέτρηση παράλληλης (1 σύνδεση)...</string>
@@ -3385,7 +3256,6 @@
   <string name="diag_label_dv7_decoder">Αποκωδικοποιητής DV7</string>
   <string name="advanced_nuvio_performance_mode">Εγγενής μνήμη ExoPlayer</string>
   <string name="web_debrid_stream_rules">Κανόνες ροών</string>
-  <string name="player_report_issue_failed">Δεν ήταν δυνατή η αποστολή αναφοράς</string>
   <string name="web_debrid_min_size_gb">Ελάχιστο μέγεθος (GB)</string>
   <string name="dv7_libdovi_mode_1_title">Λειτουργία 1 — MEL</string>
   <string name="dv7_libdovi_mode_row_title">Λειτουργία μετατροπής</string>
@@ -3467,21 +3337,6 @@
   <string name="settings_style_zen_desc">Απλή, επίπεδη διάταξη</string>
   <string name="settings_style_horizon">Επάνω γραμμή</string>
   <string name="settings_style_horizon_desc">Καρτέλες πλοήγησης στο επάνω μέρος</string>
-  <string name="advanced_sentry_reports">Αναφορές σφαλμάτων Sentry</string>
-  <string name="advanced_sentry_reports_subtitle">Αποστολή αναφορών σφαλμάτων και ANR με ασφαλές πλαίσιο δεδομένων. Ενεργό από προεπιλογή.</string>
-  <string name="sentry_enable_dialog_title">Ενεργοποίηση αναφορών σφαλμάτων;</string>
-  <string name="sentry_enable_dialog_subtitle">Οι αναφορές σφαλμάτων βοηθούν στον εντοπισμό προβλημάτων που αφορούν τη συσκευή σας, χωρίς να χρειάζεται να αναπαράγετε το πρόβλημα με αρχεία καταγραφής ADB.</string>
-  <string name="sentry_disable_dialog_title">Απενεργοποίηση αναφορών σφαλμάτων;</string>
-  <string name="sentry_disable_dialog_subtitle">Τα μελλοντικά σφάλματα και τα τρέχοντα ANR από αυτήν τη συσκευή δεν θα αναφέρονται. Αυτό μπορεί να δυσκολέψει σημαντικά τη διόρθωση προβλημάτων που αφορούν συγκεκριμένες συσκευές.</string>
-  <string name="sentry_help_title">Πώς βοηθά</string>
-  <string name="sentry_help_body">Οι αναφορές ομαδοποιούνται ανά έκδοση εφαρμογής, μοντέλο συσκευής, έκδοση Android και stack trace, ώστε να διορθώνονται πρώτα τα πιο συχνά πραγματικά σφάλματα.</string>
-  <string name="sentry_sent_title">Αποστέλλονται</string>
-  <string name="sentry_sent_body">Σφάλματα, τρέχοντα ANR, stack traces, έκδοση εφαρμογής, τύπος build, flavor, μεταδεδομένα συσκευής και λειτουργικού συστήματος, καθώς και ασφαλή ίχνη δικτύου με μέθοδο, διακομιστή, διαδρομή, κατάσταση, διάρκεια και τύπο εξαίρεσης.</string>
-  <string name="sentry_not_sent_title">Δεν αποστέλλονται</string>
-  <string name="sentry_not_sent_body">Κωδικοί πρόσβασης, tokens πρόσβασης, tokens ανανέωσης, σώματα αιτημάτων και αποκρίσεων, headers, cookies, στιγμιότυπα οθόνης, ιεραρχία προβολών, επανάληψη συνεδρίας, ακατέργαστα διαγνωστικά και τιμές ερωτήματος ή τμήματος του URL ροής.</string>
-  <string name="sentry_keep_enabled">Παραμονή ενεργό</string>
-  <string name="sentry_turn_off">Απενεργοποίηση</string>
-  <string name="sentry_turn_on">Ενεργοποίηση</string>
   <string name="debug_section_progress">Δείκτης προόδου</string>
   <string name="debug_progress_indicator_title">Δείκτης φόρτωσης</string>
   <string name="debug_progress_indicator_subtitle">Προεπισκόπηση του κοινού κινούμενου δείκτη φόρτωσης σε συνήθη μεγέθη διεπαφής</string>

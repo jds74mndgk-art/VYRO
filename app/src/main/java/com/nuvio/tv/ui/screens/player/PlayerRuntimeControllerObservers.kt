@@ -355,13 +355,7 @@ internal fun PlayerRuntimeController.observeSubtitleSettings() {
                     assSubtitleStyle = settings.assSubtitleStyle,
                     loadingOverlayEnabled = settings.loadingOverlayEnabled,
                     showPlayerLoadingStatus = settings.showPlayerLoadingStatus,
-                    playbackIssueReportsEnabled = settings.playbackIssueReportsEnabled,
                     showLoadingOverlay = shouldShowOverlay,
-                    loadingIssueReportVisible = if (settings.playbackIssueReportsEnabled) {
-                        state.loadingIssueReportVisible
-                    } else {
-                        false
-                    },
                     pauseOverlayEnabled = settings.pauseOverlayEnabled,
                     osdClockEnabled = settings.osdClockEnabled,
                     chaptersEnabled = settings.exoChaptersEnabled,
@@ -1055,8 +1049,6 @@ internal fun PlayerRuntimeController.handleVc1PlaybackFailure(errorMessage: Stri
             isBuffering = false,
             showLoadingOverlay = false,
             showPauseOverlay = false,
-            loadingIssueReportVisible = false,
-            loadingIssueElapsedMs = 0L,
             playbackEnded = false,
             postPlayMode = null
         )

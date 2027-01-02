@@ -34,7 +34,7 @@ class UsenetStreamProtocolTest {
         assertEquals(stream, StreamAutoPlaySelector.selectAutoPlayStream(
             streams = listOf(stream), mode = StreamAutoPlayMode.FIRST_STREAM,
             regexPattern = "", source = StreamAutoPlaySource.ALL_SOURCES,
-            installedAddonNames = setOf("AIOStreams"), selectedAddons = emptySet(), selectedPlugins = emptySet(),
+            installedAddonNames = setOf("AIOStreams"), selectedAddons = emptySet(),
             preferredBingeGroup = null, preferBingeGroupInSelection = false
         ))
     }

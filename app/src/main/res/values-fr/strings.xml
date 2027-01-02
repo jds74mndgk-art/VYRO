@@ -447,9 +447,7 @@
     <string name="update_channel_beta_description">Mises à jour anticipées pouvant contenir des bugs, perturber des fonctionnalités ou se comporter de façon inattendue</string>
     <string name="about_privacy_policy">Politique de confidentialité</string>
     <string name="about_privacy_policy_subtitle">Consulter notre politique de confidentialité.</string>
-    <string name="support_nuvio_name">Soutenir Nuvio</string>
     <string name="about_supporters_contributors">Soutenir Nuvio</string>
-    <string name="about_supporters_contributors_subtitle">Soutenez le projet et consultez les remerciements de la communauté.</string>
     <string name="about_licenses_attributions">Licences et attributions</string>
     <string name="about_licenses_attributions_subtitle">Sources de données, remerciements et licences Android</string>
     <string name="licenses_attributions_title">Licences et attributions</string>
@@ -493,7 +491,6 @@
     <string name="settings_content_discovery_addons_list_subtitle">Installer, supprimer et ordonner vos addons.</string>
     <string name="settings_content_discovery_section_sources">Sources</string>
     <string name="settings_content_discovery_section_home">Accueil</string>
-    <string name="settings_content_discovery_plugins_subtitle">Gérer les dépôts et les fournisseurs de flux.</string>
     <string name="settings_plugins">Plugins</string>
     <string name="settings_plugins_subtitle">Dépôts et fournisseurs</string>
     <string name="settings_integration">Intégrations</string>
@@ -631,25 +628,8 @@
     <string name="network_connection_offline">Hors ligne</string>
     <string name="advanced_section_performance">Performance et navigation</string>
     <string name="advanced_section_diagnostics">Diagnostics</string>
-    <string name="advanced_sentry_reports">Rapports de plantage Sentry</string>
-    <string name="advanced_sentry_reports_subtitle">Envoyer les rapports de plantage et d’ANR avec un contexte sécurisé. Activé par défaut.</string>
-    <string name="advanced_playback_issue_reports">Rapports de problèmes de lecture</string>
-    <string name="advanced_playback_issue_reports_subtitle">Afficher des boutons de signalement pendant la lecture, lors des chargements longs et en cas d’erreur de lecture.</string>
     <string name="advanced_player_stats_hud">Superposition des statistiques de lecture</string>
     <string name="advanced_player_stats_hud_subtitle">Affiche, dans les infos du flux, un bouton pour activer ou désactiver l’affichage en direct du processeur, de la mémoire, du tampon, du débit et de la température pendant la lecture.</string>
-    <string name="sentry_enable_dialog_title">Activer les rapports de plantage&#160;?</string>
-    <string name="sentry_enable_dialog_subtitle">Les rapports de plantage aident à identifier les défaillances propres à un appareil sans vous demander de reproduire le problème avec des journaux ADB.</string>
-    <string name="sentry_disable_dialog_title">Désactiver les rapports de plantage&#160;?</string>
-    <string name="sentry_disable_dialog_subtitle">Les futurs plantages et les ANR en cours de cet appareil ne seront pas signalés. Les bugs propres à l’appareil risquent alors d’être beaucoup plus difficiles à corriger.</string>
-    <string name="sentry_help_title">En quoi c’est utile</string>
-    <string name="sentry_help_body">Les rapports sont regroupés par version de l’application, modèle d’appareil, version d’Android et trace d’exécution, afin de corriger en priorité les plantages réels les plus fréquents.</string>
-    <string name="sentry_sent_title">Données envoyées</string>
-    <string name="sentry_sent_body">Plantages, ANR en cours, traces d’exécution, version de l’application, type de build, variante, métadonnées de l’appareil et du système, ainsi que des traces réseau sécurisées comprenant la méthode, l’hôte, le chemin, le statut, la durée et le type d’exception.</string>
-    <string name="sentry_not_sent_title">Données non envoyées</string>
-    <string name="sentry_not_sent_body">Mots de passe, jetons d’accès, jetons d’actualisation, corps des requêtes, corps des réponses, en-têtes, cookies, captures d’écran, hiérarchie des vues, relecture de session, diagnostics bruts, ainsi que les paramètres de requête et les fragments des URL de flux.</string>
-    <string name="sentry_keep_enabled">Garder activé</string>
-    <string name="sentry_turn_off">Désactiver</string>
-    <string name="sentry_turn_on">Activer</string>
     <string name="advanced_section_cache">Cache</string>
     <string name="advanced_section_startup">Démarrage et sortie</string>
     <string name="advanced_section_network_tests">Tests réseau</string>
@@ -721,53 +701,8 @@
     <string name="supporters_contributors_qr_title">Scanner pour soutenir</string>
     <string name="supporters_contributors_qr_subtitle">Ouvrez le lien sur votre téléphone pour soutenir Nuvio.</string>
     <string name="supporters_contributors_qr_hint">Pointez l’appareil photo de votre téléphone vers le code QR ou utilisez le bouton ci-dessous.</string>
-    <string name="supporters_contributors_back_button">Retour aux détails</string>
-    <string name="supporter_membership_title">Adhésion Supporter Nuvio</string>
-    <string name="supporter_membership_description">Soutenir Nuvio aide à couvrir l’infrastructure et le développement continu, tout en gardant l’expérience de base gratuite pour tous.</string>
-    <string name="supporter_membership_view">Voir l’adhésion</string>
-    <string name="supporter_membership_manage">Gérer l’adhésion</string>
-    <string name="supporter_membership_refresh">Actualiser</string>
-    <string name="supporter_membership_refreshing">Actualisation</string>
-    <string name="supporter_membership_loading">Chargement de l’adhésion…</string>
-    <string name="supporter_membership_unable_load">Impossible de charger l’état de l’adhésion. Veuillez réessayer.</string>
-    <string name="supporter_membership_you_are">Vous êtes</string>
-    <string name="supporter_membership_thank_you">Merci.</string>
-    <string name="supporter_membership_supporter_since">Supporter depuis %1$s</string>
-    <string name="supporter_membership_tier_supporter">Supporter</string>
-    <string name="supporter_membership_tier_supporter_plus">Supporter Plus</string>
-    <string name="supporter_membership_connected_title">Patreon est connecté</string>
-    <string name="supporter_membership_connected_description">Aucun niveau Nuvio actif n’a été trouvé sur ce compte Patreon. Consultez les options disponibles ou actualisez après avoir modifié votre adhésion Patreon.</string>
-    <string name="supporter_membership_scan_support">Scanner pour voir l’adhésion</string>
-    <string name="supporter_membership_scan_support_description">Ouvrez la page d’adhésion Supporter sur votre téléphone.</string>
-    <string name="supporter_membership_scan_manage">Scanner pour gérer l’adhésion</string>
-    <string name="supporter_membership_scan_manage_description">Ouvrez les paramètres d’adhésion Patreon sur votre téléphone.</string>
-    <string name="cd_membership_qr">Code QR de la page d’adhésion</string>
-    <string name="supporters_tab">Supporters</string>
-    <string name="sponsors_tab">Sponsors</string>
-    <string name="contributors_tab">Contributeurs</string>
-    <string name="supporters_loading">Chargement des supporters…</string>
-    <string name="supporters_empty">Aucun supporter trouvé pour le moment.</string>
-    <string name="supporters_error_title">Impossible de charger les supporters</string>
     <string name="supporters_no_message">Aucun message partagé.</string>
-    <string name="supporters_level_supporter">Supporter</string>
-    <string name="supporters_level_supporter_plus">Supporter+</string>
-    <string name="supporters_since">Soutient Nuvio depuis %1$s</string>
-    <string name="supporters_since_unknown">Soutient Nuvio avec fierté</string>
-    <string name="supporters_open_donations">Ouvrir la page de soutien</string>
-    <string name="sponsors_loading">Chargement des sponsors…</string>
-    <string name="sponsors_empty">Aucun sponsor trouvé pour le moment.</string>
-    <string name="sponsors_error_title">Impossible de charger les sponsors</string>
-    <string name="sponsors_detail_copy">Les sponsors font avancer Nuvio en soutenant les différents aspects de son développement.</string>
-    <string name="sponsors_channel_unavailable">Canal sponsor indisponible.</string>
-    <string name="sponsors_open_channel">Ouvrir le canal sponsor</string>
-    <string name="contributors_loading">Chargement des contributeurs GitHub…</string>
-    <string name="contributors_empty">Aucun contributeur trouvé pour le moment.</string>
-    <string name="contributors_error_title">Impossible de charger les contributeurs</string>
     <string name="contributors_total_contributions">%1$d contributions au total</string>
-    <string name="contributors_open_github">Ouvrir le profil GitHub</string>
-    <string name="contributors_show_kofi_qr">Afficher le code QR Ko-fi</string>
-    <string name="contributors_hide_kofi_qr">Masquer le code QR Ko-fi</string>
-    <string name="contributors_profile_unavailable">Lien du profil GitHub indisponible.</string>
 
     <string name="playback_section_player_title">Lecteur</string>
     <string name="playback_section_player_title_desc">Lecteur par défaut, moteur interne et repli en cas d’erreur</string>
@@ -1070,7 +1005,6 @@
     <string name="autoplay_threshold_min_sub">Valeur de repli en l’absence de repère d’outro</string>
     <string name="autoplay_scope_all">Toutes les sources</string>
     <string name="autoplay_scope_addons">Addons installés uniquement</string>
-    <string name="autoplay_scope_plugins">Plugins activés uniquement</string>
     <string name="autoplay_scope">Portée des sources de la lecture automatique</string>
     <string name="autoplay_timeout_title">Délai de sélection du flux</string>
     <string name="autoplay_timeout_sub">Temps d’attente des addons avant la sélection</string>
@@ -1078,8 +1012,6 @@
     <string name="autoplay_timeout_unlimited">Illimité</string>
     <string name="autoplay_allowed_addons">Addons autorisés</string>
     <string name="autoplay_all_addons">Tous les addons installés</string>
-    <string name="autoplay_allowed_plugins">Plugins autorisés</string>
-    <string name="autoplay_all_plugins">Tous les plugins activés</string>
     <string name="autoplay_regex_placeholder">Aucun motif défini. Exemple&#160;: 4K|2160p|Remux</string>
     <string name="autoplay_regex_title">Motif regex</string>
     <string name="autoplay_no_items">Aucun élément disponible.</string>
@@ -1088,7 +1020,6 @@
     <string name="autoplay_mode_regex_desc">Lire la première source dont le texte correspond à votre motif regex.</string>
     <string name="autoplay_scope_all_desc">La lecture automatique peut utiliser à la fois les addons installés et les plugins activés.</string>
     <string name="autoplay_scope_addons_desc">La lecture automatique ne prend en compte que les flux provenant de vos addons installés.</string>
-    <string name="autoplay_scope_plugins_desc">La lecture automatique ne prend en compte que les flux provenant des plugins activés.</string>
     <string name="autoplay_threshold_pct_desc">Afficher selon le pourcentage de lecture en l’absence de repère d’outro.</string>
     <string name="autoplay_threshold_min_desc">Afficher ce nombre de minutes avant la fin de l’épisode en l’absence de repère d’outro.</string>
     <string name="autoplay_regex_matches">Compare le nom, le titre, la description, l’addon et l’URL du flux. Exemple&#160;: 4K|2160p|Remux</string>
@@ -1721,11 +1652,6 @@
     <string name="debug_account_tab_subtitle">Afficher l’onglet Compte dans la navigation des paramètres.</string>
     <string name="debug_sync_code_title">Fonctionnalités du code de synchronisation</string>
     <string name="debug_sync_code_subtitle">Afficher les boutons de génération et de saisie du code de synchronisation dans les paramètres du compte.</string>
-    <string name="debug_member_tier_title">Simuler un niveau de supporter</string>
-    <string name="debug_member_tier_subtitle">Choisir le niveau de supporter vérifié renvoyé dans cette version de débogage.</string>
-    <string name="debug_member_tier_none">Aucun</string>
-    <string name="debug_member_tier_one">Supporter</string>
-    <string name="debug_member_tier_two">Supporter+</string>
     <string name="debug_buffer_logs_title">Activer les journaux BUFFER</string>
     <string name="debug_buffer_logs_subtitle">Émettre périodiquement les diagnostics de la mémoire tampon du lecteur dans logcat (désactivé par défaut).</string>
     <string name="debug_section_account">Compte</string>
@@ -2023,17 +1949,6 @@
     <string name="player_switch_to_mpv">Passer au lecteur mpv</string>
     <string name="player_play_without_audio">Lire quand même sans audio</string>
     <string name="player_audio_unavailable_hint">La piste audio de ce flux ne peut pas être déchiffrée, car sa clé DRM est manquante. Vous pouvez toujours regarder la vidéo sans audio.</string>
-    <string name="player_report_issue">Signaler un problème</string>
-    <string name="player_report_issue_sending">Envoi du rapport de lecture…</string>
-    <string name="player_report_issue_sending_button">Envoi en cours…</string>
-    <string name="player_report_issue_sent">Rapport envoyé&#160;: %1$s</string>
-    <string name="player_report_issue_sent_button">Rapport envoyé</string>
-    <string name="player_report_issue_failed">Impossible d’envoyer le rapport.</string>
-    <string name="player_report_loading_issue">Signaler un problème de chargement</string>
-    <plurals name="player_report_loading_issue_prompt">
-        <item quantity="one">Toujours en cours de chargement après %1$d seconde.</item>
-        <item quantity="other">Toujours en cours de chargement après %1$d secondes.</item>
-    </plurals>
     <string name="player_speed_title">Vitesse de lecture</string>
     <string name="player_more_actions_title">Plus d’actions</string>
     <string name="player_more_speed">Vitesse de lecture</string>
@@ -2452,7 +2367,6 @@
     <string name="auth_qr_code_label">Code&#160;: %1$s</string>
     <string name="auth_qr_expires">Expire dans %1$s</string>
     <string name="auth_qr_scan_instruction">Scannez le code QR ou saisissez le code court dans votre navigateur.</string>
-    <string name="auth_qr_code_display">Code&#160;: %1$s</string>
     <string name="auth_qr_manual_instruction">Ou rendez-vous sur %1$s et saisissez</string>
     <string name="auth_qr_refresh">Actualiser le code QR</string>
     <string name="auth_qr_continue_without_account">Continuer sans compte</string>
@@ -2486,51 +2400,9 @@
     <string name="sync_claim_pin_placeholder">Saisir le code PIN</string>
     <string name="sync_claim_linking">Association en cours…</string>
 
-    <string name="plugin_readonly_notice">Utilise les plugins du profil principal et ne peut pas être modifié.</string>
-    <string name="plugin_repositories_section">Dépôts (%1$d)</string>
-    <string name="plugin_providers_section">Fournisseurs (%1$d)</string>
-    <string name="plugin_title">Plugins</string>
     <string name="plugin_subtitle">Gérer les scrapers et les fournisseurs locaux.</string>
-    <string name="plugin_enable_plugins_title">Activer globalement les fournisseurs de plugins</string>
-    <string name="plugin_enable_plugins_subtitle">Utiliser les fournisseurs de plugins lors de la recherche de flux.</string>
-    <string name="plugin_group_by_repository_title">Regrouper les fournisseurs de plugins par dépôt</string>
-    <string name="plugin_group_by_repository_subtitle">Dans Flux, afficher un fournisseur par dépôt plutôt qu’un par source.</string>
-    <string name="plugin_add_repository">Ajouter un dépôt</string>
-    <string name="plugin_add_btn">Ajouter</string>
-    <string name="plugin_manage_from_phone_title">Gérer depuis le téléphone</string>
-    <string name="plugin_manage_from_phone_subtitle">Scannez un code QR pour ajouter ou supprimer des dépôts depuis votre téléphone.</string>
-    <string name="plugin_qr_instruction">Scannez avec votre téléphone pour gérer les dépôts.</string>
-    <string name="plugin_qr_close">Fermer</string>
-    <string name="plugin_confirm_title">Confirmer les modifications des dépôts</string>
-    <string name="plugin_confirm_subtitle">Les modifications suivantes ont été effectuées depuis votre téléphone&#160;:</string>
-    <string name="plugin_confirm_added">Ajoutés&#160;:</string>
-    <string name="plugin_confirm_removed">Supprimés&#160;:</string>
-    <string name="plugin_confirm_no_changes">Aucune modification détectée.</string>
-    <string name="plugin_confirm_total">Total des dépôts&#160;: %1$d</string>
-    <string name="plugin_confirm_reject">Refuser</string>
-    <string name="plugin_confirm_confirm">Confirmer</string>
-    <string name="plugin_url_or_short_code_placeholder">URL ou code court</string>
-    <string name="plugin_diagnostics_collapse">Diagnostics (appuyez pour réduire)</string>
-    <string name="plugin_diagnostics_expand">Diagnostics (appuyez pour développer)</string>
-    <string name="plugin_risky_enable_title">Activer le fournisseur&#160;?</string>
-    <string name="plugin_risky_enable_message">%1$s est connu pour provoquer des plantages avec certains contenus. L’activer quand même&#160;?</string>
-    <string name="plugin_risky_enable_cancel">Annuler</string>
-    <string name="plugin_risky_enable_confirm">Activer</string>
-    <string name="plugin_updated_format">Mis à jour&#160;: %1$s</string>
-    <string name="plugin_test_btn">Tester</string>
-    <string name="plugin_test_results">Résultats du test (%1$d flux)</string>
-    <string name="plugin_and_more">… et %1$d autres</string>
-    <string name="plugin_providers_count">%1$d fournisseurs</string>
     <string name="plugin_enabled">Activé</string>
     <string name="plugin_disabled">Désactivé</string>
-    <string name="plugin_no_repos">Aucun dépôt ajouté pour le moment.\nAjoutez un dépôt pour commencer.</string>
-    <string name="plugin_error_invalid_url">Veuillez saisir une URL valide.</string>
-    <string name="plugin_error_add_repo">Échec de l’ajout du dépôt&#160;: %1$s</string>
-    <string name="plugin_error_refresh">Échec de l’actualisation&#160;: %1$s</string>
-    <string name="plugin_error_test">Échec du test&#160;: %1$s</string>
-    <string name="plugin_test_no_results">Aucun résultat trouvé.</string>
-    <string name="plugin_test_found_streams">Flux trouvés&#160;: %1$d</string>
-    <string name="plugin_version">Version %1$s</string>
 
     <string name="profile_selection_title">Qui regarde&#160;?</string>
     <string name="profile_selection_subtitle">Sélectionnez un profil pour continuer.</string>
@@ -2669,13 +2541,6 @@
     <string name="error_server_ports_unavailable">Impossible de démarrer le serveur. Tous les ports sont utilisés.</string>
 
     <!-- Plugin errors -->
-    <string name="plugin_repo_added_with_providers">%1$s ajouté avec %2$d fournisseurs.</string>
-    <string name="plugin_repo_removed">Dépôt supprimé</string>
-    <string name="plugin_repo_refreshed">Dépôt actualisé</string>
-    <string name="plugin_repo_delete_confirm_title">Supprimer le dépôt&#160;?</string>
-    <string name="plugin_repo_delete_confirm_message">Voulez-vous vraiment le supprimer&#160;?</string>
-    <string name="plugin_repo_delete_no">Non</string>
-    <string name="plugin_repo_delete_yes">Oui</string>
 
     <!-- Trakt errors -->
 
@@ -2750,12 +2615,9 @@
     <string name="cd_edit">Modifier</string>
     <string name="cd_delete">Supprimer</string>
     <string name="cd_qr_code">Code QR</string>
-    <string name="cd_add">Ajouter</string>
     <string name="cd_refresh">Actualiser</string>
     <string name="cd_remove">Retirer</string>
     <string name="cd_preview">Aperçu</string>
-    <string name="cd_test">Tester</string>
-    <string name="cd_enable_scraper">Activer %1$s</string>
     <string name="cd_enable_addon">Activer %1$s</string>
     <string name="cd_color_swatch">Couleur %1$s</string>
     <string name="cd_emoji_option">Émoji %1$s</string>
@@ -2770,7 +2632,6 @@
     <string name="cd_clear_search">Effacer la recherche</string>
     <string name="cd_voice_search">Recherche vocale</string>
     <string name="cd_donation_qr">Code QR de don</string>
-    <string name="cd_contributor_qr">Code QR de soutien au contributeur</string>
     <string name="cd_expand">Développer %1$s</string>
     <string name="cd_collapse">Réduire %1$s</string>
     <string name="cd_qr_login">Code QR de connexion</string>
@@ -3271,16 +3132,10 @@
     <string name="language_english">Anglais</string>
 
     <!-- Supporters / contributors / sponsors errors -->
-    <string name="supporters_error_load">Impossible de charger les supporters.</string>
-    <string name="contributors_error_load">Impossible de charger les contributeurs.</string>
-    <string name="sponsors_error_load">Impossible de charger les sponsors.</string>
     <string name="contributors_error_api_not_configured">L’API des contributeurs n’est pas configurée.</string>
-    <string name="contributors_error_api_http">Erreur de l’API des contributeurs&#160;: %1$d</string>
-    <string name="supporters_error_api_http">Erreur de l’API des dons&#160;: %1$d</string>
     <string name="sponsors_error_api_http">Erreur de l’API des sponsors&#160;: %1$d</string>
 
     <!-- Contributor role badges -->
-    <string name="contributor_role_translator">Traducteur</string>
 
     <!-- Network / safe API errors -->
     <string name="network_error_empty_response_body">Réponse vide</string>

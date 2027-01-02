@@ -356,7 +356,6 @@
     <string name="about_privacy_policy">Kebijakan Privasi</string>
     <string name="about_privacy_policy_subtitle">Lihat kebijakan privasi kami</string>
     <string name="about_supporters_contributors">Kontributor &amp; Donatur</string>
-    <string name="about_supporters_contributors_subtitle">Apresiasi terbuka dan kredit proyek</string>
     <string name="about_licenses_attributions">Lisensi &amp; Atribusi</string>
     <string name="about_licenses_attributions_subtitle">Sumber data, pengakuan, dan lisensi Android</string>
     <string name="licenses_attributions_title">Lisensi &amp; Atribusi</string>
@@ -523,29 +522,8 @@
     <string name="supporters_contributors_qr_title">Pindai untuk donasi</string>
     <string name="supporters_contributors_qr_subtitle">Buka tautannya di ponsel Anda untuk mendukung Nuvio.</string>
     <string name="supporters_contributors_qr_hint">Arahkan kamera ke kode QR atau gunakan tombol di bawah.</string>
-    <string name="supporters_contributors_back_button">Kembali ke detail</string>
-    <string name="supporters_tab">Donatur</string>
-    <string name="sponsors_tab">Sponsor</string>
-    <string name="contributors_tab">Kontributor</string>
-    <string name="supporters_loading">Memuat donatur…</string>
-    <string name="supporters_empty">Belum ada donatur ditemukan.</string>
-    <string name="supporters_error_title">Tidak dapat memuat donatur</string>
     <string name="supporters_no_message">Tidak ada pesan yang dibagikan.</string>
-    <string name="supporters_open_donations">Buka halaman donasi</string>
-    <string name="sponsors_loading">Memuat sponsor…</string>
-    <string name="sponsors_empty">Belum ada sponsor ditemukan.</string>
-    <string name="sponsors_error_title">Tidak dapat memuat sponsor</string>
-    <string name="sponsors_detail_copy">Sponsor membantu memajukan Nuvio melalui dukungan di berbagai bagian pengembangan.</string>
-    <string name="sponsors_channel_unavailable">Saluran sponsor tidak tersedia.</string>
-    <string name="sponsors_open_channel">Buka saluran sponsor</string>
-    <string name="contributors_loading">Memuat kontributor GitHub…</string>
-    <string name="contributors_empty">Belum ada kontributor ditemukan.</string>
-    <string name="contributors_error_title">Tidak dapat memuat kontributor</string>
     <string name="contributors_total_contributions">%1$d total kontribusi</string>
-    <string name="contributors_open_github">Buka Profil GitHub</string>
-    <string name="contributors_show_kofi_qr">Tampilkan QR Ko-fi</string>
-    <string name="contributors_hide_kofi_qr">Sembunyikan QR Ko-fi</string>
-    <string name="contributors_profile_unavailable">Tautan profil GitHub tidak tersedia.</string>
 
     <!-- PlaybackSettingsSections -->
     <string name="playback_loading_overlay">Overlay Pemuatan</string>
@@ -702,7 +680,6 @@
     <string name="autoplay_threshold_min_sub">Fallback saat tidak ada cap waktu outro.</string>
     <string name="autoplay_scope_all">Semua sumber</string>
     <string name="autoplay_scope_addons">Hanya addon terpasang</string>
-    <string name="autoplay_scope_plugins">Hanya plugin yang diaktifkan</string>
     <string name="autoplay_scope">Cakupan Sumber Putar Otomatis</string>
     <string name="autoplay_timeout_title">Batas Waktu Pemilihan Stream</string>
     <string name="autoplay_timeout_sub">Waktu tunggu addon sebelum memilih.</string>
@@ -710,8 +687,6 @@
     <string name="autoplay_timeout_unlimited">Tidak terbatas</string>
     <string name="autoplay_allowed_addons">Addon yang Diizinkan</string>
     <string name="autoplay_all_addons">Semua addon terpasang</string>
-    <string name="autoplay_allowed_plugins">Plugin yang Diizinkan</string>
-    <string name="autoplay_all_plugins">Semua plugin yang diaktifkan</string>
     <string name="autoplay_regex_placeholder">Pola belum diatur. Contoh: 4K|2160p|Remux</string>
     <string name="autoplay_regex_title">Pola Regex</string>
     <string name="autoplay_no_items">Tidak ada item tersedia</string>
@@ -720,7 +695,6 @@
     <string name="autoplay_mode_regex_desc">Putar sumber pertama yang teksnya cocok dengan pola regex Anda.</string>
     <string name="autoplay_scope_all_desc">Putar otomatis bisa menggunakan addon terpasang dan plugin yang diaktifkan.</string>
     <string name="autoplay_scope_addons_desc">Putar otomatis hanya mempertimbangkan stream dari addon terpasang Anda.</string>
-    <string name="autoplay_scope_plugins_desc">Putar otomatis hanya mempertimbangkan stream dari plugin yang diaktifkan.</string>
     <string name="autoplay_threshold_pct_desc">Tampilkan berdasarkan persentase pemutaran saat tidak ada cap waktu outro.</string>
     <string name="autoplay_threshold_min_desc">Tampilkan beberapa menit sebelum episode berakhir saat tidak ada cap waktu outro.</string>
     <string name="autoplay_regex_matches">Dicocokkan dengan nama/judul/deskripsi/addon/url stream. Contoh: 4K|2160p|Remux</string>
@@ -1623,7 +1597,6 @@
     <string name="auth_qr_code_label">Kode: %1$s</string>
     <string name="auth_qr_expires">Kedaluwarsa dalam %1$s</string>
     <string name="auth_qr_scan_instruction">Pindai QR, setujui di browser, lalu kembali ke sini.</string>
-    <string name="auth_qr_code_display">Kode: %1$s</string>
     <string name="auth_qr_refresh">Muat Ulang QR</string>
     <string name="auth_qr_continue_without_account">Lanjutkan tanpa akun</string>
     <string name="auth_qr_connected">Akun Anda terhubung di TV ini.</string>
@@ -1654,39 +1627,7 @@
     <string name="sync_claim_pin_placeholder">Masukkan PIN</string>
 
     <!-- PluginScreen -->
-    <string name="plugin_readonly_notice">Menggunakan plugin profil utama dan tidak dapat diubah</string>
-    <string name="plugin_repositories_section">Repositori (%1$d)</string>
-    <string name="plugin_providers_section">Penyedia (%1$d)</string>
-    <string name="plugin_title">Plugin</string>
     <string name="plugin_subtitle">Kelola scraper dan penyedia lokal</string>
-    <string name="plugin_enable_plugins_title">Aktifkan penyedia plugin secara global</string>
-    <string name="plugin_enable_plugins_subtitle">Gunakan penyedia plugin selama pencarian stream</string>
-    <string name="plugin_group_by_repository_title">Kelompokkan penyedia plugin per repositori</string>
-    <string name="plugin_group_by_repository_subtitle">Di Stream, tampilkan satu penyedia per repositori alih-alih satu per sumber</string>
-    <string name="plugin_add_repository">Tambah repositori</string>
-    <string name="plugin_add_btn">Tambah</string>
-    <string name="plugin_manage_from_phone_title">Kelola dari ponsel</string>
-    <string name="plugin_manage_from_phone_subtitle">Pindai kode QR untuk menambah atau menghapus repositori dari ponsel Anda</string>
-    <string name="plugin_qr_instruction">Pindai dengan ponsel Anda untuk mengelola repositori</string>
-    <string name="plugin_qr_close">Tutup</string>
-    <string name="plugin_confirm_title">Konfirmasi perubahan repositori</string>
-    <string name="plugin_confirm_subtitle">Perubahan berikut dibuat dari ponsel Anda:</string>
-    <string name="plugin_confirm_added">Ditambahkan:</string>
-    <string name="plugin_confirm_removed">Dihapus:</string>
-    <string name="plugin_confirm_no_changes">Tidak ada perubahan terdeteksi</string>
-    <string name="plugin_confirm_total">Total repositori: %1$d</string>
-    <string name="plugin_confirm_reject">Tolak</string>
-    <string name="plugin_confirm_confirm">Konfirmasi</string>
-    <string name="plugin_url_or_short_code_placeholder">URL atau kode singkat</string>
-    <string name="plugin_diagnostics_collapse">Diagnostik (ketuk untuk menciutkan)</string>
-    <string name="plugin_diagnostics_expand">Diagnostik (ketuk untuk meluaskan)</string>
-    <string name="plugin_risky_enable_title">Aktifkan penyedia?</string>
-    <string name="plugin_risky_enable_message">%1$s diketahui menyebabkan crash pada beberapa konten. Aktifkan tetap?</string>
-    <string name="plugin_risky_enable_cancel">Batal</string>
-    <string name="plugin_risky_enable_confirm">Aktifkan</string>
-    <string name="plugin_updated_format">Diperbarui: %1$s</string>
-    <string name="plugin_test_btn">Uji</string>
-    <string name="plugin_test_results">Hasil Uji (%1$d stream)</string>
 
     <!-- ProfileSelectionScreen -->
     <string name="profile_selection_title">Siapa yang menonton?</string>
@@ -1759,11 +1700,8 @@
     <string name="addon_catalogs_types">Katalog: %1$d - Tipe: %2$s</string>
 
     <!-- PluginScreen -->
-    <string name="plugin_and_more">... dan %1$d lainnya</string>
-    <string name="plugin_providers_count">%1$d penyedia</string>
     <string name="plugin_enabled">Diaktifkan</string>
     <string name="plugin_disabled">Dinonaktifkan</string>
-    <string name="plugin_no_repos">Belum ada repositori ditambahkan.\nTambahkan repositori untuk memulai.</string>
 
     <!-- ProfileSettingsContent -->
     <string name="profile_edit_title_id">Edit Profil %1$d</string>
@@ -1834,15 +1772,6 @@
     <string name="error_server_ports_unavailable">Tidak dapat memulai server. Semua port digunakan.</string>
 
     <!-- Plugin errors -->
-    <string name="plugin_error_invalid_url">Masukkan URL yang valid</string>
-    <string name="plugin_error_add_repo">Gagal menambahkan repositori: %1$s</string>
-    <string name="plugin_error_refresh">Gagal memperbarui: %1$s</string>
-    <string name="plugin_error_test">Tes gagal: %1$s</string>
-    <string name="plugin_test_no_results">Tidak ada hasil ditemukan</string>
-    <string name="plugin_test_found_streams">Ditemukan %1$d stream</string>
-    <string name="plugin_repo_added_with_providers">Menambahkan %1$s dengan %2$d penyedia</string>
-    <string name="plugin_repo_removed">Repositori dihapus</string>
-    <string name="plugin_repo_refreshed">Repositori diperbarui</string>
 
     <!-- Trakt errors -->
     <string name="trakt_error_code_expired">Kode perangkat kedaluwarsa. Mulai lagi.</string>
@@ -1890,7 +1819,6 @@
     <string name="subtitle_style_weight">Bobot</string>
 
     <!-- Plugin screen -->
-    <string name="plugin_version">Versi %1$s</string>
 
     <!-- Stream screen -->
     <string name="stream_episode_label">M%1$d E%2$d</string>
@@ -1923,11 +1851,9 @@
     <string name="cd_edit">Edit</string>
     <string name="cd_delete">Hapus</string>
     <string name="cd_qr_code">Kode QR</string>
-    <string name="cd_add">Tambah</string>
     <string name="cd_refresh">Perbarui</string>
     <string name="cd_remove">Hapus</string>
     <string name="cd_preview">Pratinjau</string>
-    <string name="cd_test">Tes</string>
     <string name="cd_unlink">Putuskan Tautan</string>
     <string name="cd_nuvio_logo">NuvioTV</string>
     <string name="cd_trakt_logo">Logo Trakt</string>
@@ -1936,7 +1862,6 @@
     <string name="cd_open_discover">Buka penemuan</string>
     <string name="cd_voice_search">Pencarian suara</string>
     <string name="cd_donation_qr">Kode QR donasi</string>
-    <string name="cd_contributor_qr">Kode QR dukungan kontributor</string>
     <string name="cd_expand">Luaskan %1$s</string>
     <string name="cd_collapse">Ciutkan %1$s</string>
     <string name="cd_qr_login">Kode login QR</string>
@@ -2373,16 +2298,10 @@
     <string name="language_english">Inggris</string>
 
     <!-- Supporters / contributors / sponsors errors -->
-    <string name="supporters_error_load">Tidak dapat memuat donatur.</string>
-    <string name="contributors_error_load">Tidak dapat memuat kontributor.</string>
-    <string name="sponsors_error_load">Tidak dapat memuat sponsor.</string>
     <string name="contributors_error_api_not_configured">API Kontributor belum dikonfigurasi.</string>
-    <string name="contributors_error_api_http">Error API Kontributor: %1$d</string>
-    <string name="supporters_error_api_http">Error API Donasi: %1$d</string>
     <string name="sponsors_error_api_http">Error API Sponsor: %1$d</string>
 
     <!-- Contributor role badges -->
-    <string name="contributor_role_translator">Penerjemah</string>
 
     <!-- Network / safe API errors -->
     <string name="network_error_empty_response_body">Isi respons kosong</string>
@@ -2517,7 +2436,6 @@
     <string name="update_channel_dialog_subtitle">Pilih jenis pembaruan yang ingin Anda terima</string>
     <string name="update_channel_stable_description">Ditujukan untuk penggunaan sehari-hari.</string>
     <string name="update_channel_beta_description">Pembaruan awal yang mungkin berisi bug, merusak fitur, atau berperilaku tak terduga.</string>
-    <string name="support_nuvio_name">Dukung Nuvio</string>
     <string name="licenses_attributions_section_ui">PUSTAKA UI</string>
     <string name="licenses_attributions_haze_title">Haze 1.7.2</string>
     <string name="licenses_attributions_haze_body">Digunakan untuk efek buram latar belakang. Dibuat oleh Chris Banes. Dilindungi Apache License, Version 2.0.</string>
@@ -2529,7 +2447,6 @@
     <string name="licenses_attributions_torbox_body">Nuvio terhubung ke TorBox untuk autentikasi akun, akses pustaka cloud, pemeriksaan cache, dan fitur pemutaran cloud. Nuvio tidak berafiliasi dengan atau didukung oleh TorBox.</string>
     <string name="settings_content_discovery">Konten &amp; Penemuan</string>
     <string name="settings_content_discovery_subtitle">Add-on, plugin, katalog, dan sumber penemuan</string>
-    <string name="settings_content_discovery_plugins_subtitle">Kelola repositori dan penyedia stream</string>
     <string name="settings_tracking_title">Pelacakan</string>
     <string name="settings_tracking_description">Hubungkan penyedia pelacakan dan pilih yang menggerakkan Pustaka dan Lanjutkan Menonton Anda.</string>
     <string name="tracking_accounts_title">Akun</string>
@@ -2558,25 +2475,8 @@
     <string name="trakt_name">Trakt</string>
     <string name="simkl_name">Simkl</string>
     <string name="external_auto_next_loading">Memuat episode berikutnya…</string>
-    <string name="advanced_sentry_reports">Laporan crash Sentry</string>
-    <string name="advanced_sentry_reports_subtitle">Kirim laporan crash dan ANR dengan konteks aman. Aktif secara default.</string>
-    <string name="advanced_playback_issue_reports">Laporan masalah pemutaran</string>
-    <string name="advanced_playback_issue_reports_subtitle">Tampilkan tombol laporan selama pemutaran, pemuatan lama, dan error pemutaran</string>
     <string name="advanced_player_stats_hud">Overlay statistik pemutaran</string>
     <string name="advanced_player_stats_hud_subtitle">Tampilkan tombol di info stream untuk mengalihkan cpu, memori, buffer, bitrate, dan suhu secara langsung saat pemutaran</string>
-    <string name="sentry_enable_dialog_title">Aktifkan laporan crash?</string>
-    <string name="sentry_enable_dialog_subtitle">Laporan crash membantu mengidentifikasi kegagalan khusus perangkat tanpa meminta Anda mereproduksi masalah dengan log ADB.</string>
-    <string name="sentry_disable_dialog_title">Nonaktifkan laporan crash?</string>
-    <string name="sentry_disable_dialog_subtitle">Crash mendatang dan ANR saat ini dari perangkat ini tidak akan dilaporkan. Ini dapat membuat bug khusus perangkat jauh lebih sulit diperbaiki.</string>
-    <string name="sentry_help_title">Bagaimana ini membantu</string>
-    <string name="sentry_help_body">Laporan dikelompokkan berdasarkan versi aplikasi, model perangkat, versi Android, dan stack trace sehingga crash nyata yang paling umum dapat diperbaiki lebih dulu.</string>
-    <string name="sentry_sent_title">Terkirim</string>
-    <string name="sentry_sent_body">Crash, ANR saat ini, stack trace, versi aplikasi, jenis build, flavor, metadata perangkat dan OS, serta breadcrumb jaringan aman berisi metode, host, path, status, durasi, dan jenis exception.</string>
-    <string name="sentry_not_sent_title">Tidak terkirim</string>
-    <string name="sentry_not_sent_body">Kata sandi, access token, refresh token, body permintaan, body respons, header, cookie, tangkapan layar, hierarki tampilan, replay sesi, diagnostik mentah, dan nilai query atau fragmen URL stream.</string>
-    <string name="sentry_keep_enabled">Biarkan aktif</string>
-    <string name="sentry_turn_off">Matikan</string>
-    <string name="sentry_turn_on">Aktifkan</string>
     <string name="advanced_section_startup">Mulai &amp; keluar</string>
     <string name="advanced_section_network_tests">Uji jaringan</string>
     <string name="advanced_section_dv_diagnostics">Diagnostik DV</string>
@@ -2598,30 +2498,6 @@
     <string name="supporters_contributors_donation_progress_complete">Tertutupi. Dukungan tambahan kini dialihkan ke pengembangan.</string>
     <string name="supporters_contributors_donation_progress_remaining">Setelah 100%, dukungan tambahan dialihkan ke pengembangan.</string>
     <string name="supporters_contributors_loading_donation_progress">Memuat progres pendanaan...</string>
-    <string name="supporter_membership_title">Keanggotaan Pendukung Nuvio</string>
-    <string name="supporter_membership_description">Mendukung Nuvio membantu menutupi biaya infrastruktur dan pengembangan berkelanjutan sambil menjaga pengalaman inti tetap gratis untuk semua.</string>
-    <string name="supporter_membership_view">Lihat Keanggotaan</string>
-    <string name="supporter_membership_manage">Kelola keanggotaan</string>
-    <string name="supporter_membership_refresh">Segarkan</string>
-    <string name="supporter_membership_refreshing">Menyegarkan</string>
-    <string name="supporter_membership_loading">Memuat keanggotaan…</string>
-    <string name="supporter_membership_unable_load">Tidak dapat memuat status keanggotaan. Silakan coba lagi.</string>
-    <string name="supporter_membership_you_are">Anda adalah</string>
-    <string name="supporter_membership_thank_you">Terima kasih.</string>
-    <string name="supporter_membership_supporter_since">Pendukung sejak %1$s.</string>
-    <string name="supporter_membership_tier_supporter">Pendukung</string>
-    <string name="supporter_membership_tier_supporter_plus">Pendukung Plus</string>
-    <string name="supporter_membership_connected_title">Patreon terhubung</string>
-    <string name="supporter_membership_connected_description">Tidak ada tingkat Nuvio aktif yang ditemukan pada akun Patreon ini. Lihat opsi yang tersedia atau segarkan setelah mengubah keanggotaan Patreon Anda.</string>
-    <string name="supporter_membership_scan_support">Pindai untuk melihat keanggotaan</string>
-    <string name="supporter_membership_scan_support_description">Buka halaman Keanggotaan Pendukung di ponsel Anda.</string>
-    <string name="supporter_membership_scan_manage">Pindai untuk mengelola keanggotaan</string>
-    <string name="supporter_membership_scan_manage_description">Buka pengaturan keanggotaan Patreon di ponsel Anda.</string>
-    <string name="cd_membership_qr">Kode QR halaman keanggotaan</string>
-    <string name="supporters_level_supporter">Pendukung</string>
-    <string name="supporters_level_supporter_plus">Pendukung+</string>
-    <string name="supporters_since">Mendukung Nuvio sejak %1$s</string>
-    <string name="supporters_since_unknown">Dengan bangga mendukung Nuvio</string>
     <string name="playback_section_player_title">Pemutar</string>
     <string name="playback_section_player_title_desc">Pemutar default, mesin internal, dan fallback error.</string>
     <string name="playback_section_stream_selection">Pemilihan Stream</string>
@@ -2947,11 +2823,6 @@
     <string name="debug_progress_indicator_small">Kecil</string>
     <string name="debug_progress_indicator_default">Default</string>
     <string name="debug_progress_indicator_large">Besar</string>
-    <string name="debug_member_tier_title">Simulasikan Tingkat Pendukung</string>
-    <string name="debug_member_tier_subtitle">Pilih tingkat pendukung terverifikasi yang dikembalikan pada build debug ini</string>
-    <string name="debug_member_tier_none">Tidak ada</string>
-    <string name="debug_member_tier_one">Pendukung</string>
-    <string name="debug_member_tier_two">Pendukung+</string>
     <string name="debug_buffer_logs_title">Aktifkan Log BUFFER</string>
     <string name="debug_buffer_logs_subtitle">Keluarkan diagnostik buffer pemutar secara berkala ke logcat (nonaktif secara default)</string>
     <string name="profile_editor_tab_avatar">Avatar</string>
@@ -3014,13 +2885,6 @@
     <string name="player_engine_switch_message">Video akan dimuat ulang dari posisi Anda saat ini.</string>
     <string name="player_live_watched">LANGSUNG  %1$s</string>
     <string name="player_switch_to_mpv">Ganti ke Pemutar MPV</string>
-    <string name="player_report_issue">Laporkan Masalah</string>
-    <string name="player_report_issue_sending">Mengirim laporan pemutaran...</string>
-    <string name="player_report_issue_sending_button">Mengirim...</string>
-    <string name="player_report_issue_sent">Laporan terkirim: %1$s</string>
-    <string name="player_report_issue_sent_button">Laporan Terkirim</string>
-    <string name="player_report_issue_failed">Tidak dapat mengirim laporan</string>
-    <string name="player_report_loading_issue">Laporkan Masalah Pemuatan</string>
     <string name="stream_info_bitrate_file">Bitrate (file)</string>
     <string name="stream_info_hud">HUD</string>
     <string name="audio_downmix_lfe_level">Level LFE pada downmix</string>
@@ -3147,7 +3011,6 @@
     <string name="player_chapters">Bab</string>
     <string name="player_chapters_title">Bab (%1$d)</string>
     <string name="player_chapter_remaining">Tersisa %1$s</string>
-    <string name="cd_enable_scraper">Aktifkan %1$s</string>
     <string name="cd_enable_addon">Aktifkan %1$s</string>
     <string name="cd_color_swatch">Warna %1$s</string>
     <string name="cd_emoji_option">Emoji %1$s</string>
@@ -3460,10 +3323,6 @@
     <plurals name="debrid_selection_count_value">
         <item quantity="one">%d dipilih</item>
         <item quantity="other">%d dipilih</item>
-    </plurals>
-    <plurals name="player_report_loading_issue_prompt">
-        <item quantity="one">Masih memuat setelah %1$d detik</item>
-        <item quantity="other">Masih memuat setelah %1$d detik</item>
     </plurals>
 
 </resources>
