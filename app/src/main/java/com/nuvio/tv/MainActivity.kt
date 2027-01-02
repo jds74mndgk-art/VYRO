@@ -1,5 +1,7 @@
 package com.nuvio.tv
 
+import com.nuvio.tv.data.tmdb.TmdbKey
+import com.nuvio.tv.domain.model.HomeLayout
 import com.nuvio.tv.ui.theme.pageBackground
 import com.nuvio.tv.BuildConfig
 import com.nuvio.tv.ui.components.topNavIcon
@@ -201,7 +203,9 @@ import com.nuvio.tv.ui.navigation.Screen
 import com.nuvio.tv.ui.navigation.rememberNavSessionViewModelStoreOwner
 import com.nuvio.tv.ui.screens.account.AuthQrSignInScreen
 import com.nuvio.tv.ui.screens.settings.NUVIO_LOGIN_VISIBLE
-import com.nuvio.tv.ui.screens.addon.EssentialAddonSetupScreen
+import com.nuvio.tv.ui.screens.addon.AddonManagementAccess
+import com.nuvio.tv.ui.screens.setup.VyroWelcomeScreen
+import com.nuvio.tv.data.aiostreams.AioStreamsConnection
 import com.nuvio.tv.ui.screens.profile.ProfileSelectionScreen
 import com.nuvio.tv.ui.theme.NuvioComponents
 import com.nuvio.tv.ui.theme.NuvioLayout
@@ -327,6 +331,9 @@ open class MainActivity : ComponentActivity() {
 
     @Inject
     lateinit var appOnboardingDataStore: AppOnboardingDataStore
+
+    @Inject
+    lateinit var aioStreamsConnection: AioStreamsConnection
 
     @Inject
     lateinit var avatarRepository: AvatarRepository
@@ -880,21 +887,31 @@ open class MainActivity : ComponentActivity() {
                     } else {
 
                     val layoutChosen = mainUiPrefs.hasChosenLayout
+                    val aioStreamsLinked by remember {
+                        aioStreamsConnection.linked.map<com.nuvio.tv.domain.model.Addon?, Boolean?> { it != null }
+                    }.collectAsState(initial = null)
+                    // Decided once, so the screen stays up while the phone fills it in.
+                    var showWelcome by rememberSaveable { mutableStateOf<Boolean?>(null) }
                     val prefsLoading = layoutChosen == null || !mainUiPrefs.experienceModeLoaded || installedAddons == null
-                    if (!prefsLoading) {
-                    val effectiveExperienceMode = mainUiPrefs.experienceMode
-                        ?: if (layoutChosen) ExperienceMode.ADVANCED else null
-                    val needsExperienceSelection = effectiveExperienceMode == null
-                    val needsEssentialAddonSetup =
-                        effectiveExperienceMode == ExperienceMode.ESSENTIAL &&
-                            installedAddons.orEmpty().isEmpty() &&
-                            !mainUiPrefs.addonSetupSkipped
+                    LaunchedEffect(prefsLoading, aioStreamsLinked) {
+                        val linked = aioStreamsLinked
+                        if (!prefsLoading && linked != null && showWelcome == null) {
+                            showWelcome = !mainUiPrefs.addonSetupSkipped &&
+                                !AddonManagementAccess.isReadOnly(activeProfile) &&
+                                (!linked || TmdbKey.value.isBlank())
+                            // VYRO has one homepage layout, so there is nothing to ask.
+                            if (layoutChosen == false) {
+                                layoutPreferenceDataStore.setLayout(HomeLayout.CLASSIC)
+                            }
+                        }
+                    }
+                    if (!prefsLoading && showWelcome != null) {
                     val pendingDeepLink by pendingDeepLinkUrl.collectAsState()
 
                     LaunchedEffect(pendingDeepLink) {
                         val url = pendingDeepLink ?: return@LaunchedEffect
                         val deepLink = DeepLinkParser.parse(url)
-                        if (deepLink is AppDeepLink.AddonInstall && (needsEssentialAddonSetup || !layoutChosen)) {
+                        if (deepLink is AppDeepLink.AddonInstall && showWelcome == true) {
                             Toast.makeText(context, context.getString(R.string.addon_installing), Toast.LENGTH_SHORT).show()
                             val installResult = deepLinkHandler.installAddon(deepLink.manifestUrl)
                             if (pendingDeepLinkUrl.value == url) {
@@ -927,10 +944,11 @@ open class MainActivity : ComponentActivity() {
                         )
                     }
 
-                    if (needsEssentialAddonSetup) {
+                    if (showWelcome == true) {
                         startupDestination = StartupDestination.Setup
-                        EssentialAddonSetupScreen(
-                            onSkip = {
+                        VyroWelcomeScreen(
+                            onDone = {
+                                showWelcome = false
                                 lifecycleScope.launch {
                                     experienceModeDataStore.setAddonSetupSkipped(true)
                                 }
@@ -941,11 +959,7 @@ open class MainActivity : ComponentActivity() {
                     val modernSidebarEnabled = mainUiPrefs.modernSidebarEnabled
                     val hideBuiltInHeadersForFloatingPill = false
 
-                    val startDestination = when {
-                        needsExperienceSelection -> Screen.ExperienceModeSelection.route
-                        layoutChosen -> Screen.Home.route
-                        else -> Screen.LayoutSelection.route
-                    }
+                    val startDestination = Screen.Home.route
                     val navController = rememberNavController()
                     val navViewModelStoreOwner = rememberNavSessionViewModelStoreOwner(navController)
                     var optimisticRoute by remember { mutableStateOf<String?>(null) }
@@ -1531,7 +1545,7 @@ private fun TopNavScaffold(
     var barHasFocus by remember { mutableStateOf(false) }
     val mode by com.nuvio.tv.data.home.HomeModeState.selected.collectAsState()
     // Without the VYRO rows there is nothing to filter.
-    val showModes = BuildConfig.TMDB_API_KEY.isNotBlank()
+    val showModes = TmdbKey.value.isNotBlank()
     val moviesLabel = stringResource(R.string.home_mode_movies)
     val seriesLabel = stringResource(R.string.home_mode_series)
     val requesters = remember { mutableMapOf<String, FocusRequester>() }

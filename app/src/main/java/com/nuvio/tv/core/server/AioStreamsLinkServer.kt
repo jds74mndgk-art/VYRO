@@ -88,26 +88,66 @@ class AioStreamsLinkServer private constructor(
             sending: String,
             failed: String,
             placeholder: String = "https://…/manifest.json"
+        ): String = document(
+            title, hint, button, sending, failed,
+            fields = field("u", title, placeholder, required = true),
+            body = "document.getElementById('u').value.trim()",
+            done = "f.remove()"
+        )
+
+        /** Two fields for the first start. The body is the address on line one and the TMDB key on line two. */
+        fun setupPage(
+            title: String,
+            hint: String,
+            button: String,
+            sending: String,
+            failed: String,
+            addressLabel: String,
+            keyLabel: String
+        ): String = document(
+            title, hint, button, sending, failed,
+            fields = "<label for=\"u\">${escape(addressLabel)}</label>" +
+                field("u", addressLabel, "https://…/manifest.json", required = false) +
+                "<label for=\"k\">${escape(keyLabel)}</label>" +
+                field("k", keyLabel, "", required = false),
+            body = "document.getElementById('u').value.replace(/\\s/g,'')+'\\n'+" +
+                "document.getElementById('k').value.replace(/\\s/g,'')",
+            done = "f.remove()"
+        )
+
+        private fun field(id: String, label: String, placeholder: String, required: Boolean): String =
+            "<textarea id=\"$id\" ${if (required) "required " else ""}autocomplete=\"off\" autocapitalize=\"off\" " +
+                "spellcheck=\"false\" aria-label=\"${escape(label)}\" placeholder=\"${escape(placeholder)}\"></textarea>"
+
+        private fun document(
+            title: String,
+            hint: String,
+            button: String,
+            sending: String,
+            failed: String,
+            fields: String,
+            body: String,
+            done: String
         ): String = """
             <!doctype html><html><head><meta charset="utf-8">
             <meta name="viewport" content="width=device-width,initial-scale=1"><title>VYRO</title>
             <style>
             body{background:#08070c;color:#fff;font:17px/1.5 system-ui,sans-serif;margin:0;padding:32px 20px}
             main{max-width:480px;margin:auto}h1{font-size:24px;margin:0 0 8px}p{color:#b8b5c0;margin:0 0 20px}
-            textarea{width:100%;box-sizing:border-box;min-height:120px;padding:14px;border-radius:12px;border:1px solid #3a3744;
-            background:#16141c;color:#fff;font:16px/1.4 ui-monospace,monospace;word-break:break-all}
+            label{display:block;margin:14px 0 6px}
+            textarea{width:100%;box-sizing:border-box;min-height:${if ("<label" in fields) 70 else 120}px;padding:14px;border-radius:12px;
+            border:1px solid #3a3744;background:#16141c;color:#fff;font:16px/1.4 ui-monospace,monospace;word-break:break-all}
             button{width:100%;margin-top:14px;padding:15px;border:0;border-radius:12px;background:#ff6a1f;color:#08070c;
             font:600 17px system-ui,sans-serif}button:disabled{opacity:.5}
-            #r{margin-top:18px;color:#fff}
+            #r{margin-top:18px;color:#fff;white-space:pre-line}
             </style></head><body><main><h1>${escape(title)}</h1><p>${escape(hint)}</p>
-            <form id="f"><textarea id="u" required autocomplete="off" autocapitalize="off" spellcheck="false"
-            aria-label="${escape(title)}" placeholder="${escape(placeholder)}"></textarea>
+            <form id="f">$fields
             <button id="b">${escape(button)}</button></form><p id="r" role="status"></p></main>
             <script>
-            var f=document.getElementById('f'),u=document.getElementById('u'),b=document.getElementById('b'),r=document.getElementById('r');
+            var f=document.getElementById('f'),b=document.getElementById('b'),r=document.getElementById('r');
             f.addEventListener('submit',async function(e){e.preventDefault();b.disabled=true;r.textContent='${escape(sending)}';
-            try{var a=await fetch(location.pathname,{method:'POST',headers:{'Content-Type':'text/plain; charset=utf-8'},body:u.value.trim()});
-            r.textContent=await a.text();if(a.ok){f.remove()}}catch(x){r.textContent='${escape(failed)}'}b.disabled=false});
+            try{var a=await fetch(location.pathname,{method:'POST',headers:{'Content-Type':'text/plain; charset=utf-8'},body:$body});
+            r.textContent=await a.text();if(a.ok){$done}}catch(x){r.textContent='${escape(failed)}'}b.disabled=false});
             </script></body></html>
         """.trimIndent()
 

@@ -3347,4 +3347,18 @@
     <string name="vyro_player_episode_line">Season %1$d · Episode %2$d</string>
     <string name="vyro_player_paused">Paused · OK to keep watching</string>
     <string name="vyro_player_paused_left">Paused · %1$d min left · OK to keep watching</string>
+    <string name="welcome_title">Welcome to VYRO</string>
+    <string name="welcome_subtitle">Scan the code with your phone and fill in your AIOStreams address and TMDB key.</string>
+    <string name="welcome_later">Later</string>
+    <string name="welcome_start">Start watching</string>
+    <string name="setup_web_title">Set up VYRO</string>
+    <string name="setup_web_hint">Fill in one or both. A field you leave empty stays as it is.</string>
+    <string name="setup_address_label">AIOStreams address</string>
+    <string name="setup_key_label">TMDB key</string>
+    <string name="setup_busy">Checking…</string>
+    <string name="setup_nothing">Nothing filled in.</string>
+    <string name="setup_key_saved">TMDB key saved.</string>
+    <string name="setup_key_wrong">TMDB does not accept this key. Use the short API key, not the long access token.</string>
+    <string name="setup_key_unreachable">TMDB could not be reached. Try again.</string>
+    <string name="setup_key_row_subtitle">Enter or replace it with your phone</string>
 </resources>

@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.navigation
 
+import com.nuvio.tv.data.tmdb.TmdbKey
 import com.nuvio.tv.ui.theme.NuvioMotion
 import com.nuvio.tv.ui.components.PlaybackAvailabilityProvider
 import com.nuvio.tv.ui.components.LocalPlaybackAvailability
@@ -1314,7 +1315,7 @@ private fun PlaybackNavHost(
 
         rootComposable(Screen.Search.route) { backStackEntry ->
             // The VYRO search runs on TMDB. Without a key the addon search stays.
-            if (com.nuvio.tv.BuildConfig.TMDB_API_KEY.isNotBlank()) {
+            if (TmdbKey.value.isNotBlank()) {
                 com.nuvio.tv.ui.screens.search.VyroSearchScreen(
                     onOpenTitle = { itemId, itemType ->
                         navController.navigate(Screen.Detail.createRoute(itemId, itemType, ""))

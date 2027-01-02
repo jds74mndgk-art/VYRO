@@ -3262,4 +3262,18 @@
     <string name="vyro_player_episode_line">Seizoen %1$d · Aflevering %2$d</string>
     <string name="vyro_player_paused">Gepauzeerd · OK om verder te kijken</string>
     <string name="vyro_player_paused_left">Gepauzeerd · nog %1$d min · OK om verder te kijken</string>
+    <string name="welcome_title">Welkom bij VYRO</string>
+    <string name="welcome_subtitle">Scan de code met je telefoon en vul je AIOStreams-link en TMDB-sleutel in.</string>
+    <string name="welcome_later">Later</string>
+    <string name="welcome_start">Beginnen met kijken</string>
+    <string name="setup_web_title">VYRO instellen</string>
+    <string name="setup_web_hint">Vul een of beide velden in. Een leeg veld blijft zoals het was.</string>
+    <string name="setup_address_label">AIOStreams-link</string>
+    <string name="setup_key_label">TMDB-sleutel</string>
+    <string name="setup_busy">Bezig met controleren…</string>
+    <string name="setup_nothing">Er is niets ingevuld.</string>
+    <string name="setup_key_saved">TMDB-sleutel opgeslagen.</string>
+    <string name="setup_key_wrong">TMDB accepteert deze sleutel niet. Gebruik de korte API-sleutel, niet het lange toegangstoken.</string>
+    <string name="setup_key_unreachable">TMDB is niet bereikbaar. Probeer het opnieuw.</string>
+    <string name="setup_key_row_subtitle">Invullen of vervangen met je telefoon</string>
 </resources>
