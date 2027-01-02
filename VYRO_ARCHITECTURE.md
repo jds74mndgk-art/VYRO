@@ -17,7 +17,7 @@ De app is één grote module met ongeveer 328.000 regels Kotlin in `app/src/main
 | `ui/` | Schermen, componenten, thema, navigatie |
 | `domain/` | Modellen en repository-interfaces |
 | `data/` | Addon-, TMDB-, Trakt-, Simkl- en mediaserverclients, lokale opslag |
-| `core/` | Player, streams, debrid, torrent, usenet, synchronisatie, lokale webserver |
+| `core/` | Player, streams, synchronisatie, lokale webserver |
 | `updater/` | Controle, download en installatie van updates (ook in `app/src/full`) |
 
 | Onderwerp | Stand |
@@ -49,18 +49,15 @@ Telmethode: het aantal `.kt`-bestanden onder `app/src`, buiten de eigen map van 
 | `core.auth` | 44 | 28 | Nuvio-account |
 | `core.sync` | 39 | 23 | Synchronisatie van profielen, addons en voortgang |
 | `data.remote.supabase` | 33 | 27 | Nuvio-servers |
-| `core.debrid` | 30 | 24 | Eigen debridkoppeling |
-| `core.usenet` | 29 | 22 | Ingebouwde usenetstreamer |
 | `data.simkl` | 26 | 18 | Simkl |
 | `core.party` | 16 | 15 | Samen kijken |
 | `data.mdblist` | 16 | 8 | Externe beoordelingen |
 | `core.plugin` | 15 | 12 | Scrapers en CloudStream |
 | `core.server` | 10 | 9 | Instellen via telefoon, deels nodig |
-| `core.torrent` | 9 | 9 | Ingebouwde torrentstreamer |
 
-Een belangrijke knoop is `StreamRepositoryImpl`. Die klasse haalt streams op en kent plugins, debrid, usenet en mediaservers rechtstreeks. Ze moet eerst gesplitst worden.
+`StreamRepositoryImpl` haalt streams op, alleen nog uit addons via `AddonStreamSource`.
 
-Meegeleverde binaire onderdelen in `app/libs`: een aangepaste Media3-versie, decoders voor AV1, FFmpeg, MPEG-H en IAMF, libass en `nuvio-engine`. Daarnaast gebruikt de build mpv (`mpv-android-lib`) en libdovi voor Dolby Vision. De build downloadt ook een usenetprogramma en sherpa-onnx.
+Meegeleverde binaire onderdelen in `app/libs`: een aangepaste Media3-versie, decoders voor AV1, FFmpeg, MPEG-H en IAMF, en libass. Daarnaast gebruikt de build mpv (`mpv-android-lib`) en libdovi voor Dolby Vision. De build downloadt ook sherpa-onnx.
 
 ## Analyse AIOStreams
 
@@ -69,7 +66,7 @@ Er is geen aparte AIOStreams-integratie. AIOStreams werkt als gewone Stremio-add
 | Onderdeel | Status | Bevinding |
 |---|---|---|
 | Manifest, catalogus, meta, streams, ondertitels | Herbruikbaar | Algemeen protocol |
-| Volgorde van streams | Herbruikbaar | Blijft binnen één addon behouden. De eigen debridkoppeling van de app kan de volgorde veranderen |
+| Volgorde van streams | Herbruikbaar | Blijft binnen één addon behouden. |
 | Opslag van de addon-URL | Deels klaar | Versleuteld in de addonlijst en manifestcache. Bibliotheek, kijkvoortgang en HTTP-cache bewaren alleen adressen zonder configuratie (`AddonUrlPrivacy.kt`) |
 | Logging | Klaar | `core/logging/Log.kt` toont van een URL alleen de host |
 | Certificaten | Klaar | Addonverzoeken controleren het certificaat. Alleen losse ondertitelbestanden accepteren nog elk certificaat |

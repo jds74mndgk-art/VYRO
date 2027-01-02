@@ -1,7 +1,6 @@
 package com.nuvio.tv.domain.model
 
 import androidx.compose.runtime.Immutable
-import com.nuvio.tv.core.debrid.DebridProviders
 import kotlin.io.encoding.Base64
 import kotlin.math.roundToInt
 import kotlinx.serialization.Serializable
@@ -26,29 +25,10 @@ data class Stream(
     val quality: String? = null,
     val qualityValue: Int = -1,
     val clientResolve: StreamClientResolve? = null,
-    val debridCacheStatus: StreamDebridCacheStatus? = null,
     val badges: List<StreamBadge> = emptyList(),
     val subtitles: List<Subtitle> = emptyList(),
-    val nzbUrl: String? = null,
-    val servers: List<String>? = null,
-    val fileMustInclude: String? = null,
-    /** When a built-in Usenet release was posted, in epoch milliseconds, if its indexer said. */
-    val publishedAt: Long? = null,
-    /**
-     * The season and episode a built-in Usenet release was searched by, when the episode's own
-     * numbering differs (an anime catalog's); its file in a pack is chosen by these.
-     */
-    val usenetSeason: Int? = null,
-    val usenetEpisode: Int? = null,
-    /** True when [url] was produced by Nuvio's own debrid resolver, not returned by the add-on. */
-    val debridResolved: Boolean = false,
-    val declaredType: String? = null,
-    val builtInUsenetRank: Int? = null,
-    val addonGroupNameOverride: String? = null
+    val declaredType: String? = null
 ) {
-    val addonGroupName: String get() = addonGroupNameOverride ?: addonName
-
-    fun isUsenet(): Boolean = !nzbUrl.isNullOrBlank() && url.isNullOrBlank()
     /**
      * Returns the primary stream source URL
      */
@@ -56,76 +36,17 @@ data class Stream(
         listOfNotNull(url, externalUrl)
             .firstOrNull { !it.isMagnetLink() && !it.isTorrentUrl() }
 
-    fun torrentMagnetUri(): String? =
-        listOfNotNull(url, externalUrl)
-            .firstOrNull { it.isMagnetLink() }
-
-    /**
-     * Returns true if this is a torrent-only stream (no HTTP URL available).
-     * When both infoHash and url are present (e.g. debrid cached torrents),
-     * the HTTP url is preferred and this returns false.
-     */
-    fun isTorrent(): Boolean =
-        !isUsenet() && !isDirectDebrid() &&
-            getStreamUrl().isNullOrBlank() &&
-            (!infoHash.isNullOrBlank() || !torrentMagnetUri().isNullOrBlank() || hasTorrentUrl())
-
-    fun needsLocalDebridResolve(): Boolean =
-        isTorrent() && getStreamUrl().isNullOrBlank()
-
     fun getEffectiveInfoHash(): String? =
         infoHash?.takeIf { it.isNotBlank() }
             ?: clientResolve?.infoHash?.takeIf { it.isNotBlank() }
-            ?: url?.let { extractInfoHashFromTorrentUrl(it) ?: extractInfoHashFromMagnetLink(it) }
-            ?: externalUrl?.let { extractInfoHashFromTorrentUrl(it) ?: extractInfoHashFromMagnetLink(it) }
 
-    fun getEffectiveFileIdx(): Int? =
-        fileIdx ?: clientResolve?.fileIdx
-            ?: url?.let { extractFileIdxFromTorrentUrl(it) } ?: externalUrl?.let { extractFileIdxFromTorrentUrl(it) }
+    fun getEffectiveFileIdx(): Int? = fileIdx ?: clientResolve?.fileIdx
 
     private fun String.isTorrentUrl(): Boolean =
         this.trimStart().startsWith("torrent:", ignoreCase = true)
 
-    private fun hasTorrentUrl(): Boolean =
-        url?.isTorrentUrl() == true || externalUrl?.isTorrentUrl() == true
-
-    private fun extractInfoHashFromTorrentUrl(url: String): String? {
-        if (!url.startsWith("torrent:", ignoreCase = true)) return null
-        val clean = url.substringAfter("torrent://").substringAfter("torrent:")
-            .substringBefore('?')
-            .trimEnd('/')
-        val hash = clean.substringBefore('/')
-        return hash.takeIf { it.length == 40 || it.length == 32 }
-    }
-
-    private fun extractInfoHashFromMagnetLink(url: String): String? {
-        if (!url.startsWith("magnet:", ignoreCase = true)) return null
-        val btih = url.substringAfter("urn:btih:", "")
-        if (btih.isBlank()) return null
-        val hash = btih.substringBefore('&').substringBefore('?')
-        return hash.takeIf { it.length == 40 || it.length == 32 }
-    }
-
-    private fun extractFileIdxFromTorrentUrl(url: String): Int? {
-        if (!url.startsWith("torrent:", ignoreCase = true)) return null
-        val clean = url.substringAfter("torrent://").substringAfter("torrent:")
-            .substringBefore('?')
-            .trimEnd('/')
-        val idxStr = clean.substringAfter('/', "").substringBefore('/')
-        return idxStr.toIntOrNull()
-    }
-
-    fun isDirectDebrid(): Boolean {
-        val resolve = clientResolve ?: return false
-        return resolve.type.equals("debrid", ignoreCase = true) &&
-            DebridProviders.isSupported(resolve.service) &&
-            resolve.isCached == true
-    }
-
-    /**
-     * Returns true if this is a YouTube stream
-     */
-    fun isYouTube(): Boolean = ytId != null
+    /** True when the app can open this itself. A bare torrent or NZB is not playable: the addon has to send a link. */
+    fun hasPlayableSource(): Boolean = !getStreamUrl().isNullOrBlank() || !ytId.isNullOrBlank()
 
     /**
      * Returns the YouTube video id when [ytId] is the only way to play this stream,
@@ -134,12 +55,12 @@ data class Stream(
     fun youTubeIdToResolve(): String? =
         ytId?.trim()
             ?.takeIf { it.isNotEmpty() }
-            ?.takeIf { getStreamUrl() == null && !isTorrent() && !isDirectDebrid() }
+            ?.takeIf { getStreamUrl() == null }
 
     /**
      * Returns true if this is an external URL (opens in browser)
      */
-    fun isExternal(): Boolean = !isUsenet() && externalUrl != null && url == null && !externalUrl.isMagnetLink()
+    fun isExternal(): Boolean = externalUrl != null && url == null && !externalUrl.isMagnetLink()
 
     /**
      * Returns a display name for the stream, or null when no field is usable.
@@ -166,8 +87,7 @@ data class Stream(
     fun stableKey(occurrence: Int = 0): String = buildString {
         append(addonName)
         append('\u0000')
-        append(url ?: nzbUrl ?: infoHash ?: clientResolve?.infoHash ?: ytId ?: externalUrl ?: "")
-        append(fileMustInclude.orEmpty())
+        append(url ?: infoHash ?: clientResolve?.infoHash ?: ytId ?: externalUrl ?: "")
         append('\u0000')
         append(getEffectiveFileIdx() ?: "")
         append('\u0000')
@@ -194,28 +114,7 @@ data class StreamBadge(
     val tagStyle: String = "",
     val textColor: String = "",
     val borderColor: String = ""
-) {
-    companion object {
-        /** A badge a source draws as its name, in its colours, rather than as an image. */
-        const val STYLE_LABEL = "label"
-    }
-}
-
-@Immutable
-data class StreamDebridCacheStatus(
-    val providerId: String,
-    val providerName: String,
-    val state: StreamDebridCacheState,
-    val cachedName: String? = null,
-    val cachedSize: Long? = null
 )
-
-enum class StreamDebridCacheState {
-    CHECKING,
-    CACHED,
-    NOT_CACHED,
-    UNKNOWN
-}
 
 const val AUDIO_DELAY_MIN_MS = -60000
 const val AUDIO_DELAY_MAX_MS = 60000
@@ -356,16 +255,6 @@ data class AddonStreams(
     val addonLogo: String?,
     val streams: List<Stream>
 )
-
-/** Restore the search order across indexer groups when presenting a flat list of results. */
-internal fun List<AddonStreams>.flattenInSearchOrder(): List<Stream> {
-    val streams = flatMap { it.streams }
-    val sortedUsenet = streams.filter { it.builtInUsenetRank != null }
-        .sortedBy { it.builtInUsenetRank }
-        .iterator()
-    if (!sortedUsenet.hasNext()) return streams
-    return streams.map { if (it.builtInUsenetRank != null) sortedUsenet.next() else it }
-}
 
 private fun String?.isMagnetLink(): Boolean =
     this?.trimStart()?.startsWith("magnet:", ignoreCase = true) == true

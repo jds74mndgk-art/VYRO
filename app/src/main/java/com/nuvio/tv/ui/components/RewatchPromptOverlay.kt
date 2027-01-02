@@ -80,7 +80,7 @@ fun RewatchPromptOverlay(
 }
 
 /**
- * The question itself, drawn exactly like the P2P consent dialog.
+ * The question itself.
  *
  * The two screens are the only pre-play interruptions in the app, so they use one visual language:
  * the same 520 dp container, headline, card row, focus ring and scale. The answers are ordered
@@ -142,7 +142,7 @@ private fun RewatchQuestion(
                     horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.lg),
                     modifier = Modifier.fillMaxWidth()
                 ) {
-                    // The answer that does nothing is first, exactly like Cancel in P2P consent.
+                    // The answer that does nothing is first.
                     Card(
                         onClick = onDecline,
                         modifier = Modifier
@@ -172,7 +172,7 @@ private fun RewatchQuestion(
                         )
                     }
 
-                    // The answer that starts the run takes the accent, like Enable in P2P consent.
+                    // The answer that starts the run takes the accent.
                     var startFocused by remember { mutableStateOf(false) }
                     Card(
                         onClick = onGrant,

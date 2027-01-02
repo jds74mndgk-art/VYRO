@@ -15,7 +15,6 @@ De Media3-basis is een aangepaste versie van 1.8.0 in `app/libs`, die de standaa
 | Bron wisselen | `switchToSourceStream`, onder andere gebruikt in `PlayerRuntimeControllerSourceFallback.kt` | Bewaart de positie en zet de sporen opnieuw op |
 | Automatisch kiezen | `data/local/PlayerSettingsDataStore.kt` | `FIRST_STREAM` bestaat, standaard is `MANUAL` |
 | Automatische fallback | `PlayerRuntimeControllerSourceFallback.kt` | Staat standaard uit. Standaard 15 seconden en maximaal 3 bronnen. Alleen voor automatisch gekozen bronnen en alleen vóór het eerste beeld |
-| Usenet-fallback | `core/player/StreamFallbackSession.kt` | Aparte functie, zie `STREAM_FALLBACK.md` |
 | Verlopen link | `PlayerRuntimeControllerExpiredLinkRefresh.kt` | Link verversen bestaat |
 | Werkelijke kwaliteit | `PlayerMediaInfo.kt`, `PlayerBadges.kt` | De eerste leest het actieve formaat. De tweede mengt dat met bestandsnamen |
 | Audiotaal | `PlayerRuntimeControllerInitialization.kt` | Standaard `DEVICE`. `ORIGINAL` bestaat via TMDB en valt bij een onbekende taal terug op de apparaattaal |
@@ -34,7 +33,7 @@ Verbeteren: de standaardtalen, de fallback en de badges.
 
 Nieuw bouwen: de interface met drie functies en de `PlaybackSession`-interface.
 
-Verwijderen kan later (groep H): statistieken, party, torrentinfo, parental guide, uitgebreide synchronisatie en automatische ondertitelsynchronisatie. mpv blijft tot de test op de eigen tv.
+Verwijderen kan later (groep H): statistieken, party, parental guide, uitgebreide synchronisatie en automatische ondertitelsynchronisatie. mpv blijft tot de test op de eigen tv.
 
 ## Interface
 
@@ -97,7 +96,7 @@ Testen: een set testbestanden met Dolby Vision, HDR10, Atmos, 5.1, meerdere tale
 
 ## Open vragen
 
-Welke linksoorten geeft de AIOStreams van de eigenaar terug? Bij `infoHash` of `nzbUrl` speelt de app die nu via de ingebouwde streamers af.
+Welke linksoorten geeft de AIOStreams van de eigenaar terug? Sinds groep E speelt de app alleen directe links af: resultaten met alleen `infoHash` of `nzbUrl` worden weggelaten.
 
 Is mpv nodig voor bestanden die Media3 niet aankan?
 

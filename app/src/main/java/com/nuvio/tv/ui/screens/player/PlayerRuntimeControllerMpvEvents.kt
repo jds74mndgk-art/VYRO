@@ -280,7 +280,6 @@ internal fun PlayerRuntimeController.handleMpvPlaybackError(
 
         val retryCanHelp = httpCode == null || !isPermanentHttpStatus(httpCode)
         if (retryCanHelp && attemptMpvAutoRetry(detailedError = detailedError, savedPosition = savedPosition)) return
-        if (tryNextStream(detailedError)) return
 
         cancelNextEpisodeAutoPlayOnFatalError()
         _uiState.update {
@@ -396,10 +395,7 @@ internal fun PlayerRuntimeController.maybeRunMpvStartupWatchdog(view: NuvioMpvSu
                 stallTicks = mpvStartupStallTicks,
                 absoluteTicks = mpvStartupAbsoluteTicks
             ),
-            limits = MpvStartupWatchdogPolicy.limitsFor(
-                currentStreamUrl,
-                com.nuvio.tv.core.usenet.UsenetSidecar.isSessionUrl(currentStreamUrl)
-            )
+            limits = MpvStartupWatchdogPolicy.defaultLimits
         )
     )
     mpvSurfaceWaitTicks = step.counters.surfaceWaitTicks

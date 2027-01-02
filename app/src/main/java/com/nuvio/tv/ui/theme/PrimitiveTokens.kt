@@ -46,7 +46,6 @@ object NuvioPrimitives {
     val warning = Color(0xFFFFB74D)
     val success = Color(0xFF4CAF50)
     val info = Color(0xFF29B6F6)
-    val torrent = Color(0xFF7E57C2)
     val premium = Color(0xFFFFD54F)
     val trakt = Color(0xFFED1C24)
     val tmdb = Color(0xFF01B4E4)

@@ -1,6 +1,7 @@
 package com.nuvio.tv.data.repository
 
 import android.content.Context
+import com.nuvio.tv.R
 import com.nuvio.tv.core.logging.Log
 import com.nuvio.tv.core.logging.redactUrls
 import com.nuvio.tv.core.network.NetworkResult
@@ -49,7 +50,12 @@ class AddonStreamSource @Inject constructor(
                 if (playable.isEmpty() && problem != null) {
                     NetworkResult.Error(problem)
                 } else {
-                    NetworkResult.Success(playable.map { it.toDomain(addonName, addonLogo) })
+                    val streams = playable.map { it.toDomain(addonName, addonLogo) }.withPlayableSource()
+                    if (playable.isNotEmpty() && streams.isEmpty()) {
+                        NetworkResult.Error(context.getString(R.string.stream_error_detail_no_direct_links))
+                    } else {
+                        NetworkResult.Success(streams)
+                    }
                 }
             }
             is NetworkResult.Error -> {
@@ -112,7 +118,8 @@ class AddonStreamSource @Inject constructor(
                     val metaDto = result.data.meta ?: return emptyList()
                     val matchingVideo = metaDto.videos?.firstOrNull { it.id == videoId }
                     val streams = matchingVideo?.streams
-                        ?.mapNotNull { it.toDomain(addon.displayName, addon.logo) }
+                        ?.map { it.toDomain(addon.displayName, addon.logo) }
+                        ?.withPlayableSource()
                         ?: emptyList()
                     Log.d(TAG, "Inline streams from meta: addon=${addon.displayName} videoId=$videoId found=${streams.size}")
                     streams
@@ -134,6 +141,9 @@ class AddonStreamSource @Inject constructor(
     }
 }
 
+/** Leaves out torrents and Usenet releases the addon sent without a link: this app has no engine to open them. */
+internal fun List<Stream>.withPlayableSource(): List<Stream> = filter(Stream::hasPlayableSource)
+
 private const val MAX_PROBLEM_LENGTH = 200
 private val noticeTypes = setOf("error", "statistic")
 
@@ -144,7 +154,7 @@ private val noticeTypes = setOf("error", "statistic")
 internal fun StreamDto.isNotice(): Boolean {
     val type = (streamData as? Map<*, *>)?.get("type") as? String
     if (type in noticeTypes) return true
-    val isPlayable = listOf(url, infoHash, nzbUrl, ytId).any { !it.isNullOrBlank() } || clientResolve != null
+    val isPlayable = listOf(url, infoHash, ytId).any { !it.isNullOrBlank() } || clientResolve != null
     return !isPlayable && externalUrl?.contains("Viren070/AIOStreams", ignoreCase = true) == true
 }
 

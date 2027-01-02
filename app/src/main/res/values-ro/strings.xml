@@ -460,10 +460,6 @@
     <string name="licenses_attributions_trakt_body">Nuvio se conectează la Trakt pentru autentificare, istoric de vizionare, sincronizarea progresului, date din bibliotecă, note, liste și comentarii. Nuvio nu este afiliat cu și nu este aprobat de Trakt.</string>
     <string name="licenses_attributions_simkl_title">Simkl</string>
     <string name="licenses_attributions_simkl_body">Nuvio se conectează la Simkl pentru autentificare, liste de vizionare, istoric, progres de redare și scrobbling. Datele de urmărire pentru filme, seriale și anime sunt furnizate de Simkl. Nuvio nu este afiliat cu și nu este aprobat de Simkl.</string>
-    <string name="licenses_attributions_premiumize_title">Premiumize</string>
-    <string name="licenses_attributions_premiumize_body">Nuvio se conectează la Premiumize pentru autentificare, acces la biblioteca cloud, verificări cache și funcții de redare din cloud. Nuvio nu este afiliat cu și nu este aprobat de Premiumize.</string>
-    <string name="licenses_attributions_torbox_title">TorBox</string>
-    <string name="licenses_attributions_torbox_body">Nuvio se conectează la TorBox pentru autentificare, acces la biblioteca cloud, verificări cache și funcții de redare din cloud. Nuvio nu este afiliat cu și nu este aprobat de TorBox.</string>
     <string name="licenses_attributions_mdblist_title">MDBList</string>
     <string name="licenses_attributions_mdblist_body">Nuvio folosește MDBList pentru note, istoric de vizionare și urmărirea redării. Nuvio nu este afiliat cu și nu este aprobat de MDBList.</string>
     <string name="licenses_attributions_introdb_title">IntroDB</string>
@@ -557,13 +553,10 @@
     <string name="essential_audio_language">Limbă audio</string>
     <string name="audio_lang_media_default">Implicită media</string>
     <string name="essential_playback_header_title">Redare</string>
-    <string name="essential_playback_header_subtitle">Preferințe simple pentru redare, subtitrări, audio și P2P.</string>
     <string name="essential_stream_selection_subtitle">Alege manual sau redă automat primul stream disponibil.</string>
     <string name="essential_autoplay_next_episode">Redă automat episodul următor</string>
     <string name="essential_autoplay_next_episode_subtitle">Continuă cu episodul următor după ce un stream se termină.</string>
     <string name="external_auto_next_loading">Se încarcă episodul următor…</string>
-    <string name="essential_p2p_streams">Stream-uri P2P</string>
-    <string name="essential_p2p_streams_subtitle">Permite surse de stream peer-to-peer.</string>
     <string name="essential_subtitle_language_subtitle">Limba preferată pentru subtitrări.</string>
     <string name="essential_audio_language_subtitle">Limba preferată pentru audio.</string>
     <!-- Account / sign-in error messages -->
@@ -664,8 +657,6 @@
     <string name="settings_tmdb_subtitle">Detalii și imagini în plus de pe TMDB</string>
     <string name="settings_mdblist_subtitle">Furnizori externi de note</string>
     <string name="settings_animeskip_subtitle">Marcaje pentru omiterea intro-ului și outro-ului la anime</string>
-    <string name="settings_debrid_subtitle">Surse experimentale din conturi cloud</string>
-    <string name="settings_usenet_subtitle">Furnizori, indexeri, redare și diagnosticare</string>
 
     <string name="playback_title">Setări de redare</string>
     <string name="playback_subtitle">Configurează opțiunile pentru redarea video și subtitrări</string>
@@ -1303,135 +1294,7 @@
     <string name="tracking_mdblist_features_title">Funcții MDBList</string>
     <string name="tracking_mdblist_features_subtitle">Setări specifice MDBList</string>
 
-    <string name="debrid_title">Servicii conectate</string>
-    <string name="debrid_subtitle">Conectează conturi pentru linkuri și acces la bibliotecă</string>
-    <string name="debrid_experimental_notice">Aceste integrări sunt experimentale și pot fi păstrate, modificate sau eliminate ulterior.</string>
-    <string name="debrid_cloud_library">Bibliotecă cloud</string>
-    <string name="debrid_cloud_library_description">Răsfoiește și redă fișierele deja aflate în conturile tale conectate.</string>
-    <string name="debrid_enable_title">Rezolvă linkuri redabile</string>
-    <string name="debrid_enable_subtitle">Cere unui serviciu conectat linkuri redabile atunci când un rezultat are nevoie. Acest lucru poate adăuga elementul în serviciul respectiv.</string>
-    <string name="debrid_resolve_with">Rezolvă cu</string>
-    <string name="debrid_resolve_with_description">Alege ce cont conectat gestionează linkurile redabile.</string>
-    <string name="debrid_add_key_first">Conectează mai întâi un cont.</string>
-    <string name="debrid_section_account">Conturi</string>
-    <string name="debrid_section_instant_playback">Pregătire linkuri</string>
-    <string name="debrid_section_filters">Filtre și sortare</string>
-    <string name="debrid_section_formatting">Formatare</string>
-    <string name="debrid_provider_title">Furnizor</string>
-    <string name="debrid_provider_subtitle">Alți furnizori vor fi adăugați ulterior</string>
-    <string name="debrid_provider_torbox">Torbox</string>
-    <string name="debrid_provider_available">Torbox</string>
-    <string name="debrid_api_key_title">Torbox</string>
-    <string name="debrid_api_key_subtitle">Conectează-ți contul Torbox.</string>
-    <string name="debrid_provider_description">Conectează-ți contul %1$s.</string>
-    <string name="debrid_provider_device_description">Asociază-ți contul %1$s din browser.</string>
-    <string name="debrid_api_key_dialog_title">Cheie API %1$s</string>
-    <string name="debrid_api_key_dialog_subtitle">Introdu cheia ta API %1$s.</string>
-    <string name="debrid_api_key_dialog_placeholder">Introdu cheia API %1$s</string>
-    <string name="debrid_dialog_title">Cheie API Torbox</string>
-    <string name="debrid_dialog_subtitle">Introdu cheia ta API Torbox.</string>
-    <string name="debrid_dialog_placeholder">Introdu cheia API Torbox</string>
-    <string name="debrid_real_debrid_api_key_title">Token API Real-Debrid</string>
-    <string name="debrid_real_debrid_api_key_subtitle">Necesar pentru rezolvarea locală a linkurilor Real-Debrid</string>
-    <string name="debrid_real_debrid_dialog_title">Token API Real-Debrid</string>
-    <string name="debrid_real_debrid_dialog_subtitle">Introdu tokenul tău API Real-Debrid pentru Direct Debrid</string>
-    <string name="debrid_real_debrid_dialog_placeholder">Introdu tokenul API Real-Debrid</string>
-    <string name="debrid_not_set">Nesetat</string>
-    <string name="debrid_connected">Conectat</string>
-    <string name="debrid_connect_provider">Conectează %1$s</string>
-    <string name="debrid_disconnect_provider">Deconectează %1$s</string>
-    <string name="debrid_disconnect">Deconectează</string>
-    <string name="debrid_device_auth_connected">%1$s este conectat pe acest dispozitiv.</string>
-    <string name="debrid_device_auth_starting">Se pornește conectarea securizată...</string>
-    <string name="debrid_device_auth_instructions">Scanează codul QR și introdu acest cod pentru a aproba Nuvio.</string>
-    <string name="debrid_device_auth_code_copied">Cod copiat.</string>
-    <string name="debrid_device_auth_waiting">Se așteaptă aprobarea...</string>
-    <string name="debrid_device_auth_failed">Nu s-a putut porni conectarea.</string>
-    <string name="debrid_device_auth_missing_configuration">Această metodă de conectare nu este configurată în această versiune.</string>
-    <string name="debrid_device_auth_expired">Acest cod a expirat. Încearcă din nou.</string>
-    <string name="debrid_key_invalid">Nu s-a putut valida această cheie API.</string>
-    <string name="debrid_invalid_torbox_api_key">Nu s-a putut valida această cheie API.</string>
-    <string name="debrid_invalid_real_debrid_api_key">Nu s-a putut valida această cheie API.</string>
-    <string name="debrid_prepare_instant_playback">Pregătește linkuri</string>
-    <string name="debrid_prepare_instant_playback_description">Rezolvă linkurile redabile înainte de începerea redării.</string>
-    <string name="debrid_prepare_stream_count">Linkuri de pregătit</string>
-    <string name="debrid_prepare_stream_count_warning">Folosește un număr cât mai mic posibil. Serviciile conectate pot limita câte linkuri pot fi rezolvate într-un anumit interval. Deschiderea unui film sau episod poate conta la aceste limite chiar dacă nu apeși Redă, deoarece linkurile sunt pregătite dinainte.</string>
-    <string name="debrid_prepare_count_one">1 link</string>
-    <string name="debrid_prepare_count_many">%1$d linkuri</string>
-    <string name="debrid_stream_max_results_title">Rezultate maxime</string>
-    <string name="debrid_stream_max_results_subtitle">Limitează câte surse Direct Debrid apar.</string>
-    <string name="debrid_stream_max_results_all">Toate stream-urile</string>
-    <string name="debrid_stream_max_results_count">%1$d stream-uri</string>
-    <string name="debrid_stream_sort_title">Sortează rezultatele</string>
-    <string name="debrid_stream_sort_subtitle">Alege cum sunt ordonate rezultatele.</string>
-    <string name="debrid_stream_sort_original">Ordinea originală</string>
-    <string name="debrid_stream_sort_best_quality">Cea mai bună calitate prima</string>
-    <string name="debrid_stream_sort_largest">Cele mai mari primele</string>
-    <string name="debrid_stream_sort_smallest">Cele mai mici primele</string>
-    <string name="debrid_stream_sort_best_audio">Cel mai bun audio primul</string>
-    <string name="debrid_stream_sort_language">După limbă prima dată</string>
-    <string name="debrid_stream_sort_default">Ordinea originală</string>
-    <string name="debrid_stream_sort_quality">Cea mai bună calitate prima</string>
-    <string name="debrid_stream_sort_size_desc">Cele mai mari primele</string>
-    <string name="debrid_stream_sort_size_asc">Cele mai mici primele</string>
-    <string name="debrid_stream_min_quality_title">Calitate minimă</string>
-    <string name="debrid_stream_min_quality_subtitle">Ascunde sursele sub rezoluția selectată.</string>
-    <string name="debrid_stream_min_quality_any">Orice calitate</string>
-    <string name="debrid_stream_min_quality_720">720p și mai sus</string>
-    <string name="debrid_stream_min_quality_1080">1080p și mai sus</string>
-    <string name="debrid_stream_min_quality_2160">Doar 4K</string>
-    <string name="debrid_stream_dolby_vision_title">Dolby Vision</string>
-    <string name="debrid_stream_dolby_vision_subtitle">Afișează, ascunde sau impune surse Dolby Vision.</string>
-    <string name="debrid_stream_hdr_title">HDR</string>
-    <string name="debrid_stream_hdr_subtitle">Afișează, ascunde sau impune surse HDR.</string>
-    <string name="debrid_stream_feature_any">Oricare</string>
-    <string name="debrid_stream_feature_exclude">Ascunde</string>
-    <string name="debrid_stream_feature_only">Doar</string>
-    <string name="debrid_stream_codec_title">Codec</string>
-    <string name="debrid_stream_codec_subtitle">Filtrează sursele după codecul video.</string>
-    <string name="debrid_stream_codec_any">Orice codec</string>
-    <string name="debrid_stream_codec_h264">H.264 / AVC</string>
-    <string name="debrid_stream_codec_hevc">HEVC / H.265</string>
-    <string name="debrid_stream_codec_av1">AV1</string>
 
-    <!-- Debrid stream filter dialogs (per-resolution / quality / size / multi-choice pickers) -->
-    <string name="debrid_stream_per_resolution_limit_title">Limită per rezoluție</string>
-    <string name="debrid_stream_per_resolution_limit_subtitle">Limitează rezultatele repetate 2160p, 1080p, 720p după sortare.</string>
-    <string name="debrid_stream_per_quality_limit_title">Limită per calitate</string>
-    <string name="debrid_stream_per_quality_limit_subtitle">Limitează rezultatele repetate BluRay, WEB-DL, REMUX după sortare.</string>
-    <string name="debrid_stream_size_range_title">Interval de dimensiune</string>
-    <string name="debrid_stream_size_range_subtitle">Filtrează stream-urile după dimensiunea fișierului.</string>
-    <string name="debrid_stream_resolutions_preferred">Rezoluții preferate</string>
-    <string name="debrid_stream_resolutions_required">Rezoluții obligatorii</string>
-    <string name="debrid_stream_resolutions_excluded">Rezoluții excluse</string>
-    <string name="debrid_stream_qualities_preferred">Calități preferate</string>
-    <string name="debrid_stream_qualities_required">Calități obligatorii</string>
-    <string name="debrid_stream_qualities_excluded">Calități excluse</string>
-    <string name="debrid_stream_visual_tags_preferred">Etichete video preferate</string>
-    <string name="debrid_stream_visual_tags_required">Etichete video obligatorii</string>
-    <string name="debrid_stream_visual_tags_excluded">Etichete video excluse</string>
-    <string name="debrid_stream_audio_tags_preferred">Etichete audio preferate</string>
-    <string name="debrid_stream_audio_tags_required">Etichete audio obligatorii</string>
-    <string name="debrid_stream_audio_tags_excluded">Etichete audio excluse</string>
-    <string name="debrid_stream_channels_preferred">Canale preferate</string>
-    <string name="debrid_stream_channels_required">Canale obligatorii</string>
-    <string name="debrid_stream_channels_excluded">Canale excluse</string>
-    <string name="debrid_stream_encodes_preferred">Encodări preferate</string>
-    <string name="debrid_stream_encodes_required">Encodări obligatorii</string>
-    <string name="debrid_stream_encodes_excluded">Encodări excluse</string>
-    <string name="debrid_stream_languages_preferred">Limbi preferate</string>
-    <string name="debrid_stream_languages_required">Limbi obligatorii</string>
-    <string name="debrid_stream_languages_excluded">Limbi excluse</string>
-    <string name="debrid_stream_release_groups_required">Grupuri de release obligatorii</string>
-    <string name="debrid_stream_release_groups_excluded">Grupuri de release excluse</string>
-    <string name="debrid_stream_release_groups_input_subtitle">Introdu câte un grup pe linie.</string>
-
-    <string name="debrid_formatter_title">Editor web</string>
-    <string name="debrid_formatter_subtitle">Configurează afișarea surselor, filtrele și sortarea de pe alt dispozitiv.</string>
-    <string name="debrid_formatter_configure">Deschide editorul web</string>
-    <string name="debrid_formatter_reset_title">Resetează formatarea</string>
-    <string name="debrid_formatter_reset_subtitle">Revino la formatarea implicită a surselor.</string>
-    <string name="debrid_formatter_qr_instruction">Scanează acest cod QR pe telefon pentru a configura setările surselor Debrid.</string>
     <string name="settings_stream_badges_section">Stil Fusion</string>
     <string name="settings_stream_size_badges_title">Insigne de dimensiune</string>
     <string name="settings_stream_size_badges_description">Afișează insigne cu dimensiunea fișierului în rezultatele de stream-uri și în panoul de surse din player.</string>
@@ -1810,47 +1673,9 @@
     <string name="stream_no_streams">Nu s-au găsit stream-uri</string>
     <string name="stream_no_streams_hint">Încearcă să instalezi mai multe addon-uri pentru a găsi stream-uri</string>
     <string name="stream_finding_source">Se caută sursa stream-ului</string>
-    <string name="debrid_resolving_stream">Se rezolvă stream-ul Debrid</string>
-    <string name="debrid_stale_stream">Acest link Debrid a expirat. Se reîncarcă sursele.</string>
-    <string name="debrid_missing_api_key">Adaugă o cheie API Debrid în Setări.</string>
-    <string name="debrid_not_cached">Nu este în cache pe acest serviciu.</string>
-    <string name="debrid_resolution_failed">Nu s-a putut rezolva acest stream Debrid.</string>
     <string name="youtube_resolving_stream">Se încarcă videoclipul YouTube</string>
     <string name="youtube_resolution_failed">Nu s-a putut încărca acest videoclip YouTube.</string>
-    <string name="stream_type_torrent">Torrent</string>
     <string name="stream_type_youtube">YouTube</string>
-    <string name="p2p_consent_title">Streaming P2P</string>
-    <string name="p2p_consent_body">Acest stream folosește tehnologie peer-to-peer (P2P). Activând P2P, confirmi și ești de acord că:\n\n\u2022 Adresa ta IP va fi vizibilă pentru ceilalți utilizatori din rețea\n\u2022 Ești singurul responsabil pentru conținutul pe care îl accesezi\n\u2022 Confirmi că ai dreptul legal de a reda acest conținut în jurisdicția ta\n\u2022 Nuvio nu găzduiește, nu distribuie și nu controlează conținut P2P\n\u2022 Nuvio nu își asumă nicio răspundere pentru consecințele legale rezultate din folosirea streaming-ului P2P\n\nFolosești această funcție pe propriul risc. P2P poate fi dezactivat oricând din Setări.</string>
-    <string name="p2p_consent_enable">Activează P2P</string>
-    <string name="p2p_consent_cancel">Anulează</string>
-    <string name="settings_p2p_title">Streaming P2P</string>
-    <string name="settings_p2p_subtitle">Permite stream-uri peer-to-peer (torrent)</string>
-    <string name="settings_p2p_hide_stats_title">Ascunde statisticile torrent</string>
-    <string name="settings_p2p_hide_stats_subtitle">Ascunde buffer-ul, seederii, peerii și viteza de descărcare în timpul încărcării și redării</string>
-    <string name="settings_p2p_profile_title">Profil torrent</string>
-    <string name="settings_p2p_profile_soft">Ușor</string>
-    <string name="settings_p2p_profile_balanced">Echilibrat</string>
-    <string name="settings_p2p_profile_fast">Rapid</string>
-    <string name="settings_p2p_profile_soft_description">Folosește mai puține conexiuni peer pentru a reduce consumul de baterie și rețea</string>
-    <string name="settings_p2p_profile_balanced_description">Echilibru recomandat între viteza de pornire și stabilitatea conexiunii</string>
-    <string name="settings_p2p_profile_fast_description">Folosește mai multe conexiuni peer pentru torrente dificile sau cu bitrate mare</string>
-    <string name="settings_p2p_cache_size_title">Dimensiune cache torrent</string>
-    <string name="settings_p2p_cache_size_description">Datele torrent descărcate păstrate pe acest dispozitiv pentru reluări mai rapide</string>
-    <string name="settings_p2p_cache_memory_only">Doar în memorie</string>
-    <string name="settings_p2p_cache_memory_only_description">Datele torrent rămân în RAM și nu sunt scrise niciodată pe stocare. Derularea înapoi le descarcă din nou.</string>
-    <string name="settings_p2p_cache_none">Fără cache persistent</string>
-    <string name="settings_p2p_cache_2_gb">2 GB</string>
-    <string name="settings_p2p_cache_5_gb">5 GB</string>
-    <string name="settings_p2p_cache_10_gb">10 GB</string>
-    <string name="settings_p2p_clear_cache_title">Golește cache-ul torrent</string>
-    <string name="settings_p2p_clear_cache_usage">%1$s folosiți acum</string>
-    <string name="settings_p2p_clear_cache_usage_pending">Spațiul folosit se măsoară după pornirea P2P; selectează pentru a goli datele torrent din cache</string>
-    <string name="settings_p2p_clear_cache_clearing">Se șterg datele torrent inactive…</string>
-    <string name="settings_p2p_clear_cache_playback_active">Oprește redarea P2P înainte de a goli cache-ul</string>
-    <string name="settings_p2p_clear_cache_done">S-au eliberat %1$s de date torrent inactive</string>
-    <string name="settings_p2p_clear_cache_failed">Nu s-a putut goli cache-ul torrent</string>
-    <string name="p2p_download_title">Se descarcă motorul P2P</string>
-    <string name="p2p_download_subtitle">Aceasta este o descărcare unică, necesară pentru streaming-ul P2P.</string>
     <string name="stream_type_external">Extern</string>
     <string name="stream_player_picker_title">Ce player vrei să folosești?</string>
     <string name="stream_player_internal">Intern</string>
@@ -2167,8 +1992,6 @@
     <string name="library_source_local">LOCAL</string>
     <string name="library_source_nuvio">NUVIO</string>
     <string name="library_source_trakt">TRAKT</string>
-    <string name="library_source_saved">Salvate</string>
-    <string name="library_source_cloud">Cloud</string>
     <string name="library_watchlist">De vizionat</string>
     <string name="library_status_watching">În vizionare</string>
     <string name="library_status_plan_to_watch">De vizionat</string>
@@ -2189,40 +2012,6 @@
     <string name="library_list_edit_dialog_title">Editează lista</string>
     <string name="library_sync_btn">Sincronizează</string>
     <string name="library_syncing_btn">Se sincronizează\u2026</string>
-    <string name="cloud_library_connect_action">Conectează contul</string>
-    <string name="cloud_library_connect_message">Conectează un cont în setările Servicii conectate pentru a răsfoi fișierele redabile din biblioteca cloud.</string>
-    <string name="cloud_library_connect_title">Niciun cont cloud conectat</string>
-    <string name="cloud_library_disabled_action">Deschide Servicii conectate</string>
-    <string name="cloud_library_disabled_message">Activează Biblioteca cloud în setările Servicii conectate pentru a răsfoi fișierele din conturile conectate.</string>
-    <string name="cloud_library_disabled_title">Biblioteca cloud este oprită</string>
-    <string name="cloud_library_empty_message">Niciun fișier cloud redabil nu corespunde filtrelor actuale.</string>
-    <string name="cloud_library_empty_title">Nimic aici încă</string>
-    <string name="cloud_library_file_picker_title">Alege un fișier pentru redare</string>
-    <string name="cloud_library_load_failed">Nu s-a putut încărca biblioteca cloud %1$s</string>
-    <string name="cloud_library_no_files_message">Acest element nu conține un fișier video redabil.</string>
-    <string name="cloud_library_no_files_title">Niciun fișier redabil</string>
-    <string name="cloud_library_no_playable_files">Niciun fișier redabil</string>
-    <string name="cloud_library_one_playable_file">1 fișier redabil</string>
-    <string name="cloud_library_opening">Se deschide\u2026</string>
-    <string name="cloud_library_play_failed">Nu s-a putut reda acest fișier cloud.</string>
-    <string name="cloud_library_play_file">Redă fișierul</string>
-    <string name="cloud_library_playable_file_count">%1$d fișiere redabile</string>
-    <string name="cloud_library_provider_all">Toți</string>
-    <string name="cloud_library_refresh">Actualizează biblioteca din cloud</string>
-    <string name="cloud_library_search_clear">Șterge căutarea</string>
-    <string name="cloud_library_search_label">Caută în biblioteca cloud</string>
-    <string name="cloud_library_select_provider">Selectează furnizorul</string>
-    <string name="cloud_library_select_type">Selectează tipul</string>
-    <string name="cloud_library_status_ready">Gata de redare</string>
-    <string name="cloud_library_type_all">Toate</string>
-    <string name="cloud_library_type_torrents">Torrente</string>
-    <string name="cloud_library_type_usenet">Usenet</string>
-    <string name="cloud_library_type_web">Web</string>
-    <string name="cloud_library_type_files">Fișiere</string>
-
-    <!-- Cloud library repository errors -->
-    <string name="cloud_library_error_provider_unavailable">Biblioteca cloud nu este disponibilă pentru %1$s.</string>
-    <string name="cloud_library_error_disabled">Biblioteca cloud este dezactivată.</string>
 
     <!-- AccountSettingsContent -->
     <string name="account_loading">Se încarcă\u2026</string>
@@ -2510,7 +2299,6 @@
     <string name="home_error_no_catalog_addons">Niciun addon de catalog instalat</string>
 
     <!-- Player errors -->
-    <string name="player_error_failed_start_torrent">Nu s-a putut porni torrent-ul: %1$s</string>
 
     <!-- Playback subtitle settings -->
 
@@ -2903,16 +2691,7 @@
     <!-- Playback settings sections -->
     <string name="playback_player_internal_desc">Folosește playerul integrat al NuvioTV</string>
 
-    <!-- Player runtime: torrent overlay + tracks -->
-    <string name="player_torrent_peer_info">%1$d seeds · %2$d peers</string>
-    <string name="player_torrent_buffered_status">%1$s în buffer · %2$s · %3$s</string>
-    <string name="player_torrent_status">%1$s · %2$s</string>
-    <string name="player_torrent_stats">%1$d peers · %2$d seeds · %3$d%%</string>
-    <string name="player_torrent_connecting_peers">Se conectează la peers…</string>
-    <string name="player_torrent_fetching_metadata">Se preiau metadatele torrentului…</string>
-    <string name="player_torrent_preparing_stream">Se pregătește stream-ul torrent…</string>
-    <string name="player_torrent_connecting_status">%1$s · %2$s · %3$s</string>
-    <string name="player_torrent_loading_status">%1$s descărcat · %2$s · %3$s</string>
+    <!-- Player runtime: tracks -->
     <string name="player_track_audio_fallback">Audio %1$d</string>
     <string name="player_track_subtitle_fallback">Subtitrare %1$d</string>
 
@@ -2928,7 +2707,6 @@
     <string name="player_error_initialize_failed">Nu s-a putut porni playerul</string>
     <string name="player_error_mpv_surface_failed">Nu s-a putut pregăti ecranul video libmpv</string>
     <string name="player_error_mpv_playback_failed">Nu s-a putut porni redarea cu libmpv</string>
-    <string name="player_error_torrent">Eroare torrent: %1$s</string>
     <string name="player_error_playback_fallback">Eroare de redare</string>
     <!-- Subtitle timing recovery -->
     <string name="subtitle_timing_file_no_lines">Nu s-au găsit replici de subtitrare în acest fișier.</string>
@@ -3075,12 +2853,7 @@
     <string name="network_fast_error_script_path_missing">fast.com: calea scriptului nu a fost găsită</string>
     <string name="network_fast_error_token_missing">fast.com: token-ul nu a fost găsit în pachet</string>
 
-    <!-- Torrent service errors -->
-    <string name="torrent_error_start_timeout">Stream-ul torrent nu a pornit în %1$ds</string>
-
     <!-- Player runtime: stream / external link errors -->
-    <string name="player_torrent_starting_engine">Se pornește motorul P2P…</string>
-    <string name="player_torrent_rebuffer_status">%1$s în buffer</string>
     <string name="player_stream_error_invalid_external_url">URL extern invalid</string>
     <string name="player_stream_error_open_external_link_failed">Nu s-a putut deschide link-ul extern</string>
     <string name="player_stream_error_invalid_url">URL de stream invalid</string>
@@ -3122,66 +2895,6 @@
     <string name="watchlist_removed">Eliminat din lista de vizionare</string>
     <string name="watchlist_added">Adăugat în lista de vizionare</string>
 
-    <!-- Debrid: filter rule rows (title + subtitle pairs) -->
-    <string name="debrid_picker_preferred_resolutions_title">Rezoluții preferate</string>
-    <string name="debrid_picker_preferred_resolutions_subtitle">Afișează rezoluțiile selectate primele, în ordinea implicită.</string>
-    <string name="debrid_picker_required_resolutions_title">Rezoluții obligatorii</string>
-    <string name="debrid_picker_required_resolutions_subtitle">Afișează doar rezoluțiile selectate.</string>
-    <string name="debrid_picker_excluded_resolutions_title">Rezoluții excluse</string>
-    <string name="debrid_picker_excluded_resolutions_subtitle">Ascunde rezoluțiile selectate.</string>
-    <string name="debrid_picker_preferred_qualities_title">Calități preferate</string>
-    <string name="debrid_picker_preferred_qualities_subtitle">Afișează calitățile selectate primele, în ordinea implicită.</string>
-    <string name="debrid_picker_required_qualities_title">Calități obligatorii</string>
-    <string name="debrid_picker_required_qualities_subtitle">Afișează doar calitățile de sursă selectate.</string>
-    <string name="debrid_picker_excluded_qualities_title">Calități excluse</string>
-    <string name="debrid_picker_excluded_qualities_subtitle">Ascunde calitățile de sursă selectate.</string>
-    <string name="debrid_picker_preferred_visual_tags_title">Etichete video preferate</string>
-    <string name="debrid_picker_preferred_visual_tags_subtitle">Prioritizează DV, HDR, 10bit, IMAX și etichete similare.</string>
-    <string name="debrid_picker_required_visual_tags_title">Etichete video obligatorii</string>
-    <string name="debrid_picker_required_visual_tags_subtitle">Impune DV, HDR, 10bit, IMAX, SDR și etichete similare.</string>
-    <string name="debrid_picker_excluded_visual_tags_title">Etichete video excluse</string>
-    <string name="debrid_picker_excluded_visual_tags_subtitle">Ascunde DV, HDR, 10bit, 3D și etichete similare.</string>
-    <string name="debrid_picker_preferred_audio_tags_title">Etichete audio preferate</string>
-    <string name="debrid_picker_preferred_audio_tags_subtitle">Prioritizează Atmos, TrueHD, DTS, AAC și etichete similare.</string>
-    <string name="debrid_picker_required_audio_tags_title">Etichete audio obligatorii</string>
-    <string name="debrid_picker_required_audio_tags_subtitle">Impune Atmos, TrueHD, DTS, AAC și etichete similare.</string>
-    <string name="debrid_picker_excluded_audio_tags_title">Etichete audio excluse</string>
-    <string name="debrid_picker_excluded_audio_tags_subtitle">Ascunde etichetele audio selectate.</string>
-    <string name="debrid_picker_preferred_audio_channels_title">Canale preferate</string>
-    <string name="debrid_picker_preferred_audio_channels_subtitle">Afișează primele configurațiile de canale preferate.</string>
-    <string name="debrid_picker_required_audio_channels_title">Canale obligatorii</string>
-    <string name="debrid_picker_required_audio_channels_subtitle">Afișează doar configurațiile de canale selectate.</string>
-    <string name="debrid_picker_excluded_audio_channels_title">Canale excluse</string>
-    <string name="debrid_picker_excluded_audio_channels_subtitle">Ascunde configurațiile de canale selectate.</string>
-    <string name="debrid_picker_preferred_encodes_title">Codări preferate</string>
-    <string name="debrid_picker_preferred_encodes_subtitle">Prioritizează AV1, HEVC, AVC și codări similare.</string>
-    <string name="debrid_picker_required_encodes_title">Codări obligatorii</string>
-    <string name="debrid_picker_required_encodes_subtitle">Impune AV1, HEVC, AVC și codări similare.</string>
-    <string name="debrid_picker_excluded_encodes_title">Codări excluse</string>
-    <string name="debrid_picker_excluded_encodes_subtitle">Ascunde codările selectate.</string>
-    <string name="debrid_picker_preferred_languages_title">Limbi preferate</string>
-    <string name="debrid_picker_preferred_languages_subtitle">Afișează primele limbile audio preferate.</string>
-    <string name="debrid_picker_required_languages_title">Limbi obligatorii</string>
-    <string name="debrid_picker_required_languages_subtitle">Afișează doar stream-urile cu limbile selectate.</string>
-    <string name="debrid_picker_excluded_languages_title">Limbi excluse</string>
-    <string name="debrid_picker_excluded_languages_subtitle">Ascunde stream-urile în care toate limbile sunt excluse.</string>
-    <string name="debrid_picker_required_release_groups_title">Grupuri de release obligatorii</string>
-    <string name="debrid_picker_required_release_groups_subtitle">Afișează doar grupurile de release selectate.</string>
-    <string name="debrid_picker_excluded_release_groups_title">Grupuri de release excluse</string>
-    <string name="debrid_picker_excluded_release_groups_subtitle">Ascunde grupurile de release selectate.</string>
-
-    <!-- Debrid: selection count + size range labels -->
-    <string name="debrid_selection_count_any">Oricare</string>
-    <plurals name="debrid_selection_count_value">
-        <item quantity="one">%d selectat</item>
-        <item quantity="few">%d selectate</item>
-        <item quantity="other">%d selectate</item>
-    </plurals>
-    <string name="debrid_size_range_any">Oricare</string>
-    <string name="debrid_size_range_up_to">Până la %1$dGB</string>
-    <string name="debrid_size_range_min_plus">%1$dGB+</string>
-    <string name="debrid_size_range_min_max">%1$d-%2$dGB</string>
-
     <!-- Subtitle selection: unknown language fallback -->
     <string name="subtitle_language_unknown">Necunoscută</string>
 
@@ -3189,27 +2902,6 @@
     <string name="external_playback_notification_text">Se redă în player extern</string>
     <string name="external_playback_channel_description">Menține aplicația activă în timpul redării într-un player extern</string>
 
-    <!-- Web config page: Direct Debrid formatter -->
-    <string name="web_debrid_title">Setări Direct Debrid</string>
-    <string name="web_debrid_intro_title">Personalizează stream-urile Debrid</string>
-    <string name="web_debrid_intro_copy">Ajustează etichetele, filtrele și sortarea stream-urilor pentru rezultatele Direct Debrid.</string>
-    <string name="web_debrid_tab_formatter">Formatare</string>
-    <string name="web_debrid_tab_rules">Filtre &amp; Sortare</string>
-    <string name="web_debrid_template_fields">Câmpuri șablon</string>
-    <string name="web_debrid_name_template">Șablon nume</string>
-    <string name="web_debrid_description_template">Șablon descriere</string>
-    <string name="web_debrid_error_templates_required">Ambele șabloane sunt obligatorii</string>
-    <string name="web_debrid_stream_rules">Reguli stream-uri</string>
-    <string name="web_debrid_per_resolution">Pe rezoluție</string>
-    <string name="web_debrid_per_quality">Pe calitate</string>
-    <string name="web_debrid_min_size_gb">Dimensiune min. GB</string>
-    <string name="web_debrid_max_size_gb">Dimensiune max. GB</string>
-    <string name="web_debrid_restore_default">Revino la setările inițiale</string>
-    <string name="web_debrid_save_settings">Salvează setările</string>
-    <string name="web_debrid_status_load_error">Nu s-au putut încărca setările Debrid</string>
-
-    <!-- Web config pages: shared save status -->
-    <string name="web_status_saving">Se salvează…</string>
     <string name="web_status_saved_streams">Salvat. Stream-urile noi vor folosi aceste setări.</string>
     <string name="web_status_could_not_save">Nu s-a putut salva</string>
 
@@ -3332,9 +3024,6 @@
     <string name="unit_size_kb">%1$s KB</string>
     <string name="unit_size_mb">%1$s MB</string>
     <string name="unit_size_gb">%1$s GB</string>
-    <string name="unit_speed_b_s">%1$d B/s</string>
-    <string name="unit_speed_kb_s">%1$s KB/s</string>
-    <string name="unit_speed_mb_s">%1$s MB/s</string>
 
     <!-- Misc fallbacks -->
     <string name="playback_estimated_memory_usage">Consum estimat de memorie: %1$d / %2$d MB</string>
@@ -3364,13 +3053,6 @@
     <string name="stream_test_video_bitrate">Bitrate video mediu: %1$s</string>
     <string name="stream_test_error_connection">Conexiunea a eșuat. Link-ul ultimului stream redat ar putea fi expirat sau inaccesibil. Redă din nou videoclipul și reîncearcă.</string>
 
-    <string name="player_finding_next_stream">Se caută următorul stream…</string>
-    <string name="player_trying_next_stream">Se încearcă următorul stream (încercarea %1$d)…</string>
-    <string name="player_stream_fallback_exhausted">Nu mai există stream-uri funcționale. Alege altă sursă sau reîncearcă.</string>
-    <string name="usenet_builtin_addon_title">Usenet integrat</string>
-    <string name="usenet_builtin_addon_desc">Rezultate de la propriii tăi furnizori NNTP și indexere Newznab. Mută-l pentru a alege unde apar în listă.</string>
-    <string name="usenet_fallback">Fallback automat Usenet</string>
-    <string name="usenet_fallback_description">Dacă un stream Usenet eșuează, încearcă următoarele surse Usenet până la limita de încercări configurată. Stream-urile Torrent și celelalte tipuri nu trec niciodată automat la altă sursă.</string>
 
     <string name="random_episode_title">Redare aleatorie</string>
     <string name="layout_random_episode_sub">Redă aleatoriu episoade din orice serial. Oprirea acestei opțiuni pune redarea aleatorie pe pauză.</string>

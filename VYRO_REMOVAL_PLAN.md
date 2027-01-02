@@ -123,6 +123,8 @@ Voorwaarde voor alle drie: de bibliotheekimport is gebouwd en gecontroleerd, en 
 
 ## Groep E: eigen streamers
 
+**Status:** verwijderd in fase 4. Marijn gebruikt AIOStreams met debrid. Resultaten zonder directe link worden nu weggelaten.
+
 Voorwaarde voor alle vier: het is bewezen dat de AIOStreams-configuratie alleen directe links geeft. Geeft die ook torrents zonder debrid (`infoHash`) of usenetlinks (`nzbUrl`), dan speelt de app die nu via de ingebouwde streamers af en mogen die niet weg.
 
 ### Eigen debridkoppeling

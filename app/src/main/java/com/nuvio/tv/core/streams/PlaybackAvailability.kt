@@ -1,6 +1,5 @@
 package com.nuvio.tv.core.streams
 
-import com.nuvio.tv.core.usenet.builtInUsenetCanSearch
 import com.nuvio.tv.domain.model.Addon
 import com.nuvio.tv.domain.model.Meta
 import com.nuvio.tv.domain.model.Video
@@ -22,8 +21,6 @@ internal fun Addon.supportsResource(name: String, type: String, id: String): Boo
 internal data class PlaybackAvailability(
     val addons: List<Addon> = emptyList(),
     val isLoaded: Boolean = false,
-    /** True when the built-in Usenet sources are enabled and have a provider and an indexer. */
-    val usenetReady: Boolean = false,
     private val cachedMeta: (String, String) -> Meta? = { _, _ -> null }
 ) {
     fun canStream(
@@ -33,6 +30,5 @@ internal data class PlaybackAvailability(
         video: Video? = null
     ): Boolean = video?.takeIf { it.id == videoId }?.streams?.isNotEmpty() == true ||
         cachedMeta(type, contentId)?.videos?.any { it.id == videoId && it.streams.isNotEmpty() } == true ||
-        addons.any { it.enabled && it.supportsStreamResource(type, videoId) } ||
-        (usenetReady && builtInUsenetCanSearch(type, videoId))
+        addons.any { it.enabled && it.supportsStreamResource(type, videoId) }
 }

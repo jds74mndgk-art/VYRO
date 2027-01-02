@@ -4,17 +4,9 @@ import android.content.Context
 import com.nuvio.tv.core.logging.Log
 import com.nuvio.tv.R
 import com.nuvio.tv.core.network.NetworkResult
-import com.nuvio.tv.core.debrid.DebridStreamPresentation
-import com.nuvio.tv.core.debrid.LocalDebridAvailabilityService
 import com.nuvio.tv.core.profile.ProfileManager
-import com.nuvio.tv.core.usenet.BuiltInUsenetService
-import com.nuvio.tv.core.usenet.UnplayableReleases
-import com.nuvio.tv.core.usenet.UsenetSourceConfiguration
-import com.nuvio.tv.core.usenet.UsenetSourceSettings
-import com.nuvio.tv.data.local.DebridSettingsDataStore
 import com.nuvio.tv.domain.model.Addon
 import com.nuvio.tv.domain.model.AddonStreams
-import com.nuvio.tv.domain.model.DebridSettings
 import com.nuvio.tv.domain.model.Stream
 import com.nuvio.tv.core.streams.supportsStreamResource
 import com.nuvio.tv.domain.model.enabledAddons
@@ -22,19 +14,13 @@ import com.nuvio.tv.domain.repository.AddonRepository
 import com.nuvio.tv.domain.repository.StreamRepository
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CancellationException
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.async
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.emitAll
 import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.flow
-import kotlinx.coroutines.withContext
 import kotlinx.coroutines.launch
-import kotlinx.serialization.encodeToString
-import kotlinx.serialization.json.Json
 import java.security.MessageDigest
 import javax.inject.Inject
 
@@ -44,12 +30,7 @@ class StreamRepositoryImpl @Inject constructor(
     @ApplicationContext private val context: Context,
     private val addonStreamSource: AddonStreamSource,
     private val addonRepository: AddonRepository,
-    private val profileManager: ProfileManager,
-    private val debridSettingsDataStore: DebridSettingsDataStore,
-    private val debridStreamPresentation: DebridStreamPresentation,
-    private val localDebridAvailabilityService: LocalDebridAvailabilityService,
-    private val usenetSourceSettings: UsenetSourceSettings,
-    private val builtInUsenetService: BuiltInUsenetService
+    private val profileManager: ProfileManager
 ) : StreamRepository {
     private val streamSearchSessions = StreamSearchSessionCache()
 
@@ -64,16 +45,9 @@ class StreamRepositoryImpl @Inject constructor(
         val detail: String
     )
 
-    private sealed interface StreamSourceUpdate {
-        data class Addon(val group: AddonStreams) : StreamSourceUpdate
-        data class Usenet(val groups: List<AddonStreams>) : StreamSourceUpdate
-    }
-
     private data class StreamSourceConfigurationSnapshot(
         val profileId: Int,
-        val addons: List<Addon>,
-        val debridSettings: DebridSettings,
-        val usenetSources: UsenetSourceConfiguration
+        val addons: List<Addon>
     )
 
     override fun getStreamsFromAllAddons(
@@ -81,8 +55,7 @@ class StreamRepositoryImpl @Inject constructor(
         videoId: String,
         season: Int?,
         episode: Int?,
-        forceRefresh: Boolean,
-        contentId: String?
+        forceRefresh: Boolean
     ): Flow<NetworkResult<List<AddonStreams>>> = flow {
         val sourceConfiguration = captureSourceConfiguration()
         val requestKey = buildStreamSearchRequestKey(
@@ -103,21 +76,12 @@ class StreamRepositoryImpl @Inject constructor(
                     videoId = videoId,
                     season = season,
                     episode = episode,
-                    addons = sourceConfiguration.addons,
-                    debridSettings = sourceConfiguration.debridSettings,
-                    usenetSources = sourceConfiguration.usenetSources,
-                    contentId = contentId
+                    addons = sourceConfiguration.addons
                 )
-            }.map { result ->
-                // Cached results predate releases tried since: label and arrange them on every delivery.
-                if (result !is NetworkResult.Success) result
-                else NetworkResult.Success(BuiltInUsenetService.arrangeOutcomes(result.data, unplayable::contains, unplayable::played,
-                    sourceConfiguration.usenetSources.availableFirst, unplayable::sibling))
             }
         )
     }
 
-    private val unplayable by lazy { UnplayableReleases.get(context) }
     override suspend fun getCachedStreamsFromAllAddons(
         type: String,
         videoId: String,
@@ -139,31 +103,18 @@ class StreamRepositoryImpl @Inject constructor(
         videoId = videoId,
         season = season,
         episode = episode,
-        sourceConfiguration = buildSourceConfigurationKey(
-            addons = sourceConfiguration.addons,
-            debridPresentationConfiguration = sourceConfiguration.debridSettings
-                .withoutRawCredentials()
-                .toString(),
-            usenetConfiguration = Json.encodeToString(sourceConfiguration.usenetSources).sha256()
-        )
+        sourceConfiguration = buildSourceConfigurationKey(sourceConfiguration.addons)
     )
 
     private suspend fun captureSourceConfiguration(): StreamSourceConfigurationSnapshot {
         while (true) {
             val profileId = profileManager.activeProfileId.value
             val addons = addonRepository.getInstalledAddons().first().enabledAddons()
-            val debridSettings = debridSettingsDataStore.settings.first()
-            // Reading the sources decrypts them with the keystore: keep it off the collector's thread.
-            val usenetSources = withContext(Dispatchers.IO) { runCatching { usenetSourceSettings.read(profileId) } }
-                .getOrDefault(UsenetSourceConfiguration())
-
             if (profileManager.activeProfileId.value != profileId) continue
 
             return StreamSourceConfigurationSnapshot(
                 profileId = profileId,
-                addons = addons,
-                debridSettings = debridSettings,
-                usenetSources = usenetSources
+                addons = addons
             )
         }
     }
@@ -174,10 +125,7 @@ class StreamRepositoryImpl @Inject constructor(
         videoId: String,
         season: Int?,
         episode: Int?,
-        addons: List<Addon>,
-        debridSettings: DebridSettings,
-        usenetSources: UsenetSourceConfiguration,
-        contentId: String? = null
+        addons: List<Addon>
     ): Flow<NetworkResult<List<AddonStreams>>> = flow {
         emit(NetworkResult.Loading)
 
@@ -186,47 +134,23 @@ class StreamRepositoryImpl @Inject constructor(
                 addon.supportsStreamResource(type, videoId)
             }
 
-            val usenetAddonName = usenetSources.customAddonName.ifBlank { BuiltInUsenetService.GROUP_NAME }
-            val attemptedAddonNames = streamAddons.map { it.displayName } +
-                if (usenetSources.ready) listOf(usenetAddonName) else emptyList()
+            val attemptedAddonNames = streamAddons.map { it.displayName }
             val attemptedFailures = java.util.Collections.synchronizedList(
                 mutableListOf<StreamAttemptFailure>()
             )
 
             // Accumulate results as they arrive
             val accumulatedResults = mutableListOf<AddonStreams>()
-            var usenetResults = emptyList<AddonStreams>()
 
             coroutineScope {
                 // Channel to receive results as they complete
-                val resultChannel = Channel<StreamSourceUpdate>(Channel.UNLIMITED)
+                val resultChannel = Channel<AddonStreams>(Channel.UNLIMITED)
                 
                 // Track number of pending jobs
-                val totalJobs = streamAddons.size + 1
+                val totalJobs = streamAddons.size
                 val completedJobs = java.util.concurrent.atomic.AtomicInteger(0)
 
-                launch {
-                    try {
-                        if (!usenetSources.ready) return@launch
-                        builtInUsenetService.search(usenetSources, type, videoId, season, episode, contentId,
-                            debridSettings).collect { result ->
-                            result.groups?.let { resultChannel.send(StreamSourceUpdate.Usenet(it)) }
-                            result.failure?.let {
-                                attemptedFailures += StreamAttemptFailure(usenetAddonName,
-                                    StreamFailureKind.REQUEST_FAILED, it)
-                            }
-                        }
-                    } catch (e: Exception) {
-                        // Like addon jobs: a failure here must not cancel the sibling searches.
-                        if (e is CancellationException) throw e
-                        Log.e(TAG, "Built-in Usenet search failed: ${e.javaClass.simpleName}")
-                        attemptedFailures += StreamAttemptFailure(usenetAddonName,
-                            StreamFailureKind.REQUEST_FAILED,
-                            context.getString(com.nuvio.tv.R.string.stream_error_detail_addon_request_failed))
-                    } finally {
-                        if (completedJobs.incrementAndGet() >= totalJobs) resultChannel.close()
-                    }
-                }
+                if (totalJobs == 0) resultChannel.close()
 
                 // Launch addon jobs
                 streamAddons.forEach { addon ->
@@ -240,11 +164,11 @@ class StreamRepositoryImpl @Inject constructor(
                                             it.copy(addonName = addon.displayName, addonLogo = addon.logo)
                                         }
                                         resultChannel.send(
-                                            StreamSourceUpdate.Addon(AddonStreams(
+                                            AddonStreams(
                                                 addonName = addon.displayName,
                                                 addonLogo = addon.logo,
                                                 streams = namedStreams
-                                            ))
+                                            )
                                         )
                                     } else {
                                         // Stream endpoint returned empty - try inline
@@ -254,11 +178,11 @@ class StreamRepositoryImpl @Inject constructor(
                                         )
                                         if (inlineStreams.isNotEmpty()) {
                                             resultChannel.send(
-                                                StreamSourceUpdate.Addon(AddonStreams(
+                                                AddonStreams(
                                                     addonName = addon.displayName,
                                                     addonLogo = addon.logo,
                                                     streams = inlineStreams
-                                                ))
+                                                )
                                             )
                                         } else {
                                             attemptedFailures += buildMissingStreamFailure(addon)
@@ -288,28 +212,13 @@ class StreamRepositoryImpl @Inject constructor(
 
                 // Emit results as they arrive
                 for (result in resultChannel) {
-                    when (result) {
-                        is StreamSourceUpdate.Addon -> {
-                            val group = result.group
-                            val checking = localDebridAvailabilityService.markChecking(listOf(group)).firstOrNull() ?: group
-                            val checked = localDebridAvailabilityService.annotateCachedAvailability(listOf(checking)).firstOrNull() ?: checking
-                            mergePresentedResult(accumulatedResults, checked, debridSettings)
-                        }
-                        // Each update replaces the entire snapshot: sorting, deduplication or the
-                        // result limit can remove releases from a previously emitted group.
-                        is StreamSourceUpdate.Usenet -> usenetResults = result.groups
-                    }
-                    val groups = accumulatedResults.associateByTo(linkedMapOf()) { it.addonName }
-                    usenetResults.forEach { group ->
-                        val existing = groups[group.addonName]
-                        groups[group.addonName] = existing?.copy(streams = existing.streams + group.streams) ?: group
-                    }
-                    emit(NetworkResult.Success(groups.values.toList()))
+                    mergeResult(accumulatedResults, result)
+                    emit(NetworkResult.Success(accumulatedResults.toList()))
                 }
             }
 
             // Emit final result (even if empty)
-            if (accumulatedResults.isEmpty() && usenetResults.isEmpty()) {
+            if (accumulatedResults.isEmpty()) {
                 val errorMessage = buildAggregateFailureMessage(
                     type = type,
                     id = videoId,
@@ -330,52 +239,32 @@ class StreamRepositoryImpl @Inject constructor(
     }
 
     private fun buildSourceConfigurationKey(
-        addons: List<Addon>,
-        debridPresentationConfiguration: String,
-        usenetConfiguration: String
+        addons: List<Addon>
     ): String = buildString {
         append("addons:")
         addons.forEach { addon ->
             append("|addon:").append(addon)
         }
-        append("|debrid:").append(debridPresentationConfiguration)
-        append("|usenet:").append(usenetConfiguration)
     }.sha256()
-
-    private fun DebridSettings.withoutRawCredentials(): DebridSettings = copy(
-        torboxApiKey = torboxApiKey.sha256(),
-        premiumizeApiKey = premiumizeApiKey.sha256(),
-        realDebridApiKey = realDebridApiKey.sha256()
-    )
 
     private fun String.sha256(): String =
         MessageDigest.getInstance("SHA-256")
             .digest(toByteArray(Charsets.UTF_8))
             .joinToString(separator = "") { byte -> "%02x".format(byte.toInt() and 0xff) }
 
-    private fun mergePresentedResult(
+    private fun mergeResult(
         accumulatedResults: MutableList<AddonStreams>,
-        result: AddonStreams,
-        debridSettings: DebridSettings
+        result: AddonStreams
     ) {
         val existingIndex = accumulatedResults.indexOfFirst { it.addonName == result.addonName }
         if (existingIndex >= 0) {
             val existing = accumulatedResults[existingIndex]
-            val merged = existing.copy(
+            accumulatedResults[existingIndex] = existing.copy(
                 streams = mergeStreams(existing.streams, result.streams)
             )
-            accumulatedResults[existingIndex] = presentStreams(merged, debridSettings)
         } else {
-            accumulatedResults.add(presentStreams(result, debridSettings))
+            accumulatedResults.add(result)
         }
-    }
-
-    private fun presentStreams(result: AddonStreams, debridSettings: DebridSettings): AddonStreams {
-        return debridStreamPresentation.apply(
-            groups = listOf(result),
-            settings = debridSettings,
-            includeBadgeMatches = false
-        ).firstOrNull() ?: result
     }
 
     private fun mergeStreams(existing: List<Stream>, incoming: List<Stream>): List<Stream> {

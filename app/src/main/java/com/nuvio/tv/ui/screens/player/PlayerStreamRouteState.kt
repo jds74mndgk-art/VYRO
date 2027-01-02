@@ -1,7 +1,6 @@
 package com.nuvio.tv.ui.screens.player
 
 import com.nuvio.tv.domain.model.Stream
-import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import java.net.URLEncoder
@@ -44,9 +43,6 @@ internal fun playerStreamRouteValues(
         "streamDescription" to encoded(stream.description),
         "infoHash" to stream.getEffectiveInfoHash().orEmpty(),
         "fileIdx" to stream.getEffectiveFileIdx()?.toString().orEmpty(),
-        "sources" to encoded(
-            stream.sources?.let { sources -> JsonArray(sources.map(::JsonPrimitive)).toString() }
-        ),
         "audioDelayMs" to hints?.audioDelayMs?.toString().orEmpty(),
         "audioDelayLanguage" to encoded(hints?.audioDelayLanguage),
         "clearKeys" to encoded(hints?.clearKeys),
@@ -60,12 +56,11 @@ internal fun playerStreamRouteValues(
  * switches in place, so without this a player restored after process death (TV standby, a long
  * screensaver) reopens the stream it was first launched with, usually an earlier episode.
  */
-internal fun PlayerRuntimeController.persistStreamRouteState(stream: Stream, isTorrent: Boolean) {
+internal fun PlayerRuntimeController.persistStreamRouteState(stream: Stream) {
     val values = playerStreamRouteValues(
         stream = stream,
-        // Same form the stream screen passes; the startup turns it back into a torrent session.
-        streamUrl = if (isTorrent) "torrent://${stream.getEffectiveInfoHash()}" else currentStreamUrl,
-        headers = if (isTorrent) emptyMap() else currentHeaders,
+        streamUrl = currentStreamUrl,
+        headers = currentHeaders,
         videoId = currentVideoId,
         season = currentSeason,
         episode = currentEpisode,
