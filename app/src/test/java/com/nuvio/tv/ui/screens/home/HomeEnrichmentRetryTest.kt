@@ -468,7 +468,6 @@ class HomeEnrichmentRetryTest {
             tvRecommendationManager = mockk(relaxed = true),
             simklSyncRepository = mockk(relaxed = true),
             simklRewatchWriter = mockk(relaxed = true),
-            serverCatalog = mockk(relaxed = true),
             calendarRepository = mockk(relaxed = true) {
                 every { premieres } returns kotlinx.coroutines.flow.flowOf(emptyList())
                 every { premiereRefreshIds } returns kotlinx.coroutines.flow.flowOf(emptySet())

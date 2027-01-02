@@ -1,7 +1,6 @@
 package com.nuvio.tv.domain.model
 
 import com.nuvio.tv.core.tracking.TrackingListStatus
-import com.nuvio.tv.data.mediaserver.ServerItemRef
 
 object LibrarySyncReducer {
     fun sanitize(state: LibrarySyncState): LibrarySyncState {
@@ -164,7 +163,6 @@ object LibrarySyncReducer {
                     remoteItemsByKey[identity] = localItem.withNewerStatusFrom(remoteItemsByKey[identity])
                 }
             }
-            localItems.filterValues { ServerItemRef.isServerId(it.id) }.forEach(remoteItemsByKey::putIfAbsent)
             remoteItemsByKey
         }
 

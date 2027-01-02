@@ -1482,8 +1482,6 @@
     <string name="debrid_formatter_configure">Mở trình chỉnh sửa web</string>
     <string name="debrid_formatter_reset_title">Đặt lại định dạng</string>
     <string name="debrid_formatter_reset_subtitle">Khôi phục định dạng nguồn mặc định.</string>
-    <string name="debrid_format_server_results">Sử dụng cho máy chủ đa phương tiện</string>
-    <string name="debrid_format_server_results_description">Hiển thị kết quả từ máy chủ đa phương tiện theo các mẫu này thay vì chi tiết thông thường.</string>
     <string name="debrid_formatter_qr_instruction">Quét mã QR này bằng điện thoại để cấu hình cài đặt nguồn Debrid.</string>
     <string name="settings_stream_badges_section">Kiểu Fusion</string>
     <string name="settings_stream_size_badges_title">Nhãn dung lượng</string>
@@ -3527,4 +3525,5 @@
         <item quantity="one">%d clip</item>
         <item quantity="other">%d clip</item>
     </plurals>
+    <string name="home_empty_no_sources_title">Không có nguồn nội dung</string>
 </resources>

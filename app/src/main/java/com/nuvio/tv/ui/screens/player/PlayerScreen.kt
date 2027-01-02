@@ -1590,7 +1590,7 @@ fun PlayerScreen(
                             }
                         }
                     }
-                }.takeUnless { uiState.isServerStream },
+                },
                 onShowStreamInfo = {
                     restoreStreamInfoFocus = true
                     viewModel.onEvent(PlayerEvent.OnShowStreamInfo)
@@ -1887,8 +1887,8 @@ fun PlayerScreen(
         // Audio track dialog
         AudioSelectionOverlay(
             visible = uiState.showAudioOverlay,
-            tracks = uiState.serverAudioTracks.ifEmpty { uiState.audioTracks },
-            selectedIndex = uiState.serverAudioTracks.firstOrNull { it.isSelected }?.index ?: uiState.selectedAudioTrackIndex,
+            tracks = uiState.audioTracks,
+            selectedIndex = uiState.selectedAudioTrackIndex,
             audioDelayMs = uiState.audioDelayMs,
             audioAmplificationDb = uiState.audioAmplificationDb,
             isAmplificationAvailable = uiState.isAudioAmplificationAvailable,
@@ -1916,12 +1916,8 @@ fun PlayerScreen(
 
         SubtitleSelectionOverlay(
             visible = uiState.showSubtitleOverlay,
-            internalTracks = uiState.serverSubtitleTracks.ifEmpty { uiState.subtitleTracks },
-            selectedInternalIndex = if (uiState.serverSubtitleTracks.isEmpty()) {
-                uiState.selectedSubtitleTrackIndex
-            } else {
-                uiState.serverSubtitleTracks.firstOrNull { it.isSelected }?.index ?: -1
-            },
+            internalTracks = uiState.subtitleTracks,
+            selectedInternalIndex = uiState.selectedSubtitleTrackIndex,
             addonSubtitles = uiState.addonSubtitles,
             selectedAddonSubtitle = uiState.selectedAddonSubtitle,
             subtitleStyle = uiState.editableSubtitleStyle,

@@ -96,8 +96,6 @@ class PlayerViewModel @Inject constructor(
     private val externalPlaybackTracker: com.nuvio.tv.core.player.ExternalPlaybackTracker,
     private val subtitleFileCache: com.nuvio.tv.core.player.SubtitleFileCache,
     private val tvRecommendationManager: com.nuvio.tv.core.recommendations.TvRecommendationManager,
-    private val serverPlayback: com.nuvio.tv.data.mediaserver.ServerPlayback,
-    private val serverStreams: com.nuvio.tv.data.mediaserver.ServerStreams,
     private val usenetSourceSettings: com.nuvio.tv.core.usenet.UsenetSourceSettings,
     profileManager: com.nuvio.tv.core.profile.ProfileManager,
     savedStateHandle: SavedStateHandle
@@ -144,8 +142,6 @@ class PlayerViewModel @Inject constructor(
         cloudPlaybackSessionStore = cloudPlaybackSessionStore,
         streamBadgePresentation = streamBadgePresentation,
         tvRecommendationManager = tvRecommendationManager,
-        serverPlayback = serverPlayback,
-        serverStreams = serverStreams,
         usenetSourceSettings = usenetSourceSettings,
         profileId = savedStateHandle.get<String>("profileId")?.toIntOrNull()
             ?: profileManager.activeProfileId.value,

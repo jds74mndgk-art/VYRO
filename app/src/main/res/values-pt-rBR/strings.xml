@@ -1469,8 +1469,6 @@
     <string name="debrid_formatter_configure">Abrir editor web</string>
     <string name="debrid_formatter_reset_title">Redefinir formatação</string>
     <string name="debrid_formatter_reset_subtitle">Restaurar a formatação padrão das fontes.</string>
-    <string name="debrid_format_server_results">Usar para servidores de mídia</string>
-    <string name="debrid_format_server_results_description">Mostra os resultados dos servidores de mídia com estes modelos em vez dos detalhes habituais.</string>
     <string name="debrid_formatter_qr_instruction">Escaneie este QR code com seu celular para configurar as opções das fontes Debrid.</string>
     <string name="settings_stream_badges_section">Estilo Fusion</string>
     <string name="settings_stream_size_badges_title">Selos de tamanho</string>
@@ -3513,4 +3511,5 @@
     </plurals>
     <string name="stream_resume_from_time">Continuar a partir de %1$s</string>
     <string name="stream_resume_from_percent">Continuar a partir de %1$d%%</string>
+    <string name="home_empty_no_sources_title">Nenhuma fonte de conteúdo</string>
 </resources>

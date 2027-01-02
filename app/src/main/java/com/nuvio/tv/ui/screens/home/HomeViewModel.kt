@@ -22,7 +22,6 @@ import com.nuvio.tv.data.local.MDBListSettingsDataStore
 import com.nuvio.tv.data.local.TmdbSettingsDataStore
 import com.nuvio.tv.data.local.TraktSettingsDataStore
 import com.nuvio.tv.data.local.ContinueWatchingEnrichmentCache
-import com.nuvio.tv.data.mediaserver.ServerCatalog
 import com.nuvio.tv.data.trailer.TrailerService
 import com.nuvio.tv.domain.model.Addon
 import com.nuvio.tv.domain.model.CatalogDescriptor
@@ -101,7 +100,6 @@ class HomeViewModel @Inject constructor(
     internal val tvRecommendationManager: TvRecommendationManager,
     internal val simklSyncRepository: com.nuvio.tv.data.simkl.SimklSyncRepository,
     internal val simklRewatchWriter: com.nuvio.tv.data.simkl.SimklRewatchWriter,
-    internal val serverCatalog: ServerCatalog,
     internal val calendarRepository: com.nuvio.tv.core.calendar.CalendarRepository,
     internal val trailerPlayerPool: com.nuvio.tv.core.player.TrailerPlayerPool,
     internal val backgroundTrailerController: com.nuvio.tv.core.player.BackgroundTrailerController,

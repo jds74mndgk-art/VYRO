@@ -1447,8 +1447,6 @@
     <string name="debrid_formatter_configure">Web-editor openen</string>
     <string name="debrid_formatter_reset_title">Opmaak herstellen</string>
     <string name="debrid_formatter_reset_subtitle">Herstel de standaardopmaak van bronnen.</string>
-    <string name="debrid_format_server_results">Gebruiken voor mediaservers</string>
-    <string name="debrid_format_server_results_description">Toon resultaten van mediaservers met deze sjablonen in plaats van de gebruikelijke details.</string>
     <string name="debrid_formatter_qr_instruction">Scan deze QR-code met je telefoon om de instellingen van Debrid-bronnen te configureren.</string>
     <string name="settings_stream_badges_section">Fusion-stijl</string>
     <string name="settings_stream_size_badges_title">Groottelabels</string>
@@ -3489,4 +3487,5 @@
         <item quantity="other">%d clips</item>
     </plurals>
 
+    <string name="home_empty_no_sources_title">Geen inhoudsbronnen</string>
 </resources>

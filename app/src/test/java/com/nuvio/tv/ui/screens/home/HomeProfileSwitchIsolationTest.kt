@@ -17,7 +17,6 @@ import com.nuvio.tv.data.local.LayoutPreferenceDataStore
 import com.nuvio.tv.data.local.TraktSettingsDataStore
 import com.nuvio.tv.data.local.WatchProgressSource
 import com.nuvio.tv.data.local.WatchedSeriesStateHolder
-import com.nuvio.tv.data.mediaserver.ServerCatalog
 import com.nuvio.tv.data.simkl.SimklSyncRepository
 import com.nuvio.tv.data.simkl.SimklSyncState
 import com.nuvio.tv.domain.model.ContinueWatchingSortMode
@@ -550,7 +549,6 @@ class HomeProfileSwitchIsolationTest {
             mockk(relaxed = true),
             mockk<SimklSyncRepository>(relaxed = true) { every { state } returns MutableStateFlow(SimklSyncState()) },
             mockk(relaxed = true),
-            mockk<ServerCatalog>(relaxed = true) { every { addons } returns MutableStateFlow(emptyList()) },
             mockk<CalendarRepository>(relaxed = true) {
                 every { premieres } returns flowOf(emptyList())
                 every { premiereRefreshIds } returns flowOf(emptySet())

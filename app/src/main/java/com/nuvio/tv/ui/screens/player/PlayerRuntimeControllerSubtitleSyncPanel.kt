@@ -142,12 +142,8 @@ internal fun PlayerRuntimeController.selectInternalSubtitleByUser(index: Int) {
     pendingAudioSelectionAfterSubtitleRefresh = null
     resetSubtitleAutoSyncState()
     invalidateAutomaticSubtitleSyncUserIntent() // AutoSync hook
-    if (_uiState.value.serverSubtitleTracks.isNotEmpty()) {
-        selectServerSubtitle(index)
-    } else {
-        rememberInternalSubtitleSelection(index)
-        selectSubtitleTrack(index)
-    }
+    rememberInternalSubtitleSelection(index)
+    selectSubtitleTrack(index)
     _uiState.update { it.copy(selectedAddonSubtitle = null) }
 }
 
@@ -160,7 +156,6 @@ internal fun PlayerRuntimeController.disableSubtitlesByUser() {
     invalidateAutomaticSubtitleSyncUserIntent() // AutoSync hook
     rememberSubtitleDisabled()
     disableSubtitles()
-    if (hasBurnedInServerSubtitle) clearServerSubtitle()
     _uiState.update { it.copy(selectedAddonSubtitle = null, selectedSubtitleTrackIndex = -1) }
 }
 
@@ -169,18 +164,13 @@ internal fun PlayerRuntimeController.selectAddonSubtitleByUser(subtitle: Subtitl
     autoSubtitleSelected = true
     rememberAddonSubtitleSelection(subtitle)
     selectAddonSubtitle(subtitle)
-    if (hasBurnedInServerSubtitle) clearServerSubtitle()
     runSelectedAutomaticSubtitleSync(subtitle) // AutoSync hook
 }
 
 internal fun PlayerRuntimeController.toggleSubtitlesFromControls() {
     val state = _uiState.value
     val selectedAddon = state.selectedAddonSubtitle
-    val selectedInternalIndex = if (state.serverSubtitleTracks.isNotEmpty()) {
-        state.serverSubtitleTracks.firstOrNull { it.isSelected }?.index ?: -1
-    } else {
-        state.selectedSubtitleTrackIndex
-    }
+    val selectedInternalIndex = state.selectedSubtitleTrackIndex
     if (selectedAddon != null || selectedInternalIndex >= 0) {
         subtitleBeforeToggleOff = selectedAddon?.let { SubtitleBeforeToggleOff.Addon(it) }
             ?: SubtitleBeforeToggleOff.Internal(selectedInternalIndex)
@@ -188,7 +178,7 @@ internal fun PlayerRuntimeController.toggleSubtitlesFromControls() {
         showSubtitleToggleToast(R.string.player_subtitles_turned_off)
         return
     }
-    val internalTracks = state.serverSubtitleTracks.ifEmpty { state.subtitleTracks }
+    val internalTracks = state.subtitleTracks
     val restored = when (val previous = subtitleBeforeToggleOff) {
         is SubtitleBeforeToggleOff.Addon -> state.addonSubtitles
             .firstOrNull { it.url == previous.subtitle.url }

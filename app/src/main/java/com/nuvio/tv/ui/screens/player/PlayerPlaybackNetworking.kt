@@ -65,7 +65,7 @@ internal object PlayerPlaybackNetworking {
 
     /**
      * Fallback OkHttpClient equipped with trust-all SSL configuration for self-signed
-     * or untrusted local media servers (e.g. self-signed WebDAV / Plex / Jellyfin).
+     * or untrusted local media servers (e.g. self-signed WebDAV).
      */
     internal val trustAllPlaybackHttpClient: OkHttpClient by lazy {
         val dispatcher = okhttp3.Dispatcher().apply {

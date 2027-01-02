@@ -100,7 +100,7 @@ internal fun PlayerRuntimeController.tryFallbackToNextSourceAfterError(errorMess
         // Joins the shared source search, so results the stream screen already found are reused.
         loadSourceStreams(forceRefresh = false)
         val settings = playerSettingsDataStore.playerSettings.first()
-        val installedAddonNames = streamAddonsFor(videoId).map { it.displayName }.toSet()
+        val installedAddonNames = streamAddons().map { it.displayName }.toSet()
 
         var polls = 0
         while (sourceFallbackAttempts < streamAutoPlayFallbackMaxSources) {

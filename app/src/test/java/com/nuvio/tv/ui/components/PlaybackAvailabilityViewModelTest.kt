@@ -2,9 +2,6 @@ package com.nuvio.tv.ui.components
 
 import androidx.lifecycle.viewModelScope
 import com.nuvio.tv.MainDispatcherRule
-import com.nuvio.tv.data.mediaserver.ServerRepository
-import com.nuvio.tv.data.mediaserver.ServerStreams
-import com.nuvio.tv.data.mediaserver.ServersUiState
 import com.nuvio.tv.domain.model.Addon
 import com.nuvio.tv.domain.model.AddonResource
 import com.nuvio.tv.core.usenet.UsenetIndexer
@@ -45,18 +42,10 @@ class PlaybackAvailabilityViewModelTest {
         every { metaRepository.getCachedMeta(any(), any()) } returns null
         val usenetSettings = mockk<UsenetSourceSettings>()
         every { usenetSettings.snapshots } returns flowOf(0 to Result.success(UsenetSourceConfiguration()))
-        val serverRepository = mockk<ServerRepository> {
-            every { uiState } returns MutableStateFlow(ServersUiState())
-        }
-        val serverStreams = mockk<ServerStreams> {
-            every { canServe(any(), any()) } returns false
-        }
         val viewModel = PlaybackAvailabilityViewModel(
             addonRepository,
             metaRepository,
-            usenetSettings,
-            serverRepository,
-            serverStreams
+            usenetSettings
         )
         try {
             backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) {
@@ -102,15 +91,8 @@ class PlaybackAvailabilityViewModelTest {
         val snapshots = MutableStateFlow<Pair<Int, Result<UsenetSourceConfiguration>>>(0 to Result.success(ready))
         val usenetSettings = mockk<UsenetSourceSettings>()
         every { usenetSettings.snapshots } returns snapshots
-        val serverRepository = mockk<ServerRepository> {
-            every { uiState } returns MutableStateFlow(ServersUiState())
-        }
-        val serverStreams = mockk<ServerStreams> {
-            every { canServe(any(), any()) } returns false
-            every { canServe("movie", "server-item") } returns true
-        }
         val viewModel = PlaybackAvailabilityViewModel(
-            addonRepository, metaRepository, usenetSettings, serverRepository, serverStreams
+            addonRepository, metaRepository, usenetSettings
         )
         try {
             backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) {
@@ -124,7 +106,6 @@ class PlaybackAvailabilityViewModelTest {
             snapshots.value = 0 to Result.failure(IllegalStateException("keystore"))
             settle { !viewModel.availability.value.canStream("movie", "tt123") }
             assertFalse(viewModel.availability.value.canStream("movie", "tt123"))
-            assertTrue(viewModel.availability.value.canStream("movie", "server-item"))
         } finally {
             viewModel.viewModelScope.coroutineContext.job.cancelAndJoin()
         }

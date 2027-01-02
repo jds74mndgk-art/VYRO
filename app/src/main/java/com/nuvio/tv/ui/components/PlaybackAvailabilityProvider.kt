@@ -11,8 +11,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.nuvio.tv.core.build.AppFeaturePolicy
 import com.nuvio.tv.core.streams.PlaybackAvailability
 import com.nuvio.tv.core.usenet.UsenetSourceSettings
-import com.nuvio.tv.data.mediaserver.ServerRepository
-import com.nuvio.tv.data.mediaserver.ServerStreams
 import com.nuvio.tv.domain.repository.AddonRepository
 import com.nuvio.tv.domain.repository.MetaRepository
 import com.nuvio.tv.ui.screens.home.ContinueWatchingItem
@@ -33,9 +31,7 @@ internal val LocalPlaybackAvailability = compositionLocalOf { PlaybackAvailabili
 internal class PlaybackAvailabilityViewModel @Inject constructor(
     addonRepository: AddonRepository,
     metaRepository: MetaRepository,
-    usenetSettings: UsenetSourceSettings,
-    serverRepository: ServerRepository,
-    serverStreams: ServerStreams
+    usenetSettings: UsenetSourceSettings
 ) : ViewModel() {
 
     // Reading the settings decrypts them: keep it off the main thread, and only pass on changes.
@@ -44,15 +40,13 @@ internal class PlaybackAvailabilityViewModel @Inject constructor(
 
     val availability = combine(
         addonRepository.getInstalledAddons(),
-        serverRepository.uiState,
         usenetReady
-    ) { addons, _, usenet ->
+    ) { addons, usenet ->
         PlaybackAvailability(
             addons,
             isLoaded = true,
             usenetReady = usenet,
-            cachedMeta = metaRepository::getCachedMeta,
-            serverStreams = serverStreams::canServe
+            cachedMeta = metaRepository::getCachedMeta
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), PlaybackAvailability())
 }

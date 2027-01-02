@@ -5,7 +5,6 @@ import com.nuvio.tv.core.tracking.localLibraryStatusKey
 import com.nuvio.tv.data.mdblist.MDBLIST_DYNAMIC_LIST_KEY_PREFIX
 import com.nuvio.tv.data.mdblist.MDBLIST_EXTERNAL_LIST_KEY_PREFIX
 import com.nuvio.tv.data.mdblist.MDBLIST_LIKED_LIST_KEY_PREFIX
-import com.nuvio.tv.data.mediaserver.ServerItemRef
 import com.nuvio.tv.data.simkl.SimklListStatus
 import com.nuvio.tv.data.simkl.simklLibraryStatusDefinitions
 import com.nuvio.tv.domain.model.LibraryEntry
@@ -138,4 +137,4 @@ private fun LibraryEntry.followRank(): Int = when (simklStatus()) {
 private fun String.isEpisodic(): Boolean =
     equals("series", ignoreCase = true) || equals("tv", ignoreCase = true)
 
-private fun String.isTrackable(): Boolean = isNotBlank() && !ServerItemRef.isServerId(this)
+private fun String.isTrackable(): Boolean = isNotBlank()

@@ -1474,8 +1474,6 @@
     <string name="debrid_formatter_configure">Webes szerkesztő megnyitása</string>
     <string name="debrid_formatter_reset_title">Formázás visszaállítása</string>
     <string name="debrid_formatter_reset_subtitle">Alapértelmezett forrásformázás visszaállítása.</string>
-    <string name="debrid_format_server_results">Használat a médiakiszolgálóknál</string>
-    <string name="debrid_format_server_results_description">A médiakiszolgálók találatai a szokásos részletek helyett ezekkel a sablonokkal jelennek meg.</string>
     <string name="debrid_formatter_qr_instruction">Olvasd be ezt a QR-kódot a telefonoddal a Debrid-források beállításához.</string>
     <string name="settings_stream_badges_section">Fusion-stílus</string>
     <string name="settings_stream_size_badges_title">Méretjelvények</string>
@@ -3498,4 +3496,5 @@
         <item quantity="other">%d klip</item>
     </plurals>
 
+    <string name="home_empty_no_sources_title">Nincsenek tartalomforrások</string>
 </resources>

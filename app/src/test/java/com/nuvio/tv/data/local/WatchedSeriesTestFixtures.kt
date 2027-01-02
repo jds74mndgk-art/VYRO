@@ -59,7 +59,7 @@ internal fun testWatchProgressRepository(
     mockk(relaxed = true), settings, mockk(relaxed = true), mockk(relaxed = true), mockk(relaxed = true),
     mockk(relaxed = true), mockk(relaxed = true), mockk(relaxed = true), mockk(relaxed = true), profileManager,
     TrackingProgressProviderRegistry(providers), TrackingHistoryWriterRegistry(emptySet()),
-    mockk(relaxed = true), mockk(relaxed = true), mockk(relaxed = true), syncDispatcher
+    mockk(relaxed = true), mockk(relaxed = true), syncDispatcher
 )
 
 /** In-memory Preferences store with optional read failures, read/update gates, and scope-cancellation hook. */

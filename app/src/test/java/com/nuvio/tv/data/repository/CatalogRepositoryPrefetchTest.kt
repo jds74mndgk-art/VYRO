@@ -190,7 +190,6 @@ class CatalogRepositoryPrefetchTest {
             context = mockk<Context>(relaxed = true),
             api = api.api,
             layoutPreferenceDataStore = preferences,
-            serverCatalog = mockk(relaxed = true),
             activeProfileIdFlow = activeProfileIdFlow,
             prefetchDispatcher = StandardTestDispatcher(testScheduler),
             elapsedRealtimeMs = nowMs

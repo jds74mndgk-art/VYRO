@@ -8,9 +8,6 @@ import com.nuvio.tv.core.network.safeApiCall
 import com.nuvio.tv.core.poster.withCustomPosterUrls
 import com.nuvio.tv.core.profile.ProfileManager
 import com.nuvio.tv.data.mapper.toDomainOrNull
-import com.nuvio.tv.data.mediaserver.ServerCatalog
-import com.nuvio.tv.data.mediaserver.messageRes
-import com.nuvio.tv.data.mediaserver.serverFailure
 import com.nuvio.tv.data.local.LayoutPreferenceDataStore
 import com.nuvio.tv.data.remote.api.AddonApi
 import com.nuvio.tv.domain.model.CatalogRow
@@ -45,7 +42,6 @@ class CatalogRepositoryImpl(
     private val context: Context,
     private val api: AddonApi,
     private val layoutPreferenceDataStore: LayoutPreferenceDataStore,
-    private val serverCatalog: ServerCatalog,
     private val activeProfileIdFlow: StateFlow<Int>? = null,
     prefetchDispatcher: CoroutineDispatcher = Dispatchers.IO,
     private val elapsedRealtimeMs: () -> Long = SystemClock::elapsedRealtime
@@ -55,13 +51,11 @@ class CatalogRepositoryImpl(
         @ApplicationContext context: Context,
         api: AddonApi,
         layoutPreferenceDataStore: LayoutPreferenceDataStore,
-        serverCatalog: ServerCatalog,
         profileManager: ProfileManager
     ) : this(
         context = context,
         api = api,
         layoutPreferenceDataStore = layoutPreferenceDataStore,
-        serverCatalog = serverCatalog,
         activeProfileIdFlow = profileManager.activeProfileId,
         prefetchDispatcher = Dispatchers.IO,
         elapsedRealtimeMs = SystemClock::elapsedRealtime
@@ -132,7 +126,6 @@ class CatalogRepositoryImpl(
         posterScreen: com.nuvio.tv.core.poster.CustomPosterScreen,
         profileId: Int?
     ) {
-        if (ServerCatalog.isServerAddon(addonBaseUrl)) return
         val currentActiveProfileId = activeProfileIdFlow?.value
         val targetProfileId = profileId ?: currentActiveProfileId ?: 1
         if (profileId != null && currentActiveProfileId != null && currentActiveProfileId != profileId) {
@@ -229,19 +222,6 @@ class CatalogRepositoryImpl(
         bypassPrefetch: Boolean
     ): Flow<NetworkResult<CatalogRow>> = flow {
         emit(NetworkResult.Loading)
-
-        if (ServerCatalog.isServerAddon(addonBaseUrl)) {
-            val row = try {
-                serverCatalog.catalog(addonBaseUrl, addonId, addonName, catalogId, catalogName, type, skip, extraArgs)
-            } catch (error: CancellationException) {
-                throw error
-            } catch (error: Exception) {
-                emit(NetworkResult.Error(context.getString(error.serverFailure().messageRes())))
-                return@flow
-            }
-            emit(NetworkResult.Success(row))
-            return@flow
-        }
 
         val url = buildCatalogUrl(addonBaseUrl, type, catalogId, skip, extraArgs)
         val consumerProfileId = activeProfileIdFlow?.value

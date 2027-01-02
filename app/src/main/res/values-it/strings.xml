@@ -1173,8 +1173,6 @@
 <string name="debrid_formatter_configure">Apri editor web</string>
 <string name="debrid_formatter_reset_title">Ripristina formattazione</string>
 <string name="debrid_formatter_reset_subtitle">Ripristina la formattazione predefinita della sorgente.</string>
-<string name="debrid_format_server_results">Usa per i media server</string>
-<string name="debrid_format_server_results_description">Mostra i risultati dei media server con questi template invece dei soliti dettagli.</string>
 <string name="debrid_formatter_qr_instruction">Scansiona questo codice QR con il telefono per configurare le impostazioni della sorgente Debrid.</string>
 <string name="settings_stream_badges_section">Stile Fusion</string>
 <string name="settings_stream_size_badges_title">Badge dimensioni</string>
@@ -3506,4 +3504,5 @@
         <item quantity="one">%d clip</item>
         <item quantity="other">%d clip</item>
     </plurals>
+    <string name="home_empty_no_sources_title">Nessuna sorgente di contenuti</string>
 </resources>

@@ -6,7 +6,6 @@ import com.nuvio.tv.core.tmdb.MetaPreviewEnricher
 import com.nuvio.tv.core.util.filterReleasedItems
 import com.nuvio.tv.data.local.LayoutPreferenceDataStore
 import com.nuvio.tv.data.local.TmdbSettingsDataStore
-import com.nuvio.tv.data.mediaserver.ServerCatalog
 import com.nuvio.tv.domain.model.AmbientModeSettings
 import com.nuvio.tv.domain.model.MetaPreview
 import com.nuvio.tv.domain.model.enabledAddons
@@ -34,15 +33,13 @@ private const val MAX_GENRES = 3
 class AmbientSlideLoader @Inject constructor(
     @ApplicationContext private val context: Context,
     private val addonRepository: AddonRepository,
-    private val serverCatalog: ServerCatalog,
     private val catalogRepository: CatalogRepository,
     private val layoutPreferenceDataStore: LayoutPreferenceDataStore,
     private val tmdbSettingsDataStore: TmdbSettingsDataStore,
     private val metaPreviewEnricher: MetaPreviewEnricher
 ) {
     suspend fun load(selectedKeys: List<String>): List<AmbientSlide> = coroutineScope {
-        val addons = addonRepository.getInstalledAddons().first().enabledAddons() +
-            serverCatalog.addons.first()
+        val addons = addonRepository.getInstalledAddons().first().enabledAddons()
         val catalogs = addons.ambientCatalogs()
         val keys = selectedKeys.ifEmpty { layoutPreferenceDataStore.heroCatalogSelections.first() }
         val chosen = keys

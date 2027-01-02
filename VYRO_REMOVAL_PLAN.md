@@ -1,6 +1,6 @@
 # VYRO: verwijderplan
 
-**Er is nog niets verwijderd.** Elke groep hieronder heeft een apart akkoord van Marijn nodig. Dat een onderdeel overbodig lijkt, bewijst nog niet dat het los kan. De cijfers komen van commit `268a3bc`.
+**Verwijderd op 2 januari 2027: groep A, B en D.** Elke andere groep hieronder heeft een apart akkoord van Marijn nodig. Dat een onderdeel overbodig lijkt, bewijst nog niet dat het los kan. De cijfers komen van commit `268a3bc`.
 
 Zie ook: [architectuur](VYRO_ARCHITECTURE.md) en [roadmap](VYRO_ROADMAP.md).
 

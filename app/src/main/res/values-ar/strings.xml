@@ -1285,8 +1285,6 @@
     <string name="debrid_formatter_configure">فتح محرر الويب</string>
     <string name="debrid_formatter_reset_title">إعادة تعيين التنسيق</string>
     <string name="debrid_formatter_reset_subtitle">استعادة التنسيق الافتراضي للمصدر.</string>
-    <string name="debrid_format_server_results">استخدامها مع خوادم الوسائط</string>
-    <string name="debrid_format_server_results_description">عرض نتائج خوادم الوسائط بهذه القوالب بدلًا من تفاصيلها المعتادة.</string>
     <string name="debrid_formatter_qr_instruction">امسح رمز QR بهاتفك لضبط إعدادات مصادر ديبريد.</string>
     <string name="settings_stream_badges_section">شارات Fusion</string>
     <string name="settings_stream_size_badges_title">شارات الحجم</string>
@@ -3542,4 +3540,5 @@
     <string name="web_stream_badge_imported">استُورد رابط الشارة.</string>
     <string name="web_stream_badge_importing">جارٍ الاستيراد\u2026</string>
     <string name="web_stream_badge_load_error">تعذر تحميل إعدادات شارات البث</string>
+    <string name="home_empty_no_sources_title">لا توجد مصادر محتوى</string>
 </resources>

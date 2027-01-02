@@ -79,7 +79,7 @@ internal suspend fun PlayerRuntimeController.fetchAddonSubtitlesNow(
                         addonLogo = currentAddonLogo,
                         streamDescription = currentStreamDescription
                     )
-                } else if (currentStreamUrl.isNotBlank() && !isServerStream) {
+                } else if (currentStreamUrl.isNotBlank()) {
                     streamLinkCacheDataStore.save(
                         contentKey = key,
                         url = currentStreamUrl,
@@ -543,7 +543,7 @@ internal fun PlayerRuntimeController.loadSavedProgressFor(season: Int?, episode:
 
     scope.launch {
         pendingResumeProgress = null
-        val local = if (isCloudLibraryPlayback) {
+        val progress = if (isCloudLibraryPlayback) {
             loadCloudLibraryResumeProgress()
         } else if (season != null && episode != null) {
             watchProgressRepository.getEpisodeProgress(
@@ -555,9 +555,7 @@ internal fun PlayerRuntimeController.loadSavedProgressFor(season: Int?, episode:
         } else {
             watchProgressRepository.getProgress(progressContentId!!, profileId).firstOrNull()
         }
-        val progress = newerServerProgress(local)
-
-        progress?.let { saved ->
+                progress?.let { saved ->
 
             if (saved.isInProgress()) {
                 pendingResumeProgress = saved
@@ -593,7 +591,7 @@ internal suspend fun PlayerRuntimeController.loadSavedProgressSuspend(season: In
     if (!isCloudLibraryPlayback && progressContentId == null) return
 
     pendingResumeProgress = null
-    val local = if (isCloudLibraryPlayback) {
+    val progress = if (isCloudLibraryPlayback) {
         loadCloudLibraryResumeProgress()
     } else if (season != null && episode != null) {
         watchProgressRepository.getEpisodeProgress(
@@ -605,9 +603,7 @@ internal suspend fun PlayerRuntimeController.loadSavedProgressSuspend(season: In
     } else {
         watchProgressRepository.getProgress(progressContentId!!, profileId).firstOrNull()
     }
-    val progress = newerServerProgress(local)
-
-    progress?.let { saved ->
+        progress?.let { saved ->
         if (saved.isInProgress()) {
             pendingResumeProgress = saved
             Log.d(

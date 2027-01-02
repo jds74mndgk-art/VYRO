@@ -270,7 +270,6 @@ class TrackingPlaybackScenariosTest {
             trackingProgressProviders = TrackingProgressProviderRegistry(emptySet()),
             trackingHistoryWriters = TrackingHistoryWriterRegistry(emptySet()),
             mutationStore = mockk<WatchStateMutationStore>(relaxed = true),
-            serverWatched = mockk(relaxed = true),
             addonEventDispatcher = mockk(relaxed = true)
         )
 

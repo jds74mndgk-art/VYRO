@@ -30,19 +30,17 @@ class StreamAutoPlaySelectorTest {
     }
 
     @Test
-    fun `orderAddonStreams puts the watched addon before installed order and servers`() {
-        val server = addonStreams("Server")
+    fun `orderAddonStreams puts the watched addon before installed order`() {
         val addonA = addonStreams("AddonA")
         val addonB = addonStreams("AddonB")
 
         val ordered = StreamAutoPlaySelector.orderAddonStreams(
-            streams = listOf(server, addonA, addonB),
+            streams = listOf(addonA, addonB),
             installedOrder = listOf("AddonA", "AddonB"),
-            preferredNames = setOf("Server"),
             firstAddonName = "AddonB"
         )
 
-        assertEquals(listOf(addonB, server, addonA), ordered)
+        assertEquals(listOf(addonB, addonA), ordered)
     }
 
     @Test

@@ -5,7 +5,6 @@ import com.nuvio.tv.core.sync.HomeCatalogSettingsSyncService
 import com.nuvio.tv.core.sync.homeCatalogKey
 import com.nuvio.tv.data.local.CollectionsDataStore
 import com.nuvio.tv.data.local.LayoutPreferenceDataStore
-import com.nuvio.tv.data.mediaserver.ServerCatalog
 import com.nuvio.tv.domain.model.Addon
 import com.nuvio.tv.domain.model.CatalogDescriptor
 import com.nuvio.tv.domain.model.Collection
@@ -88,9 +87,6 @@ class CatalogOrderViewModelTest {
         val collectionsStore = mockk<CollectionsDataStore>(relaxed = true) {
             every { this@mockk.collections } returns flowOf(collections)
         }
-        val serverCatalog = mockk<ServerCatalog>(relaxed = true) {
-            every { this@mockk.addons } returns MutableStateFlow(emptyList())
-        }
         every { layoutPrefs.homeCatalogOrderKeys } returns diskOrderFlow
         every { layoutPrefs.disabledHomeCatalogKeys } returns flowOf(emptyList())
         every { layoutPrefs.customCatalogTitles } returns flowOf(emptyMap())
@@ -101,8 +97,7 @@ class CatalogOrderViewModelTest {
             addonRepository = addonRepo,
             collectionsDataStore = collectionsStore,
             layoutPreferenceDataStore = layoutPrefs,
-            homeCatalogSettingsSyncService = syncService,
-            serverCatalog = serverCatalog
+            homeCatalogSettingsSyncService = syncService
         )
         return Harness(vm, layoutPrefs, syncService, diskOrderFlow, followFlow)
     }

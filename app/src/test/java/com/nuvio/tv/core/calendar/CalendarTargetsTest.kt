@@ -226,7 +226,6 @@ class CalendarTargetsTest {
         val targets = calendarTargets(
             library = listOf(
                 libraryEntry("tt-movie", type = "movie"),
-                libraryEntry("srv1:connection:item"),
                 libraryEntry(" "),
                 libraryEntry("tt-tv", type = "TV")
             ),

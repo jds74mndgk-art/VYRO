@@ -36,11 +36,6 @@ import com.nuvio.tv.core.network.IPv4FirstDns
 import com.nuvio.tv.core.network.NoDelaySocketFactory
 import com.nuvio.tv.core.network.imageConnectivityChecker
 import com.nuvio.tv.data.local.ImagePerformancePreferences
-import com.nuvio.tv.data.mediaserver.ServerUserStateProjection
-import com.nuvio.tv.data.mediaserver.plex.PlexArtworkInterceptor
-import com.nuvio.tv.data.mediaserver.plex.PlexArtworkSigner
-import com.nuvio.tv.data.mediaserver.silo.SiloArtworkInterceptor
-import com.nuvio.tv.data.mediaserver.silo.SiloArtworkRefresher
 import com.nuvio.tv.data.repository.LibraryStatusAutomation
 import com.nuvio.tv.data.simkl.SimklAnimeIdPreferenceHolder
 import com.nuvio.tv.ui.screens.home.HomeCatalogPrefetcher
@@ -61,10 +56,7 @@ class NuvioApplication : Application(), SingletonImageLoader.Factory {
     @Inject lateinit var androidTvChannelSyncService: Lazy<AndroidTvChannelSyncService>
     @Inject lateinit var imagePerformancePreferences: ImagePerformancePreferences
     @Inject lateinit var simklAnimeIdPreferenceHolder: SimklAnimeIdPreferenceHolder
-    @Inject lateinit var serverUserStateProjection: Lazy<ServerUserStateProjection>
     @Inject lateinit var libraryStatusAutomation: Lazy<LibraryStatusAutomation>
-    @Inject lateinit var plexArtworkSigner: Lazy<PlexArtworkSigner>
-    @Inject lateinit var siloArtworkRefresher: Lazy<SiloArtworkRefresher>
     @Inject lateinit var homeCatalogPrefetcher: Lazy<HomeCatalogPrefetcher>
 
     private val appStartupScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
@@ -94,7 +86,6 @@ class NuvioApplication : Application(), SingletonImageLoader.Factory {
             override fun onActivityCreated(activity: Activity, savedInstanceState: Bundle?) {
                 if (activity is MainActivity) {
                     appStartupScope.launch { homeCatalogPrefetcher.get().startIfNeeded() }
-                    appStartupScope.launch { serverUserStateProjection.get().start() }
                 }
             }
             override fun onActivityStarted(activity: Activity) = Unit
@@ -125,9 +116,6 @@ class NuvioApplication : Application(), SingletonImageLoader.Factory {
                 .connectTimeout(4, TimeUnit.SECONDS)
                 .readTimeout(5, TimeUnit.SECONDS)
                 .callTimeout(8, TimeUnit.SECONDS)
-                .addInterceptor(PlexArtworkInterceptor { if (::plexArtworkSigner.isInitialized) plexArtworkSigner.get() else null })
-                .addNetworkInterceptor(PlexArtworkInterceptor.Token { if (::plexArtworkSigner.isInitialized) plexArtworkSigner.get() else null })
-                .addInterceptor(SiloArtworkInterceptor({ if (::siloArtworkRefresher.isInitialized) siloArtworkRefresher.get() else null }))
                 .addInterceptor { chain ->
                     try {
                         chain.proceed(chain.request())
