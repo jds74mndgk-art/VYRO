@@ -62,7 +62,7 @@ class TmdbDetailRepository internal constructor(
     override suspend fun title(tmdbId: Int, type: ContentType): DetailResult<TitleDetail> {
         val isSeries = type == ContentType.SERIES || type == ContentType.TV
         val path = if (isSeries) "tv" else "movie"
-        return load("title/$path/$tmdbId", TITLE_FRESH_MS, titlePages, { it.trimmed() }) { language ->
+        return load("title2/$path/$tmdbId", TITLE_FRESH_MS, titlePages, { it.trimmed() }) { language ->
             val languages = "${language.substringBefore('-')},en,null"
             if (isSeries) api.getTvPage(tmdbId, apiKey, language, languages, languages)
             else api.getMoviePage(tmdbId, apiKey, language, languages, languages)
@@ -125,7 +125,8 @@ class TmdbDetailRepository internal constructor(
         credits = credits?.let { all ->
             TmdbCreditsResponse(all.cast?.take(MAX_CAST), all.crew?.filter { it.job == DIRECTOR })
         },
-        aggregateCredits = aggregateCredits?.let { TmdbAggregateCreditsResponse(cast = it.cast?.take(MAX_CAST)) }
+        aggregateCredits = aggregateCredits?.let { TmdbAggregateCreditsResponse(cast = it.cast?.take(MAX_CAST)) },
+        images = images?.let { it.copy(backdrops = it.backdrops?.take(MAX_IMAGES), posters = it.posters?.take(MAX_IMAGES)) }
     )
 
     private fun TmdbTitlePageResponse.toDetail(isSeries: Boolean): TitleDetail {
@@ -166,8 +167,17 @@ class TmdbDetailRepository internal constructor(
             similar = similarResults
                 .filter { it.id != id && it.posterPath != null }
                 .mapNotNull { it.toPreview(type) }
-                .distinctBy { it.id }
+                .distinctBy { it.id },
+            artwork = artwork()
         )
+    }
+
+    /** A poster without text crops best, then any other poster, then another backdrop. */
+    private fun TmdbTitlePageResponse.artwork(): String? {
+        val posters = images?.posters.orEmpty().filter { it.filePath != null && it.filePath != posterPath }
+        val poster = posters.firstOrNull { it.iso6391 == null } ?: posters.firstOrNull()
+        return image(poster?.filePath, "w780")
+            ?: image(images?.backdrops?.firstOrNull { it.filePath != null && it.filePath != backdropPath }?.filePath, "w1280")
     }
 
     private fun TmdbTitlePageResponse.filmCast() = credits?.cast.orEmpty().mapNotNull {
@@ -353,6 +363,7 @@ class TmdbDetailRepository internal constructor(
 
     private companion object {
         const val MAX_CAST = 100
+        const val MAX_IMAGES = 30
         const val DIRECTOR = "Director"
         val WRITING_JOBS = setOf("Writer", "Screenplay", "Creator")
 
