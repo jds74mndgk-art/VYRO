@@ -1,6 +1,5 @@
 package com.nuvio.tv.data.tmdb
 
-import com.nuvio.tv.BuildConfig
 import com.nuvio.tv.core.logging.Log
 import com.nuvio.tv.data.local.database.CachedMetadata
 import com.nuvio.tv.data.local.database.MetadataCacheDao
@@ -49,12 +48,14 @@ private data class FilmRelease(
 class FilmReleaseRepository internal constructor(
     private val api: TmdbApi,
     private val cache: MetadataCacheDao,
-    private val apiKey: String,
+    private val keyProvider: () -> String,
     private val nowMs: () -> Long
 ) {
+    private val apiKey: String get() = keyProvider()
+
     @Inject
     constructor(api: TmdbApi, cache: MetadataCacheDao) : this(
-        api, cache, BuildConfig.TMDB_API_KEY, System::currentTimeMillis
+        api, cache, { TmdbKey.value }, System::currentTimeMillis
     )
 
     private val json = Json { ignoreUnknownKeys = true }

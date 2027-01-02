@@ -50,7 +50,7 @@ class TmdbCatalogRepositoryTest {
         .addConverterFactory(MoshiConverterFactory.create(Moshi.Builder().add(KotlinJsonAdapterFactory()).build()))
         .build().create(TmdbApi::class.java)
 
-    private fun repository(key: String = "KEY") = TmdbCatalogRepository(api, cache, { "en" }, key, { now })
+    private fun repository(key: String = "KEY") = TmdbCatalogRepository(api, cache, { "en" }, { key }, { now })
 
     @Test
     fun `search mixes films, series and people`() = runTest {

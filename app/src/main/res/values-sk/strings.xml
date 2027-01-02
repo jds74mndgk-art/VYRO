@@ -100,7 +100,7 @@
     
     <string name="home_no_addons">Žiadne doplnky nie sú nainštalované. Pridajte jeden pre začiatok.</string>
     <string name="home_no_catalog_addons">Žiadne katalógové doplnky. Nainštalujte katalógový doplnok pre zobrazenie obsahu.</string>
-    <string name="auth_notice_nuvio_logged_out">Boli ste odhlásení z Nuvio. Prihláste sa znova.</string>
+    <string name="auth_notice_nuvio_logged_out">Boli ste odhlásení z VYRO. Prihláste sa znova.</string>
     <string name="auth_notice_trakt_logged_out">Boli ste odhlásení z Trakt. Znova sa pripojte.</string>
     <string name="error_generic">Vyskytla sa chyba</string>
 
@@ -371,22 +371,22 @@
     <string name="about_licenses_attributions">Licencie a atribúcie</string>
     <string name="about_licenses_attributions_subtitle">Zdroje dát, poďakovania a Android licencie</string>
     <string name="licenses_attributions_title">Licencie a atribúcie</string>
-    <string name="licenses_attributions_subtitle">Poskytovatelia dát, servisné kredity a Android licencie prehrávania používané Nuvio TV.</string>
+    <string name="licenses_attributions_subtitle">Poskytovatelia dát, servisné kredity a Android licencie prehrávania používané VYRO.</string>
     <string name="licenses_attributions_section_app">LICENCIA APLIKÁCIE</string>
     <string name="licenses_attributions_section_data">DÁT A SLUŽBY</string>
     <string name="licenses_attributions_section_playback">ANDROID LICENCIE PREHRÁVANIA</string>
     <string name="licenses_attributions_nuvio_title">Nuvio TV</string>
     <string name="licenses_attributions_nuvio_body">Zdrojový kód a licenčné podmienky sú dostupné v repozitári projektu. Licencované pod GNU General Public License v3.0.</string>
     <string name="licenses_attributions_tmdb_title">The Movie Database (TMDB)</string>
-    <string name="licenses_attributions_tmdb_body">Nuvio používa TMDB API pre metadáta filmov a TV, grafiku, trailery, obsadenie, produkčné detaily, kolekcie a odporúčania. Tento produkt používa TMDB API, ale nie je schválený ani certifikovaný TMDB.</string>
+    <string name="licenses_attributions_tmdb_body">VYRO používa TMDB API pre metadáta filmov a TV, grafiku, trailery, obsadenie, produkčné detaily, kolekcie a odporúčania. Tento produkt používa TMDB API, ale nie je schválený ani certifikovaný TMDB.</string>
     <string name="licenses_attributions_trakt_title">Trakt</string>
-    <string name="licenses_attributions_trakt_body">Nuvio sa pripája k Trakt pre autentifikáciu účtu, históriu sledovania, synchronizáciu postupu, dáta knižnice, hodnotenia, zoznamy a komentáre. Nuvio nie je pridružený k Trakt ani ním schválený.</string>
+    <string name="licenses_attributions_trakt_body">VYRO sa pripája k Trakt pre autentifikáciu účtu, históriu sledovania, synchronizáciu postupu, dáta knižnice, hodnotenia, zoznamy a komentáre. VYRO nie je pridružený k Trakt ani ním schválený.</string>
     <string name="licenses_attributions_mdblist_title">MDBList</string>
-    <string name="licenses_attributions_mdblist_body">Nuvio používa MDBList pre hodnotenia a dáta externých poskytovateľov skóre. Nuvio nie je pridružený k MDBList ani ním schválený.</string>
+    <string name="licenses_attributions_mdblist_body">VYRO používa MDBList pre hodnotenia a dáta externých poskytovateľov skóre. VYRO nie je pridružený k MDBList ani ním schválený.</string>
     <string name="licenses_attributions_introdb_title">IntroDB</string>
-    <string name="licenses_attributions_introdb_body">Nuvio používa IntroDB API pre komunitou poskytované časové značky intra, rekapitulácie, kreditov a náhľadov používané ovládacími prvkami preskočenia. Nuvio nie je pridružený k IntroDB ani ním schválený.</string>
+    <string name="licenses_attributions_introdb_body">VYRO používa IntroDB API pre komunitou poskytované časové značky intra, rekapitulácie, kreditov a náhľadov používané ovládacími prvkami preskočenia. VYRO nie je pridružený k IntroDB ani ním schválený.</string>
     <string name="licenses_attributions_imdb_title">IMDb nekomerčné datasety</string>
-    <string name="licenses_attributions_imdb_body">Nuvio používa IMDb nekomerčné datasety, vrátane title.ratings.tsv.gz, pre hodnotenia IMDb a počty hlasov. Informácie s láskavým dovolením IMDb (https://www.imdb.com). Použité s povolením. Dáta IMDb sú určené pre osobné a nekomerčné použitie podľa podmienok IMDb.</string>
+    <string name="licenses_attributions_imdb_body">VYRO používa IMDb nekomerčné datasety, vrátane title.ratings.tsv.gz, pre hodnotenia IMDb a počty hlasov. Informácie s láskavým dovolením IMDb (https://www.imdb.com). Použité s povolením. Dáta IMDb sú určené pre osobné a nekomerčné použitie podľa podmienok IMDb.</string>
     <string name="licenses_attributions_exoplayer_title">AndroidX Media3 ExoPlayer 1.8.0</string>
     <string name="licenses_attributions_exoplayer_body">Používaný ako Android engine prehrávania. Licencovaný pod Apache License, Version 2.0.</string>
     <string name="licenses_attributions_libmpv_title">libmpv / libmpv-android</string>
@@ -408,7 +408,7 @@
     <string name="settings_advanced_subtitle">Výkon, navigácia, cache a diagnostika</string>
     <string name="experience_mode_essential">Základná</string>
     <string name="experience_mode_advanced">Pokročilá</string>
-    <string name="experience_mode_choose_title">Vyberte svoju skúsenosť s Nuvio</string>
+    <string name="experience_mode_choose_title">Vyberte svoju skúsenosť s VYRO</string>
     <string name="experience_mode_choose_subtitle">Začnite jednoducho alebo odomknite každé prispôsobenie. Môžete prepínať kedykoľvek.</string>
     <string name="experience_mode_essential_card_subtitle">Zameraná konfigurácia, doplnky, základy prehrávania, Trakt a nastavenia účtu.</string>
     <string name="experience_mode_advanced_card_subtitle">Úplné nastavenia, ovládanie rozloženia, poradie katalógov, kolekcie, pluginy a diagnostika.</string>
@@ -485,8 +485,8 @@
     <string name="advanced_section_cache">Cache</string>
     <string name="advanced_fast_horizontal_navigation">Rýchla horizontálna navigácia</string>
     <string name="advanced_fast_horizontal_navigation_subtitle">Zvýšiť rýchlosť opakovania D-padu v radoch pri zachovaní obmedzovania opakovania.</string>
-    <string name="advanced_nuvio_focus_scroll">Nuvio rolovanie zamerania</string>
-    <string name="advanced_nuvio_focus_scroll_subtitle">Použiť vlastnú globálnu animáciu rolovania zamerania a polohovanie Nuvio.</string>
+    <string name="advanced_nuvio_focus_scroll">VYRO rolovanie zamerania</string>
+    <string name="advanced_nuvio_focus_scroll_subtitle">Použiť vlastnú globálnu animáciu rolovania zamerania a polohovanie VYRO.</string>
     <string name="advanced_memory_only_vertical_scroll">Iba pamäťové vertikálne rolovanie</string>
     <string name="advanced_memory_only_vertical_scroll_subtitle">Preskočiť požiadavky na obrázky z disku a siete počas vertikálneho rolovania domácich radov.</string>
     <string name="advanced_compose_highlighter">Zvýrazňovač Compose</string>
@@ -583,8 +583,8 @@
     <string name="playback_player_ask_desc">Vybrať prehrávač pri každom prehratí</string>
     <string name="playback_player_auto">Automaticky (Najlepšie pre obsah)</string>
     <string name="playback_player_auto_desc">ExoPlayer pre filmy a seriály · MPV pre anime</string>
-    <string name="playback_engine_exoplayer_desc">Najlepšia kompatibilita s aktuálnymi funkciami Nuvio.</string>
-    <string name="playback_engine_mvplayer_desc">Používa libmpv s ovládaním Nuvio OSD. Experimentálne.</string>
+    <string name="playback_engine_exoplayer_desc">Najlepšia kompatibilita s aktuálnymi funkciami VYRO.</string>
+    <string name="playback_engine_mvplayer_desc">Používa libmpv s ovládaním VYRO OSD. Experimentálne.</string>
 
     
     <string name="audio_trailer_section">Trailer</string>
@@ -923,21 +923,21 @@
     <string name="trakt_watch_progress_title">Postup sledovania</string>
     <string name="trakt_watch_progress_subtitle">Vyberte, ktorý zdroj postupu sledovania riadi pokračovanie a obnovenie</string>
     <string name="trakt_watch_progress_dialog_title">Postup sledovania</string>
-    <string name="trakt_watch_progress_dialog_subtitle">Vyberte, či má obnovenie a pokračovanie v sledovaní používať Trakt alebo Nuvio Sync, kým Trakt scrobbling zostane aktívny.</string>
+    <string name="trakt_watch_progress_dialog_subtitle">Vyberte, či má obnovenie a pokračovanie v sledovaní používať Trakt alebo VYRO Sync, kým Trakt scrobbling zostane aktívny.</string>
     <string name="trakt_watch_progress_source_trakt">Trakt</string>
-    <string name="trakt_watch_progress_source_nuvio">Nuvio Sync</string>
+    <string name="trakt_watch_progress_source_nuvio">VYRO Sync</string>
     <string name="trakt_library_source_title">Zdroj knižnice</string>
     <string name="trakt_library_source_subtitle">Vyberte, ktorú knižnicu použiť na ukladanie a zobrazovanie vašej kolekcie</string>
     <string name="trakt_library_source_dialog_title">Zdroj knižnice</string>
     <string name="trakt_library_source_dialog_subtitle">Vyberte, kde ukladať a spravovať položky knižnice</string>
     <string name="trakt_library_source_trakt">Trakt</string>
-    <string name="trakt_library_source_nuvio">Nuvio knižnica</string>
+    <string name="trakt_library_source_nuvio">VYRO knižnica</string>
     <string name="trakt_library_source_trakt_selected">Vybraná Trakt knižnica</string>
-    <string name="trakt_library_source_nuvio_selected">Vybraná Nuvio knižnica</string>
+    <string name="trakt_library_source_nuvio_selected">Vybraná VYRO knižnica</string>
     <string name="trakt_setting_on">Zapnuté</string>
     <string name="trakt_setting_off">Vypnuté</string>
     <string name="trakt_watch_progress_trakt_selected">Zdroj postupu sledovania nastavený na Trakt</string>
-    <string name="trakt_watch_progress_nuvio_selected">Zdroj postupu sledovania nastavený na Nuvio Sync</string>
+    <string name="trakt_watch_progress_nuvio_selected">Zdroj postupu sledovania nastavený na VYRO Sync</string>
     <string name="trakt_continue_watching_window">Okno pokračovania v sledovaní</string>
     <string name="trakt_continue_watching_subtitle">História Trakt zohľadnená pre pokračovanie v sledovaní</string>
     <string name="trakt_unaired_next_up">Nevysielané epizódy Ďalej sledovať</string>
@@ -965,7 +965,7 @@
     <string name="trakt_stat_watched_hours">Hodiny sledovania</string>
     <string name="trakt_disconnect">Odpojiť</string>
     <string name="trakt_disconnect_title">Odpojiť Trakt?</string>
-    <string name="trakt_disconnect_subtitle">Týmto odpojíte svoj Trakt účet od Nuvio.</string>
+    <string name="trakt_disconnect_subtitle">Týmto odpojíte svoj Trakt účet od VYRO.</string>
     <string name="trakt_login">Prihlásiť sa</string>
     <string name="trakt_retry">Skúsiť znova</string>
     <string name="trakt_back">Späť</string>
@@ -1031,7 +1031,7 @@
     <string name="profile_addons">doplnky</string>
     <string name="profile_plugins">pluginy</string>
     <string name="profile_choose_avatar">Vybrať avatar</string>
-    <string name="profile_custom_avatar_web_panel_note">Vlastné URL avatara je možné nakonfigurovať z webového panela Nuvio.</string>
+    <string name="profile_custom_avatar_web_panel_note">Vlastné URL avatara je možné nakonfigurovať z webového panela VYRO.</string>
     <string name="profile_avatar_none_selected">Žiadny avatar nie je vybraný</string>
     <string name="profile_avatar_focus_hint">Zamerajte avatar pre zobrazenie jeho názvu</string>
     <string name="profile_avatar_category_all">Všetky</string>
@@ -1074,7 +1074,7 @@
     <string name="profile_pin_overlay_set_support">Tento PIN bude vyžadovaný pred otvorením tohto profilu.</string>
     <string name="profile_pin_overlay_confirm_support">Znovu zadajte rovnaké 4 číslice pre dokončenie nastavenia.</string>
     <string name="profile_pin_overlay_mismatch">PINy sa nezhodovali. Zadajte nový PIN znova.</string>
-    <string name="profile_pin_overlay_forgot_hint">Zabudli ste PIN? Resetujte ho zo svojho Nuvio účtu na webovej stránke Nuvio.</string>
+    <string name="profile_pin_overlay_forgot_hint">Zabudli ste PIN? Resetujte ho zo svojho VYRO účtu na webovej stránke VYRO.</string>
     <string name="profile_pin_overlay_back_hint">Stlačte späť pre zrušenie</string>
 
     
@@ -1410,7 +1410,7 @@
     <string name="library_delete_subtitle">Týmto sa odstráni zoznam aj všetky položky zoznamu z Trakt.</string>
     <string name="library_delete_confirm">Odstrániť</string>
     <string name="library_source_local">LOKÁLNE</string>
-    <string name="library_source_nuvio">NUVIO</string>
+    <string name="library_source_nuvio">VYRO</string>
     <string name="library_source_trakt">TRAKT</string>
     <string name="library_watchlist">Watchlist</string>
     <string name="library_syncing_library">Synchronizuje sa knižnica…</string>
@@ -1498,7 +1498,7 @@
     <string name="catalog_see_all_empty_subtitle">Skúste iný katalóg alebo sa vráťte neskôr</string>
 
     
-    <string name="layout_selection_welcome">Vitajte v Nuvio</string>
+    <string name="layout_selection_welcome">Vitajte v VYRO</string>
     <string name="layout_selection_subtitle">Vyberte rozloženie domovskej obrazovky</string>
     <string name="layout_selection_continue">Pokračovať</string>
 
@@ -1510,7 +1510,7 @@
     <string name="update_unknown_sources">Povoľte inštalácie z neznámych zdrojov, aby ste mohli pokračovať.</string>
     
     <string name="account_title">Účet</string>
-    <string name="account_sign_in_description">Prihláste sa, aby sa synchronizovala vaša knižnica, postup sledovania, doplnky a pluginy medzi zariadeniami. Synchronizácia knižnice používa Nuvio Sync, keď Trakt nie je pripojený, a postup sledovania môže používať Trakt alebo Nuvio Sync.</string>
+    <string name="account_sign_in_description">Prihláste sa, aby sa synchronizovala vaša knižnica, postup sledovania, doplnky a pluginy medzi zariadeniami. Synchronizácia knižnice používa VYRO Sync, keď Trakt nie je pripojený, a postup sledovania môže používať Trakt alebo VYRO Sync.</string>
     <string name="account_sync_code_title">Synchronizačný kód</string>
     <string name="account_sync_code_description">Synchronizujte medzi zariadeniami bez vytvorenia účtu.</string>
     <string name="account_linked_devices">Prepojené zariadenia (%1$d)</string>
@@ -1697,7 +1697,7 @@
     <string name="cd_remove">Odstrániť</string>
     <string name="cd_preview">Náhľad</string>
     <string name="cd_unlink">Odpojiť</string>
-    <string name="cd_nuvio_logo">NuvioTV</string>
+    <string name="cd_nuvio_logo">VYRO</string>
     <string name="cd_trakt_logo">Logo Trakt</string>
     <string name="cd_trakt_qr">Trakt aktivačné QR</string>
     <string name="cd_imdb">IMDb</string>
@@ -1707,7 +1707,7 @@
     <string name="cd_expand">Rozbaliť %1$s</string>
     <string name="cd_collapse">Zbaliť %1$s</string>
     <string name="cd_qr_login">QR prihlasovací kód</string>
-    <string name="cd_nuvio">Nuvio</string>
+    <string name="cd_nuvio">VYRO</string>
 
     
     <string name="debug_signin_success">Úspešne prihlásený</string>
@@ -1850,7 +1850,7 @@
     <string name="collections_editor_tmdb_list_helper">Príklad: https://www.themoviedb.org/list/8504994 alebo 8504994.</string>
     <string name="collections_editor_tmdb_person_id">ID osoby</string>
     <string name="collections_editor_tmdb_person_helper">Príklad: https://www.themoviedb.org/person/31-tom-hanks alebo 31.</string>
-    <string name="collections_editor_tmdb_title_helper">Zobrazí sa ako názov riadku/karty. Ak zostane prázdne, Nuvio ho vytvorí zo zdroja.</string>
+    <string name="collections_editor_tmdb_title_helper">Zobrazí sa ako názov riadku/karty. Ak zostane prázdne, VYRO ho vytvorí zo zdroja.</string>
     <string name="collections_editor_tmdb_quick_genres">Rýchle žánre</string>
     <string name="collections_editor_tmdb_quick_languages">Rýchle jazyky</string>
     <string name="collections_editor_tmdb_quick_countries">Rýchle krajiny</string>
@@ -2023,7 +2023,7 @@
     <string name="autoplay_regex_preset_no_remux_hdr">Bez REMUX/HDR</string>
 
     
-    <string name="playback_player_internal_desc">Použiť vstavaný prehrávač NuvioTV</string>
+    <string name="playback_player_internal_desc">Použiť vstavaný prehrávač VYRO</string>
 
     
     <string name="player_track_audio_fallback">Audio %1$d</string>
@@ -2478,13 +2478,13 @@
 <string name="stream_test_error_connection">Pripojenie zlyhalo. Odkaz na naposledy prehrávaný stream vypršal alebo je nedostupný. Prehrajte video znova a skúste to ešte raz.</string>
 
 <string name="licenses_attributions_simkl_title">Simkl</string>
-<string name="licenses_attributions_simkl_body">Aplikácia Nuvio sa pripája k službe Simkl na účely overenia účtu, zoznamov sledovania, histórie sledovania, priebehu prehrávania a scrobblovania. Údaje o sledovaní filmov, seriálov a anime poskytuje služba Simkl. Aplikácia Nuvio nie je spojená so službou Simkl ani ňou nie je podporovaná.</string>
+<string name="licenses_attributions_simkl_body">Aplikácia VYRO sa pripája k službe Simkl na účely overenia účtu, zoznamov sledovania, histórie sledovania, priebehu prehrávania a scrobblovania. Údaje o sledovaní filmov, seriálov a anime poskytuje služba Simkl. Aplikácia VYRO nie je spojená so službou Simkl ani ňou nie je podporovaná.</string>
 <string name="settings_tracking_title">Sledovanie obsahu</string>
 <string name="settings_tracking_description">Pripojte poskytovateľov sledovania obsahu a vyberte, ktorý z nich bude napájať vašu Knižnicu a Pokračovať v sledovaní.</string>
 <string name="tracking_accounts_title">Účty</string>
 <string name="tracking_accounts_subtitle">Pripojiť a spravovať služby sledovania</string>
 <string name="tracking_sources_title">Zdroje</string>
-<string name="tracking_sources_subtitle">Vyberte, odkiaľ má Nuvio načítavať vašu knižnicu a priebeh sledovania. Prehrávanie sa scrobbluje do každej pripojenej služby.</string>
+<string name="tracking_sources_subtitle">Vyberte, odkiaľ má VYRO načítavať vašu knižnicu a priebeh sledovania. Prehrávanie sa scrobbluje do každej pripojenej služby.</string>
 <string name="tracking_trakt_features_title">Funkcie Trakt</string>
 <string name="tracking_trakt_features_subtitle">História, recenzie a odporúčania špecifické pre Trakt</string>
 <string name="tracking_simkl_features_title">Funkcie Simkl</string>
@@ -2521,8 +2521,8 @@
 <string name="tracking_status_connecting">Pripája sa</string>
 <string name="tracking_finish_connection">Dokončiť schválenie pripojenia</string>
 <string name="tracking_connecting_provider">Spúšťa sa pripojenie k %1$s…</string>
-<string name="tracking_watch_progress_dialog_subtitle">Vyberte službu, z ktorej má Nuvio načítavať pozíciu prehrávania a zoznam Pokračovať v sledovaní. Scrobblovanie zostáva aktívne pre všetky pripojené služby.</string>
-<string name="tracking_library_source_dialog_subtitle">Vyberte službu, z ktorej má Nuvio načítavať vašu Knižnicu. Prehrávanie sa scrobbluje do každej pripojenej služby.</string>
+<string name="tracking_watch_progress_dialog_subtitle">Vyberte službu, z ktorej má VYRO načítavať pozíciu prehrávania a zoznam Pokračovať v sledovaní. Scrobblovanie zostáva aktívne pre všetky pripojené služby.</string>
+<string name="tracking_library_source_dialog_subtitle">Vyberte službu, z ktorej má VYRO načítavať vašu Knižnicu. Prehrávanie sa scrobbluje do každej pripojenej služby.</string>
 <string name="tracking_trakt_progress_required">Dostupné, keď je Trakt nastavený ako zdroj priebehu sledovania</string>
 <string name="trakt_name">Trakt</string>
 <string name="simkl_name">Simkl</string>
@@ -2544,9 +2544,9 @@
 <string name="simkl_visit">Navštíviť Simkl</string>
 <string name="simkl_sync_info_action">Ako funguje synchronizácia</string>
 <string name="simkl_sync_info_title">Ako funguje synchronizácia Simkl</string>
-<string name="simkl_sync_info_description">Nuvio automaticky kontroluje Simkl najviac raz za %1$d minút. Zmeny vykonané prostredníctvom inej aplikácie alebo webu Simkl sa môžu zobraziť až po tomto čase.</string>
+<string name="simkl_sync_info_description">VYRO automaticky kontroluje Simkl najviac raz za %1$d minút. Zmeny vykonané prostredníctvom inej aplikácie alebo webu Simkl sa môžu zobraziť až po tomto čase.</string>
 <string name="simkl_sync_info_activity">Každé obnovenie najskôr skontroluje, či Simkl hlási nejaké zmeny, a stiahne iba aktualizácie. Tým sa dodržiavajú pravidlá API služby Simkl, znižuje sa zbytočné využitie dát a pomáha to udržiavať službu stabilnú.</string>
-<string name="simkl_sync_info_manual">Zmeny vykonané v Nuvio sa odosielajú na Simkl okamžite. Tlačidlo Synchronizovať teraz použite kedykoľvek, keď chcete, aby Nuvio skontrolovalo vzdialené zmeny skôr.</string>
+<string name="simkl_sync_info_manual">Zmeny vykonané v VYRO sa odosielajú na Simkl okamžite. Tlačidlo Synchronizovať teraz použite kedykoľvek, keď chcete, aby VYRO skontrolovalo vzdialené zmeny skôr.</string>
 <string name="simkl_sync_info_library_statuses">Seriály zaradené do zoznamov Pozastavené (On Hold) alebo Zrušené (Dropped) na Simkl sa v sekcii Pokračovať v sledovaní skryjú. Zostanú skryté dovtedy, kým sa nachádzajú v týchto zoznamoch.</string>
 <string name="simkl_sync_info_docs">Prečítať si sprievodcu synchronizáciou Simkl</string>
 <string name="error_open_browser_failed">Nepodarilo sa otvoriť prehliadač</string>
@@ -2610,7 +2610,7 @@
     <string name="profile_editor_tab_avatar">Avatar</string>
     <string name="profile_editor_tab_background">Pozadie</string>
     <string name="profile_choose_background">Vybrať pozadie profilu</string>
-    <string name="profile_background_member_note">Vlastné URL adresy pozadia je možné nastaviť vo webovom paneli Nuvio.</string>
+    <string name="profile_background_member_note">Vlastné URL adresy pozadia je možné nastaviť vo webovom paneli VYRO.</string>
     <string name="profile_background_normal">Normálne</string>
     <string name="profile_background_custom">Vlastné</string>
     <string name="profile_avatar_category_supporter">Podporovateľ</string>
@@ -2722,13 +2722,13 @@
     <string name="auth_qr_manual_instruction">Alebo prejdite na %1$s a zadajte</string>
 
     <string name="appearance_launcher_artwork">Obrázok spúšťača</string>
-    <string name="appearance_launcher_artwork_subtitle">Vyberte, ako sa Nuvio zobrazí na domovskej obrazovke TV</string>
+    <string name="appearance_launcher_artwork_subtitle">Vyberte, ako sa VYRO zobrazí na domovskej obrazovke TV</string>
     <string name="appearance_app_icon_and_banner">Ikona aplikácie a banner</string>
     <string name="appearance_app_icon_and_banner_subtitle">Zmeniť ikonu aplikácie a banner</string>
     <string name="appearance_app_icon_picker_title">Vybrať ikonu aplikácie a banner</string>
     <string name="appearance_app_icon_picker_subtitle">Každý štýl obsahuje zodpovedajúcu štvorcovú ikonu a TV banner</string>
     <string name="appearance_app_icon_confirmation_title">Zmeniť ikonu aplikácie?</string>
-    <string name="appearance_app_icon_confirmation_message">Zmena na %1$s zatvorí aplikáciu Nuvio. TV banner sa môže aktualizovať až po reštarte zariadenia. Pokračujte výberom možnosti OK.</string>
+    <string name="appearance_app_icon_confirmation_message">Zmena na %1$s zatvorí aplikáciu VYRO. TV banner sa môže aktualizovať až po reštarte zariadenia. Pokračujte výberom možnosti OK.</string>
     <string name="appearance_app_icon_change_failed">Ikonu a banner sa nepodarilo zmeniť. Skúste to znova.</string>
     <string name="appearance_app_icon_original">Pôvodná</string>
     <string name="appearance_app_icon_arctic_blue">Arktická</string>
@@ -3051,7 +3051,7 @@
     <string name="autoplay_fallback_next_source_blocked_by_engine_switch">Ak to chcete použiť, vypnite automatické prepínanie enginu pri chybe spustenia.</string>
     <string name="player_error_source_startup_timeout">Zdroj sa nespustil do %1$d sekúnd.</string>
     <string name="playback_release_decoder_on_background">Uvoľniť dekodér na pozadí</string>
-    <string name="playback_release_decoder_on_background_sub">Uvoľniť video dekodér, keď sa Nuvio presunie na pozadie. Zapnite, ak prehrávanie zlyhá s chybou dekodéra po návrate do aplikácie. Prehrávač sa po návrate znova načítava, a to aj po šetriči obrazovky.</string>
+    <string name="playback_release_decoder_on_background_sub">Uvoľniť video dekodér, keď sa VYRO presunie na pozadie. Zapnite, ak prehrávanie zlyhá s chybou dekodéra po návrate do aplikácie. Prehrávač sa po návrate znova načítava, a to aj po šetriči obrazovky.</string>
     <string name="playback_chapter_title_title">Zobrazovať názov kapitoly</string>
     <string name="playback_chapter_title_sub">Zobrazovať názov aktuálnej kapitoly nad časovou osou.</string>
     <string name="sub_appearance">Vzhľad titulkov</string>
@@ -3098,7 +3098,7 @@
     <string name="about_update_optimize_install_subtitle">Rýchlejšie prvé spustenie po aktualizácii, ale aplikácia sa počas inštalácie na približne minútu zatvorí. Vypnite, ak chcete radšej použiť inštalačnú obrazovku systému Android</string>
     <string name="sub_outline_width">Šírka obrysu</string>
     <string name="addon_tracking_consent_title">Doplnok na sledovanie</string>
-    <string name="addon_tracking_consent_body">%1$s je doplnok na sledovanie. Nuvio mu bude odosielať vašu aktivitu: čo prehrávate, pozastavíte a zastavíte s pozíciou prehrávania, čo pridáte do knižnice alebo z nej odstránite, a čo označíte ako pozreté alebo nepozreté. Tieto údaje opúšťajú Nuvio a spracúva ich vývojár doplnku a služba, ku ktorej sa pripája.</string>
+    <string name="addon_tracking_consent_body">%1$s je doplnok na sledovanie. VYRO mu bude odosielať vašu aktivitu: čo prehrávate, pozastavíte a zastavíte s pozíciou prehrávania, čo pridáte do knižnice alebo z nej odstránite, a čo označíte ako pozreté alebo nepozreté. Tieto údaje opúšťajú VYRO a spracúva ich vývojár doplnku a služba, ku ktorej sa pripája.</string>
     <string name="addon_tracking_consent_checkbox">Súhlasím so zdieľaním aktivity sledovania a knižnice s týmto doplnkom</string>
     <string name="addon_tracking_consent_checked">Začiarknuté</string>
     <string name="addon_tracking_consent_unchecked">Nezačiarknuté</string>

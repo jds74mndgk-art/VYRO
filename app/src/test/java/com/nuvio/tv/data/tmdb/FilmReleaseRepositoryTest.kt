@@ -43,7 +43,7 @@ class FilmReleaseRepositoryTest {
     private val api = Retrofit.Builder().baseUrl("https://tmdb.test/3/").client(client)
         .addConverterFactory(MoshiConverterFactory.create(Moshi.Builder().add(KotlinJsonAdapterFactory()).build()))
         .build().create(TmdbApi::class.java)
-    private val repository = FilmReleaseRepository(api, cache, "KEY") {
+    private val repository = FilmReleaseRepository(api, cache, { "KEY" }) {
         today.atTime(12, 0).atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()
     }
 

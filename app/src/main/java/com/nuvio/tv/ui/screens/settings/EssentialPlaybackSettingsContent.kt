@@ -54,23 +54,6 @@ fun EssentialPlaybackSettingsContent(
             item(key = "playback_basics") {
                 SettingsGroupCard(modifier = Modifier.fillMaxWidth(), title = stringResource(R.string.essential_playback_basics)) {
                     SettingsToggleRow(
-                        title = stringResource(R.string.essential_autoplay_next_episode),
-                        subtitle = stringResource(R.string.essential_autoplay_next_episode_subtitle),
-                        checked = settings?.streamAutoPlayNextEpisodeEnabled == true,
-                        onToggle = {
-                            val current = settings ?: return@SettingsToggleRow
-                            coroutineScope.launch {
-                                viewModel.setStreamAutoPlayNextEpisodeEnabled(!current.streamAutoPlayNextEpisodeEnabled)
-                            }
-                        },
-                        enabled = settings != null,
-                        modifier = if (initialFocusRequester != null) {
-                            Modifier.focusRequester(initialFocusRequester)
-                        } else {
-                            Modifier
-                        }
-                    )
-                    SettingsToggleRow(
                         title = stringResource(R.string.autoplay_post_play_recommendations),
                         subtitle = stringResource(R.string.autoplay_post_play_recommendations_sub),
                         checked = settings?.postPlayRecommendationsEnabled == true,
@@ -80,7 +63,12 @@ fun EssentialPlaybackSettingsContent(
                                 viewModel.setPostPlayRecommendationsEnabled(!current.postPlayRecommendationsEnabled)
                             }
                         },
-                        enabled = settings != null
+                        enabled = settings != null,
+                        modifier = if (initialFocusRequester != null) {
+                            Modifier.focusRequester(initialFocusRequester)
+                        } else {
+                            Modifier
+                        }
                     )
                 }
             }

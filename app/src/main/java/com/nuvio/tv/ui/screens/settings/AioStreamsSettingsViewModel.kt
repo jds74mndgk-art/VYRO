@@ -124,7 +124,7 @@ internal class AioStreamsSettingsViewModel @Inject constructor(
         _uiState.update { it.copy(isBusy = true, message = null) }
         val reply = try {
             val result = connection.link(url)
-            AioStreamsLinkServer.Reply(result is AioStreamsLinkResult.Linked, result.message())
+            AioStreamsLinkServer.Reply(result is AioStreamsLinkResult.Linked, result.message(context))
         } catch (e: GeneralSecurityException) {
             storageFailure(e)
         } catch (e: ProviderException) {
@@ -138,15 +138,15 @@ internal class AioStreamsSettingsViewModel @Inject constructor(
         Log.e("AioStreamsSettings", "Could not encrypt the address", e)
         return AioStreamsLinkServer.Reply(false, context.getString(R.string.aiostreams_error_save))
     }
+}
 
-    private fun AioStreamsLinkResult.message(): String = when (this) {
-        is AioStreamsLinkResult.Linked -> context.getString(R.string.aiostreams_result_linked, name)
-        AioStreamsLinkResult.InvalidUrl -> context.getString(R.string.aiostreams_error_invalid)
-        AioStreamsLinkResult.ConfigurePage -> context.getString(R.string.aiostreams_error_configure_page)
-        AioStreamsLinkResult.NotConfigured -> context.getString(R.string.aiostreams_error_not_configured)
-        AioStreamsLinkResult.NoStreams -> context.getString(R.string.aiostreams_error_no_streams)
-        AioStreamsLinkResult.BadCertificate -> context.getString(R.string.aiostreams_error_certificate)
-        is AioStreamsLinkResult.Rejected -> context.getString(R.string.aiostreams_error_rejected, code)
-        AioStreamsLinkResult.Unreachable -> context.getString(R.string.aiostreams_error_unreachable)
-    }
+internal fun AioStreamsLinkResult.message(context: Context): String = when (this) {
+    is AioStreamsLinkResult.Linked -> context.getString(R.string.aiostreams_result_linked, name)
+    AioStreamsLinkResult.InvalidUrl -> context.getString(R.string.aiostreams_error_invalid)
+    AioStreamsLinkResult.ConfigurePage -> context.getString(R.string.aiostreams_error_configure_page)
+    AioStreamsLinkResult.NotConfigured -> context.getString(R.string.aiostreams_error_not_configured)
+    AioStreamsLinkResult.NoStreams -> context.getString(R.string.aiostreams_error_no_streams)
+    AioStreamsLinkResult.BadCertificate -> context.getString(R.string.aiostreams_error_certificate)
+    is AioStreamsLinkResult.Rejected -> context.getString(R.string.aiostreams_error_rejected, code)
+    AioStreamsLinkResult.Unreachable -> context.getString(R.string.aiostreams_error_unreachable)
 }

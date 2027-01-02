@@ -48,7 +48,7 @@ class TmdbDetailRepositoryTest {
         .build().create(TmdbApi::class.java)
 
     private fun repository(key: String = "KEY") = TmdbDetailRepository(
-        api, cache, FilmReleaseRepository(api, cache, key, { now }), { "en" }, key, { now }
+        api, cache, FilmReleaseRepository(api, cache, { key }, { now }), { "en" }, { key }, { now }
     )
 
     private val series = """{"id":7,"name":"Northern Light","original_name":"Noorderlicht","first_air_date":"2025-03-01",

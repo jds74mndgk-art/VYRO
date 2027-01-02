@@ -1,6 +1,5 @@
 package com.nuvio.tv.data.tmdb
 
-import com.nuvio.tv.BuildConfig
 import com.nuvio.tv.data.artwork.ArtworkPicker
 import com.nuvio.tv.data.local.TmdbSettingsDataStore
 import com.nuvio.tv.data.local.database.MetadataCacheDao
@@ -40,7 +39,7 @@ class TmdbDetailRepository internal constructor(
     dao: MetadataCacheDao,
     private val releases: FilmReleaseRepository,
     private val language: () -> String,
-    private val apiKey: String,
+    private val keyProvider: () -> String,
     nowMs: () -> Long
 ) : TitleDetailRepository {
     @Inject
@@ -50,8 +49,10 @@ class TmdbDetailRepository internal constructor(
         releases: FilmReleaseRepository,
         settings: TmdbSettingsDataStore
     ) : this(
-        api, dao, releases, { settings.settings.value.language }, BuildConfig.TMDB_API_KEY, System::currentTimeMillis
+        api, dao, releases, { settings.settings.value.language }, { TmdbKey.value }, System::currentTimeMillis
     )
+
+    private val apiKey: String get() = keyProvider()
 
     private val cache = TmdbCache(dao, nowMs)
     private val moshi = Moshi.Builder().build()
@@ -102,6 +103,7 @@ class TmdbDetailRepository internal constructor(
                 try {
                     adapter.fromJson(stored)
                 } catch (e: IOException) {
+
                     null
                 } catch (e: JsonDataException) {
                     null

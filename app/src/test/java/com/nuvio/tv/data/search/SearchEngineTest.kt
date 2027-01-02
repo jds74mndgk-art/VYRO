@@ -127,8 +127,8 @@ class SearchEngineTest {
     private fun engine(): SearchEngine {
         val cache = MemoryCache()
         return SearchEngine(
-            TmdbCatalogRepository(api, cache, { "en" }, "KEY", { now }),
-            FilmReleaseRepository(api, cache, "KEY", { now }),
+            TmdbCatalogRepository(api, cache, { "en" }, { "KEY" }, { now }),
+            FilmReleaseRepository(api, cache, { "KEY" }, { now }),
             { own },
             EmptyCoroutineContext
         )
