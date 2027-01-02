@@ -2,8 +2,9 @@ package com.nuvio.tv.data.home
 
 import android.content.Context
 import com.nuvio.tv.R
+import com.nuvio.tv.data.recommend.RecommendationReason
+import com.nuvio.tv.data.recommend.Recommender
 import com.nuvio.tv.core.network.NetworkResult
-import com.nuvio.tv.core.tmdb.TmdbService
 import com.nuvio.tv.data.tmdb.FilmReleaseRepository
 import com.nuvio.tv.data.tmdb.FilmStatus
 import com.nuvio.tv.data.tmdb.TmdbCatalogRepository
@@ -20,10 +21,6 @@ import com.nuvio.tv.domain.model.ContentType
 import com.nuvio.tv.domain.model.MetaPreview
 import com.nuvio.tv.domain.model.PosterShape
 import com.nuvio.tv.domain.model.VYRO_HOME_ID
-import com.nuvio.tv.domain.model.WatchProgress
-import com.nuvio.tv.domain.model.isSeriesLikeType
-import com.nuvio.tv.domain.repository.WatchProgressRepository
-import dagger.Lazy
 import dagger.hilt.android.qualifiers.ApplicationContext
 import java.time.LocalDate
 import javax.inject.Inject
@@ -31,8 +28,6 @@ import javax.inject.Singleton
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
-import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.withTimeoutOrNull
 
 /** Fills the VYRO rows of the homepage from TMDB. Films that only run in cinemas are left out. */
 @Singleton
@@ -40,8 +35,7 @@ class HomeCatalogs @Inject constructor(
     @ApplicationContext private val context: Context,
     private val catalog: TmdbCatalogRepository,
     private val releases: FilmReleaseRepository,
-    private val tmdbService: TmdbService,
-    private val watchProgress: Lazy<WatchProgressRepository>
+    private val recommender: Recommender
 ) {
     private class Titles(val items: List<MetaPreview>, val hasMore: Boolean = false)
 
@@ -52,9 +46,16 @@ class HomeCatalogs @Inject constructor(
         val mode = HomeMode.entries.firstOrNull { it.type == type }
         if (row == null || mode == null) return NetworkResult.Error("Unknown row $rowId")
         val page = skip / PAGE_SIZE + 1
+        var title = name
         val titles = try {
             when (row) {
                 HomeRowKind.TOP_PICKS -> topPicks(mode)
+                HomeRowKind.BECAUSE_YOU_WATCHED -> {
+                    val because = recommender.becauseYouWatched(mode.media.toSet())
+                    because?.let { title = context.getString(R.string.home_row_because_title, it.title) }
+                    Titles(because?.items.orEmpty())
+                }
+                HomeRowKind.HIDDEN_GEMS -> Titles(recommender.hiddenGems(mode.media.toSet()))
                 HomeRowKind.TRENDING_NETHERLANDS -> trendingInNetherlands(mode, page)
                 HomeRowKind.TRENDING -> trending(mode, page)
                 HomeRowKind.POPULAR -> popular(mode, page)
@@ -74,7 +75,7 @@ class HomeCatalogs @Inject constructor(
                 addonName = "VYRO",
                 addonBaseUrl = "",
                 catalogId = rowId,
-                catalogName = name,
+                catalogName = title,
                 type = ContentType.fromString(type),
                 rawType = type,
                 items = titles.items,
@@ -122,37 +123,22 @@ class HomeCatalogs @Inject constructor(
         return mixed(results, page).let { (titles, more) -> Titles(titles.map { it.toPreview() }, more) }
     }
 
-    /** A simple start for the recommendation engine: what TMDB suggests next to recently watched titles. */
+    /** The suggestions of the recommendation engine, each with a short reason in place of the year. */
     private suspend fun topPicks(mode: HomeMode): Titles {
-        val watched = withTimeoutOrNull(HISTORY_TIMEOUT_MS) { watchProgress.get().allProgress.first() }
-            .orEmpty()
-            .sortedByDescending { it.lastWatched }
-            .distinctBy { it.contentId }
-        val lists = coroutineScope {
-            watched.filter { it.mediaType() in mode.media }.take(MAX_SEEDS).map { seed ->
-                async {
-                    val id = tmdbService.ensureTmdbId(seed.contentId, seed.contentType)?.toIntOrNull()
-                    id?.let { catalog.recommendations(seed.mediaType(), it) }?.titles()
-                }
-            }.awaitAll().filterNotNull()
-        }
-        val seen = watched.flatMap { listOf(it.mediaType() to it.contentId, it.mediaType() to it.name.lowercase()) }.toSet()
-        // A title that several watched titles lead to comes first.
-        val scores = LinkedHashMap<TmdbTitle, Double>()
-        lists.forEach { list ->
-            list.forEachIndexed { index, title -> scores.merge(title, 1.0 / (index + 3), Double::plus) }
-        }
-        val picks = scores.entries.sortedByDescending { it.value }.map { it.key }
-            .filter { (it.type to "tmdb:${it.id}") !in seen && (it.type to it.title.lowercase()) !in seen }
-        val suggested = atHome(picks.take(MAX_PICKS))
-        if (suggested.size >= MIN_PICKS) return Titles(suggested)
+        val result = recommender.recommend(mode.media.toSet(), MAX_PICKS)
+        if (result.items.isEmpty()) result.failure?.let { throw Failure(it) }
+        return Titles(result.items.map { it.title.copy(releaseNote = reason(it.reason)) })
+    }
 
-        // Nothing watched yet: recent titles with a high rating.
-        val since = releases.today().withDayOfMonth(1).minusYears(3).toString()
-        val rated = eachType(mode) { type ->
-            catalog.discover(TmdbDiscoverQuery(type, firstReleaseFrom = since, minRating = 7.5, minVotes = 300))
-        }
-        return Titles((suggested + atHome(mixed(rated, 1).first)).distinctBy { it.type to it.id })
+    private fun reason(reason: RecommendationReason): String = when (reason) {
+        is RecommendationReason.BecauseYouWatched -> context.getString(R.string.reason_because, reason.title)
+        is RecommendationReason.WithPerson -> context.getString(R.string.reason_person, reason.name)
+        is RecommendationReason.LikesGenre -> context.getString(R.string.reason_genre, reason.name)
+        RecommendationReason.WellRated -> context.getString(R.string.reason_well_rated)
+        is RecommendationReason.Popular -> context.getString(
+            if (reason.inNetherlands) R.string.reason_popular_nl else R.string.reason_popular
+        )
+        RecommendationReason.SomethingNew -> context.getString(R.string.reason_new)
     }
 
     /** Films with a date at home first, soonest on top, then films in the cinema without a date yet. */
@@ -205,16 +191,10 @@ class HomeCatalogs @Inject constructor(
     private fun TmdbResult.titles(): List<TmdbTitle>? =
         (this as? TmdbResult.Success)?.page?.items?.filterIsInstance<TmdbTitle>()?.filter { it.posterPath != null }
 
-    private fun WatchProgress.mediaType() =
-        if (isSeriesLikeType(contentType)) TmdbMediaType.TV else TmdbMediaType.MOVIE
-
     companion object {
         const val PAGE_SIZE = 20
         private const val MAX_PAGES = 10
-        private const val MAX_SEEDS = 6
         private const val MAX_PICKS = 40
-        private const val MIN_PICKS = 10
-        private const val HISTORY_TIMEOUT_MS = 2_000L
         private const val HOME_RELEASES = "4|5|6"
 
     }

@@ -34,6 +34,9 @@ import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.withTimeoutOrNull
 
+/** [title] is the watched title that [items] come from. */
+data class BecauseYouWatched(val profileId: Int, val title: String, val items: List<MetaPreview>)
+
 /**
  * Suggests titles for one profile from its own history, what is popular, and what TMDB says people with the same
  * titles watch. All sums run on the device; TMDB only sees which titles are looked up. Nothing is kept in memory here,
@@ -125,6 +128,59 @@ class Recommender internal constructor(
                 items,
                 failure = if (candidates.isEmpty()) netherlandsResults.firstOrNull { it !is TmdbResult.Success } else null
             )
+        }
+    }
+
+    /**
+     * What TMDB suggests next to the title this profile liked most recently and that gives enough to show.
+     * Null when there is no such title, or when recommendations are switched off.
+     */
+    suspend fun becauseYouWatched(media: Set<TmdbMediaType>): BecauseYouWatched? {
+        val profileId = profileManager.activeProfileId.value
+        val memory = store.observe(profileId).first()
+        if (!memory.enabled) return null
+        val history = history(profileId, memory)
+        val seeds = history.liked().filter { it.signal.seen && it.key.type in media }
+            .sortedByDescending { it.signal.atMs }.take(MAX_ROW_SEEDS)
+        for (seed in seeds) {
+            val similar = history.fresh(titles(catalog.recommendations(seed.key.type, seed.key.id)))
+            val atHome = releases.onlyAtHome(similar.take(ROW_LIMIT).map { it.toPreview() })
+            if (atHome.size >= MIN_ROW) return BecauseYouWatched(profileId, seed.signal.title, atHome)
+        }
+        return null
+    }
+
+    /** Titles with a high rating that few people voted on, in the favourite genres first. */
+    suspend fun hiddenGems(media: Set<TmdbMediaType>): List<MetaPreview> {
+        val profileId = profileManager.activeProfileId.value
+        val memory = store.observe(profileId).first()
+        val history = history(profileId, memory)
+        val taste = if (memory.enabled) taste(history) else TasteProfile()
+        val found = coroutineScope {
+            media.flatMap { type ->
+                val genres = taste.genres.filter { it.score > 0 }
+                    .mapNotNull { RecommendationEngine.genreFor(type, it.id) }.distinct().take(MAX_GENRES)
+                val query = TmdbDiscoverQuery(
+                    type,
+                    minRating = 7.2,
+                    minVotes = 200,
+                    withoutGenres = DAILY_TV.takeIf { type == TmdbMediaType.TV },
+                    withGenres = genres.joinToString("|").ifEmpty { null }
+                )
+                // The first page is full of famous titles, so look further down.
+                GEM_PAGES.map { page -> async { catalog.discover(query, page) } }
+            }.awaitAll()
+        }.flatMapInTurn()
+        val gems = history.fresh(found).filter { (it.voteCount ?: 0) <= MAX_GEM_VOTES }.distinctBy { it.key() }
+        return releases.onlyAtHome(gems.take(ROW_LIMIT).map { it.toPreview() })
+    }
+
+    /** Leaves out what the profile has seen or rated, and the daily programmes. */
+    private fun History.fresh(found: List<TmdbTitle>): List<TmdbTitle> {
+        val done = titles.filter { it.signal.seen || it.signal.rated }.mapTo(HashSet()) { it.key }
+        return found.filter {
+            it.key() !in done && it.genreIds.none(DAILY_GENRES::contains) &&
+                (it.type to it.title.lowercase()) !in unknown
         }
     }
 
@@ -281,6 +337,11 @@ class Recommender internal constructor(
         const val MAX_CAST = 4
         const val MAX_CREDITS = 15
         const val MAX_GENRES = 2
+        const val MAX_ROW_SEEDS = 3
+        const val ROW_LIMIT = 30
+        const val MIN_ROW = 6
+        const val MAX_GEM_VOTES = 3_000
+        val GEM_PAGES = 2..3
         val DAILY_GENRES = DAILY_TV.split(',').map(String::toInt).toSet()
     }
 }

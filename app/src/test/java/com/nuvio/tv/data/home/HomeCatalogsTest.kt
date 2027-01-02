@@ -1,9 +1,14 @@
 package com.nuvio.tv.data.home
 
 import android.content.Context
+import com.nuvio.tv.data.recommend.BecauseYouWatched
+import com.nuvio.tv.data.recommend.Recommendation
+import com.nuvio.tv.data.recommend.RecommendationReason
+import com.nuvio.tv.data.recommend.Recommendations
+import com.nuvio.tv.data.recommend.Recommender
+import com.nuvio.tv.data.recommend.TitleKey
 import com.nuvio.tv.R
 import com.nuvio.tv.core.network.NetworkResult
-import com.nuvio.tv.core.tmdb.TmdbService
 import com.nuvio.tv.data.tmdb.FilmReleaseRepository
 import com.nuvio.tv.data.tmdb.FilmStatus
 import com.nuvio.tv.data.tmdb.TmdbCatalogRepository
@@ -17,15 +22,12 @@ import com.nuvio.tv.data.tmdb.TmdbResult
 import com.nuvio.tv.data.tmdb.TmdbTitle
 import com.nuvio.tv.domain.model.CatalogRow
 import com.nuvio.tv.domain.model.ContentType
-import com.nuvio.tv.domain.model.WatchProgress
 import com.nuvio.tv.domain.model.withoutRepeatedTitles
-import com.nuvio.tv.domain.repository.WatchProgressRepository
 import io.mockk.coEvery
 import io.mockk.every
 import io.mockk.mockk
 import java.time.LocalDate
 import java.util.Locale
-import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -46,11 +48,8 @@ class HomeCatalogsTest {
         every { today() } returns today
         coEvery { status(any(), any()) } answers { statuses.getOrDefault(firstArg<Int>(), FilmStatus.AtHome) }
     }
-    private val tmdbService = mockk<TmdbService> {
-        coEvery { ensureTmdbId(any(), any(), any()) } answers { firstArg<String>().removePrefix("tt") }
-    }
-    private val history = mockk<WatchProgressRepository> { every { allProgress } returns flowOf(emptyList()) }
-    private val home = HomeCatalogs(context, catalog, releases, tmdbService) { history }
+    private val recommender = mockk<Recommender>()
+    private val home = HomeCatalogs(context, catalog, releases, recommender)
 
     private fun film(id: Int) = TmdbTitle(id, MOVIE, "Film $id", posterPath = "/p", date = "2026-12-01")
     private fun series(id: Int, date: String? = "2026-12-01") = TmdbTitle(id, TV, "Series $id", posterPath = "/p", date = date)
@@ -118,25 +117,22 @@ class HomeCatalogsTest {
     }
 
     @Test
-    fun `top picks follow the history and skip watched titles`() = runTest {
-        fun watched(id: Int, type: String, name: String) =
-            WatchProgress("tt$id", type, name, null, null, null, "v", null, null, null, 1, 2, lastWatched = id.toLong())
-        every { history.allProgress } returns flowOf(listOf(watched(100, "movie", "Film 1"), watched(200, "series", "Other")))
-        coEvery { catalog.recommendations(MOVIE, 100) } returns found(*(1..12).map(::film).toTypedArray())
-        coEvery { catalog.recommendations(TV, 200) } returns found(film(12), series(50))
-        val ids = row(HomeRowKind.TOP_PICKS).shown()
-        assertFalse("movie tmdb:1" in ids)
-        // Both lists lead to this film.
-        assertEquals("movie tmdb:12", ids.first())
-        assertEquals(12, ids.size)
+    fun `top picks show the suggestions of the engine with their reason`() = runTest {
+        coEvery { recommender.recommend(any(), any()) } returns Recommendations(
+            1,
+            listOf(Recommendation(TitleKey(MOVIE, 1), film(1).toPreview(), 1.0, RecommendationReason.BecauseYouWatched("Dune")))
+        )
+        val row = row(HomeRowKind.TOP_PICKS)
+        assertEquals(listOf("movie tmdb:1"), row.shown())
+        assertEquals("from Dune", row.items.single().cardSubtitle)
     }
 
     @Test
-    fun `top picks without history are well rated titles`() = runTest {
-        coEvery { catalog.discover(match { it.minRating != null }, 1) } answers {
-            if (firstArg<com.nuvio.tv.data.tmdb.TmdbDiscoverQuery>().type == MOVIE) found(film(1)) else found(series(2))
-        }
-        assertEquals(listOf("movie tmdb:1", "series tmdb:2"), row(HomeRowKind.TOP_PICKS).shown())
+    fun `the row of a watched title is named after it and is empty without one`() = runTest {
+        coEvery { recommender.becauseYouWatched(any()) } returns BecauseYouWatched(1, "Dune", listOf(film(2).toPreview()))
+        assertEquals("from Dune", row(HomeRowKind.BECAUSE_YOU_WATCHED).catalogName)
+        coEvery { recommender.becauseYouWatched(any()) } returns null
+        assertTrue(row(HomeRowKind.BECAUSE_YOU_WATCHED).items.isEmpty())
     }
 
     @Test

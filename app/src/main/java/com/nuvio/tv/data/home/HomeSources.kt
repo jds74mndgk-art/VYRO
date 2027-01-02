@@ -34,11 +34,25 @@ enum class HomeRowKind(
     val id: String,
     @StringRes val title: Int,
     val hasMorePages: Boolean = true,
-    val modes: Set<HomeMode> = HomeMode.entries.toSet()
+    val modes: Set<HomeMode> = HomeMode.entries.toSet(),
+    /** One line under the title that says where the row comes from. */
+    @StringRes val explanation: Int? = null
 ) {
-    TOP_PICKS("top_picks", R.string.home_row_top_picks, hasMorePages = false),
+    TOP_PICKS("top_picks", R.string.home_row_top_picks, hasMorePages = false, explanation = R.string.home_row_top_picks_why),
+    BECAUSE_YOU_WATCHED(
+        "because_you_watched",
+        R.string.home_row_because,
+        hasMorePages = false,
+        explanation = R.string.home_row_because_why
+    ),
     TRENDING_NETHERLANDS("trending_nl", R.string.home_row_trending_netherlands),
     TRENDING("trending", R.string.home_row_trending),
+    HIDDEN_GEMS(
+        "hidden_gems",
+        R.string.home_row_hidden_gems,
+        hasMorePages = false,
+        explanation = R.string.home_row_hidden_gems_why
+    ),
     POPULAR("popular", R.string.home_row_popular),
     COMING_HOME(
         "coming_home",

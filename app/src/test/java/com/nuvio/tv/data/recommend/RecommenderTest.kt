@@ -187,6 +187,24 @@ class RecommenderTest {
     }
 
     @Test
+    fun `the row of a watched title skips what was seen and stops when switched off`() = runBlocking {
+        coEvery { catalog.recommendations(MOVIE, 100) } returns
+            found(*((1..6).map { film(it, 27) } + film(100, 27)).toTypedArray())
+        val row = recommender.becauseYouWatched(setOf(MOVIE))!!
+        assertEquals("Scary", row.title)
+        assertEquals((1..6).map { "tmdb:$it" }, row.items.map { it.id })
+        recommender.setEnabled(1, false)
+        assertEquals(null, recommender.becauseYouWatched(setOf(MOVIE)))
+    }
+
+    @Test
+    fun `hidden gems leave out famous and seen titles`() = runBlocking {
+        coEvery { catalog.discover(match { it.minRating == 7.2 }, 2) } returns
+            found(film(60, 18), film(61, 18).copy(voteCount = 20_000), film(100, 27))
+        assertEquals(listOf("tmdb:60"), recommender.hiddenGems(setOf(MOVIE)).map { it.id })
+    }
+
+    @Test
     fun `a new profile starts with popular titles`() = runBlocking {
         assertEquals(setOf(50, 51), row(3).ids().toSet())
     }
