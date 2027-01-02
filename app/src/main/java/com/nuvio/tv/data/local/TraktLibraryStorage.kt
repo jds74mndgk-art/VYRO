@@ -1,5 +1,6 @@
 package com.nuvio.tv.data.local
 
+import com.nuvio.tv.core.network.hasPrivateAddonPath
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
 import com.nuvio.tv.domain.model.LibraryEntry
@@ -133,7 +134,7 @@ data class CachedTraktLibraryEntry(
             releaseInfo = entry.releaseInfo,
             imdbRating = entry.imdbRating,
             genres = entry.genres,
-            addonBaseUrl = entry.addonBaseUrl,
+            addonBaseUrl = entry.addonBaseUrl?.takeUnless(::hasPrivateAddonPath),
             listedAt = entry.listedAt,
             traktRank = entry.traktRank,
             imdbId = entry.imdbId,
