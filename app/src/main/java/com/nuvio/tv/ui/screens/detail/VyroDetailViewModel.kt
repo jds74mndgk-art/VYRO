@@ -1,0 +1,77 @@
+package com.nuvio.tv.ui.screens.detail
+
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.nuvio.tv.core.tmdb.TmdbService
+import com.nuvio.tv.domain.model.ContentType
+import com.nuvio.tv.domain.model.Meta
+import com.nuvio.tv.domain.model.TitleDetail
+import com.nuvio.tv.domain.model.Video
+import com.nuvio.tv.domain.repository.DetailResult
+import com.nuvio.tv.domain.repository.TitleDetailRepository
+import dagger.hilt.android.lifecycle.HiltViewModel
+import javax.inject.Inject
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+
+data class VyroDetailExtras(
+    val detail: TitleDetail? = null,
+    /** TMDB episodes per season number, for titles and stills in the app's language. */
+    val seasons: Map<Int, List<Video>> = emptyMap()
+)
+
+/** The TMDB side of the detail page. Playback, progress and library stay in [MetaDetailsViewModel]. */
+@HiltViewModel
+class VyroDetailViewModel @Inject constructor(
+    private val repository: TitleDetailRepository,
+    private val tmdbService: TmdbService
+) : ViewModel() {
+
+    private val _state = MutableStateFlow(VyroDetailExtras())
+    val state: StateFlow<VyroDetailExtras> = _state.asStateFlow()
+
+    private var loadedId: String? = null
+    private val requestedSeasons = mutableSetOf<Int>()
+
+    fun load(meta: Meta, season: Int?) {
+        if (loadedId != meta.id) {
+            loadedId = meta.id
+            requestedSeasons.clear()
+            _state.value = VyroDetailExtras()
+            viewModelScope.launch {
+                val type = when (meta.apiType.lowercase()) {
+                    "movie" -> ContentType.MOVIE
+                    "series", "tv", "show" -> ContentType.SERIES
+                    else -> return@launch
+                }
+                val tmdbId = tmdbService.ensureTmdbId(meta.id, meta.apiType, fallbackImdbId = meta.imdbId)
+                    ?.toIntOrNull() ?: return@launch
+                val detail = (repository.title(tmdbId, type) as? DetailResult.Success)?.value ?: return@launch
+                // Similar titles wait for the cinema filter, so no card disappears under the focus.
+                _state.update { it.copy(detail = detail.copy(similar = emptyList())) }
+                season?.let(::loadSeason)
+                // Costs a request per recent film, so the page shows first.
+                val atHome = repository.onlyAtHome(detail.similar)
+                _state.update { it.copy(detail = detail.copy(similar = atHome)) }
+            }
+        } else {
+            season?.let(::loadSeason)
+        }
+    }
+
+    private fun loadSeason(season: Int) {
+        val detail = _state.value.detail ?: return
+        if (detail.type != ContentType.SERIES || !requestedSeasons.add(season)) return
+        viewModelScope.launch {
+            val result = repository.season(detail.tmdbId, season, detail.imdbId)
+            if (result is DetailResult.Success) {
+                _state.update { it.copy(seasons = it.seasons + (season to result.value)) }
+            } else {
+                requestedSeasons.remove(season)
+            }
+        }
+    }
+}

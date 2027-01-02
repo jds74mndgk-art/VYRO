@@ -1514,7 +1514,11 @@ private fun TopNavScaffold(
     onNavigate: (String) -> Unit,
     onExitApp: () -> Unit
 ) {
-    val showBar = currentRoute in rootRoutes
+    // The detail page keeps the menu too, except while it only hands over to the player.
+    val onDetail = currentRoute == Screen.Detail.route &&
+        navController.currentBackStackEntry?.arguments?.getString("playOnLoad") != "true"
+    val isRoot = currentRoute in rootRoutes
+    val showBar = isRoot || onDetail
     val contentFocusRequester = remember { FocusRequester() }
     var barHasFocus by remember { mutableStateOf(false) }
     val mode by com.nuvio.tv.data.home.HomeModeState.selected.collectAsState()
@@ -1528,7 +1532,13 @@ private fun TopNavScaffold(
     fun open(route: String) {
         longPressBackHeld.value = false
         onNavigate(route)
-        navigateToDrawerRoute(navController = navController, currentRoute = currentRoute, targetRoute = route)
+        var from = currentRoute
+        if (onDetail) {
+            // Leave the detail page first, or switching pages would save it and bring it right back.
+            navController.popBackStack(navController.graph.startDestinationId, false)
+            from = navController.currentBackStackEntry?.destination?.route
+        }
+        navigateToDrawerRoute(navController = navController, currentRoute = from, targetRoute = route)
     }
 
     val entries = buildList {
@@ -1567,10 +1577,11 @@ private fun TopNavScaffold(
     }
 
     // Back first goes to the menu, and from the menu leaves the app.
-    BackHandler(enabled = showBar && !barHasFocus) {
+    // On the detail page Back keeps going back.
+    BackHandler(enabled = isRoot && !barHasFocus) {
         runCatching { entries.firstOrNull { it.selected }?.requester?.requestFocus() }
     }
-    BackHandler(enabled = showBar && barHasFocus) {
+    BackHandler(enabled = isRoot && barHasFocus) {
         onExitApp()
     }
 

@@ -3259,4 +3259,17 @@
     <string name="home_mode_all">Alla</string>
     <string name="home_mode_movies">Filmer</string>
     <string name="home_mode_series">Serier</string>
+    <string name="detail_btn_watched">Sedd</string>
+    <string name="detail_tab_overview">Översikt</string>
+    <string name="detail_tab_episodes">Avsnitt</string>
+    <string name="detail_cast">Skådespelare</string>
+    <string name="detail_original_title">Originaltitel</string>
+    <string name="detail_btn_from_start">Från början</string>
+    <string name="detail_known_for">Känd för</string>
+    <string name="detail_minutes">%1$d min</string>
+    <string name="detail_runtime_hours">%1$d tim %2$02d min</string>
+    <plurals name="detail_seasons">
+        <item quantity="one">%d säsong</item>
+        <item quantity="other">%d säsonger</item>
+    </plurals>
 </resources>
