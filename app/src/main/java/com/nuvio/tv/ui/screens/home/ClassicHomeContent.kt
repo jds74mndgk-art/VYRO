@@ -1,5 +1,8 @@
 package com.nuvio.tv.ui.screens.home
 
+import com.nuvio.tv.domain.model.ContentType
+import com.nuvio.tv.domain.model.CatalogRow
+import com.nuvio.tv.data.home.HomeMode
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.draw.clip
 import com.nuvio.tv.ui.theme.pageBackground
@@ -93,9 +96,12 @@ private const val CLASSIC_CATALOG_POSTER_SCALE = 1.35f
 private const val CLASSIC_SECONDARY_ROW_POSTER_SCALE = 1.2f
 private val CLASSIC_ROW_HEADER_FOCUS_INSET = 85.dp
 
+private const val UPCOMING_FOR_YOU_KEY = "upcoming_for_you"
+
 @OptIn(ExperimentalTvMaterial3Api::class, ExperimentalFoundationApi::class)
 @Composable
 fun ClassicHomeContent(
+    returningSeries: ReturningSeries = ReturningSeries(),
     uiState: HomeUiState,
     posterCardStyle: PosterCardStyle,
     focusState: HomeScreenFocusState,
@@ -128,6 +134,27 @@ fun ClassicHomeContent(
     val homeMode = uiState.homeMode
     val continueWatchingItems = remember(uiState.continueWatchingItems, homeMode) {
         uiState.continueWatchingItems.forHomeMode(homeMode)
+    }
+    // Series only, so the Films homepage leaves them out.
+    val followed = if (homeMode == HomeMode.MOVIES) ReturningSeries() else returningSeries
+    val heroItems = remember(uiState.heroItems, followed.hero) {
+        val announced = followed.hero ?: return@remember uiState.heroItems
+        listOf(announced) + uiState.heroItems.filter { it.id != announced.id }
+    }
+    val forYouTitle = stringResource(R.string.home_row_upcoming_for_you)
+    val forYouRow = remember(followed.upcoming, forYouTitle) {
+        followed.upcoming.takeIf { it.isNotEmpty() }?.let { items ->
+            CatalogRow(
+                addonId = VYRO_HOME_ID,
+                addonName = "VYRO",
+                addonBaseUrl = "",
+                catalogId = UPCOMING_FOR_YOU_KEY,
+                catalogName = forYouTitle,
+                type = ContentType.SERIES,
+                rawType = "series",
+                items = items
+            )
+        }
     }
     val upcomingItems = remember(uiState.upcomingItems, homeMode) {
         uiState.upcomingItems.forHomeMode(homeMode)
@@ -340,7 +367,7 @@ fun ClassicHomeContent(
         }
     }
 
-    val heroVisible = uiState.heroSectionEnabled && uiState.heroItems.isNotEmpty()
+    val heroVisible = uiState.heroSectionEnabled && heroItems.isNotEmpty()
 
     val heroExpected = uiState.heroSectionEnabled
     val heroResolved = !heroExpected || heroVisible
@@ -402,8 +429,8 @@ fun ClassicHomeContent(
             columnListState.scrollToItem(0)
         }
     }
-    var activeHeroItem by remember(uiState.heroItems.firstOrNull()?.id) {
-        mutableStateOf(uiState.heroItems.getOrNull(savedHeroIndex.intValue) ?: uiState.heroItems.firstOrNull())
+    var activeHeroItem by remember(heroItems.firstOrNull()?.id) {
+        mutableStateOf(heroItems.getOrNull(savedHeroIndex.intValue) ?: heroItems.firstOrNull())
     }
     val latestOnItemFocus by rememberUpdatedState(onItemFocus)
     val latestOnRequestTrailerPreview by rememberUpdatedState(onRequestTrailerPreview)
@@ -483,11 +510,14 @@ fun ClassicHomeContent(
             delay(240)
             val rows = latestVisibleHomeRows.value
             // Offset for hero + CW sections that precede homeRows in LazyColumn
-            val heroOffset = if (uiState.heroSectionEnabled && uiState.heroItems.isNotEmpty()) 1 else 0
+            val heroOffset = if (uiState.heroSectionEnabled && heroItems.isNotEmpty()) 1 else 0
             val cwOffset = if (uiState.continueWatchingEnabled &&
                 uiState.continueWatchingItems.forHomeMode(uiState.homeMode).isNotEmpty()
             ) 1 else 0
-            val rowsOffset = heroOffset + cwOffset
+            val upcomingOffset = if (forYouRow != null ||
+                (uiState.continueWatchingEnabled && upcomingItems.isNotEmpty())
+            ) 1 else 0
+            val rowsOffset = heroOffset + cwOffset + upcomingOffset
             for (idx in firstVisible.coerceAtLeast(0)..(lastVisible + prefetchAhead)) {
                 val rowIdx = idx - rowsOffset
                 val row = rows.getOrNull(rowIdx) ?: continue
@@ -598,7 +628,7 @@ fun ClassicHomeContent(
                 // Another mode starts at its first title.
                 key(homeMode) {
                     HeroCarousel(
-                        items = uiState.heroItems.asStable(),
+                        items = heroItems.asStable(),
                         focusRequester = if (shouldRequestInitialFocus || shouldRestoreHeroFocus) heroFocusRequester else null,
                         showImdbRatings = uiState.homeImdbRatingsVisibility.showRatings,
                         mdbListShowOnHero = uiState.mdbListShowOnHero,
@@ -606,7 +636,7 @@ fun ClassicHomeContent(
                         descriptionAutoScrollEnabled = uiState.heroDescriptionAutoScrollEnabled,
                         onActiveItemChanged = { item ->
                             activeHeroItem = item
-                            val idx = uiState.heroItems.indexOfFirst { it.id == item.id }
+                            val idx = heroItems.indexOfFirst { it.id == item.id }
                             if (idx >= 0) savedHeroIndex.intValue = idx
                         },
                         showBackdrop = true,
@@ -706,7 +736,42 @@ fun ClassicHomeContent(
             }
         }
 
-        if (uiState.continueWatchingEnabled && upcomingItems.isNotEmpty()) {
+        if (forYouRow != null) {
+            item(key = UPCOMING_FOR_YOU_KEY, contentType = "catalog_row") {
+                val listState = rowStates.getOrPut(UPCOMING_FOR_YOU_KEY) { LazyListState() }
+                val rowFocusRequester = rowFocusRequesters.getOrPut(UPCOMING_FOR_YOU_KEY) { FocusRequester() }
+                val restore = restoringFocus && currentFocusSnapshot.rowKey == UPCOMING_FOR_YOU_KEY
+                val savedIndex = rowFocusedItemIndex[UPCOMING_FOR_YOU_KEY] ?: 0
+                val focusedItemIndex = if (restore) savedIndex else -1
+                CatalogRowSection(
+                    catalogRow = forYouRow,
+                    posterCardStyle = classicCatalogPosterCardStyle,
+                    showPosterLabels = true,
+                    showAddonName = false,
+                    showCatalogTypeSuffix = false,
+                    showSeeAll = false,
+                    focusedPosterBackdropExpandEnabled = false,
+                    onItemFocus = handleMetaFocus,
+                    isItemWatched = { false },
+                    onItemClick = { id, type, addonBaseUrl -> onNavigateToDetail(id, type, addonBaseUrl) },
+                    rowFocusRequester = rowFocusRequester,
+                    listState = listState,
+                    enableRowFocusRestorer = true,
+                    focusedItemIndex = focusedItemIndex,
+                    restorerFocusedIndex = savedIndex,
+                    onItemFocused = { itemIndex ->
+                        if (restore) restoringFocus = false
+                        currentFocusSnapshot.rowIndex = -3
+                        currentFocusSnapshot.itemIndex = itemIndex
+                        currentFocusSnapshot.rowKey = UPCOMING_FOR_YOU_KEY
+                        activeRowKeyState.value = UPCOMING_FOR_YOU_KEY
+                        activeRowItemIndexState.intValue = itemIndex
+                        onFocusedRowKeyChanged(null)
+                        rowFocusedItemIndex[UPCOMING_FOR_YOU_KEY] = itemIndex
+                    }
+                )
+            }
+        } else if (uiState.continueWatchingEnabled && upcomingItems.isNotEmpty()) {
             item(key = "upcoming_section", contentType = "upcoming_section") {
                 LaunchedEffect(upcomingPendingScrollToStart.intValue) {
                     if (upcomingPendingScrollToStart.intValue > 0) {

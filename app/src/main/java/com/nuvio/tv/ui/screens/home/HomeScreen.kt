@@ -535,7 +535,9 @@ private fun ClassicHomeRoute(
 ) {
     val focusState by viewModel.focusState.collectAsStateWithLifecycle()
     val scrollToTopTrigger by viewModel.scrollToTopTrigger.collectAsStateWithLifecycle()
+    val returningSeries by viewModel.returningSeries.collectAsStateWithLifecycle()
     ClassicHomeContent(
+        returningSeries = returningSeries,
         onTopPicks = viewModel::onTopPicks,
         uiState = uiState,
         posterCardStyle = posterCardStyle,
