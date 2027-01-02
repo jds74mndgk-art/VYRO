@@ -104,6 +104,33 @@ interface TmdbApi {
         @Query("api_key") apiKey: String
     ): Response<TmdbMovieAvailabilityResponse>
 
+    /** A film's whole detail page in one request. */
+    @GET("movie/{movie_id}?append_to_response=credits,release_dates,images,videos,recommendations,similar")
+    suspend fun getMoviePage(
+        @Path("movie_id") movieId: Int,
+        @Query("api_key") apiKey: String,
+        @Query("language") language: String,
+        @Query("include_image_language") includeImageLanguage: String,
+        @Query("include_video_language") includeVideoLanguage: String
+    ): Response<TmdbTitlePageResponse>
+
+    /** A series' whole detail page, without episodes, in one request. */
+    @GET("tv/{tv_id}?append_to_response=aggregate_credits,content_ratings,external_ids,images,videos,recommendations,similar")
+    suspend fun getTvPage(
+        @Path("tv_id") tvId: Int,
+        @Query("api_key") apiKey: String,
+        @Query("language") language: String,
+        @Query("include_image_language") includeImageLanguage: String,
+        @Query("include_video_language") includeVideoLanguage: String
+    ): Response<TmdbTitlePageResponse>
+
+    @GET("person/{person_id}?append_to_response=combined_credits")
+    suspend fun getPersonPage(
+        @Path("person_id") personId: Int,
+        @Query("api_key") apiKey: String,
+        @Query("language") language: String
+    ): Response<TmdbPersonPageResponse>
+
     @GET("tv/{tv_id}/content_ratings")
     suspend fun getTvContentRatings(
         @Path("tv_id") tvId: Int,
@@ -477,7 +504,9 @@ data class TmdbDetailsResponse(
 data class TmdbSeasonSummary(
     @Json(name = "season_number") val seasonNumber: Int? = null,
     @Json(name = "episode_count") val episodeCount: Int? = null,
-    @Json(name = "air_date") val airDate: String? = null
+    @Json(name = "air_date") val airDate: String? = null,
+    @Json(name = "name") val name: String? = null,
+    @Json(name = "poster_path") val posterPath: String? = null
 )
 
 @JsonClass(generateAdapter = true)
@@ -901,4 +930,58 @@ data class TmdbNetworkDetailsResponse(
     @Json(name = "homepage") val homepage: String? = null,
     @Json(name = "logo_path") val logoPath: String? = null,
     @Json(name = "origin_country") val originCountry: String? = null
+)
+
+@JsonClass(generateAdapter = true)
+data class TmdbTitlePageResponse(
+    @Json(name = "id") val id: Int,
+    @Json(name = "title") val title: String? = null,
+    @Json(name = "name") val name: String? = null,
+    @Json(name = "original_title") val originalTitle: String? = null,
+    @Json(name = "original_name") val originalName: String? = null,
+    @Json(name = "original_language") val originalLanguage: String? = null,
+    @Json(name = "overview") val overview: String? = null,
+    @Json(name = "poster_path") val posterPath: String? = null,
+    @Json(name = "backdrop_path") val backdropPath: String? = null,
+    @Json(name = "release_date") val releaseDate: String? = null,
+    @Json(name = "first_air_date") val firstAirDate: String? = null,
+    @Json(name = "last_air_date") val lastAirDate: String? = null,
+    @Json(name = "status") val status: String? = null,
+    @Json(name = "runtime") val runtime: Int? = null,
+    @Json(name = "vote_average") val voteAverage: Double? = null,
+    @Json(name = "vote_count") val voteCount: Int? = null,
+    @Json(name = "genres") val genres: List<TmdbGenre>? = null,
+    /** Films only: series have it under [externalIds]. */
+    @Json(name = "imdb_id") val imdbId: String? = null,
+    @Json(name = "external_ids") val externalIds: TmdbImdbReference? = null,
+    @Json(name = "created_by") val createdBy: List<TmdbCreatedBy>? = null,
+    @Json(name = "seasons") val seasons: List<TmdbSeasonSummary>? = null,
+    @Json(name = "credits") val credits: TmdbCreditsResponse? = null,
+    @Json(name = "aggregate_credits") val aggregateCredits: TmdbAggregateCreditsResponse? = null,
+    @Json(name = "release_dates") val releaseDates: TmdbMovieReleaseDatesResponse? = null,
+    @Json(name = "content_ratings") val contentRatings: TmdbTvContentRatingsResponse? = null,
+    @Json(name = "images") val images: TmdbImagesResponse? = null,
+    @Json(name = "videos") val videos: TmdbVideoList? = null,
+    @Json(name = "recommendations") val recommendations: TmdbDiscoverResponse? = null,
+    @Json(name = "similar") val similar: TmdbDiscoverResponse? = null
+)
+
+@JsonClass(generateAdapter = true)
+data class TmdbImdbReference(@Json(name = "imdb_id") val imdbId: String? = null)
+
+/** [TmdbVideosResponse] without the id, which an appended list does not have. */
+@JsonClass(generateAdapter = true)
+data class TmdbVideoList(@Json(name = "results") val results: List<TmdbVideoResult>? = null)
+
+@JsonClass(generateAdapter = true)
+data class TmdbPersonPageResponse(
+    @Json(name = "id") val id: Int,
+    @Json(name = "name") val name: String? = null,
+    @Json(name = "biography") val biography: String? = null,
+    @Json(name = "birthday") val birthday: String? = null,
+    @Json(name = "deathday") val deathday: String? = null,
+    @Json(name = "place_of_birth") val placeOfBirth: String? = null,
+    @Json(name = "profile_path") val profilePath: String? = null,
+    @Json(name = "known_for_department") val knownForDepartment: String? = null,
+    @Json(name = "combined_credits") val credits: TmdbPersonCreditsResponse? = null
 )

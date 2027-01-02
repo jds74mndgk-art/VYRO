@@ -6,6 +6,8 @@ import com.nuvio.tv.data.local.database.CachedMetadata
 import com.nuvio.tv.data.local.database.MetadataCacheDao
 import com.nuvio.tv.data.remote.api.TmdbApi
 import com.nuvio.tv.data.remote.api.TmdbMovieAvailabilityResponse
+import com.nuvio.tv.domain.model.ContentType
+import com.nuvio.tv.domain.model.MetaPreview
 import com.squareup.moshi.JsonDataException
 import java.io.IOException
 import java.time.Instant
@@ -15,6 +17,9 @@ import java.time.format.DateTimeParseException
 import java.util.concurrent.TimeUnit
 import javax.inject.Inject
 import javax.inject.Singleton
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withPermit
 import kotlinx.serialization.Serializable
@@ -136,6 +141,22 @@ class FilmReleaseRepository internal constructor(
         val CINEMA_TYPES = setOf(2, 3)
         val RECHECK_MS = TimeUnit.DAYS.toMillis(1)
     }
+}
+
+/** Keeps the series that started and the films that can be watched at home. Ids are `tmdb:<id>`. */
+internal suspend fun FilmReleaseRepository.onlyAtHome(titles: List<MetaPreview>): List<MetaPreview> = coroutineScope {
+    val today = today()
+    titles.map { title ->
+        async {
+            val available = if (title.type == ContentType.MOVIE) {
+                val id = title.id.removePrefix("tmdb:").toIntOrNull()
+                id != null && status(id, title.released) == FilmStatus.AtHome
+            } else {
+                title.released.toDate()?.let { it <= today } == true
+            }
+            title.takeIf { available }
+        }
+    }.awaitAll().filterNotNull()
 }
 
 /** Reads the day from `yyyy-MM-dd`, with or without a time behind it. */
