@@ -1462,7 +1462,7 @@ internal fun PlayerRuntimeController.initializePlayer(
                             tryShowParentalGuide()
                             emitScrobbleStart()
                         } else {
-                            if (userPausedManually) schedulePauseOverlay() else cancelPauseOverlay()
+                            if (userPausedManually) schedulePauseOverlay(PAUSE_OVERLAY_AFTER_PAUSE_MS) else cancelPauseOverlay()
                             if (playbackState == Player.STATE_ENDED || playbackState == Player.STATE_IDLE) {
                                 stopProgressUpdates()
                             }

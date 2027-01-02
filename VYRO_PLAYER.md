@@ -35,6 +35,10 @@ Nieuw bouwen: de interface met drie functies en de `PlaybackSession`-interface.
 
 Verwijderen kan later (groep H): statistieken, party, parental guide, uitgebreide synchronisatie en automatische ondertitelsynchronisatie. mpv blijft tot de test op de eigen tv.
 
+## Gebouwd (fase 11, interface)
+
+De balk heeft play/pauze, Geluid, Ondertiteling en Info (bij series ook Afleveringen en Volgende). Panelen rechts staan in `VyroPlayerPanels.kt`; bronkeuze zit onder Info. Het pauzescherm toont kwaliteitsbadges (`VyroPlayerLabels.kt`). Snelheid, beeldverhouding, hoofdstukken, schijftitels, enginewissel, externe speler, statistieken, ondertitelopmaak behalve grootte, geluidsversterking en middenmix zitten niet meer in het menu. De oude schermcode staat nog in de map en kan met groep H weg.
+
 ## Interface
 
 Naast afspelen, pauzeren en spoelen zijn er drie functies: audio, ondertitels en streams.
