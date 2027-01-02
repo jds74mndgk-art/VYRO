@@ -39,7 +39,9 @@ data class MetaPreview(
     val mdbListRatings: MDBListRatings? = null,
     val mdbListRatingOrder: List<String> = MDBListSettings.DEFAULT_RATING_ORDER,
     /** Shown in place of the year for a film that is not available at home yet. */
-    val releaseNote: String? = null
+    val releaseNote: String? = null,
+    /** A line about this title for the top of the homepage. */
+    val notice: String? = null
 ) {
     val apiType: String
         get() = type.toApiString(rawType)

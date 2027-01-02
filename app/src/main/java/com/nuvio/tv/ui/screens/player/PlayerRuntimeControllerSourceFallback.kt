@@ -2,6 +2,7 @@ package com.nuvio.tv.ui.screens.player
 
 import com.nuvio.tv.core.logging.Log
 import com.nuvio.tv.R
+import com.nuvio.tv.core.player.SlowSources
 import com.nuvio.tv.core.player.StreamAutoPlaySelector
 import com.nuvio.tv.data.local.PlayerSettings
 import com.nuvio.tv.domain.model.Stream
@@ -24,7 +25,12 @@ internal fun PlayerRuntimeController.scheduleSourceStartupTimeout() {
     val url = currentStreamUrl
     sourceStartupTimeoutJob = scope.launch {
         val timeoutSeconds = streamAutoPlayFallbackStartupTimeoutSeconds
-        delay(timeoutSeconds * 1_000L)
+        val slowSeconds = minOf(SlowSources.SLOW_START_SECONDS, timeoutSeconds)
+        delay(slowSeconds * 1_000L)
+        if (hasRenderedFirstFrame || currentStreamUrl != url) return@launch
+        if (_uiState.value.error != null || isInBackground) return@launch
+        markCurrentSourceSlow()
+        delay((timeoutSeconds - slowSeconds) * 1_000L)
         if (hasRenderedFirstFrame || currentStreamUrl != url) return@launch
         if (_uiState.value.error != null || isInBackground) return@launch
         // The last source allowed keeps loading, as it would without the fallback.
@@ -34,6 +40,17 @@ internal fun PlayerRuntimeController.scheduleSourceStartupTimeout() {
             Log.w(PlayerRuntimeController.TAG, "Source showed no first frame in ${timeoutSeconds}s, falling back")
         }
     }
+}
+
+/** Automatic selection passes over this source for a day while there is another one. */
+private fun PlayerRuntimeController.markCurrentSourceSlow() {
+    val state = _uiState.value
+    SlowSources.mark(
+        filename = currentFilename,
+        infoHash = state.currentStreamInfoHash,
+        fileIdx = state.currentStreamFileIdx,
+        url = currentStreamUrl
+    )
 }
 
 /**
@@ -80,6 +97,7 @@ internal fun PlayerRuntimeController.tryFallbackToNextSourceAfterError(errorMess
     if (hasRenderedFirstFrame && !tunneledFirstFrameAssumed) return false
     val failedUrl = currentStreamUrl
     if (failedUrl.isBlank() || failedUrl != autoSelectedSourceUrl) return false
+    markCurrentSourceSlow()
     if (sourceFallbackAttempts >= streamAutoPlayFallbackMaxSources) {
         // The last source tried was saved for reuse when it started playing, but it failed.
         streamCacheKey?.let { key -> scope.launch { streamLinkCacheDataStore.remove(key) } }

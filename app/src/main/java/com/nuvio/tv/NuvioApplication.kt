@@ -82,6 +82,7 @@ class NuvioApplication : Application(), SingletonImageLoader.Factory {
         MemoryBudget.init(this)
         super.onCreate()
         tmdbKeyStore.load()
+        com.nuvio.tv.core.player.SlowSources.attach(this)
         androidx.media3.common.util.Log.setLogger(RedactingMedia3Logger)
         registerActivityLifecycleCallbacks(object : ActivityLifecycleCallbacks {
             override fun onActivityCreated(activity: Activity, savedInstanceState: Bundle?) {

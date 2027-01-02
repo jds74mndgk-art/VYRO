@@ -11,12 +11,15 @@ import com.nuvio.tv.domain.model.TitleDetail
 import com.nuvio.tv.domain.model.Video
 import com.nuvio.tv.domain.model.artworkKey
 import com.nuvio.tv.domain.repository.DetailResult
+import com.nuvio.tv.domain.repository.StreamRepository
 import com.nuvio.tv.domain.repository.TitleDetailRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
@@ -31,13 +34,15 @@ data class VyroDetailExtras(
 class VyroDetailViewModel @Inject constructor(
     private val repository: TitleDetailRepository,
     private val tmdbService: TmdbService,
-    private val artworkChoices: ArtworkChoiceStore
+    private val artworkChoices: ArtworkChoiceStore,
+    private val streamRepository: StreamRepository
 ) : ViewModel() {
 
     private val _state = MutableStateFlow(VyroDetailExtras())
     val state: StateFlow<VyroDetailExtras> = _state.asStateFlow()
 
     private var loadedId: String? = null
+    private var prefetchJob: Job? = null
     private val requestedSeasons = mutableSetOf<Int>()
 
     fun load(meta: Meta, season: Int?) {
@@ -63,6 +68,17 @@ class VyroDetailViewModel @Inject constructor(
             }
         } else {
             season?.let(::loadSeason)
+        }
+    }
+
+    /**
+     * Searches the sources of what Play would start, so Play finds them ready. The stream
+     * repository shares and keeps the search, so nothing is done with the results here.
+     */
+    fun prefetchStreams(type: String, videoId: String, season: Int?, episode: Int?) {
+        prefetchJob?.cancel()
+        prefetchJob = viewModelScope.launch {
+            streamRepository.getStreamsFromAllAddons(type, videoId, season, episode).collect()
         }
     }
 

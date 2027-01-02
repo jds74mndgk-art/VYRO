@@ -302,13 +302,14 @@ fun HeroCarousel(
             horizontalAlignment = Alignment.End,
             verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
         ) {
-            if (showRank) {
+            // The announced series is not part of the ranking, so it takes no number.
+            if (showRank && items[safeActiveIndex].notice == null) {
                 val type = items[safeActiveIndex].apiType
                 val isSeries = type.equals("series", ignoreCase = true) || type.equals("tv", ignoreCase = true)
                 Text(
                     text = stringResource(
                         if (isSeries) R.string.hero_rank_series else R.string.hero_rank_movie,
-                        safeActiveIndex + 1
+                        safeActiveIndex + 1 - (0 until safeActiveIndex).count { items[it].notice != null }
                     ),
                     style = MaterialTheme.typography.labelLarge,
                     fontWeight = FontWeight.Bold,
@@ -458,6 +459,15 @@ private fun HeroCarouselSlide(
                 .fillMaxWidth(),
             verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)
         ) {
+            item.notice?.let { notice ->
+                Text(
+                    text = notice,
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
+                    color = NuvioTheme.palette.accentGradient.last(),
+                    maxLines = 2
+                )
+            }
             if (rank != null) {
                 val isSeries = item.apiType.equals("series", ignoreCase = true) || item.apiType.equals("tv", ignoreCase = true)
                 Text(

@@ -3361,4 +3361,8 @@
     <string name="profile_setup_title">Skapa din profil</string>
     <string name="profile_setup_name">Namn</string>
     <string name="profile_setup_done">Klar</string>
+    <string name="hero_season_from">Din serie fortsätter: säsong %1$d från %2$s</string>
+    <string name="hero_season_now">Din serie fortsätter: säsong %1$d är här</string>
+    <string name="home_upcoming_note">S%1$d A%2$d · %3$s</string>
+    <string name="home_row_upcoming_for_you">Kommer snart för dig</string>
 </resources>

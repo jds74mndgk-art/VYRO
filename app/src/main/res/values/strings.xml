@@ -3391,4 +3391,8 @@
     <string name="profile_setup_title">Create your profile</string>
     <string name="profile_setup_name">Name</string>
     <string name="profile_setup_done">Done</string>
+    <string name="hero_season_from">Your series continues: season %1$d from %2$s</string>
+    <string name="hero_season_now">Your series continues: season %1$d is here</string>
+    <string name="home_upcoming_note">S%1$d E%2$d · %3$s</string>
+    <string name="home_row_upcoming_for_you">Coming soon for you</string>
 </resources>

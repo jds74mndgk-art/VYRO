@@ -127,6 +127,33 @@ object PlayerNextEpisodeRules {
         }
     }
 
+    /**
+     * True shortly before the next-episode button or the skip-outro button appears, so the
+     * next episode's sources are found by then.
+     */
+    fun shouldPreloadNextEpisode(
+        positionMs: Long,
+        durationMs: Long,
+        skipIntervals: List<SkipInterval>,
+        thresholdMode: NextEpisodeThresholdMode,
+        thresholdPercent: Float,
+        thresholdMinutesBeforeEnd: Float
+    ): Boolean {
+        val soonMs = positionMs + PRELOAD_LEAD_MS
+        val outroStartMs = skipIntervals
+            .filter { it.type in OUTRO_SEGMENT_TYPES }
+            .map { (it.startTime * 1_000.0).toLong() }
+            .filter { durationMs <= 0L || it < durationMs }
+            .minOrNull()
+        val postCreditsStartMs = postCreditsSkipStartMs(skipIntervals, durationMs)
+        return shouldShowNextEpisodeCard(
+            soonMs, durationMs, skipIntervals, thresholdMode, thresholdPercent, thresholdMinutesBeforeEnd
+        ) ||
+            (durationMs > 0L && durationMs - positionMs <= PRELOAD_LEAD_MS) ||
+            (outroStartMs != null && soonMs >= outroStartMs) ||
+            (postCreditsStartMs != null && soonMs >= postCreditsStartMs)
+    }
+
     fun postCreditsSkipStartMs(
         skipIntervals: List<SkipInterval>,
         durationMs: Long
@@ -171,6 +198,8 @@ object PlayerNextEpisodeRules {
 
     /** How close to the duration MPV treats as the end of the file. */
     const val NEAR_END_MS = 500L
+
+    const val PRELOAD_LEAD_MS = 30_000L
 
     private fun userThresholdPositionMs(
         durationMs: Long,
