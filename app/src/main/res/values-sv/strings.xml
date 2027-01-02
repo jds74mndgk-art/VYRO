@@ -1433,6 +1433,9 @@
     <string name="library_sort_trakt_order">Trakt-ordning</string>
     <string name="library_sort_provider_order">Källans ordning</string>
     <string name="library_sort_added_desc">Tillagd ↓</string>
+    <string name="library_sort_button_added">Senast tillagda</string>
+    <string name="library_sort_button_released">Nyaste först</string>
+    <string name="library_sort_button_title">A–Ö</string>
     <string name="library_sort_added_asc">Tillagd ↑</string>
     <string name="library_sort_released_desc">Utgivningsdatum ↓</string>
     <string name="library_sort_released_asc">Utgivningsdatum ↑</string>
