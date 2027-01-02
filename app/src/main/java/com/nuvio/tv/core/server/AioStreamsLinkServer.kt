@@ -7,11 +7,13 @@ import java.security.SecureRandom
 /**
  * One form on the home network where a phone can send the AIOStreams address to the TV. It only accepts an address
  * and never shows the stored one. The path holds a random code, so only someone who sees the QR code can use it.
+ * The Nuvio import uses the same page for a pasted list, with a larger limit.
  */
 class AioStreamsLinkServer private constructor(
     port: Int,
     private val token: String,
     private val page: String,
+    private val maxBodyBytes: Long,
     private val onSubmit: (String) -> Reply
 ) : NanoHTTPD(port) {
 
@@ -30,7 +32,7 @@ class AioStreamsLinkServer private constructor(
 
     private fun receive(session: IHTTPSession): Response {
         val length = session.headers["content-length"]?.toLongOrNull()
-        if (length == null || length > MAX_BODY_BYTES) return text(Response.Status.BAD_REQUEST, "Too large")
+        if (length == null || length > maxBodyBytes) return text(Response.Status.BAD_REQUEST, "Too large")
         val body = HashMap<String, String>()
         try {
             session.parseBody(body)
@@ -52,7 +54,7 @@ class AioStreamsLinkServer private constructor(
     }
 
     companion object {
-        private const val MAX_BODY_BYTES = 16 * 1024L
+        private const val MAX_URL_BYTES = 16 * 1024L
 
         /** Short enough to type over from the TV, without characters that look alike. */
         private const val CODE_LENGTH = 6
@@ -60,11 +62,15 @@ class AioStreamsLinkServer private constructor(
         private const val FIRST_PORT = 8120
         private const val ATTEMPTS = 10
 
-        fun start(page: String, onSubmit: (String) -> Reply): AioStreamsLinkServer? {
+        fun start(
+            page: String,
+            maxBodyBytes: Long = MAX_URL_BYTES,
+            onSubmit: (String) -> Reply
+        ): AioStreamsLinkServer? {
             val random = SecureRandom()
             val token = String(CharArray(CODE_LENGTH) { CODE_CHARACTERS[random.nextInt(CODE_CHARACTERS.length)] })
             for (port in FIRST_PORT until FIRST_PORT + ATTEMPTS) {
-                val server = AioStreamsLinkServer(port, token, page, onSubmit)
+                val server = AioStreamsLinkServer(port, token, page, maxBodyBytes, onSubmit)
                 try {
                     server.start(SOCKET_READ_TIMEOUT, true)
                     return server
@@ -75,7 +81,14 @@ class AioStreamsLinkServer private constructor(
             return null
         }
 
-        fun page(title: String, hint: String, button: String, sending: String, failed: String): String = """
+        fun page(
+            title: String,
+            hint: String,
+            button: String,
+            sending: String,
+            failed: String,
+            placeholder: String = "https://…/manifest.json"
+        ): String = """
             <!doctype html><html><head><meta charset="utf-8">
             <meta name="viewport" content="width=device-width,initial-scale=1"><title>VYRO</title>
             <style>
@@ -88,12 +101,12 @@ class AioStreamsLinkServer private constructor(
             #r{margin-top:18px;color:#fff}
             </style></head><body><main><h1>${escape(title)}</h1><p>${escape(hint)}</p>
             <form id="f"><textarea id="u" required autocomplete="off" autocapitalize="off" spellcheck="false"
-            aria-label="${escape(title)}" placeholder="https://…/manifest.json"></textarea>
+            aria-label="${escape(title)}" placeholder="${escape(placeholder)}"></textarea>
             <button id="b">${escape(button)}</button></form><p id="r" role="status"></p></main>
             <script>
             var f=document.getElementById('f'),u=document.getElementById('u'),b=document.getElementById('b'),r=document.getElementById('r');
             f.addEventListener('submit',async function(e){e.preventDefault();b.disabled=true;r.textContent='${escape(sending)}';
-            try{var a=await fetch(location.pathname,{method:'POST',headers:{'Content-Type':'text/plain'},body:u.value.trim()});
+            try{var a=await fetch(location.pathname,{method:'POST',headers:{'Content-Type':'text/plain; charset=utf-8'},body:u.value.trim()});
             r.textContent=await a.text();if(a.ok){f.remove()}}catch(x){r.textContent='${escape(failed)}'}b.disabled=false});
             </script></body></html>
         """.trimIndent()
