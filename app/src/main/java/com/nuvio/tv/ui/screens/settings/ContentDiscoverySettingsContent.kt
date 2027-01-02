@@ -12,6 +12,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Extension
+import androidx.compose.material.icons.filled.FileDownload
 import androidx.compose.material.icons.filled.FolderOpen
 import androidx.compose.material.icons.filled.Link
 import androidx.compose.material.icons.filled.Power
@@ -28,6 +29,7 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.tv.material3.ExperimentalTvMaterial3Api
 import com.nuvio.tv.R
 
@@ -41,6 +43,7 @@ internal fun ContentDiscoverySettingsContent(
     initialFocusRequester: FocusRequester?
 ) {
     var showAioStreams by rememberSaveable { mutableStateOf(false) }
+    val nuvioImport: NuvioImportViewModel = hiltViewModel()
     var returnFocusRow by rememberSaveable { mutableStateOf(AIOSTREAMS_ROW) }
     val hubAioStreamsRequester = remember { FocusRequester() }
     val aioStreamsPageRequester = remember { FocusRequester() }
@@ -62,6 +65,8 @@ internal fun ContentDiscoverySettingsContent(
         runCatching { requester.requestFocus() }
     }
 
+    NuvioImportDialog(nuvioImport)
+
     if (showAioStreams) {
         AioStreamsSettingsContent(initialFocusRequester = aioStreamsPageRequester)
     } else {
@@ -82,6 +87,7 @@ internal fun ContentDiscoverySettingsContent(
                 returnFocusRow = AIOSTREAMS_ROW
                 showAioStreams = true
             },
+            onImportFromNuvio = nuvioImport::showPhoneCode,
             showCatalogOrder = showCatalogOrder,
             showCollections = showCollections,
             initialFocusRequester = initialFocusRequester,
@@ -102,6 +108,7 @@ private fun ContentDiscoveryHub(
     onNavigateToCatalogOrder: () -> Unit,
     onNavigateToCollections: () -> Unit,
     onNavigateToAioStreams: () -> Unit,
+    onImportFromNuvio: () -> Unit,
     showCatalogOrder: Boolean,
     showCollections: Boolean,
     initialFocusRequester: FocusRequester?,
@@ -137,6 +144,12 @@ private fun ContentDiscoveryHub(
                     onClick = onNavigateToAioStreams,
                     leadingIcon = Icons.Default.Link,
                     modifier = rowModifier(AIOSTREAMS_ROW).focusRequester(aioStreamsFocusRequester)
+                )
+                SettingsActionRow(
+                    title = stringResource(R.string.nuvio_import_title),
+                    subtitle = stringResource(R.string.nuvio_import_row_subtitle),
+                    onClick = onImportFromNuvio,
+                    leadingIcon = Icons.Default.FileDownload
                 )
                 SettingsActionRow(
                     title = stringResource(R.string.addon_title),

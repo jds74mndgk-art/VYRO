@@ -1666,6 +1666,17 @@
     <string name="collection_editor_untitled_collection">Untitled Collection</string>
     <!-- AddonManagerScreen -->
     <string name="addon_title">Addons</string>
+    <string name="nuvio_import_title">Import from Nuvio</string>
+    <string name="nuvio_import_row_subtitle">Paste your Nuvio library and watch progress from your phone or computer</string>
+    <string name="nuvio_import_instruction">Scan the code, or open the link below on a device on the same network</string>
+    <string name="nuvio_import_web_hint">Open the library page of your Nuvio account, select everything, copy it and paste it here.</string>
+    <string name="nuvio_import_web_placeholder">Paste your library here</string>
+    <string name="nuvio_import_web_button">Import</string>
+    <string name="nuvio_import_busy">Importing…</string>
+    <string name="nuvio_import_result">Done. Added to your library: %1$d. Already there: %2$d. Watch progress: %3$d.</string>
+    <string name="nuvio_import_result_incomplete">Without picture or details: %1$d. Import again to retry them.</string>
+    <string name="nuvio_import_nothing">No titles found. Copy the whole library page of your Nuvio account.</string>
+    <string name="nuvio_import_failed">Import failed. Nothing is lost, try again.</string>
     <string name="aiostreams_title">AIOStreams</string>
     <string name="aiostreams_row_subtitle">Link the server your streams come from</string>
     <string name="aiostreams_subtitle">Your address is stored encrypted on this device and is never shown in full</string>
