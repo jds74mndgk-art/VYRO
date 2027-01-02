@@ -1,5 +1,10 @@
 package com.nuvio.tv.ui.screens.detail
 
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.material.icons.filled.Image
+import com.nuvio.tv.ui.components.LocalArtworkChoices
+import com.nuvio.tv.domain.model.artworkKey
+import com.nuvio.tv.domain.model.ArtworkChoice
 import androidx.compose.foundation.background
 import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.layout.Arrangement
@@ -179,6 +184,21 @@ fun VyroDetailContent(
         onEpisodeTargetConsumed()
     }
 
+    val choices = LocalArtworkChoices.current
+    val choice = choices[artworkKey(meta.apiType, meta.id)] ?: ArtworkChoice()
+    var choosingArtwork by remember(meta.id) { mutableStateOf(false) }
+    val posterChoices = detail?.posterChoices.orEmpty()
+    val backdropChoices = detail?.backdropChoices.orEmpty()
+    if (choosingArtwork) {
+        ArtworkDialog(
+            posters = posterChoices,
+            backdrops = backdropChoices,
+            choice = choice,
+            onChoose = { viewModel.chooseArtwork(meta, it) },
+            onDismiss = { choosingArtwork = false }
+        )
+    }
+
     Row(
         modifier = modifier
             .fillMaxSize()
@@ -188,7 +208,8 @@ fun VyroDetailContent(
     ) {
         ArtPanel(
             meta = meta,
-            image = detail?.artwork ?: detail?.backdrop ?: meta.backdropUrl ?: meta.poster,
+            image = choice.poster ?: detail?.artwork ?: detail?.backdrop ?: meta.backdropUrl ?: meta.poster,
+            title = detail?.title ?: meta.name,
             focusedEpisode = focusedEpisode,
             state = state,
             episodes = episodes,
@@ -198,7 +219,11 @@ fun VyroDetailContent(
         )
         Column(Modifier.weight(1f).fillMaxHeight()) {
             Header(meta, detail, isSeries, state)
-            Actions(meta, state, isSeries, actions, focus)
+            val chooseArtwork: () -> Unit = { choosingArtwork = true }
+            Actions(
+                meta, state, isSeries, actions, focus,
+                onChooseArtwork = chooseArtwork.takeIf { posterChoices.size > 1 || backdropChoices.size > 1 }
+            )
             Row(
                 modifier = Modifier
                     .padding(top = 12.dp, bottom = 6.dp)
@@ -328,6 +353,7 @@ private fun resumable(state: MetaDetailsUiState): WatchProgress? =
 private fun ArtPanel(
     meta: Meta,
     image: String?,
+    title: String,
     focusedEpisode: Video?,
     state: MetaDetailsUiState,
     episodes: List<Video>,
@@ -346,6 +372,16 @@ private fun ArtPanel(
         if (focusedEpisode != null) {
             EpisodePreview(focusedEpisode, fallbackImage = image)
             return@Box
+        }
+        // Without any picture the panel names the title; a loading picture covers the name.
+        if (image == null) {
+            Text(
+                title,
+                style = MaterialTheme.typography.headlineSmall,
+                color = NuvioTheme.colors.TextSecondary,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.align(Alignment.Center).padding(24.dp)
+            )
         }
         AsyncImage(image, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
         val progress = resumable(state) ?: return@Box
@@ -488,7 +524,8 @@ private fun Actions(
     state: MetaDetailsUiState,
     isSeries: Boolean,
     actions: VyroDetailActions,
-    focus: FocusMemory
+    focus: FocusMemory,
+    onChooseArtwork: (() -> Unit)?
 ) {
     val watched = if (isSeries) {
         remember(meta.videos, state.watchedEpisodes, state.episodeProgressMap) { allEpisodesWatched(meta, state) }
@@ -530,6 +567,14 @@ private fun Actions(
                 icon = Icons.Default.Replay,
                 description = stringResource(R.string.detail_btn_from_start),
                 modifier = focus.track("restart")
+            )
+        }
+        if (onChooseArtwork != null) {
+            VyroPill(
+                onClick = onChooseArtwork,
+                icon = Icons.Default.Image,
+                description = stringResource(R.string.vyro_artwork_title),
+                modifier = focus.track("artwork")
             )
         }
     }

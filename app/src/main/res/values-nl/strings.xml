@@ -3211,4 +3211,8 @@
     <string name="vyro_search_expected">Binnenkort</string>
     <string name="vyro_search_none">Niets gevonden</string>
     <string name="vyro_search_unavailable">Zoeken lukt nu niet</string>
+    <string name="vyro_artwork_title">Beeld kiezen</string>
+    <string name="vyro_artwork_poster">Poster</string>
+    <string name="vyro_artwork_backdrop">Achtergrond</string>
+    <string name="vyro_artwork_automatic">Automatisch</string>
 </resources>

@@ -38,7 +38,10 @@ data class TitleDetail(
     /** May hold films that are not out at home yet. */
     val similar: List<MetaPreview>,
     /** A second picture for the detail page, other than the poster and backdrop seen elsewhere. */
-    val artwork: String? = null
+    val artwork: String? = null,
+    /** Posters and backdrops to choose from by hand, the best first. */
+    val posterChoices: List<String> = emptyList(),
+    val backdropChoices: List<String> = emptyList()
 )
 
 @Immutable

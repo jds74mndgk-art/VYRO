@@ -1,6 +1,7 @@
 package com.nuvio.tv.data.tmdb
 
 import com.nuvio.tv.BuildConfig
+import com.nuvio.tv.data.artwork.ArtworkPicker
 import com.nuvio.tv.data.local.TmdbSettingsDataStore
 import com.nuvio.tv.data.local.database.MetadataCacheDao
 import com.nuvio.tv.data.remote.api.TmdbAggregateCreditsResponse
@@ -8,7 +9,6 @@ import com.nuvio.tv.data.remote.api.TmdbApi
 import com.nuvio.tv.data.remote.api.TmdbCreditsResponse
 import com.nuvio.tv.data.remote.api.TmdbDiscoverResult
 import com.nuvio.tv.data.remote.api.TmdbEpisode
-import com.nuvio.tv.data.remote.api.TmdbImage
 import com.nuvio.tv.data.remote.api.TmdbPersonPageResponse
 import com.nuvio.tv.data.remote.api.TmdbSeasonResponse
 import com.nuvio.tv.data.remote.api.TmdbTitlePageResponse
@@ -62,7 +62,7 @@ class TmdbDetailRepository internal constructor(
     override suspend fun title(tmdbId: Int, type: ContentType): DetailResult<TitleDetail> {
         val isSeries = type == ContentType.SERIES || type == ContentType.TV
         val path = if (isSeries) "tv" else "movie"
-        return load("title2/$path/$tmdbId", TITLE_FRESH_MS, titlePages, { it.trimmed() }) { language ->
+        return load("title3/$path/$tmdbId", TITLE_FRESH_MS, titlePages, { it.trimmed() }) { language ->
             val languages = "${language.substringBefore('-')},en,null"
             if (isSeries) api.getTvPage(tmdbId, apiKey, language, languages, languages)
             else api.getMoviePage(tmdbId, apiKey, language, languages, languages)
@@ -133,6 +133,12 @@ class TmdbDetailRepository internal constructor(
         val released = (if (isSeries) firstAirDate else releaseDate).orNull()
         val similarResults = recommendations?.results.orEmpty().ifEmpty { similar?.results.orEmpty() }
         val type = if (isSeries) ContentType.SERIES else ContentType.MOVIE
+        // The main poster and backdrop follow the app language; posters stay English.
+        val englishApp = language().startsWith("en")
+        val posters = ArtworkPicker.posters(images?.posters)
+        val backdrops = ArtworkPicker.backdrops(images?.backdrops)
+        val shownPoster = posterPath?.takeIf { englishApp } ?: posters.firstOrNull() ?: posterPath
+        val shownBackdrop = backdrops.firstOrNull() ?: backdropPath
         return TitleDetail(
             tmdbId = id,
             type = type,
@@ -141,9 +147,9 @@ class TmdbDetailRepository internal constructor(
             originalTitle = (originalTitle ?: originalName).orNull(),
             originalLanguage = originalLanguage.orNull(),
             description = overview.orNull(),
-            poster = image(posterPath, "w500"),
-            backdrop = image(backdropPath, "w1280"),
-            logo = image(logoPath(images?.logos.orEmpty()), "w500"),
+            poster = image(shownPoster, "w500"),
+            backdrop = image(shownBackdrop, "w1280"),
+            logo = image(ArtworkPicker.logo(images?.logos, originalLanguage.orNull()), "w500"),
             released = released,
             releaseInfo = years(released, isSeries),
             status = status.orNull(),
@@ -168,16 +174,18 @@ class TmdbDetailRepository internal constructor(
                 .filter { it.id != id && it.posterPath != null }
                 .mapNotNull { it.toPreview(type) }
                 .distinctBy { it.id },
-            artwork = artwork()
+            artwork = artwork(shownPoster, shownBackdrop),
+            posterChoices = posters.take(MAX_CHOICES).mapNotNull { image(it, "w500") },
+            backdropChoices = backdrops.take(MAX_CHOICES).mapNotNull { image(it, "w1280") }
         )
     }
 
     /** A poster without text crops best, then any other poster, then another backdrop. */
-    private fun TmdbTitlePageResponse.artwork(): String? {
-        val posters = images?.posters.orEmpty().filter { it.filePath != null && it.filePath != posterPath }
-        val poster = posters.firstOrNull { it.iso6391 == null } ?: posters.firstOrNull()
-        return image(poster?.filePath, "w780")
-            ?: image(images?.backdrops?.firstOrNull { it.filePath != null && it.filePath != backdropPath }?.filePath, "w1280")
+    private fun TmdbTitlePageResponse.artwork(shownPoster: String?, shownBackdrop: String?): String? {
+        val poster = ArtworkPicker.textlessPosters(images?.posters).firstOrNull { it != shownPoster }
+            ?: ArtworkPicker.posters(images?.posters).firstOrNull { it != shownPoster }
+        return image(poster, "w780")
+            ?: image(ArtworkPicker.backdrops(images?.backdrops).firstOrNull { it != shownBackdrop }, "w1280")
     }
 
     private fun TmdbTitlePageResponse.filmCast() = credits?.cast.orEmpty().mapNotNull {
@@ -201,7 +209,7 @@ class TmdbDetailRepository internal constructor(
     /** Without an id or a name there is no person page to open. */
     private fun person(id: Int?, name: String?, role: String?, photo: String?): MetaCastMember? {
         if (id == null || name.isNullOrBlank()) return null
-        return MetaCastMember(name, role.orNull(), image(photo, "w300"), id)
+        return MetaCastMember(name, role.orNull(), image(photo, "w185"), id)
     }
 
     private fun TmdbTitlePageResponse.ageRating(isSeries: Boolean): String? =
@@ -222,13 +230,6 @@ class TmdbDetailRepository internal constructor(
             status != "Ended" && status != "Canceled" -> "$start-"
             end == null || end == start -> start
             else -> "$start-$end"
-        }
-    }
-
-    private fun logoPath(logos: List<TmdbImage>): String? {
-        val preferred = language().substringBefore('-')
-        return listOf(preferred, "en", null).firstNotNullOfOrNull { code ->
-            logos.firstOrNull { it.iso6391 == code && it.filePath != null }?.filePath
         }
     }
 
@@ -364,6 +365,7 @@ class TmdbDetailRepository internal constructor(
     private companion object {
         const val MAX_CAST = 100
         const val MAX_IMAGES = 30
+        const val MAX_CHOICES = 10
         const val DIRECTOR = "Director"
         val WRITING_JOBS = setOf("Writer", "Screenplay", "Creator")
 

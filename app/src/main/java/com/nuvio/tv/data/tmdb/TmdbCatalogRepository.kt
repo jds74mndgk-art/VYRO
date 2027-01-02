@@ -7,6 +7,7 @@ import com.nuvio.tv.data.remote.api.TmdbApi
 import com.nuvio.tv.data.remote.api.TmdbDiscoverResponse
 import com.nuvio.tv.data.remote.api.TmdbDiscoverResult
 import com.nuvio.tv.domain.repository.DetailResult
+import java.io.IOException
 import java.util.concurrent.TimeUnit
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -200,7 +201,7 @@ class TmdbCatalogRepository internal constructor(
             freshMs = freshMs,
             encode = { json.encodeToString(TmdbPage.serializer(), it) },
             decode = ::decode,
-            request = { request(apiKey, language) },
+            request = { withEnglishPosters(language, request) },
             convert = { it.toPage(type, page) }
         )
         return when (result) {
@@ -208,6 +209,25 @@ class TmdbCatalogRepository internal constructor(
             DetailResult.InvalidKey -> TmdbResult.InvalidKey
             else -> TmdbResult.Unavailable
         }
+    }
+
+    /** Posters stay English when the app speaks another language. That costs a second request. */
+    private suspend fun withEnglishPosters(
+        language: String,
+        request: suspend (apiKey: String, language: String) -> Response<TmdbDiscoverResponse>
+    ): Response<TmdbDiscoverResponse> {
+        val localized = request(apiKey, language)
+        val body = localized.body()
+        if (language.startsWith("en") || !localized.isSuccessful || body == null) return localized
+        val english = try {
+            request(apiKey, "en-US").body()?.results.orEmpty()
+        } catch (e: IOException) {
+            return localized
+        }
+        val posters = english.mapNotNull { r -> r.posterPath?.let { (r.mediaType to r.id) to it } }.toMap()
+        return Response.success(
+            body.copy(results = body.results?.map { it.copy(posterPath = posters[it.mediaType to it.id] ?: it.posterPath) })
+        )
     }
 
     private fun decode(stored: String): TmdbPage? = try {

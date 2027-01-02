@@ -3285,4 +3285,8 @@
     <string name="vyro_search_expected">Coming soon</string>
     <string name="vyro_search_none">Nothing found</string>
     <string name="vyro_search_unavailable">Search is not available right now</string>
+    <string name="vyro_artwork_title">Choose artwork</string>
+    <string name="vyro_artwork_poster">Poster</string>
+    <string name="vyro_artwork_backdrop">Background</string>
+    <string name="vyro_artwork_automatic">Automatic</string>
 </resources>

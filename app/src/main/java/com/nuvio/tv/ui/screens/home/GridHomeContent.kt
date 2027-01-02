@@ -1073,7 +1073,7 @@ private fun GridCollectionFolderCard(
                         model = coverRequest,
                         contentDescription = folder.title,
                         modifier = coverModifier.fillMaxSize().clip(cardShape),
-                        contentScale = ContentScale.FillBounds,
+                        contentScale = ContentScale.Crop,
                         onSuccess = { loadedCover.value = it.result.image }
                     )
                 } else if (!folder.coverEmoji.isNullOrBlank()) {

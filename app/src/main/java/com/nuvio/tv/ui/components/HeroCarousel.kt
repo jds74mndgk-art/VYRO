@@ -82,6 +82,7 @@ import androidx.tv.material3.Text
 import com.nuvio.tv.ui.util.StableList
 import com.nuvio.tv.ui.util.recompositionHighlighter
 import coil3.compose.AsyncImage
+import coil3.imageLoader
 import coil3.request.ImageRequest
 import coil3.request.colorSpace
 import coil3.request.crossfade
@@ -101,6 +102,7 @@ import kotlinx.coroutines.withTimeoutOrNull
 import androidx.compose.runtime.snapshotFlow
 
 private const val AUTO_ADVANCE_INTERVAL_MS = 10000L
+private const val HERO_PRELOAD_DELAY_MS = 2000L
 private val YEAR_REGEX = Regex("""\b\d{4}\b""")
 
 internal fun resolveHeroActiveIndex(activeIndex: Int, itemCount: Int): Int {
@@ -200,8 +202,16 @@ fun HeroCarousel(
             }
     ) {
         if (showBackdrop) {
+            // The next title's picture is fetched ahead, so the change does not show an empty screen.
+            val next = heroBackdropRequest(items[(safeActiveIndex + 1) % items.size].withChosenArtwork(), fullPage = true)
+            val context = LocalContext.current
+            LaunchedEffect(next) {
+                if (items.size <= 1) return@LaunchedEffect
+                delay(HERO_PRELOAD_DELAY_MS)
+                context.imageLoader.enqueue(next)
+            }
             HeroCarouselBackdrop(
-                item = items[safeActiveIndex],
+                item = items[safeActiveIndex].withChosenArtwork(),
                 fullPage = true,
                 modifier = Modifier.fillMaxSize()
             )
@@ -590,29 +600,7 @@ internal fun HeroCarouselBackdrop(
     fullPage: Boolean,
     modifier: Modifier = Modifier
 ) {
-    val context = LocalContext.current
-    val density = LocalDensity.current
-    val configuration = LocalConfiguration.current
-    val requestWidthPx = remember(configuration.screenWidthDp, density) {
-        with(density) { configuration.screenWidthDp.dp.roundToPx() }.coerceAtLeast(1)
-    }
-    val requestHeightPx = remember(configuration.screenHeightDp, density, fullPage) {
-        val height = if (fullPage) configuration.screenHeightDp.dp else 400.dp
-        with(density) { height.roundToPx() }.coerceAtLeast(1)
-    }
-    val backdropUrl = item.backdropUrl
-    val backgroundModel = remember(context, backdropUrl, requestWidthPx, requestHeightPx, fullPage) {
-        ImageRequest.Builder(context)
-            .data(backdropUrl)
-            .crossfade(false)
-            .size(width = requestWidthPx, height = requestHeightPx)
-            .apply {
-                if (fullPage && Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                    colorSpace(ColorSpace.get(ColorSpace.Named.SRGB))
-                }
-            }
-            .build()
-    }
+    val backgroundModel = heroBackdropRequest(item, fullPage)
     val bgColor = NuvioTheme.colors.Background
     val isRtl = LocalLayoutDirection.current == LayoutDirection.Rtl
 
@@ -705,4 +693,32 @@ private fun HeroCarouselPicture(model: ImageRequest) {
         )
     }
     HeroBackdropSlots(slots, Alignment.TopCenter) { slot -> slots.slotAlpha(slot, blend.value) }
+}
+
+/** The request for a hero picture, the same for showing it and for fetching it ahead. */
+@Composable
+private fun heroBackdropRequest(item: MetaPreview, fullPage: Boolean): ImageRequest {
+    val context = LocalContext.current
+    val density = LocalDensity.current
+    val configuration = LocalConfiguration.current
+    val requestWidthPx = remember(configuration.screenWidthDp, density) {
+        with(density) { configuration.screenWidthDp.dp.roundToPx() }.coerceAtLeast(1)
+    }
+    val requestHeightPx = remember(configuration.screenHeightDp, density, fullPage) {
+        val height = if (fullPage) configuration.screenHeightDp.dp else 400.dp
+        with(density) { height.roundToPx() }.coerceAtLeast(1)
+    }
+    val backdropUrl = item.backdropUrl
+    return remember(context, backdropUrl, requestWidthPx, requestHeightPx, fullPage) {
+        ImageRequest.Builder(context)
+            .data(backdropUrl)
+            .crossfade(false)
+            .size(width = requestWidthPx, height = requestHeightPx)
+            .apply {
+                if (fullPage && Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                    colorSpace(ColorSpace.get(ColorSpace.Named.SRGB))
+                }
+            }
+            .build()
+    }
 }

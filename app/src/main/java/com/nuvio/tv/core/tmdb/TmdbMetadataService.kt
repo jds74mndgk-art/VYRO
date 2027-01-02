@@ -10,6 +10,7 @@ import com.nuvio.tv.data.remote.api.TmdbCreditsResponse
 import com.nuvio.tv.data.remote.api.TmdbCrewMember
 import com.nuvio.tv.data.remote.api.TmdbDiscoverResult
 import com.nuvio.tv.data.remote.api.TmdbEpisode
+import com.nuvio.tv.data.artwork.ArtworkPicker
 import com.nuvio.tv.data.remote.api.TmdbImage
 import com.nuvio.tv.data.remote.api.TmdbPersonCreditCast
 import com.nuvio.tv.data.remote.api.TmdbPersonCreditCrew
@@ -299,15 +300,19 @@ class TmdbMetadataService(
                             tmdbId = network.id
                         )
                     }
-                val poster = buildImageUrl(details?.posterPath, size = "w500")
-                val backdrop = buildImageUrl(details?.backdropPath, size = "w1280")
+                // Posters stay English when the app speaks another language.
+                val englishPoster = ArtworkPicker.posters(images?.posters).firstOrNull()
+                    .takeUnless { normalizedLanguage.startsWith("en") }
+                val poster = buildImageUrl(englishPoster ?: details?.posterPath, size = "w500")
+                val backdrop = buildImageUrl(
+                    ArtworkPicker.backdrops(images?.backdrops).firstOrNull() ?: details?.backdropPath,
+                    size = "w1280"
+                )
 
                 val collectionId = details?.belongsToCollection?.id
                 val collectionName = details?.belongsToCollection?.name
 
-                val logoPath = images?.logos?.let {
-                    selectBestLocalizedImagePath(it, normalizedLanguage)
-                }
+                val logoPath = ArtworkPicker.logo(images?.logos, details?.originalLanguage)
 
                 val logo = buildImageUrl(logoPath, size = "w500")
 
