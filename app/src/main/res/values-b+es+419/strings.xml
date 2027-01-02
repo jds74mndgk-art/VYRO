@@ -3439,8 +3439,6 @@
     <string name="layout_use_episode_thumbnails_calendar_sub">Las tarjetas de póster no muestran miniaturas de episodios, así que esta opción solo se aplica al calendario de episodios. Si está desactivada, se usa el fondo.</string>
     <string name="layout_blur_calendar">Desenfocar episodios no vistos en el calendario</string>
     <string name="layout_blur_calendar_sub">Esta opción solo se aplica al calendario de episodios, porque las tarjetas de póster no muestran miniaturas de episodios.</string>
-    <string name="debrid_format_server_results">Usar en servidores multimedia</string>
-    <string name="debrid_format_server_results_description">Muestra los resultados de servidores multimedia con estas plantillas en lugar de sus detalles habituales.</string>
     <string name="subtitle_no_subtitles_found">No se encontraron subtítulos</string>
     <string name="calendar_title">Calendario</string>
     <string name="calendar_today">Hoy</string>
@@ -3509,4 +3507,5 @@
     <string name="subtitle_sync_stat_user_delay">Tu desfase</string>
     <string name="player_subtitles_turned_on">Subtítulos activados</string>
     <string name="player_subtitles_turned_off">Subtítulos desactivados</string>
+    <string name="home_empty_no_sources_title">No hay fuentes de contenido</string>
 </resources>

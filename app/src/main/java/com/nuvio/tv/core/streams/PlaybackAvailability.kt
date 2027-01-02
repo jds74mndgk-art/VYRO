@@ -24,8 +24,7 @@ internal data class PlaybackAvailability(
     val isLoaded: Boolean = false,
     /** True when the built-in Usenet sources are enabled and have a provider and an indexer. */
     val usenetReady: Boolean = false,
-    private val cachedMeta: (String, String) -> Meta? = { _, _ -> null },
-    private val serverStreams: (String, String) -> Boolean = { _, _ -> false }
+    private val cachedMeta: (String, String) -> Meta? = { _, _ -> null }
 ) {
     fun canStream(
         type: String,
@@ -35,6 +34,5 @@ internal data class PlaybackAvailability(
     ): Boolean = video?.takeIf { it.id == videoId }?.streams?.isNotEmpty() == true ||
         cachedMeta(type, contentId)?.videos?.any { it.id == videoId && it.streams.isNotEmpty() } == true ||
         addons.any { it.enabled && it.supportsStreamResource(type, videoId) } ||
-        (usenetReady && builtInUsenetCanSearch(type, videoId)) ||
-        serverStreams(type, videoId)
+        (usenetReady && builtInUsenetCanSearch(type, videoId))
 }

@@ -155,10 +155,9 @@ internal fun HomeViewModel.observeInstalledAddonsPipeline() {
     viewModelScope.launch {
         combine(
             addonRepository.getInstalledAddons(),
-            addonRepository.installedAddonsLoaded,
-            serverCatalog.addons
-        ) { installed, installedLoaded, servers ->
-            (installed.enabledAddons() + servers) to installedLoaded
+            addonRepository.installedAddonsLoaded
+        ) { installed, installedLoaded ->
+            installed.enabledAddons() to installedLoaded
         }
             .distinctUntilChanged()
             .collectLatest { (addons, installedLoaded) ->

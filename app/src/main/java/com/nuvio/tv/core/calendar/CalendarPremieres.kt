@@ -1,7 +1,6 @@
 package com.nuvio.tv.core.calendar
 
 import com.nuvio.tv.core.util.parseEpisodeReleaseInstant
-import com.nuvio.tv.data.mediaserver.ServerItemRef
 import com.nuvio.tv.domain.model.CalendarEpisode
 import com.nuvio.tv.domain.model.CalendarSeries
 import com.nuvio.tv.domain.model.LibraryEntry
@@ -26,7 +25,6 @@ internal fun calendarPremiereCandidates(
     .filter { entry ->
         (entry.type.equals("series", ignoreCase = true) || entry.type.equals("tv", ignoreCase = true)) &&
             entry.id.isNotBlank() &&
-            !ServerItemRef.isServerId(entry.id) &&
             entry.isFollowedList()
     }
     .filter { entry -> releaseStartYear(entry.releaseInfo)?.let { it >= currentYear - 1 } ?: true }

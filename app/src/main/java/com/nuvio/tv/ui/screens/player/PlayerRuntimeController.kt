@@ -38,8 +38,6 @@ import com.nuvio.tv.core.streams.StreamBadgeMatcher
 import com.nuvio.tv.data.local.StreamBadgeSettingsDataStore
 import com.nuvio.tv.data.local.BingeGroupCacheDataStore
 import com.nuvio.tv.data.local.StreamAutoPlayMode
-import com.nuvio.tv.data.mediaserver.ServerPlayback
-import com.nuvio.tv.data.mediaserver.ServerStreams
 import com.nuvio.tv.data.repository.ParentalGuideRepository
 import com.nuvio.tv.data.repository.SkipIntroRepository
 import com.nuvio.tv.data.repository.SkipInterval
@@ -103,8 +101,6 @@ class PlayerRuntimeController(
     internal val cloudPlaybackSessionStore: CloudLibraryPlaybackSessionStore,
     internal val streamBadgePresentation: com.nuvio.tv.core.streams.StreamBadgePresentation,
     internal val tvRecommendationManager: com.nuvio.tv.core.recommendations.TvRecommendationManager,
-    internal val serverPlayback: ServerPlayback,
-    internal val serverStreams: ServerStreams,
     internal val usenetSourceSettings: com.nuvio.tv.core.usenet.UsenetSourceSettings,
     internal val profileId: Int,
     internal val savedStateHandle: SavedStateHandle,
@@ -231,8 +227,6 @@ class PlayerRuntimeController(
     internal var currentVideoBitrate: Int? = null
     @Volatile
     internal var currentStreamUrl: String
-    internal var reportedServerUrl: String? = null
-    internal var serverAudioChosenByUser = false
     internal var currentStreamResponseHeaders: Map<String, String> = emptyMap()
     internal var currentStreamCacheKey: String? = null
     internal var currentStreamMimeType: String?
@@ -912,7 +906,6 @@ class PlayerRuntimeController(
 
     fun onCleared() {
         playerSession.close()
-        stopServerPlayback()
         cancelStreamFallback()
         com.nuvio.tv.core.usenet.UsenetSidecar.peek()?.release(currentStreamUrl)
         releasePlayer()

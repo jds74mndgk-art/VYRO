@@ -45,8 +45,7 @@ class CatalogRepositoryMalformedEntryTest {
         val repository = CatalogRepositoryImpl(
             context = mockk<Context>(relaxed = true),
             api = api,
-            layoutPreferenceDataStore = layoutPrefs,
-            serverCatalog = mockk(relaxed = true)
+            layoutPreferenceDataStore = layoutPrefs
         )
 
         val result = repository.getCatalog(

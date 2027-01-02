@@ -586,9 +586,6 @@ internal fun PlayerRuntimeController.tryParsingErrorProbeFallback(
             if (attemptAutoRetry(error, detailedError)) {
                 return@launch
             }
-            if (tryServerFallback()) {
-                return@launch
-            }
             val userFacingError = error.toDisplayMessage(context)
             if (tryNextStream(userFacingError)) return@launch
             _uiState.update {

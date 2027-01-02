@@ -1465,8 +1465,6 @@
     <string name="debrid_formatter_configure">פתיחת עורך אינטרנטי</string>
     <string name="debrid_formatter_reset_title">איפוס עיצוב</string>
     <string name="debrid_formatter_reset_subtitle">שחזור עיצוב מקור לברירת מחדל.</string>
-    <string name="debrid_format_server_results">שימוש עבור שרתי מדיה</string>
-    <string name="debrid_format_server_results_description">הצגת תוצאות שרתי מדיה לפי התבניות האלה במקום הפרטים הרגילים שלהן.</string>
     <string name="debrid_formatter_qr_instruction">יש לסרוק את קוד ה-QR הזה בטלפון כדי להגדיר את הגדרות מקור ה-Debrid.</string>
     <string name="settings_stream_badges_section">סגנון Fusion</string>
     <string name="settings_stream_size_badges_title">תגי גודל</string>
@@ -3482,4 +3480,5 @@
         <item quantity="two">שני קטעים</item>
         <item quantity="other">%d קטעים</item>
     </plurals>
+    <string name="home_empty_no_sources_title">אין מקורות תוכן</string>
 </resources>

@@ -2,7 +2,6 @@ package com.nuvio.tv.domain.model
 
 import androidx.compose.runtime.Immutable
 import com.nuvio.tv.core.debrid.DebridProviders
-import com.nuvio.tv.data.mediaserver.ServerPlaybackTarget
 import kotlin.io.encoding.Base64
 import kotlin.math.roundToInt
 import kotlinx.serialization.Serializable
@@ -41,7 +40,6 @@ data class Stream(
      */
     val usenetSeason: Int? = null,
     val usenetEpisode: Int? = null,
-    val serverTarget: ServerPlaybackTarget? = null,
     /** True when [url] was produced by Nuvio's own debrid resolver, not returned by the add-on. */
     val debridResolved: Boolean = false,
     val declaredType: String? = null,
@@ -168,7 +166,7 @@ data class Stream(
     fun stableKey(occurrence: Int = 0): String = buildString {
         append(addonName)
         append('\u0000')
-        append(url ?: nzbUrl ?: infoHash ?: clientResolve?.infoHash ?: ytId ?: externalUrl ?: serverTarget?.key() ?: "")
+        append(url ?: nzbUrl ?: infoHash ?: clientResolve?.infoHash ?: ytId ?: externalUrl ?: "")
         append(fileMustInclude.orEmpty())
         append('\u0000')
         append(getEffectiveFileIdx() ?: "")

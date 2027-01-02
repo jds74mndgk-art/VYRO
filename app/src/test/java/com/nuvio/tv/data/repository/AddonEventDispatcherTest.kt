@@ -83,7 +83,6 @@ class AddonEventDispatcherTest {
         )
 
         dispatcher.library("series", "kitsu:48239", AddonLibraryAction.LIBRARY_ADD)
-        dispatcher.library("series", "srv1:conn:item", AddonLibraryAction.LIBRARY_ADD)
 
         coVerify(timeout = 2_000) { api.sendEvent(match { it.startsWith("https://all.example/") }) }
         Thread.sleep(200)

@@ -1444,8 +1444,6 @@
     <string name="debrid_formatter_configure">Otvori web uređivač</string>
     <string name="debrid_formatter_reset_title">Poništi oblikovanje</string>
     <string name="debrid_formatter_reset_subtitle">Vrati zadano oblikovanje izvora.</string>
-    <string name="debrid_format_server_results">Koristi za medijske poslužitelje</string>
-    <string name="debrid_format_server_results_description">Prikaži rezultate medijskih poslužitelja s ovim predlošcima umjesto njihovih uobičajenih detalja.</string>
     <string name="debrid_formatter_qr_instruction">Skeniraj ovaj QR kôd mobitelom za konfiguraciju postavki Debrid izvora.</string>
     <string name="settings_stream_badges_section">Fusion stil</string>
     <string name="settings_stream_size_badges_title">Oznake veličine</string>
@@ -3449,4 +3447,5 @@
         <item quantity="few">%d isječka</item>
         <item quantity="other">%d isječaka</item>
     </plurals>
+    <string name="home_empty_no_sources_title">Nema izvora sadržaja</string>
 </resources>

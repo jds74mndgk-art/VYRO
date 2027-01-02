@@ -1462,8 +1462,6 @@
     <string name="debrid_formatter_configure">Odpri spletni urejevalnik</string>
     <string name="debrid_formatter_reset_title">Ponastavi oblikovanje</string>
     <string name="debrid_formatter_reset_subtitle">Obnovi privzeto oblikovanje virov.</string>
-    <string name="debrid_format_server_results">Uporabi za medijske strežnike</string>
-    <string name="debrid_format_server_results_description">Prikaži rezultate medijskih strežnikov s temi predlogami namesto njihovih običajnih podrobnosti.</string>
     <string name="debrid_formatter_qr_instruction">Skenirajte to kodo QR na telefonu za konfiguracijo nastavitev virov Debrid.</string>
     <string name="settings_stream_badges_section">Slog Fusion</string>
     <string name="settings_stream_size_badges_title">Značke velikosti</string>
@@ -3513,4 +3511,5 @@
         <item quantity="few">%d posnetki</item>
         <item quantity="other">%d posnetkov</item>
     </plurals>
+    <string name="home_empty_no_sources_title">Ni virov vsebine</string>
 </resources>

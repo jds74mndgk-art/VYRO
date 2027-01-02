@@ -15,7 +15,6 @@ import com.nuvio.tv.data.local.LayoutPreferenceDataStore
 import com.nuvio.tv.data.local.ProfileDataStoreFactory
 import com.nuvio.tv.data.local.TraktSettingsDataStore
 import com.nuvio.tv.data.local.WatchedSeriesStateHolder
-import com.nuvio.tv.data.mediaserver.ServerCatalog
 import com.nuvio.tv.data.repository.MDBListRepository
 import com.nuvio.tv.domain.model.Addon
 import com.nuvio.tv.domain.model.CatalogDescriptor
@@ -329,34 +328,6 @@ class HomeStartupReviewFixesTest {
             assertFalse(viewModel.catalogsLoadInProgress)
             assertEquals(listOf("cat3"), viewModel.visibleCatalogIds())
         }
-
-    @Test
-    fun `media-server rows load before the installed addon manifests are ready`() = runHomeTest {
-        val serverAddon = testAddon("server.plex1", listOf("lib1")).copy(name = "Plex", baseUrl = "nuvio-server://plex1")
-        val viewModel = newViewModel(
-            addonRepository = mockk(relaxed = true) {
-                every { getInstalledAddons() } returns MutableStateFlow(emptyList())
-                every { installedAddonsLoaded } returns MutableStateFlow(false)
-            },
-            serverCatalog = mockk(relaxed = true) {
-                every { addons } returns MutableStateFlow(listOf(serverAddon))
-            },
-            catalogRepository = fakeCatalogRepository {
-                flowOf(NetworkResult.Loading, NetworkResult.Success(testRow("server.plex1", "lib1")))
-            }
-        )
-        viewModel._uiState.value = HomeUiState(
-            homeLayout = HomeLayout.MODERN,
-            layoutPreferencesReady = true,
-            isLoading = true
-        )
-
-        viewModel.observeInstalledAddonsPipeline()
-        runCurrent()
-
-        assertEquals(listOf("lib1"), viewModel.visibleCatalogIds())
-        assertNull(viewModel._uiState.value.error)
-    }
 
     @Test
     fun `Continue Watching reads progress only after the watched-series cache has loaded`() = runHomeTest {
@@ -994,9 +965,6 @@ class HomeStartupReviewFixesTest {
             every { getInstalledAddons() } returns MutableStateFlow(emptyList())
             every { installedAddonsLoaded } returns MutableStateFlow(true)
         },
-        serverCatalog: ServerCatalog = mockk(relaxed = true) {
-            every { addons } returns MutableStateFlow(emptyList())
-        },
         catalogRepository: CatalogRepository = mockk(relaxed = true),
         watchProgressRepository: WatchProgressRepository = defaultWatchProgressRepository(),
         mdbListRepository: MDBListRepository = mockk(relaxed = true),
@@ -1069,7 +1037,6 @@ class HomeStartupReviewFixesTest {
             tvRecommendationManager = mockk(relaxed = true),
             simklSyncRepository = simklSyncRepository,
             simklRewatchWriter = mockk(relaxed = true),
-            serverCatalog = serverCatalog,
             calendarRepository = calendarRepository,
             trailerPlayerPool = mockk(relaxed = true),
             backgroundTrailerController = mockk(relaxed = true),

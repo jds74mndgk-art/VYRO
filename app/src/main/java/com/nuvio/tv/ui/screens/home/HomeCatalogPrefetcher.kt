@@ -3,7 +3,6 @@ package com.nuvio.tv.ui.screens.home
 import com.nuvio.tv.core.logging.Log
 import com.nuvio.tv.core.profile.ProfileManager
 import com.nuvio.tv.data.local.LayoutPreferenceDataStore
-import com.nuvio.tv.data.mediaserver.ServerCatalog
 import com.nuvio.tv.domain.model.Addon
 import com.nuvio.tv.domain.model.CatalogDescriptor
 import com.nuvio.tv.domain.model.HomeLayout
@@ -89,7 +88,6 @@ class HomeCatalogPrefetcher @Inject constructor(
                     homeLayout = layout
                 )
                 eagerCatalogs.forEach { (addon, catalog) ->
-                    if (ServerCatalog.isServerAddon(addon.baseUrl)) return@forEach
                     // The prefetch cache only serves requests without extras.
                     if (catalog.requiredExtraDefaults().isNotEmpty()) return@forEach
                     if (profileManager.activeProfileId.value != activeProfileAtStart) return@launch

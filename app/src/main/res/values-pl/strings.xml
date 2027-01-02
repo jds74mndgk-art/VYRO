@@ -3584,8 +3584,6 @@
     <string name="settings_usenet_subtitle">Dostawcy, indeksery, odtwarzanie i diagnostyka</string>
     <string name="audio_zero_dovi_l5_title">Ignoruj metadane letterboxu Dolby Vision (L5)</string>
     <string name="audio_zero_dovi_l5_sub">Zeruje przesunięcia aktywnego obszaru Dolby Vision L5 podczas odtwarzania. Usuwa ciemniejsze lub półprzezroczyste pasy wzdłuż krawędzi letterboxu w plikach z uszkodzonymi metadanymi L5.</string>
-    <string name="debrid_format_server_results">Użyj dla serwerów multimediów</string>
-    <string name="debrid_format_server_results_description">Pokazuje wyniki serwerów multimediów tymi szablonami zamiast zwykłych szczegółów.</string>
     <string name="player_play_without_audio">Odtwarzaj mimo to bez dźwięku</string>
     <string name="player_audio_unavailable_hint">Ścieżki dźwiękowej tego strumienia nie da się odszyfrować, bo brakuje klucza DRM. Wideo można nadal oglądać bez dźwięku.</string>
     <string name="stream_info_dolby_vision">Dolby Vision</string>
@@ -3613,4 +3611,5 @@
         <item quantity="many">%d klipów</item>
         <item quantity="other">%d klipu</item>
     </plurals>
+    <string name="home_empty_no_sources_title">Brak źródeł treści</string>
 </resources>

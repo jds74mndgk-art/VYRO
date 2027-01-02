@@ -1273,8 +1273,6 @@
   <string name="debrid_formatter_configure">Άνοιγμα επεξεργαστή web</string>
   <string name="debrid_formatter_reset_title">Επαναφορά μορφοποίησης</string>
   <string name="debrid_formatter_reset_subtitle">Επαναφορά προεπιλεγμένης μορφοποίησης πηγών.</string>
-  <string name="debrid_format_server_results">Χρήση για διακομιστές πολυμέσων</string>
-  <string name="debrid_format_server_results_description">Εμφάνιση των αποτελεσμάτων των διακομιστών πολυμέσων με αυτά τα πρότυπα αντί για τις συνηθισμένες λεπτομέρειές τους.</string>
   <string name="debrid_formatter_qr_instruction">Σαρώστε αυτόν τον κωδικό QR στο τηλέφωνό σας για να ρυθμίσετε τις πηγές Debrid.</string>
   <!-- Anime-Skip -->
   <string name="animeskip_title">Anime Skip</string>
@@ -3420,4 +3418,5 @@
     <item quantity="one">%d κλιπ</item>
     <item quantity="other">%d κλιπ</item>
   </plurals>
+    <string name="home_empty_no_sources_title">Δεν υπάρχουν πηγές περιεχομένου</string>
 </resources>

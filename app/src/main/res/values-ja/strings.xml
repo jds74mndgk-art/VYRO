@@ -1469,8 +1469,6 @@
     <string name="debrid_formatter_configure">Webエディターを開く</string>
     <string name="debrid_formatter_reset_title">フォーマットをリセット</string>
     <string name="debrid_formatter_reset_subtitle">デフォルトのソースフォーマットを復元します。</string>
-    <string name="debrid_format_server_results">メディアサーバーに使用</string>
-    <string name="debrid_format_server_results_description">メディアサーバーの結果を、通常の詳細ではなくこれらのテンプレートで表示します。</string>
     <string name="debrid_formatter_qr_instruction">スマートフォンでこのQRコードをスキャンしてDebridソース設定を構成します。</string>
     <string name="settings_stream_badges_section">フュージョンスタイル</string>
     <string name="settings_stream_size_badges_title">サイズバッジ</string>
@@ -3513,4 +3511,5 @@
         <item quantity="one">%d クリップ</item>
         <item quantity="other">%d クリップ</item>
     </plurals>
+    <string name="home_empty_no_sources_title">コンテンツソースがありません</string>
 </resources>

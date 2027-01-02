@@ -3467,8 +3467,6 @@
     <string name="layout_use_episode_thumbnails_calendar_sub">Karty s plagátmi nezobrazujú náhľady epizód, takže toto nastavenie sa vzťahuje iba na kalendár epizód. Keď je vypnuté, používa sa pozadie (backdrop).</string>
     <string name="layout_blur_calendar">Rozmazať nepozreté v kalendári</string>
     <string name="layout_blur_calendar_sub">Karty s plagátmi nezobrazujú náhľady epizód, takže toto nastavenie sa vzťahuje iba na kalendár epizód.</string>
-    <string name="debrid_format_server_results">Použiť pre mediálne servery</string>
-    <string name="debrid_format_server_results_description">Zobrazí výsledky mediálnych serverov pomocou týchto šablón namiesto ich bežných podrobností.</string>
     <string name="subtitle_no_subtitles_found">Nenašli sa žiadne titulky</string>
     <string name="calendar_title">Kalendár</string>
     <string name="calendar_today">Dnes</string>
@@ -3556,4 +3554,5 @@
         <item quantity="many">%d klipov</item>
         <item quantity="other">%d klipov</item>
     </plurals>
+    <string name="home_empty_no_sources_title">Žiadne zdroje obsahu</string>
 </resources>

@@ -1484,8 +1484,6 @@
     <string name="debrid_formatter_configure">Abrir editor web</string>
     <string name="debrid_formatter_reset_title">Restablecer formato</string>
     <string name="debrid_formatter_reset_subtitle">Restaura el formato de fuente predeterminado.</string>
-    <string name="debrid_format_server_results">Usar para servidores multimedia</string>
-    <string name="debrid_format_server_results_description">Muestra los resultados de los servidores multimedia con estas plantillas en lugar de sus detalles habituales.</string>
     <string name="debrid_formatter_qr_instruction">Escanea este código QR con tu teléfono para configurar los ajustes de fuentes de Debrid.</string>
     <string name="settings_stream_badges_section">Estilo Fusion</string>
     <string name="settings_stream_size_badges_title">Etiquetas de tamaño</string>
@@ -3540,4 +3538,5 @@ Utilizas esta función bajo tu entera responsabilidad. P2P se puede desactivar e
         <item quantity="other">%d clips</item>
     </plurals>
 
+    <string name="home_empty_no_sources_title">No hay fuentes de contenido</string>
 </resources>

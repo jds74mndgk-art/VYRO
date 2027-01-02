@@ -12,18 +12,13 @@ object StreamAutoPlaySelector {
     fun orderAddonStreams(
         streams: List<AddonStreams>,
         installedOrder: List<String>,
-        preferredNames: Set<String> = emptySet(),
         firstAddonName: String? = null
     ): List<AddonStreams> {
         if (streams.isEmpty()) return streams
-        // The addon being watched goes ahead of every other source, servers and debrid included.
+        // The addon being watched goes ahead of every other source, debrid included.
         if (!firstAddonName.isNullOrBlank()) {
             val (first, rest) = streams.partition { isFromAddon(it, firstAddonName) }
-            if (first.isNotEmpty()) return first + orderAddonStreams(rest, installedOrder, preferredNames)
-        }
-        if (preferredNames.isNotEmpty()) {
-            val (preferred, rest) = streams.partition { it.addonName in preferredNames }
-            return preferred + orderAddonStreams(rest, installedOrder)
+            if (first.isNotEmpty()) return first + orderAddonStreams(rest, installedOrder)
         }
 
         val addonRankByName = HashMap<String, Int>(installedOrder.size)
@@ -53,7 +48,6 @@ object StreamAutoPlaySelector {
         // External URL streams (e.g. error pages, web links) are not playable,
         // except nuvio:// links, which open a page inside Nuvio.
         if (stream.isExternal()) return stream.externalUrl?.startsWith("nuvio://", ignoreCase = true) == true
-        if (stream.serverTarget != null) return true
         // Streams with a direct URL are always playable regardless of debrid cache status.
         if (stream.getStreamUrl() != null) return true
         when (stream.debridCacheStatus?.state) {
@@ -110,11 +104,10 @@ object StreamAutoPlaySelector {
             sourceName(stream) in installedAddonNames || sourceName(stream) == BuiltInUsenetService.GROUP_NAME
         val sourceScopedStreams = when (source) {
             StreamAutoPlaySource.ALL_SOURCES -> streams
-            StreamAutoPlaySource.INSTALLED_ADDONS_ONLY -> streams.filter { it.serverTarget != null || isAddonStream(it) }
+            StreamAutoPlaySource.INSTALLED_ADDONS_ONLY -> streams.filter(::isAddonStream)
         }
         val candidateStreams = sourceScopedStreams.filter { stream ->
-            stream.serverTarget != null || !isAddonStream(stream) ||
-                selectedAddons.isEmpty() || sourceName(stream) in selectedAddons
+            !isAddonStream(stream) || selectedAddons.isEmpty() || sourceName(stream) in selectedAddons
         }
         // Binge group matching takes priority over mode and source filters — even in MANUAL mode,
         // a persisted binge group should auto-play without showing the picker.

@@ -449,7 +449,6 @@ class HomeSmoothnessStartupTest {
             tvRecommendationManager = mockk(relaxed = true),
             simklSyncRepository = mockk(relaxed = true),
             simklRewatchWriter = mockk(relaxed = true),
-            serverCatalog = mockk(relaxed = true),
             calendarRepository = calendarRepository,
             trailerPlayerPool = mockk(relaxed = true),
             backgroundTrailerController = mockk(relaxed = true)

@@ -53,7 +53,6 @@ import com.nuvio.tv.domain.repository.MetaRepository
 import com.nuvio.tv.domain.repository.WatchProgressRepository
 import com.nuvio.tv.data.local.WatchedItemsPreferences
 import com.nuvio.tv.data.local.TrailerSettingsDataStore
-import com.nuvio.tv.data.mediaserver.ServerItemRef
 import com.nuvio.tv.data.trailer.TrailerService
 import com.nuvio.tv.core.util.withAppLocale
 import com.nuvio.tv.core.util.isUnreleased
@@ -148,7 +147,6 @@ class MetaDetailsViewModel @Inject constructor(
     savedStateHandle: SavedStateHandle
 ) : ViewModel() {
     private val itemId: String = savedStateHandle["itemId"] ?: ""
-    private val isServerItem = ServerItemRef.isServerId(itemId)
     private val itemType: String = savedStateHandle["itemType"] ?: ""
     private val preferredAddonBaseUrl: String? = savedStateHandle["addonBaseUrl"]
 
@@ -1146,8 +1144,8 @@ class MetaDetailsViewModel @Inject constructor(
     }
 
     private suspend fun applyMetaWithEnrichment(meta: Meta) {
-        if (!isServerItem) loadMoreLikeThisAsync(meta)
-        val enriched = if (isServerItem) meta else enrichMeta(meta)
+        loadMoreLikeThisAsync(meta)
+        val enriched = enrichMeta(meta)
 
         syncEffectiveContentId(enriched)
         val cachedNextToWatch = metaDetailsSessionState.getNextToWatch(
@@ -1159,7 +1157,7 @@ class MetaDetailsViewModel @Inject constructor(
 
         // Home rows usually fetched this title's ratings already. Showing them with the meta avoids a second
         // layout and draw of the hero when they would land a moment later, which froze a playing trailer.
-        val cachedMdbListRatings = if (isServerItem) null else cachedMdbListRatings(enriched)
+        val cachedMdbListRatings = cachedMdbListRatings(enriched)
         val detailMeta = withHandoffTrailer(enriched)
         if (trailerHandoffActive) withContext(Dispatchers.Default) { detailMeta.watchableEpisodes() }
         applyMeta(
@@ -1172,10 +1170,8 @@ class MetaDetailsViewModel @Inject constructor(
 
         // Ratings don't depend on watch progress, so start them before the remote
         // progress wait below, which can take long or never finish if the sync keeps failing.
-        if (!isServerItem) {
-            loadEpisodeRatingsAsync(enriched)
-            if (cachedMdbListRatings == null) viewModelScope.launch { loadMDBListRatings(enriched) }
-        }
+        loadEpisodeRatingsAsync(enriched)
+        if (cachedMdbListRatings == null) viewModelScope.launch { loadMDBListRatings(enriched) }
 
         // The resolved profile's episodes: until it is resolved the active profile is the default 1.
         profileManager.activeProfileReady.first { it }
@@ -1310,7 +1306,7 @@ class MetaDetailsViewModel @Inject constructor(
     }
 
     private fun supportsComments(meta: Meta?): Boolean {
-        if (meta == null || isServerItem) return false
+        if (meta == null) return false
         return when (meta.type) {
             ContentType.MOVIE -> true
             ContentType.SERIES, ContentType.TV -> true
@@ -3295,7 +3291,7 @@ class MetaDetailsViewModel @Inject constructor(
         val transfer = backgroundTrailerController.pendingTransfer(itemId)
         val poolHandoff = if (transfer == null) trailerPlayerPool.peekHandoff(itemId) else null
         if (transfer == null && poolHandoff == null) return
-        if (isServerItem || !AppFeaturePolicy.inAppTrailerPlaybackEnabled) {
+        if (!AppFeaturePolicy.inAppTrailerPlaybackEnabled) {
             backgroundTrailerController.cancelTransfer(itemId)
             trailerPlayerPool.cancelHandoff(itemId)
             return
@@ -3326,7 +3322,6 @@ class MetaDetailsViewModel @Inject constructor(
     }
 
     private fun fetchTrailerUrl() {
-        if (isServerItem) return
         if (trailerHandoffActive) return
         val meta = _uiState.value.meta ?: return
 
