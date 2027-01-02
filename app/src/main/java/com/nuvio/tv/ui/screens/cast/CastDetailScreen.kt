@@ -34,6 +34,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import coil3.compose.AsyncImage
+import com.nuvio.tv.ui.theme.pageBackground
 import com.nuvio.tv.R
 import com.nuvio.tv.domain.model.MetaPreview
 import com.nuvio.tv.domain.model.PersonDetail
@@ -59,7 +60,7 @@ fun CastDetailScreen(
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     BackHandler(onBack = onBackPress)
 
-    Box(Modifier.fillMaxSize().background(NuvioTheme.colors.Background)) {
+    Box(Modifier.fillMaxSize().pageBackground()) {
         when (val state = uiState) {
             CastDetailUiState.Loading -> LoadingIndicator(Modifier.align(Alignment.Center))
             is CastDetailUiState.Error -> ErrorState(message = state.message, onRetry = viewModel::retry)

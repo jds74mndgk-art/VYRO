@@ -3202,4 +3202,13 @@
         <item quantity="one">%d seizoen</item>
         <item quantity="other">%d seizoenen</item>
     </plurals>
+    <string name="vyro_search_trending">Nu populair</string>
+    <string name="vyro_search_result_count">%1$d resultaten</string>
+    <string name="vyro_search_movie">Film</string>
+    <string name="vyro_search_series">Serie</string>
+    <string name="vyro_search_person">Persoon</string>
+    <string name="vyro_search_in_cinema">Nu in de bioscoop</string>
+    <string name="vyro_search_expected">Binnenkort</string>
+    <string name="vyro_search_none">Niets gevonden</string>
+    <string name="vyro_search_unavailable">Zoeken lukt nu niet</string>
 </resources>

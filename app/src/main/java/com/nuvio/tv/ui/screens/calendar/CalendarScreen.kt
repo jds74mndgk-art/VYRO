@@ -43,6 +43,7 @@ import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.Icon
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
+import com.nuvio.tv.ui.theme.pageBackground
 import com.nuvio.tv.R
 import com.nuvio.tv.domain.model.CalendarViewMode
 import com.nuvio.tv.ui.screens.home.NextUpInfo
@@ -66,7 +67,7 @@ fun CalendarScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(NuvioTheme.colors.Background)
+            .pageBackground()
             .padding(top = NuvioTheme.spacing.xl)
     ) {
         CalendarHeader(

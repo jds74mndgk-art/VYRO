@@ -1,5 +1,6 @@
 package com.nuvio.tv
 
+import com.nuvio.tv.ui.theme.pageBackground
 import com.nuvio.tv.BuildConfig
 import com.nuvio.tv.ui.components.topNavIcon
 import com.nuvio.tv.ui.components.TopNavEntry
@@ -1588,7 +1589,7 @@ private fun TopNavScaffold(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(NuvioTheme.colors.Background)
+            .pageBackground()
     ) {
         if (showBar) {
             TopNavBar(

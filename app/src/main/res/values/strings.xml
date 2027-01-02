@@ -3276,4 +3276,13 @@
         <item quantity="one">%d season</item>
         <item quantity="other">%d seasons</item>
     </plurals>
+    <string name="vyro_search_trending">Popular now</string>
+    <string name="vyro_search_result_count">%1$d results</string>
+    <string name="vyro_search_movie">Movie</string>
+    <string name="vyro_search_series">Series</string>
+    <string name="vyro_search_person">Person</string>
+    <string name="vyro_search_in_cinema">In cinemas now</string>
+    <string name="vyro_search_expected">Coming soon</string>
+    <string name="vyro_search_none">Nothing found</string>
+    <string name="vyro_search_unavailable">Search is not available right now</string>
 </resources>

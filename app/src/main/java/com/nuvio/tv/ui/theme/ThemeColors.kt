@@ -36,15 +36,15 @@ object ThemeColors {
         accentGradient = listOf(Color(0xFFFF2D55), Color(0xFFFF7A1F), Color(0xFFFFB800)),
         focusRing = NuvioPrimitives.textPrimary,
         focusBackground = Color(0xFF3A1D20),
-        background = Color(0xFF07080C),
-        backgroundElevated = Color(0xFF12141C),
-        backgroundCard = Color(0xFF171A23),
-        surface = Color(0xFF12141C),
-        surfaceVariant = Color(0xFF1E212C),
-        panel = Color(0xFF12141C),
-        field = Color(0xFF1A1D27),
-        menu = Color(0xFF12141C),
-        modal = Color(0xFF12141C)
+        background = Color(0xFF1A1A1F),
+        backgroundElevated = Color(0xFF222229),
+        backgroundCard = Color(0xFF27272F),
+        surface = Color(0xFF222229),
+        surfaceVariant = Color(0xFF303039),
+        panel = Color(0xFF222229),
+        field = Color(0xFF27272F),
+        menu = Color(0xFF222229),
+        modal = Color(0xFF222229)
     )
 
     val Crimson = ThemeColorPalette(
