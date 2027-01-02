@@ -13,5 +13,7 @@ data class PersonDetail(
     val profilePhoto: String?,
     val knownFor: String?,
     val movieCredits: List<MetaPreview>,
-    val tvCredits: List<MetaPreview>
+    val tvCredits: List<MetaPreview>,
+    /** TMDB's genre ids of the credits, by type and id of the title. */
+    val creditGenres: Map<Pair<ContentType, String>, List<Int>> = emptyMap()
 )
