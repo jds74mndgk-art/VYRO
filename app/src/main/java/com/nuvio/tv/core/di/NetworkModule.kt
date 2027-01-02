@@ -3,6 +3,7 @@ package com.nuvio.tv.core.di
 import android.content.Context
 import com.nuvio.tv.core.logging.Log
 import com.nuvio.tv.BuildConfig
+import com.nuvio.tv.core.network.hasPrivateAddonPath
 import com.nuvio.tv.core.network.NoDelaySocketFactory
 import com.nuvio.tv.data.remote.api.AddonApi
 import com.nuvio.tv.data.remote.api.AniSkipApi
@@ -36,6 +37,7 @@ import dagger.hilt.InstallIn
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
 import okhttp3.Cache
+import okhttp3.CacheControl
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit
@@ -142,6 +144,14 @@ object NetworkModule {
     fun provideAddonOkHttpClient(@ApplicationContext context: Context, okHttpClient: OkHttpClient): OkHttpClient =
         okHttpClient.newBuilder()
             .cache(Cache(File(context.cacheDir, "addon_http_cache_v2"), 50L * 1024 * 1024))
+            // The HTTP cache writes the request URL to disk as plain text.
+            .addInterceptor { chain ->
+                val request = chain.request()
+                val isPrivate = hasPrivateAddonPath(request.url.toString())
+                chain.proceed(
+                    if (isPrivate) request.newBuilder().cacheControl(CacheControl.Builder().noStore().build()).build() else request
+                )
+            }
             .build()
 
     /**

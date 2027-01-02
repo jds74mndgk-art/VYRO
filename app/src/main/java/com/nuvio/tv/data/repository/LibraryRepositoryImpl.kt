@@ -1,6 +1,7 @@
 package com.nuvio.tv.data.repository
 
 import com.nuvio.tv.core.logging.Log
+import com.nuvio.tv.core.network.hasPrivateAddonPath
 import com.nuvio.tv.R
 import com.nuvio.tv.core.auth.AuthManager
 import com.nuvio.tv.core.network.NetworkResult
@@ -450,7 +451,7 @@ class LibraryRepositoryImpl @Inject constructor(
             releaseInfo = releaseInfo,
             imdbRating = imdbRating,
             genres = genres,
-            addonBaseUrl = addonBaseUrl,
+            addonBaseUrl = addonBaseUrl?.takeUnless(::hasPrivateAddonPath),
             logo = logo
         )
     }

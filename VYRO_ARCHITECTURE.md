@@ -70,7 +70,7 @@ Er is geen aparte AIOStreams-integratie. AIOStreams werkt als gewone Stremio-add
 |---|---|---|
 | Manifest, catalogus, meta, streams, ondertitels | Herbruikbaar | Algemeen protocol |
 | Volgorde van streams | Herbruikbaar | Blijft binnen één addon behouden. De eigen debridkoppeling van de app kan de volgorde veranderen |
-| Opslag van de addon-URL | Deels klaar | Versleuteld in de addonlijst en manifestcache. Kijkvoortgang, bibliotheek en homepagevolgorde bewaren de URL nog leesbaar tot Room |
+| Opslag van de addon-URL | Deels klaar | Versleuteld in de addonlijst en manifestcache. Bibliotheek, kijkvoortgang en HTTP-cache bewaren alleen adressen zonder configuratie (`AddonUrlPrivacy.kt`) |
 | Logging | Klaar | `core/logging/Log.kt` toont van een URL alleen de host |
 | Certificaten | Klaar | Addonverzoeken controleren het certificaat. Alleen losse ondertitelbestanden accepteren nog elk certificaat |
 | Synchronisatie | Verwijderbaar | `core/sync/AddonSyncService.kt` stuurt addon-URL's naar Nuvio bij een ingelogd account |
@@ -89,12 +89,13 @@ Aanpak:
 
 ## Analyse metadata en artwork
 
-TMDB zit al in de app als optionele verrijking die standaard uit staat. VYRO maakt er de hoofdbron van.
+TMDB staat sinds fase 3 standaard aan als er een sleutel is ingebouwd. VYRO maakt er de hoofdbron van: de homepage en het zoekscherm stappen over in fase 4 en later.
 
 | Onderdeel | Status | Bevinding |
 |---|---|---|
 | Details, cast, afbeeldingen, seizoenen, personen, collecties, discover | Herbruikbaar | Aanwezig in `data/remote/api/TmdbApi.kt` |
-| Zoeken naar films, personen of alles, trending, populair, best beoordeeld, kijkaanbieders | Bouwen | Deze aanroepen ontbreken. Voor titels bestaat alleen zoeken naar series (er is ook zoeken naar bedrijven, collecties en trefwoorden) |
+| Zoeken naar alles, trending, populair, best beoordeeld | Klaar, nog zonder scherm | `TmdbCatalogRepository.kt`, bewaard in Room: lijsten 6 uur vers, zoeken 1 dag, bij storing tot 30 dagen oud |
+| Kijkaanbieders en releasedatums voor het filter | Bouwen | Hoort bij fase 5 |
 | Aantal aanroepen | Verbeteren | Ongeveer zes per detailpagina, plus één per aanbevolen titel voor afbeeldingen |
 | Cache | Verbeteren | 50 MB HTTP-cache en onbegrensde lijsten in het geheugen |
 | Afbeeldingskeuze en maten | Verbeteren | Kiest alleen op taal en regio, vaste maten w500, w780 en w1280 |
@@ -151,7 +152,7 @@ Een tabblad "Binnenkort" (komend en in de bioscoop) is alleen een idee en niet b
 - Code logt via `com.nuvio.tv.core.logging.Log`, nooit via `android.util.Log`. Alleen de eerste maskeert URL's.
 - Schermen praten alleen met interfaces, nooit direct met TMDB, AIOStreams of Media3.
 - De playerroute krijgt een interne sessiecode. Stream-URL's en headers blijven in het geheugen.
-- Room komt erbij voor geschiedenis, metadatacache, zoekindex en ranglijsten. Bestaande voortgang wordt één keer overgezet.
+- Room (`VyroDatabase.kt`) bewaart sinds fase 3 de metadatacache. Geschiedenis, zoekindex en ranglijsten volgen. Bestaande voortgang wordt één keer overgezet.
 - Het pakket `com.nuvio.tv` blijft voorlopig staan. Alleen de app-id verandert, want alles hernoemen maakt updates vanuit NuvioTV onnodig lastig.
 - Sleutels, tokens en privé-URL's staan nooit in code, tests, logs, schermafbeeldingen of issues.
 - Verwijderen gaat alleen volgens het [verwijderplan](VYRO_REMOVAL_PLAN.md), met akkoord per groep.

@@ -405,6 +405,10 @@ afterEvaluate {
     }
 }
 
+ksp {
+    arg("room.schemaLocation", "$projectDir/schemas")
+}
+
 composeCompiler {
     // Enable Compose compiler metrics for performance analysis
     metricsDestination = layout.buildDirectory.dir("compose_metrics")
@@ -552,6 +556,10 @@ dependencies {
 
     // DataStore
     implementation(libs.datastore.preferences)
+
+    // Room
+    implementation(libs.room.runtime)
+    ksp(libs.room.compiler)
 
     // ViewModel
     implementation(libs.lifecycle.viewmodel.compose)

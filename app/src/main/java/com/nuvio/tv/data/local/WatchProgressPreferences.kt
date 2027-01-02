@@ -6,6 +6,7 @@ import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.Preferences
+import com.nuvio.tv.core.network.hasPrivateAddonPath
 import com.nuvio.tv.core.profile.ProfileManager
 import com.google.gson.Gson
 import com.google.gson.JsonElement
@@ -796,7 +797,7 @@ class WatchProgressPreferences @Inject constructor(
             backdrop = existing.backdrop ?: remote.backdrop,
             logo = existing.logo ?: remote.logo,
             episodeTitle = existing.episodeTitle ?: remote.episodeTitle,
-            addonBaseUrl = remote.addonBaseUrl ?: existing.addonBaseUrl,
+            addonBaseUrl = (remote.addonBaseUrl ?: existing.addonBaseUrl)?.takeUnless(::hasPrivateAddonPath),
             completionThresholdOverride = remote.completionThresholdOverride
                 ?: existing.completionThresholdOverride.takeIf { existing.duration == remote.duration }
         )
@@ -854,7 +855,7 @@ class WatchProgressPreferences @Inject constructor(
             position = obj.getLong("position") ?: 0L,
             duration = obj.getLong("duration") ?: 0L,
             lastWatched = lastWatched,
-            addonBaseUrl = obj.getString("addonBaseUrl", "addon_base_url"),
+            addonBaseUrl = obj.getString("addonBaseUrl", "addon_base_url")?.takeUnless(::hasPrivateAddonPath),
             progressPercent = obj.getFloat("progressPercent", "progress_percent"),
             source = obj.getString("source")?.takeIf { it.isNotBlank() } ?: WatchProgress.SOURCE_LOCAL,
             traktPlaybackId = obj.getLong("traktPlaybackId", "trakt_playback_id"),
