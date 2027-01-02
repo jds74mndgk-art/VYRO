@@ -24,7 +24,6 @@ internal enum class PlaybackSection(
     val icon: ImageVector
 ) {
     PLAYER(R.string.playback_section_player_title, R.string.playback_section_player_title_desc, Icons.Default.SmartDisplay),
-    STREAM_SELECTION(R.string.playback_section_stream_selection, R.string.playback_section_stream_selection_desc, Icons.AutoMirrored.Filled.PlaylistPlay),
     UP_NEXT(R.string.playback_section_up_next, R.string.playback_section_up_next_desc, Icons.Default.QueuePlayNext),
     SKIP_SEGMENTS(R.string.playback_section_skip, R.string.playback_section_skip_desc, Icons.Default.FastForward),
     PLAYER_INTERFACE(R.string.playback_section_interface, R.string.playback_section_interface_desc, Icons.Default.Layers),
@@ -50,11 +49,6 @@ internal val PlayerSettings.usesMpvEngine: Boolean
 internal enum class PlaybackDialog {
     PLAYER_PREFERENCE,
     INTERNAL_ENGINE,
-    STREAM_AUTO_PLAY_MODE,
-    STREAM_AUTO_PLAY_SOURCE,
-    STREAM_AUTO_PLAY_ADDONS,
-    STREAM_REGEX,
-    REUSE_LAST_LINK_CACHE,
     NEXT_EPISODE_THRESHOLD_MODE,
     AUDIO_LANGUAGE,
     SECONDARY_AUDIO_LANGUAGE,
