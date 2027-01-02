@@ -7,7 +7,6 @@ import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
-import com.nuvio.tv.domain.model.MemberTier
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
@@ -27,7 +26,6 @@ class DebugSettingsDataStore @Inject constructor(
 
     private val accountTabEnabledKey = booleanPreferencesKey("account_tab_enabled")
     private val syncCodeFeaturesEnabledKey = booleanPreferencesKey("sync_code_features_enabled")
-    private val memberTierKey = stringPreferencesKey("member_tier")
 
     val accountTabEnabled: Flow<Boolean> = dataStore.data.map { prefs ->
         prefs[accountTabEnabledKey] ?: false
@@ -35,12 +33,6 @@ class DebugSettingsDataStore @Inject constructor(
 
     val syncCodeFeaturesEnabled: Flow<Boolean> = dataStore.data.map { prefs ->
         prefs[syncCodeFeaturesEnabledKey] ?: false
-    }
-
-    val memberTier: Flow<MemberTier?> = dataStore.data.map { prefs ->
-        prefs[memberTierKey]?.let { storedTier ->
-            runCatching { MemberTier.valueOf(storedTier) }.getOrNull()
-        }
     }
 
     suspend fun setAccountTabEnabled(enabled: Boolean) {
@@ -55,13 +47,4 @@ class DebugSettingsDataStore @Inject constructor(
         }
     }
 
-    suspend fun setMemberTier(tier: MemberTier?) {
-        dataStore.edit { prefs ->
-            if (tier == null) {
-                prefs.remove(memberTierKey)
-            } else {
-                prefs[memberTierKey] = tier.name
-            }
-        }
-    }
 }

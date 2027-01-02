@@ -454,9 +454,7 @@
     <string name="update_channel_beta_description">Early updates that may contain bugs, break features, or behave unexpectedly.</string>
     <string name="about_privacy_policy">Privacy Policy</string>
     <string name="about_privacy_policy_subtitle">View our privacy policy</string>
-    <string name="support_nuvio_name">Support Nuvio</string>
     <string name="about_supporters_contributors">Support Nuvio</string>
-    <string name="about_supporters_contributors_subtitle">Support the project and view community credits</string>
     <string name="about_licenses_attributions">Licenses &amp; Attribution</string>
     <string name="about_licenses_attributions_subtitle">Data sources, acknowledgements, and Android licenses</string>
     <string name="licenses_attributions_title">Licenses &amp; Attribution</string>
@@ -638,25 +636,8 @@
     <string name="network_connection_offline">Offline</string>
     <string name="advanced_section_performance">Performance &amp; navigation</string>
     <string name="advanced_section_diagnostics">Diagnostics</string>
-    <string name="advanced_sentry_reports">Sentry crash reports</string>
-    <string name="advanced_sentry_reports_subtitle">Send crash and ANR reports with safe context. On by default.</string>
-    <string name="advanced_playback_issue_reports">Playback issue reports</string>
-    <string name="advanced_playback_issue_reports_subtitle">Show report buttons during playback, long loading, and playback errors</string>
     <string name="advanced_player_stats_hud">Playback stats overlay</string>
     <string name="advanced_player_stats_hud_subtitle">Show a button in stream info to toggle live cpu, memory, buffer, bitrate and thermal readings during playback</string>
-    <string name="sentry_enable_dialog_title">Turn on crash reports?</string>
-    <string name="sentry_enable_dialog_subtitle">Crash reports help identify device-specific failures without asking you to reproduce the issue with ADB logs.</string>
-    <string name="sentry_disable_dialog_title">Turn off crash reports?</string>
-    <string name="sentry_disable_dialog_subtitle">Future crashes and current ANRs from this device will not be reported. This can make device-specific bugs much harder to fix.</string>
-    <string name="sentry_help_title">How it helps</string>
-    <string name="sentry_help_body">Reports are grouped by app version, device model, Android version, and stack trace so the most common real crashes can be fixed first.</string>
-    <string name="sentry_sent_title">Sent</string>
-    <string name="sentry_sent_body">Crashes, current ANRs, stack traces, app version, build type, flavor, device and OS metadata, plus safe network breadcrumbs with method, host, path, status, duration, and exception type.</string>
-    <string name="sentry_not_sent_title">Not sent</string>
-    <string name="sentry_not_sent_body">Passwords, access tokens, refresh tokens, request bodies, response bodies, headers, cookies, screenshots, view hierarchy, session replay, raw diagnostics, and stream URL query or fragment values.</string>
-    <string name="sentry_keep_enabled">Keep on</string>
-    <string name="sentry_turn_off">Turn off</string>
-    <string name="sentry_turn_on">Turn on</string>
     <string name="advanced_section_cache">Cache</string>
     <string name="advanced_section_startup">Startup &amp; exit</string>
     <string name="advanced_section_network_tests">Network tests</string>
@@ -728,53 +709,8 @@
     <string name="supporters_contributors_qr_title">Scan to support</string>
     <string name="supporters_contributors_qr_subtitle">Open the link on your phone to support Nuvio.</string>
     <string name="supporters_contributors_qr_hint">Point your camera at the QR code or use the button below.</string>
-    <string name="supporters_contributors_back_button">Back to details</string>
-    <string name="supporter_membership_title">Nuvio Supporter Membership</string>
-    <string name="supporter_membership_description">Supporting Nuvio helps cover infrastructure and ongoing development while keeping the core experience free for everyone.</string>
-    <string name="supporter_membership_view">View Membership</string>
-    <string name="supporter_membership_manage">Manage membership</string>
-    <string name="supporter_membership_refresh">Refresh</string>
-    <string name="supporter_membership_refreshing">Refreshing</string>
-    <string name="supporter_membership_loading">Loading membership…</string>
-    <string name="supporter_membership_unable_load">Unable to load membership status. Please try again.</string>
-    <string name="supporter_membership_you_are">You’re a</string>
-    <string name="supporter_membership_thank_you">Thank you.</string>
-    <string name="supporter_membership_supporter_since">Supporter since %1$s.</string>
-    <string name="supporter_membership_tier_supporter">Supporter</string>
-    <string name="supporter_membership_tier_supporter_plus">Supporter Plus</string>
-    <string name="supporter_membership_connected_title">Patreon is connected</string>
-    <string name="supporter_membership_connected_description">No active Nuvio tier was found on this Patreon account. View the available options or refresh after changing your Patreon membership.</string>
-    <string name="supporter_membership_scan_support">Scan to view membership</string>
-    <string name="supporter_membership_scan_support_description">Open the Supporter Membership page on your phone.</string>
-    <string name="supporter_membership_scan_manage">Scan to manage membership</string>
-    <string name="supporter_membership_scan_manage_description">Open Patreon membership settings on your phone.</string>
-    <string name="cd_membership_qr">Membership page QR code</string>
-    <string name="supporters_tab">Supporters</string>
-    <string name="sponsors_tab">Sponsors</string>
-    <string name="contributors_tab">Contributors</string>
-    <string name="supporters_loading">Loading supporters…</string>
-    <string name="supporters_empty">No supporters found yet.</string>
-    <string name="supporters_error_title">Couldn’t load supporters</string>
     <string name="supporters_no_message">No message shared.</string>
-    <string name="supporters_level_supporter">Supporter</string>
-    <string name="supporters_level_supporter_plus">Supporter+</string>
-    <string name="supporters_since">Supporting Nuvio since %1$s</string>
-    <string name="supporters_since_unknown">Proudly supporting Nuvio</string>
-    <string name="supporters_open_donations">Open support page</string>
-    <string name="sponsors_loading">Loading sponsors…</string>
-    <string name="sponsors_empty">No sponsors found yet.</string>
-    <string name="sponsors_error_title">Couldn’t load sponsors</string>
-    <string name="sponsors_detail_copy">Sponsors help move Nuvio forward through support across the different parts of development.</string>
-    <string name="sponsors_channel_unavailable">Sponsor channel unavailable.</string>
-    <string name="sponsors_open_channel">Open sponsor channel</string>
-    <string name="contributors_loading">Loading GitHub contributors…</string>
-    <string name="contributors_empty">No contributors found yet.</string>
-    <string name="contributors_error_title">Couldn’t load contributors</string>
     <string name="contributors_total_contributions">%1$d total contributions</string>
-    <string name="contributors_open_github">Open GitHub Profile</string>
-    <string name="contributors_show_kofi_qr">Show Ko-fi QR</string>
-    <string name="contributors_hide_kofi_qr">Hide Ko-fi QR</string>
-    <string name="contributors_profile_unavailable">GitHub profile link unavailable.</string>
 
     <string name="playback_section_player_title">Player</string>
     <string name="playback_section_player_title_desc">Default player, internal engine and error fallback.</string>
@@ -1741,11 +1677,6 @@
     <string name="debug_account_tab_subtitle">Show the Account tab in Settings navigation</string>
     <string name="debug_sync_code_title">Sync Code Features</string>
     <string name="debug_sync_code_subtitle">Show Generate/Enter Sync Code buttons in Account settings</string>
-    <string name="debug_member_tier_title">Simulate Supporter Tier</string>
-    <string name="debug_member_tier_subtitle">Choose the verified supporter tier returned in this debug build</string>
-    <string name="debug_member_tier_none">None</string>
-    <string name="debug_member_tier_one">Supporter</string>
-    <string name="debug_member_tier_two">Supporter+</string>
     <string name="debug_buffer_logs_title">Enable BUFFER Logs</string>
     <string name="debug_buffer_logs_subtitle">Emit periodic player buffer diagnostics to logcat (disabled by default)</string>
     <string name="debug_section_account">Account</string>
@@ -2074,17 +2005,6 @@
     <string name="player_switch_to_mpv">Switch to MPV Player</string>
     <string name="player_play_without_audio">Play anyway without audio</string>
     <string name="player_audio_unavailable_hint">The audio track of this stream cannot be decrypted because its DRM key is missing. You can still watch the video without audio.</string>
-    <string name="player_report_issue">Report Issue</string>
-    <string name="player_report_issue_sending">Sending playback report...</string>
-    <string name="player_report_issue_sending_button">Sending...</string>
-    <string name="player_report_issue_sent">Report sent: %1$s</string>
-    <string name="player_report_issue_sent_button">Report Sent</string>
-    <string name="player_report_issue_failed">Unable to send report</string>
-    <string name="player_report_loading_issue">Report Loading Issue</string>
-    <plurals name="player_report_loading_issue_prompt">
-        <item quantity="one">Still loading after %1$d second</item>
-        <item quantity="other">Still loading after %1$d seconds</item>
-    </plurals>
     <string name="player_speed_title">Playback Speed</string>
     <string name="player_more_actions_title">More Actions</string>
     <string name="player_more_speed">Playback Speed</string>
@@ -2503,7 +2423,6 @@
     <string name="auth_qr_code_label">Code: %1$s</string>
     <string name="auth_qr_expires">Expires in %1$s</string>
     <string name="auth_qr_scan_instruction">Scan the QR code or enter the short code in your browser.</string>
-    <string name="auth_qr_code_display">Code: %1$s</string>
     <string name="auth_qr_manual_instruction">Or go to %1$s and enter</string>
     <string name="auth_qr_refresh">Refresh QR</string>
     <string name="auth_qr_continue_without_account">Continue without account</string>
@@ -2821,7 +2740,6 @@
     <string name="cd_clear_search">Clear search</string>
     <string name="cd_voice_search">Voice search</string>
     <string name="cd_donation_qr">Donation QR code</string>
-    <string name="cd_contributor_qr">Contributor support QR code</string>
     <string name="cd_expand">Expand %1$s</string>
     <string name="cd_collapse">Collapse %1$s</string>
     <string name="cd_qr_login">QR login code</string>
@@ -3322,16 +3240,10 @@
     <string name="language_english">English</string>
 
     <!-- Supporters / contributors / sponsors errors -->
-    <string name="supporters_error_load">Unable to load supporters.</string>
-    <string name="contributors_error_load">Unable to load contributors.</string>
-    <string name="sponsors_error_load">Unable to load sponsors.</string>
     <string name="contributors_error_api_not_configured">Contributors API is not configured.</string>
-    <string name="contributors_error_api_http">Contributors API error: %1$d</string>
-    <string name="supporters_error_api_http">Donations API error: %1$d</string>
     <string name="sponsors_error_api_http">Sponsors API error: %1$d</string>
 
     <!-- Contributor role badges -->
-    <string name="contributor_role_translator">Translator</string>
 
     <!-- Network / safe API errors -->
     <string name="network_error_empty_response_body">Empty response body</string>

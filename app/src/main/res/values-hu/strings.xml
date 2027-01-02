@@ -446,9 +446,7 @@
     <string name="update_channel_beta_description">Korai frissítések, amelyek hibásak lehetnek, elronthatnak egyes funkciókat, vagy váratlanul viselkedhetnek.</string>
     <string name="about_privacy_policy">Adatvédelmi irányelvek</string>
     <string name="about_privacy_policy_subtitle">Adatvédelmi irányelvek megtekintése</string>
-    <string name="support_nuvio_name">Nuvio támogatása</string>
     <string name="about_supporters_contributors">Nuvio támogatása</string>
-    <string name="about_supporters_contributors_subtitle">Támogasd a projektet, és nézd meg a közösségi közreműködőket</string>
     <string name="about_licenses_attributions">Licencek és köszönetnyilvánítások</string>
     <string name="about_licenses_attributions_subtitle">Adatforrások, köszönetnyilvánítások és Android-licencek</string>
     <string name="licenses_attributions_title">Licencek és köszönetnyilvánítások</string>
@@ -630,25 +628,8 @@
     <string name="network_connection_offline">Nincs kapcsolat</string>
     <string name="advanced_section_performance">Teljesítmény és navigáció</string>
     <string name="advanced_section_diagnostics">Diagnosztika</string>
-    <string name="advanced_sentry_reports">Sentry-összeomlási jelentések</string>
-    <string name="advanced_sentry_reports_subtitle">Összeomlás- és lefagyásjelentések (ANR) küldése, csak biztonságos környezeti adatokkal. Alapértelmezés szerint be van kapcsolva.</string>
-    <string name="advanced_playback_issue_reports">Lejátszási hibajelentések</string>
-    <string name="advanced_playback_issue_reports_subtitle">Hibajelentő gombok megjelenítése lejátszás közben, hosszú betöltésnél és lejátszási hibáknál</string>
     <string name="advanced_player_stats_hud">Lejátszási adatok a képernyőn</string>
     <string name="advanced_player_stats_hud_subtitle">A streamadatoknál lévő gombbal lejátszás közben megjelenítheted vagy elrejtheted a CPU-, memória-, puffer-, bitráta- és hőmérsékletadatokat.</string>
-    <string name="sentry_enable_dialog_title">Bekapcsolod az összeomlási jelentéseket?</string>
-    <string name="sentry_enable_dialog_subtitle">Az összeomlási jelentések segítenek azonosítani az eszközspecifikus hibákat anélkül, hogy ADB-naplókkal kellene reprodukálnod a hibát.</string>
-    <string name="sentry_disable_dialog_title">Kikapcsolod az összeomlási jelentéseket?</string>
-    <string name="sentry_disable_dialog_subtitle">Az eszköz többé nem küld jelentést az összeomlásokról és a lefagyásokról (ANR). Ez jelentősen megnehezítheti az eszközspecifikus hibák javítását.</string>
-    <string name="sentry_help_title">Miben segít?</string>
-    <string name="sentry_help_body">A jelentéseket alkalmazásverzió, eszközmodell, Android-verzió és veremkivonat (stack trace) alapján csoportosítjuk, így először a leggyakoribb valós összeomlásokat javíthatjuk ki.</string>
-    <string name="sentry_sent_title">Elküldött adatok</string>
-    <string name="sentry_sent_body">Összeomlások, jelenlegi ANR-ek, veremkivonatok, alkalmazásverzió, build típusa, flavor, eszköz- és OS-metaadatok, valamint biztonságos hálózati nyomkövetési adatok (breadcrumbs): metódus, hoszt, útvonal, státusz, időtartam és kivétel típusa.</string>
-    <string name="sentry_not_sent_title">Nem küldött adatok</string>
-    <string name="sentry_not_sent_body">Jelszavak, hozzáférési tokenek, frissítési tokenek, kérések és válaszok törzsei, fejlécek, sütik, képernyőképek, nézethierarchia, munkamenet-visszajátszás, nyers diagnosztika, valamint a stream-URL-ek lekérdezési (query) és töredék (fragment) értékei.</string>
-    <string name="sentry_keep_enabled">Maradjon bekapcsolva</string>
-    <string name="sentry_turn_off">Kikapcsolás</string>
-    <string name="sentry_turn_on">Bekapcsolás</string>
     <string name="advanced_section_cache">Gyorsítótár</string>
     <string name="advanced_section_startup">Indítás és kilépés</string>
     <string name="advanced_section_network_tests">Hálózati tesztek</string>
@@ -720,53 +701,8 @@
     <string name="supporters_contributors_qr_title">Beolvasás a támogatáshoz</string>
     <string name="supporters_contributors_qr_subtitle">Nyisd meg a linket a telefonodon, és támogasd a Nuviót.</string>
     <string name="supporters_contributors_qr_hint">Irányítsd a kamerád a QR-kódra, vagy használd az alábbi gombot.</string>
-    <string name="supporters_contributors_back_button">Vissza a részletekhez</string>
-    <string name="supporter_membership_title">Nuvio-támogatói tagság</string>
-    <string name="supporter_membership_description">A Nuvio támogatása segít fedezni az infrastruktúra és a folyamatos fejlesztés költségeit, miközben az alapfunkciók mindenki számára ingyenesek maradnak.</string>
-    <string name="supporter_membership_view">Tagság megtekintése</string>
-    <string name="supporter_membership_manage">Tagság kezelése</string>
-    <string name="supporter_membership_refresh">Frissítés</string>
-    <string name="supporter_membership_refreshing">Frissítés...</string>
-    <string name="supporter_membership_loading">Tagság betöltése...</string>
-    <string name="supporter_membership_unable_load">A tagsági státusz nem tölthető be. Kérjük, próbáld újra.</string>
-    <string name="supporter_membership_you_are">A státuszod:</string>
-    <string name="supporter_membership_thank_you">Köszönjük!</string>
-    <string name="supporter_membership_supporter_since">Támogató %1$s óta.</string>
-    <string name="supporter_membership_tier_supporter">Támogató</string>
-    <string name="supporter_membership_tier_supporter_plus">Támogató Plusz</string>
-    <string name="supporter_membership_connected_title">Patreon csatlakoztatva</string>
-    <string name="supporter_membership_connected_description">Nem található aktív Nuvio-szint ezen a Patreon-fiókon. Nézd meg az elérhető lehetőségeket, vagy ha módosítottad a Patreon-tagságodat, frissíts.</string>
-    <string name="supporter_membership_scan_support">Tagság megtekintése QR-kóddal</string>
-    <string name="supporter_membership_scan_support_description">Nyisd meg a támogatói tagság oldalát a telefonodon.</string>
-    <string name="supporter_membership_scan_manage">Tagság kezelése QR-kóddal</string>
-    <string name="supporter_membership_scan_manage_description">Nyisd meg a Patreon-tagsági beállításokat a telefonodon.</string>
-    <string name="cd_membership_qr">A tagsági oldal QR-kódja</string>
-    <string name="supporters_tab">Támogatók</string>
-    <string name="sponsors_tab">Szponzorok</string>
-    <string name="contributors_tab">Közreműködők</string>
-    <string name="supporters_loading">Támogatók betöltése...</string>
-    <string name="supporters_empty">Még nincsenek támogatók.</string>
-    <string name="supporters_error_title">A támogatók betöltése sikertelen</string>
     <string name="supporters_no_message">Nem érkezett üzenet.</string>
-    <string name="supporters_level_supporter">Támogató</string>
-    <string name="supporters_level_supporter_plus">Támogató+</string>
-    <string name="supporters_since">A Nuvio támogatója %1$s óta</string>
-    <string name="supporters_since_unknown">A Nuvio büszke támogatója</string>
-    <string name="supporters_open_donations">Támogatási oldal megnyitása</string>
-    <string name="sponsors_loading">Szponzorok betöltése...</string>
-    <string name="sponsors_empty">Még nincsenek szponzorok.</string>
-    <string name="sponsors_error_title">A szponzorok betöltése sikertelen</string>
-    <string name="sponsors_detail_copy">A szponzorok a fejlesztés különböző területeinek támogatásával segítenek előrevinni a Nuviót.</string>
-    <string name="sponsors_channel_unavailable">A szponzorációs csatorna nem érhető el.</string>
-    <string name="sponsors_open_channel">Szponzorációs csatorna megnyitása</string>
-    <string name="contributors_loading">GitHub-közreműködők betöltése...</string>
-    <string name="contributors_empty">Még nincsenek közreműködők.</string>
-    <string name="contributors_error_title">A közreműködők betöltése sikertelen</string>
     <string name="contributors_total_contributions">Összesen %1$d hozzájárulás</string>
-    <string name="contributors_open_github">GitHub-profil megnyitása</string>
-    <string name="contributors_show_kofi_qr">Ko-fi QR-kód megjelenítése</string>
-    <string name="contributors_hide_kofi_qr">Ko-fi QR-kód elrejtése</string>
-    <string name="contributors_profile_unavailable">A GitHub-profil linkje nem érhető el.</string>
     <string name="playback_section_player_title">Lejátszó</string>
     <string name="playback_section_player_title_desc">Alapértelmezett lejátszó, belső lejátszómotor és váltás hiba esetén.</string>
     <string name="playback_section_stream_selection">Stream-választás</string>
@@ -1726,11 +1662,6 @@
     <string name="debug_account_tab_subtitle">A Fiók fül megjelenítése a Beállítások navigációjában</string>
     <string name="debug_sync_code_title">Szinkronizációs kód funkciók</string>
     <string name="debug_sync_code_subtitle">Szinkronizációs kód generálása/megadása gombok a fiókbeállításoknál</string>
-    <string name="debug_member_tier_title">Támogatói szint szimulálása</string>
-    <string name="debug_member_tier_subtitle">Válaszd ki, milyen ellenőrzött támogatói szintet adjon vissza ez a debug build</string>
-    <string name="debug_member_tier_none">Nincs</string>
-    <string name="debug_member_tier_one">Támogató</string>
-    <string name="debug_member_tier_two">Támogató+</string>
     <string name="debug_buffer_logs_title">BUFFER naplók engedélyezése</string>
     <string name="debug_buffer_logs_subtitle">Időszakos pufferdiagnosztika küldése a lejátszóból a logcatbe (alapértelmezés szerint kikapcsolva)</string>
     <string name="debug_section_account">Fiók</string>
@@ -2028,17 +1959,6 @@
     <string name="player_switch_to_mpv">Váltás az MPV-lejátszóra</string>
     <string name="player_play_without_audio">Lejátszás hang nélkül</string>
     <string name="player_audio_unavailable_hint">Ennek a streamnek a hangsávja nem fejthető vissza, mert hiányzik a DRM-kulcsa. A videót hang nélkül így is megnézheted.</string>
-    <string name="player_report_issue">Probléma jelentése</string>
-    <string name="player_report_issue_sending">Lejátszási jelentés küldése...</string>
-    <string name="player_report_issue_sending_button">Küldés...</string>
-    <string name="player_report_issue_sent">Jelentés elküldve: %1$s</string>
-    <string name="player_report_issue_sent_button">Jelentés elküldve</string>
-    <string name="player_report_issue_failed">A jelentés küldése nem sikerült</string>
-    <string name="player_report_loading_issue">Betöltési probléma jelentése</string>
-    <plurals name="player_report_loading_issue_prompt">
-        <item quantity="one">A betöltés %1$d másodperc után is tart</item>
-        <item quantity="other">A betöltés %1$d másodperc után is tart</item>
-    </plurals>
     <string name="player_speed_title">Lejátszási sebesség</string>
     <string name="player_more_actions_title">További műveletek</string>
     <string name="player_more_speed">Lejátszási sebesség</string>
@@ -2457,7 +2377,6 @@
     <string name="auth_qr_code_label">Kód: %1$s</string>
     <string name="auth_qr_expires">%1$s múlva lejár</string>
     <string name="auth_qr_scan_instruction">Olvasd be a QR-kódot, vagy add meg a rövid kódot a böngészőben.</string>
-    <string name="auth_qr_code_display">Kód: %1$s</string>
     <string name="auth_qr_manual_instruction">Vagy nyisd meg ezt a címet: %1$s, és írd be a kódot</string>
     <string name="auth_qr_refresh">QR-kód frissítése</string>
     <string name="auth_qr_continue_without_account">Folytatás fiók nélkül</string>
@@ -2775,7 +2694,6 @@
     <string name="cd_clear_search">Keresés törlése</string>
     <string name="cd_voice_search">Hangalapú keresés</string>
     <string name="cd_donation_qr">Támogatási QR-kód</string>
-    <string name="cd_contributor_qr">Közreműködői támogatási QR-kód</string>
     <string name="cd_expand">Kibontás: %1$s</string>
     <string name="cd_collapse">Összecsukás: %1$s</string>
     <string name="cd_qr_login">QR-kódos bejelentkezés</string>
@@ -3276,16 +3194,10 @@
     <string name="language_english">Angol</string>
 
     <!-- Supporters / contributors / sponsors errors -->
-    <string name="supporters_error_load">A támogatók betöltése sikertelen.</string>
-    <string name="contributors_error_load">A közreműködők betöltése sikertelen.</string>
-    <string name="sponsors_error_load">A szponzorok betöltése sikertelen.</string>
     <string name="contributors_error_api_not_configured">A közreműködők API nincs konfigurálva.</string>
-    <string name="contributors_error_api_http">Közreműködők API hiba: %1$d</string>
-    <string name="supporters_error_api_http">Adományok API hiba: %1$d</string>
     <string name="sponsors_error_api_http">Szponzorok API hiba: %1$d</string>
 
     <!-- Contributor role badges -->
-    <string name="contributor_role_translator">Fordító</string>
 
     <!-- Network / safe API errors -->
     <string name="network_error_empty_response_body">Üres választörzs (body)</string>

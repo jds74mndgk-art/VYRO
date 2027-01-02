@@ -29,11 +29,6 @@ internal fun PlayerRuntimeController.preparePlaybackBeforeStart(
     val clickElapsedMs = launchStartedAtElapsedMs
         ?.let { (SystemClock.elapsedRealtime() - it).coerceAtLeast(0L) }
         ?: -1L
-    queuePlaybackRawEventLine(
-        "PREPARE_PLAYBACK: clickElapsedMs=$clickElapsedMs host=${playbackUrl.safeScrobbleHost()} " +
-            "loadSavedProgress=$loadSavedProgress currentSeason=${currentSeason ?: -1} " +
-            "currentEpisode=${currentEpisode ?: -1} streamName=${_uiState.value.currentStreamName ?: "n/a"}"
-    )
     clearPendingEngineSwitchTrackPreference()
     playbackPreparationJob?.cancel()
 
@@ -45,7 +40,6 @@ internal fun PlayerRuntimeController.preparePlaybackBeforeStart(
 
     playbackPreparationJob = scope.launch {
         setLoadingStatus(
-            phase = "preparing_metadata",
             message = context.getString(com.nuvio.tv.R.string.player_loading_preparing)
         )
         refreshScrobbleItem()
@@ -104,24 +98,12 @@ internal fun PlayerRuntimeController.preparePlaybackBeforeStart(
         // callback fired before the DB read completed, causing the resume
         // seek to be silently skipped — the player would start from 0:00
         // or hang in buffering after a late seek.
-        val partyPositionMs = partyResumePositionMs()
         if (streamFallbackResumePosition != null) {
             pendingResumeProgress = null
             _uiState.update { it.copy(pendingSeekPosition = streamFallbackResumePosition) }
-        } else if (partyPositionMs != null) {
-            pendingResumeProgress = null
-            _uiState.update { it.copy(pendingSeekPosition = partyPositionMs) }
         } else if (loadSavedProgress) {
-            recordLoadingDiagnosticEvent(
-                phase = "loading_saved_progress",
-                message = context.getString(com.nuvio.tv.R.string.player_loading_preparing)
-            )
             loadSavedProgressSuspend(currentSeason, currentEpisode)
         }
-        recordLoadingDiagnosticEvent(
-            phase = "initializing_player",
-            message = context.getString(com.nuvio.tv.R.string.player_loading_building)
-        )
         initializePlayer(playbackUrl, playbackHeaders, startPaused = streamFallbackResumePosition != null && streamFallbackStartPaused)
     }
 }

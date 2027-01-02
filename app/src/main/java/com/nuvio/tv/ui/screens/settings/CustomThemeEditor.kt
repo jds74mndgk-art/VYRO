@@ -62,11 +62,10 @@ import com.nuvio.tv.ui.theme.toColorPalette
 @Composable
 internal fun CustomThemeDialog(
     initialColors: CustomThemeColors,
-    allowGradient: Boolean,
     onSave: (CustomThemeColors) -> Unit,
     onDismiss: () -> Unit
 ) {
-    var gradientEnabled by remember(allowGradient) { mutableStateOf(allowGradient && !initialColors.isSolid) }
+    var gradientEnabled by remember { mutableStateOf(!initialColors.isSolid) }
     val editorFocusRing = remember { createFocusRingStyle(ThemeColors.White) }
     CompositionLocalProvider(LocalNuvioFocusRingStyle provides editorFocusRing) {
         NuvioDialog(
@@ -87,7 +86,7 @@ internal fun CustomThemeDialog(
                 gradientEnabled = gradientEnabled,
                 onSave = onSave,
                 onDismiss = onDismiss,
-                onGradientChanged = if (allowGradient) { { gradientEnabled = it } } else null
+                onGradientChanged = { gradientEnabled = it }
             )
         }
     }

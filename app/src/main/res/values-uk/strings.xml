@@ -348,7 +348,6 @@
     <string name="about_privacy_policy">Політика конфіденційності</string>
     <string name="about_privacy_policy_subtitle">Переглянути політику конфіденційності</string>
     <string name="about_supporters_contributors">Спонсори та учасники</string>
-    <string name="about_supporters_contributors_subtitle">Подяки та титри проєкту</string>
     <string name="about_licenses_attributions">Ліцензії та зазначення авторства</string>
     <string name="about_licenses_attributions_subtitle">Джерела даних, подяки та ліцензії Android</string>
     <string name="licenses_attributions_title">Ліцензії та зазначення авторства</string>
@@ -519,29 +518,8 @@
     <string name="supporters_contributors_qr_title">Відскануйте для пожертви</string>
     <string name="supporters_contributors_qr_subtitle">Відкрийте посилання на телефоні, щоб підтримати Nuvio.</string>
     <string name="supporters_contributors_qr_hint">Наведіть камеру на QR-код або використайте кнопку нижче.</string>
-    <string name="supporters_contributors_back_button">Назад до деталей</string>
-    <string name="supporters_tab">Спонсори</string>
-    <string name="sponsors_tab">Спонсори</string>
-    <string name="contributors_tab">Учасники</string>
-    <string name="supporters_loading">Завантаження спонсорів…</string>
-    <string name="supporters_empty">Поки що немає спонсорів.</string>
-    <string name="supporters_error_title">Не вдалося завантажити спонсорів</string>
     <string name="supporters_no_message">Повідомлення не залишено.</string>
-    <string name="supporters_open_donations">Відкрити сторінку пожертв</string>
-    <string name="sponsors_loading">Завантаження спонсорів…</string>
-    <string name="sponsors_empty">Поки що немає спонсорів.</string>
-    <string name="sponsors_error_title">Не вдалося завантажити спонсорів</string>
-    <string name="sponsors_detail_copy">Спонсори допомагають розвивати Nuvio через підтримку різних аспектів розробки.</string>
-    <string name="sponsors_channel_unavailable">Канал спонсора недоступний.</string>
-    <string name="sponsors_open_channel">Відкрити канал спонсора</string>
-    <string name="contributors_loading">Завантаження учасників GitHub…</string>
-    <string name="contributors_empty">Поки що немає учасників.</string>
-    <string name="contributors_error_title">Не вдалося завантажити учасників</string>
     <string name="contributors_total_contributions">Всього внесків: %1$d</string>
-    <string name="contributors_open_github">Відкрити профіль GitHub</string>
-    <string name="contributors_show_kofi_qr">Показати Ko-fi QR</string>
-    <string name="contributors_hide_kofi_qr">Приховати Ko-fi QR</string>
-    <string name="contributors_profile_unavailable">Посилання на профіль GitHub недоступне.</string>
 
     <string name="playback_loading_overlay">Екран завантаження</string>
     <string name="playback_loading_overlay_sub">Показувати екран завантаження до появи першого кадру відео.</string>
@@ -1693,7 +1671,6 @@
     <string name="auth_qr_code_label">Код: %1$s</string>
     <string name="auth_qr_expires">Закінчується через %1$s</string>
     <string name="auth_qr_scan_instruction">Відскануйте QR, підтвердіть у браузері, потім поверніться сюди.</string>
-    <string name="auth_qr_code_display">Код: %1$s</string>
     <string name="auth_qr_refresh">Оновити QR</string>
     <string name="auth_qr_continue_without_account">Продовжити без акаунту</string>
     <string name="auth_qr_connected">Ваш акаунт підключено на цьому ТВ.</string>
@@ -1976,7 +1953,6 @@
     <string name="cd_open_discover">Відкрити Навігатор</string>
     <string name="cd_voice_search">Голосовий пошук</string>
     <string name="cd_donation_qr">QR-код для донату</string>
-    <string name="cd_contributor_qr">QR-код підтримки учасника</string>
     <string name="cd_expand">Розгорнути %1$s</string>
     <string name="cd_collapse">Згорнути %1$s</string>
     <string name="cd_qr_login">QR-код входу</string>
@@ -2412,16 +2388,10 @@
     <string name="language_english">Англійська</string>
 
     <!-- Supporters / contributors / sponsors errors -->
-    <string name="supporters_error_load">Не вдалося завантажити спонсорів.</string>
-    <string name="contributors_error_load">Не вдалося завантажити учасників.</string>
-    <string name="sponsors_error_load">Не вдалося завантажити спонсорів.</string>
     <string name="contributors_error_api_not_configured">API учасників не налаштовано.</string>
-    <string name="contributors_error_api_http">Помилка API учасників: %1$d</string>
-    <string name="supporters_error_api_http">Помилка API пожертв: %1$d</string>
     <string name="sponsors_error_api_http">Помилка API спонсорів: %1$d</string>
 
     <!-- Contributor role badges -->
-    <string name="contributor_role_translator">Перекладач</string>
 
     <!-- Network / safe API errors -->
     <string name="network_error_empty_response_body">Порожнє тіло відповіді</string>
@@ -2627,8 +2597,6 @@
     <string name="settings_content_discovery">Контент і пошук</string>
     <string name="settings_content_discovery_subtitle">Адони, плагіни, каталоги та джерела пошуку</string>
     <string name="settings_content_discovery_plugins_subtitle">Керуйте репозиторіями та постачальниками потоків</string>
-    <string name="advanced_playback_issue_reports">Звіти про проблеми відтворення</string>
-    <string name="advanced_playback_issue_reports_subtitle">Показувати кнопки звіту під час відтворення, тривалого завантаження та помилок відтворення</string>
     <string name="advanced_nuvio_performance_mode">Нативна пам’ять ExoPlayer</string>
     <string name="advanced_nuvio_performance_mode_subtitle">Увімкнути високопродуктивний нативний алокатор, пам’ять поза купою та мережеві оптимізації для плавнішого відтворення</string>
     <string name="buffer_device_ram_info">RAM пристрою: %s</string>
@@ -2648,19 +2616,6 @@
     <string name="settings_stream_addon_logo_title">Логотип адона</string>
     <string name="settings_stream_addon_logo_description">Показувати логотип і назву адона поруч із джерелами потоків.</string>
     <string name="settings_stream_display_section">Відображення</string>
-    <string name="player_report_issue">Повідомити про проблему</string>
-    <string name="player_report_issue_sending">Надсилання звіту про відтворення...</string>
-    <string name="player_report_issue_sending_button">Надсилання...</string>
-    <string name="player_report_issue_sent">Звіт надіслано: %1$s</string>
-    <string name="player_report_issue_sent_button">Звіт надіслано</string>
-    <string name="player_report_issue_failed">Не вдалося надіслати звіт</string>
-    <string name="player_report_loading_issue">Повідомити про проблему завантаження</string>
-    <plurals name="player_report_loading_issue_prompt">
-        <item quantity="one">Все ще завантажується після %1$d секунди</item>
-        <item quantity="few">Все ще завантажується після %1$d секунд</item>
-        <item quantity="many">Все ще завантажується після %1$d секунд</item>
-        <item quantity="other">Все ще завантажується після %1$d секунди</item>
-    </plurals>
     <string name="web_debrid_error_templates_required">Потрібні обидва шаблони</string>
     <string name="web_stream_badge_error_url_required">Введіть URL JSON значка.</string>
     <string name="web_stream_badge_error_url_scheme">URL значка має починатися з http:// або https://.</string>

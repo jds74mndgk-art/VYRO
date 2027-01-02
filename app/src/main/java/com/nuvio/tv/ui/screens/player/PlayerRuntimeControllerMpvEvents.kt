@@ -2,7 +2,6 @@ package com.nuvio.tv.ui.screens.player
 
 import com.nuvio.tv.core.logging.Log
 import com.nuvio.tv.R
-import com.nuvio.tv.data.repository.PlaybackIssueErrorInput
 import `is`.xyz.mpv.MPV
 import `is`.xyz.mpv.MPVNode
 import kotlinx.coroutines.delay
@@ -170,10 +169,6 @@ private fun PlayerRuntimeController.onMpvStartFile(data: MPVNode) {
 
 private fun PlayerRuntimeController.onMpvEndFile(data: MPVNode) {
     val event = parseMpvEndFile(data)
-    playbackAnalyticsDiagnostics.recordRawEventLine(
-        "MPV_END_FILE: reason=${event.reason.ifBlank { "n/a" }} " +
-            "file_error=${event.fileError ?: "n/a"} entry=${event.playlistEntryId ?: -1}"
-    )
     if (!event.isPlaybackError) return
     if (isStaleMpvEndFile(mpvActivePlaylistEntryId, event.playlistEntryId)) return
 
@@ -185,7 +180,6 @@ private fun PlayerRuntimeController.onMpvEndFile(data: MPVNode) {
 }
 
 private fun PlayerRuntimeController.onMpvCoreShutdown() {
-    playbackAnalyticsDiagnostics.recordRawEventLine("MPV_SHUTDOWN: core terminated")
     if (hasRenderedFirstFrame) return
     if (currentStreamUrl.isBlank()) return
     handleMpvPlaybackError(
@@ -204,7 +198,6 @@ internal fun PlayerRuntimeController.onMpvLogLine(prefix: String, level: Int, te
     if (body.isEmpty()) return
     val line = if (prefix.isBlank()) body else "[${prefix.trim()}] $body"
     mpvLastErrorLogLine = rememberMpvErrorLog(mpvLastErrorLogLine, line)
-    playbackAnalyticsDiagnostics.recordRawEventLine("MPV_LOG: $line".take(300))
 }
 
 internal fun PlayerRuntimeController.handleMpvPlaybackError(
@@ -269,19 +262,6 @@ internal fun PlayerRuntimeController.handleMpvPlaybackError(
             PlayerRuntimeController.TAG,
             "MPV_PLAYBACK_ERROR: source=$source code=$mpvErrorCode detail=$detailedError"
         )
-        playbackAnalyticsDiagnostics.recordRawEventLine(
-            "MPV_PLAYBACK_ERROR: source=$source mpvErrorCode=$mpvErrorCode " +
-                "httpStatus=${mpvHttpStatusCodeFromLog()} detail=${detailedError.take(200)}"
-        )
-        lastPlaybackIssueError = PlaybackIssueErrorInput(
-            displayMessage = detailedError,
-            errorCode = mpvErrorCode,
-            errorCodeName = mpvErrorCodeName(mpvErrorCode),
-            exceptionClass = "libmpv",
-            causeClass = source,
-            causeMessage = detailedError.takeIf { it.isNotBlank() },
-            httpStatus = mpvHttpStatusCodeFromLog()
-        )
         lastPlaybackDiagnosticsForReport =
             lastPlaybackDiagnosticsForReport.copy(result = "Error: $detailedError")
 
@@ -302,7 +282,6 @@ internal fun PlayerRuntimeController.handleMpvPlaybackError(
         if (retryCanHelp && attemptMpvAutoRetry(detailedError = detailedError, savedPosition = savedPosition)) return
         if (tryNextStream(detailedError)) return
 
-        finishLoadingDiagnostics("mpv_error")
         cancelNextEpisodeAutoPlayOnFatalError()
         _uiState.update {
             it.copy(
@@ -311,8 +290,6 @@ internal fun PlayerRuntimeController.handleMpvPlaybackError(
                 showLoadingOverlay = false,
                 showPauseOverlay = false,
                 isBuffering = false,
-                loadingIssueReportVisible = false,
-                loadingIssueElapsedMs = 0L,
                 playbackEnded = false,
                 postPlayMode = null
             )
@@ -348,7 +325,6 @@ internal fun PlayerRuntimeController.tryMpvFallbackUserAgentRetry(
         PlayerRuntimeController.TAG,
         "MPV retrying stream with fallback User-Agent after HTTP $httpCode"
     )
-    playbackAnalyticsDiagnostics.recordRawEventLine("MPV_UA_FALLBACK_RETRY: httpStatus=$httpCode")
     val startPositionMs = savedPosition.takeIf { it > 0L }
         ?: if (!hasRenderedFirstFrame) mpvLastRequestedStartPositionMs else 0L
     val startPercent = mpvLastRequestedStartPercent.takeIf { startPositionMs <= 0L && !hasRenderedFirstFrame }

@@ -1839,12 +1839,6 @@ internal fun PlayerRuntimeController.switchToEpisodeStream(
     fetchParentalGuide(contentId, contentType, currentSeason, currentEpisode)
     fetchSkipIntervals(contentId, currentSeason, currentEpisode)
 
-    queuePlaybackRawEventLine(
-        "LINK_SELECTED: source=in_player_source host=${playbackUrl.safeStreamTraceHost()} " +
-            "streamName=${stream.name} addon=${stream.addonName} " +
-            "contentId=${contentId ?: "n/a"} videoId=${currentVideoId ?: "n/a"} " +
-            "S${currentSeason ?: "-"}E${currentEpisode ?: "-"} torrent=false"
-    )
     preparePlaybackBeforeStart(
         url = playbackUrl,
         headers = playbackHeaders,
@@ -1984,17 +1978,7 @@ internal fun PlayerRuntimeController.showEpisodeStreamPicker(video: Video, force
 }
 
 internal suspend fun PlayerRuntimeController.resolveYouTubeStream(stream: Stream): Stream? {
-    recordLoadingDiagnosticEvent(
-        phase = "resolving_youtube",
-        message = context.getString(com.nuvio.tv.R.string.youtube_resolving_stream),
-        detail = stream.addonName
-    )
     val resolved = youTubeStreamResolver.resolve(stream)
-    recordLoadingDiagnosticEvent(
-        phase = if (resolved != null) "resolving_youtube_done" else "resolving_youtube_failed",
-        message = context.getString(com.nuvio.tv.R.string.youtube_resolving_stream),
-        detail = stream.addonName
-    )
     return resolved
 }
 
@@ -2003,29 +1987,14 @@ internal suspend fun PlayerRuntimeController.resolveDirectDebridStreamIfNeeded(
     season: Int?,
     episode: Int?
 ): Stream? {
-    recordLoadingDiagnosticEvent(
-        phase = "resolving_debrid",
-        message = context.getString(com.nuvio.tv.R.string.player_loading_preparing),
-        detail = stream.addonName
-    )
     return when (val result = directDebridResolver.resolveToPlayableStream(stream, season, episode)) {
         is DirectDebridPlayableResult.Success -> {
-            recordLoadingDiagnosticEvent(
-                phase = "resolving_debrid_done",
-                message = context.getString(com.nuvio.tv.R.string.player_loading_preparing),
-                detail = stream.addonName
-            )
             result.stream
         }
         DirectDebridPlayableResult.MissingApiKey,
         DirectDebridPlayableResult.NotCached,
         DirectDebridPlayableResult.Stale,
         DirectDebridPlayableResult.Error -> {
-            recordLoadingDiagnosticEvent(
-                phase = "resolving_debrid_failed",
-                message = context.getString(com.nuvio.tv.R.string.player_loading_preparing),
-                detail = result.javaClass.simpleName
-            )
             null
         }
     }
@@ -2070,10 +2039,6 @@ internal fun PlayerRuntimeController.cancelNextEpisodePreload() {
 }
 
 internal fun PlayerRuntimeController.playNextEpisode(userInitiated: Boolean = false) {
-    if (isPartyControlLocked) {
-        if (userInitiated) partyBlocksControl()
-        return
-    }
     val nextVideo = nextEpisodeVideo ?: return
     val type = contentType ?: return
     val wasPreloaded = nextEpisodePreloadTriggered

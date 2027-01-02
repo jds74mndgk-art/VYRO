@@ -22,9 +22,6 @@ import com.nuvio.tv.core.tracking.scrobbleDiagnosticIdentity
 import com.nuvio.tv.data.local.InternalPlayerEngine
 import com.nuvio.tv.data.local.NightMode
 import com.nuvio.tv.data.mediaserver.ServerItemRef
-import com.nuvio.tv.data.repository.PlaybackIssueErrorInput
-import com.nuvio.tv.data.repository.PlaybackIssuePlaybackSettingsInput
-import com.nuvio.tv.data.repository.PlaybackIssueReportInput
 import com.nuvio.tv.data.repository.SkipInterval
 import com.nuvio.tv.domain.model.WatchProgress
 import java.io.IOException
@@ -223,10 +220,9 @@ internal fun PlayerRuntimeController.skipInterval(interval: SkipInterval): Boole
         SeekParameters.EXACT
     } else SeekParameters.NEXT_SYNC
     val requested = seekMs.coerceAtMost(duration)
-    val target = if (isPartyControlLocked) ownSeekTarget(requested) ?: return false else requested
+    val target = requested
     seekPlaybackTo(target, seekParameters)
     scheduleProgressSyncAfterSeek()
-    publishPartyPlayback(positionMs = target)
     _uiState.update { it.copy(activeSkipInterval = null, skipIntervalDismissed = true) }
     return true
 }
@@ -404,13 +400,6 @@ internal fun PlayerRuntimeController.startProgressUpdates() {
                                     ?: -1L
                                 val initToFirstFrameMs = (System.currentTimeMillis() - playerInitializationStartedAtMs)
                                     .coerceAtLeast(0L)
-                                playbackAnalyticsDiagnostics.recordRawEventLine(
-                                    "PLAYBACK_STARTUP: clickToFirstFrameMs=$clickToFirstFrameMs " +
-                                        "initToFirstFrameMs=$initToFirstFrameMs playbackSpeed=${_uiState.value.playbackSpeed} " +
-                                        "currentPositionMs=$pos durationMs=$playerDuration engine=MPV " +
-                                        "host=${currentStreamUrl.safePlaybackEventsHost()}"
-                                )
-                                finishLoadingDiagnostics("mpv_first_frame_ready")
                                 if (_uiState.value.postPlayDismissedForCurrentEpisode) {
                                     _uiState.update { it.copy(postPlayDismissedForCurrentEpisode = false) }
                                 }
@@ -500,12 +489,6 @@ internal fun PlayerRuntimeController.startProgressUpdates() {
                     bufferedPosition = player.bufferedPosition.coerceAtLeast(displayPosition),
                     playerReportsLive = player.isCurrentMediaItemLive,
                     isPlaying = player.isPlaying
-                )
-                playbackAnalyticsDiagnostics.recordProgressSnapshot(
-                    player = player,
-                    hasRenderedFirstFrame = hasRenderedFirstFrame,
-                    rebufferCount = rebufferCount,
-                    rebufferTotalMs = rebufferTotalMs
                 )
                 // Update torrent rebuffer progress from ExoPlayer's buffer state
                 if (isTorrentStream && _uiState.value.isBuffering && hasRenderedFirstFrame) {
@@ -655,204 +638,6 @@ internal fun PlayerRuntimeController.stopWatchProgressSaving() {
     watchProgressSaveJob = null
 }
 
-internal fun PlayerRuntimeController.submitPlaybackIssueReport() {
-    val state = _uiState.value
-    if (!state.playbackIssueReportsEnabled) return
-    if (state.playbackIssueReportStatus == PlaybackIssueReportStatus.Sending ||
-        state.playbackIssueReportStatus == PlaybackIssueReportStatus.Sent
-    ) return
-    val timeline = _playbackTimeline.value
-    val diagnostics = lastPlaybackDiagnosticsForReport.takeIf { it.timestampMs > 0L }
-        ?: LastPlaybackDiagnostics(
-            timestampMs = System.currentTimeMillis(),
-            host = currentStreamUrl.reportSafeHost(),
-            result = state.error?.let { "Error: $it" } ?: "Pending"
-        )
-    val reportError = lastPlaybackIssueError
-        ?: PlaybackIssueErrorInput(
-            displayMessage = state.error,
-            errorCode = null,
-            errorCodeName = null,
-            exceptionClass = null,
-            causeClass = null,
-            causeMessage = null,
-            httpStatus = null
-        )
-    val audioTrack = state.audioTracks.reportTrackLabel(state.selectedAudioTrackIndex)
-    val subtitleTrack = state.subtitleTracks.reportTrackLabel(state.selectedSubtitleTrackIndex)
-    val reportReason = PlayerStartupLoadingPolicy.loadingStallReportReason(
-        showLoadingOverlay = state.showLoadingOverlay,
-        hasRenderedFirstFrame = hasRenderedFirstFrame,
-        error = state.error,
-    )
-    val loadingInput = buildPlaybackIssueLoadingInput(reportReason)
-    val playbackAnalyticsInput = playbackAnalyticsDiagnostics.snapshot(
-        player = _exoPlayer,
-        hasRenderedFirstFrame = hasRenderedFirstFrame,
-        rebufferCount = rebufferCount,
-        rebufferTotalMs = rebufferTotalMs,
-        rebufferStartedAtMs = rebufferStartedAtMs
-    ).copy(startupStages = loadingInput.events)
-    val input = PlaybackIssueReportInput(
-        diagnostics = diagnostics,
-        error = reportError,
-        title = title,
-        contentName = contentName,
-        contentId = contentId,
-        contentType = contentType,
-        videoId = currentVideoId,
-        season = currentSeason,
-        episode = currentEpisode,
-        episodeTitle = currentEpisodeTitle,
-        releaseYear = year,
-        streamUrl = currentStreamUrl,
-        streamMimeType = currentStreamMimeType,
-        streamName = state.currentStreamName,
-        addonName = currentAddonName,
-        videoHash = currentVideoHash,
-        videoSize = currentVideoSize,
-        requestHeaders = currentHeaders,
-        responseHeaders = currentStreamResponseHeaders,
-        playerEngine = currentInternalPlayerEngine.name,
-        loading = loadingInput,
-        positionMs = timeline.currentPosition.takeIf { it > 0L },
-        durationMs = timeline.duration.takeIf { it > 0L },
-        bufferedPositionMs = timeline.bufferedPosition.takeIf { it > 0L },
-        selectedAudioTrack = audioTrack,
-        selectedSubtitleTrack = subtitleTrack,
-        isTorrentStream = isTorrentStream,
-        playbackSettings = buildPlaybackIssuePlaybackSettingsInput(),
-        playbackAnalytics = playbackAnalyticsInput
-    )
-
-    val requestVersion = playbackIssueReportRequestVersion.incrementAndGet()
-    _uiState.update {
-        it.copy(
-            playbackIssueReportStatus = PlaybackIssueReportStatus.Sending,
-            playbackIssueReportId = null,
-            playbackIssueReportError = null
-        )
-    }
-    scope.launch {
-        val result = playbackIssueReportRepository.submit(input)
-        _uiState.update { current ->
-            if (playbackIssueReportRequestVersion.get() != requestVersion ||
-                current.playbackIssueReportStatus != PlaybackIssueReportStatus.Sending
-            ) {
-                current
-            } else {
-                result.fold(
-                    onSuccess = { reportId ->
-                        current.copy(
-                            playbackIssueReportStatus = PlaybackIssueReportStatus.Sent,
-                            playbackIssueReportId = reportId,
-                            playbackIssueReportError = null
-                        )
-                    },
-                    onFailure = { error ->
-                        current.copy(
-                            playbackIssueReportStatus = PlaybackIssueReportStatus.Failed,
-                            playbackIssueReportId = null,
-                            playbackIssueReportError = error.message ?: "Unable to send report"
-                        )
-                    }
-                )
-            }
-        }
-    }
-}
-
-private fun PlayerRuntimeController.buildPlaybackIssuePlaybackSettingsInput(): PlaybackIssuePlaybackSettingsInput {
-    val settings = currentPlayerSettingsForReport
-    val state = _uiState.value
-    val effectiveDecoderPriority = cachedDecoderPriority
-    return PlaybackIssuePlaybackSettingsInput(
-        playerPreference = settings.playerPreference.name,
-        internalPlayerEngine = settings.internalPlayerEngine.name,
-        resolvedInternalPlayerEngine = currentInternalPlayerEngine.name,
-        autoSwitchInternalPlayerOnError = settings.autoSwitchInternalPlayerOnError,
-        decoderPriority = settings.decoderPriority,
-        decoderPriorityName = decoderPriorityReportName(settings.decoderPriority),
-        effectiveDecoderPriority = effectiveDecoderPriority,
-        effectiveDecoderPriorityName = decoderPriorityReportName(effectiveDecoderPriority),
-        downmixEnabled = settings.downmixEnabled,
-        audioOutputChannels = settings.audioOutputChannels.settingValue,
-        maintainOriginalAudioOnDownmix = settings.maintainOriginalAudioOnDownmix,
-        tunnelingEnabled = settings.tunnelingEnabled,
-        tunnelingEffective = state.tunnelingEnabled,
-        forceOpticalPassthrough = settings.forceOpticalPassthrough,
-        skipSilence = settings.skipSilence,
-        audioAmplificationDb = settings.audioAmplificationDb,
-        centerMixLevelDb = settings.centerMixLevelDb,
-        persistAudioAmplification = settings.persistAudioAmplification,
-        rememberAudioDelayPerDevice = settings.rememberAudioDelayPerDevice,
-        preferredAudioLanguage = settings.preferredAudioLanguage,
-        secondaryPreferredAudioLanguage = settings.secondaryPreferredAudioLanguage,
-        preferredSubtitleLanguage = settings.subtitleStyle.preferredLanguage,
-        secondaryPreferredSubtitleLanguage = settings.subtitleStyle.secondaryPreferredLanguage,
-        useForcedSubtitles = settings.subtitleStyle.useForcedSubtitles,
-        showOnlyPreferredSubtitleLanguages = settings.subtitleStyle.showOnlyPreferredLanguages,
-        useLibass = settings.useLibass,
-        activePlayerUsesLibass = requestedUseLibassByUser && !isUsingMpvEngine(),
-        libassRenderType = settings.libassRenderType.name,
-        addonSubtitleStartupMode = "SIDECAR",
-        externalPlayerForwardSubtitles = settings.externalPlayerForwardSubtitles,
-        subtitleOrganizationMode = settings.subtitleOrganizationMode.name,
-        loadingOverlayEnabled = settings.loadingOverlayEnabled,
-        showPlayerLoadingStatus = settings.showPlayerLoadingStatus,
-        playbackIssueReportsEnabled = settings.playbackIssueReportsEnabled,
-        dv5ToDv81Enabled = settings.dv5ToDv81Enabled,
-        dv7ToDv81PreserveMappingEnabled = settings.dv7ToDv81PreserveMappingEnabled,
-        dv7HandlingMode = settings.dv7HandlingMode.name,
-        dv7LibdoviModeOverride = settings.dv7LibdoviModeOverride,
-        stripHdr10PlusSei = settings.stripHdr10PlusSei,
-        mpvHardwareDecodeMode = settings.mpvHardwareDecodeMode.name,
-        frameRateMatchingMode = settings.frameRateMatchingMode.name,
-        resolutionMatchingEnabled = settings.resolutionMatchingEnabled,
-        resizeMode = settings.resizeMode,
-        aspectMode = state.aspectMode.name,
-        bufferEngineEnabled = settings.bufferEngineEnabled,
-        minBufferMs = settings.bufferSettings.minBufferMs,
-        maxBufferMs = settings.bufferSettings.maxBufferMs,
-        bufferForPlaybackMs = settings.bufferSettings.bufferForPlaybackMs,
-        bufferForPlaybackAfterRebufferMs = settings.bufferSettings.bufferForPlaybackAfterRebufferMs,
-        targetBufferSizeMb = settings.bufferSettings.targetBufferSizeMb,
-        backBufferDurationMs = settings.bufferSettings.backBufferDurationMs,
-        effectiveBackBufferDurationMs = effectiveBackBufferDurationMs,
-        retainBackBufferFromKeyframe = settings.bufferSettings.retainBackBufferFromKeyframe,
-        parallelNetworkEnabled = settings.parallelNetworkEnabled,
-        bufferBudgetManaged = settings.bufferBudgetManaged,
-        allowLargeTargetBuffer = settings.allowLargeTargetBuffer,
-        vodCacheEnabled = settings.vodCacheEnabled,
-        vodCacheSizeMode = settings.vodCacheSizeMode.name,
-        vodCacheSizeMb = settings.vodCacheSizeMb,
-        useParallelConnections = settings.useParallelConnections,
-        parallelConnectionCount = settings.parallelConnectionCount,
-        parallelChunkSizeKb = settings.parallelChunkSizeKb,
-        enableHttp2 = false,
-        nuvioPerformanceModeEnabled = settings.nuvioPerformanceModeEnabled,
-        streamAutoPlayMode = settings.streamAutoPlayMode.name,
-        streamAutoPlaySource = settings.streamAutoPlaySource.name,
-        streamAutoPlayNextEpisodeEnabled = settings.streamAutoPlayNextEpisodeEnabled,
-        streamAutoPlayPreferBingeGroupForNextEpisode = settings.streamAutoPlayPreferBingeGroupForNextEpisode,
-        streamAutoPlayReuseBingeGroup = settings.streamAutoPlayReuseBingeGroup,
-        streamAutoPlayTimeoutSeconds = settings.streamAutoPlayTimeoutSeconds,
-        stillWatchingEnabled = settings.stillWatchingEnabled,
-        stillWatchingEpisodeThreshold = settings.stillWatchingEpisodeThreshold,
-        nextEpisodeThresholdMode = settings.nextEpisodeThresholdMode.name,
-        nextEpisodeThresholdPercent = settings.nextEpisodeThresholdPercent,
-        nextEpisodeThresholdMinutesBeforeEnd = settings.nextEpisodeThresholdMinutesBeforeEnd,
-        streamReuseLastLinkEnabled = settings.streamReuseLastLinkEnabled,
-        streamReuseLastLinkCacheHours = settings.streamReuseLastLinkCacheHours
-    )
-}
-
-private fun decoderPriorityReportName(priority: Int): String =
-    when (priority) {
-        0 -> "DEVICE_ONLY"
-        2 -> "PREFER_APP"
-        else -> "PREFER_DEVICE"
-    }
 
 private fun List<TrackInfo>.reportTrackLabel(selectedIndex: Int): String? {
     val track = firstOrNull { it.index == selectedIndex } ?: getOrNull(selectedIndex) ?: return null
@@ -1527,7 +1312,6 @@ fun PlayerRuntimeController.scheduleHideControls() {
             !_uiState.value.showSubtitleTimingDialog &&
             !_uiState.value.showEpisodesPanel && !_uiState.value.showSourcesPanel &&
             !_uiState.value.showChaptersPanel &&
-            !_uiState.value.showPartyPanel &&
             !_uiState.value.showStreamInfoOverlay) {
             _uiState.update { it.copy(showControls = false) }
         }
@@ -1637,7 +1421,7 @@ internal fun PlayerRuntimeController.schedulePauseOverlay() {
         val anyPanelOpen = s.showSubtitleOverlay || s.showSubtitleStylePanel ||
             s.showSpeedDialog || s.showMoreDialog || s.showDiscTitlesDialog || s.showEpisodesPanel ||
             s.showSourcesPanel || s.showChaptersPanel || s.showAudioOverlay || s.showStreamInfoOverlay ||
-            s.showSubtitleTimingDialog || s.showSubtitleDelayOverlay || s.showPartyPanel
+            s.showSubtitleTimingDialog || s.showSubtitleDelayOverlay
         if (!s.isPlaying && s.pauseOverlayEnabled && s.error == null && !anyPanelOpen) {
             _uiState.update { it.copy(showPauseOverlay = true, showControls = false) }
         }
@@ -1676,21 +1460,15 @@ fun PlayerRuntimeController.onEvent(
     }
     when (event) {
         PlayerEvent.OnPlayPause, is PlayerEvent.OnSetPlaybackPaused -> {
-            val partyControlsLocked = isPartyControlLocked
             val usingMpv = isUsingMpvEngine()
             val player = _exoPlayer
             val bufferingWithPlayIntent = player?.isBufferingWithPlayIntent() == true
             val canPause = when {
-                partyControlsLocked -> hasActivePlayIntent()
                 usingMpv -> isPlaybackCurrentlyPlaying()
                 else -> player?.isPlaying == true || bufferingWithPlayIntent
             }
             if (event is PlayerEvent.OnSetPlaybackPaused && event.paused != canPause) return
 
-            if (partyControlsLocked) {
-                toggleOwnPlayback()
-                return
-            }
             if (usingMpv) {
                 if (canPause) {
                     userPausedManually = true
@@ -1710,7 +1488,6 @@ fun PlayerRuntimeController.onEvent(
                     scheduleHideControls()
                     emitScrobbleStart()
                 }
-                publishPartyPlayback(paused = canPause)
             } else if (player != null) {
                 if (canPause) {
                     userPausedManually = true
@@ -1725,7 +1502,6 @@ fun PlayerRuntimeController.onEvent(
                     cancelPauseOverlay()
                     player.play()
                 }
-                publishPartyPlayback(paused = !player.playWhenReady)
             }
             if (showPlaybackControls) showControlsTemporarily()
         }
@@ -1745,7 +1521,7 @@ fun PlayerRuntimeController.onEvent(
             val requested = (current + event.deltaMs)
                 .coerceAtLeast(0L)
                 .coerceAtMost(maxDuration)
-            val target = if (isPartyControlLocked) ownSeekTarget(requested) ?: return else requested
+            val target = requested
             val seekParameters = if (event.deltaMs < 0L) {
                 SeekParameters.PREVIOUS_SYNC
             } else {
@@ -1754,7 +1530,6 @@ fun PlayerRuntimeController.onEvent(
             seekPlaybackTo(target, seekParameters)
             updatePlaybackTimeline(currentPosition = target)
             scheduleProgressSyncAfterSeek()
-            publishPartyPlayback(positionMs = target)
             if (_uiState.value.showControls) {
                 showControlsTemporarily()
             } else {
@@ -1780,17 +1555,11 @@ fun PlayerRuntimeController.onEvent(
             if (_playbackTimeline.value.isLive) return
             val requested = pendingPreviewSeekPosition
             if (requested != null) {
-                val target = if (isPartyControlLocked) ownSeekTarget(requested) else requested
-                if (target == null) {
-                    pendingPreviewSeekPosition = null
-                    updatePlaybackTimeline(currentPosition = currentPlaybackPositionMs() ?: 0L)
-                    return
-                }
+                val target = requested
                 seekPlaybackTo(target, SeekParameters.CLOSEST_SYNC)
                 updatePlaybackTimeline(currentPosition = target)
                 pendingPreviewSeekPosition = null
                 scheduleProgressSyncAfterSeek()
-                publishPartyPlayback(positionMs = target)
                 if (_uiState.value.showControls) {
                     showControlsTemporarily()
                 } else {
@@ -1801,11 +1570,10 @@ fun PlayerRuntimeController.onEvent(
         is PlayerEvent.OnSeekTo -> {
             if (_playbackTimeline.value.isLive) return
             pendingPreviewSeekPosition = null
-            val target = if (isPartyControlLocked) ownSeekTarget(event.position) ?: return else event.position
+            val target = event.position
             seekPlaybackTo(target, SeekParameters.CLOSEST_SYNC)
             updatePlaybackTimeline(currentPosition = target)
             scheduleProgressSyncAfterSeek()
-            publishPartyPlayback(positionMs = target)
             if (showPlaybackControls) {
                 if (_uiState.value.showControls) {
                     showControlsTemporarily()
@@ -1942,8 +1710,6 @@ fun PlayerRuntimeController.onEvent(
             }
         }
         is PlayerEvent.OnSetPlaybackSpeed -> {
-            if (partyBlocksControl()) return
-            partyRateNudge = null
             if (isUsingMpvEngine()) {
                 setPlaybackSpeedInternal(event.speed)
             } else {
@@ -1965,7 +1731,6 @@ fun PlayerRuntimeController.onEvent(
             contentId?.takeIf { it.isNotBlank() }?.let { id ->
                 scope.launch { trackPreferenceDataStore.savePlaybackSpeed(id, event.speed) }
             }
-            publishPartyPlayback(rate = event.speed)
         }
         PlayerEvent.OnToggleControls -> {
             if (_uiState.value.showSubtitleTimingDialog) {
@@ -2149,12 +1914,6 @@ fun PlayerRuntimeController.onEvent(
         PlayerEvent.OnDismissSourcesPanel -> {
             dismissSourcesPanel()
         }
-        PlayerEvent.OnShowPartyPanel -> {
-            showPartyPanel()
-        }
-        PlayerEvent.OnDismissPartyPanel -> {
-            dismissPartyPanel()
-        }
         PlayerEvent.OnReloadSourceStreams -> {
             loadSourceStreams(forceRefresh = true)
         }
@@ -2199,19 +1958,12 @@ fun PlayerRuntimeController.onEvent(
             mpvEofSeenClear = false
             exoEndOverrunHandled = false
             hasRetriedCurrentStreamAfter416 = false
-            playbackIssueReportRequestVersion.incrementAndGet()
             resetErrorRetryState()
-            lastPlaybackIssueError = null
             clearPendingEngineSwitchTrackPreference()
             resetPostPlayOverlayState(clearEpisode = false)
             _uiState.update { state ->
                 state.copy(
                     error = null,
-                    playbackIssueReportStatus = PlaybackIssueReportStatus.Idle,
-                    playbackIssueReportId = null,
-                    playbackIssueReportError = null,
-                    loadingIssueReportVisible = false,
-                    loadingIssueElapsedMs = 0L,
                     showLoadingOverlay = state.loadingOverlayEnabled,
                     showSubtitleTimingDialog = false,
                     showSubtitleDelayOverlay = false
@@ -2241,9 +1993,6 @@ fun PlayerRuntimeController.onEvent(
                 releasePlayer()
                 reinitializeCurrentStream()
             }
-        }
-        PlayerEvent.OnReportPlaybackIssue -> {
-            submitPlaybackIssueReport()
         }
         PlayerEvent.OnParentalGuideHide -> {
             _uiState.update { it.copy(showParentalGuide = false) }

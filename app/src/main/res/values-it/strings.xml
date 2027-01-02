@@ -394,9 +394,7 @@
 <string name="update_channel_beta_description">Aggiornamenti anticipati che potrebbero contenere bug, funzionalità non funzionanti o comportamenti inattesi.</string>
 <string name="about_privacy_policy">Informativa sulla privacy</string>
 <string name="about_privacy_policy_subtitle">Visualizza la nostra informativa sulla privacy</string>
-<string name="support_nuvio_name">Sostieni Nuvio</string>
 <string name="about_supporters_contributors">Sostenitori &amp; Collaboratori</string>
-<string name="about_supporters_contributors_subtitle">Apri riconoscimenti e contributi al progetto</string>
 <string name="about_licenses_attributions">Licenze e attribuzioni</string>
 <string name="about_licenses_attributions_subtitle">Sorgenti dati, ringraziamenti e licenze Android</string>
 <string name="licenses_attributions_title">Licenze e attribuzioni</string>
@@ -553,25 +551,8 @@
 <string name="network_connection_offline">Offline</string>
 <string name="advanced_section_performance">Prestazioni e navigazione</string>
 <string name="advanced_section_diagnostics">Diagnostica</string>
-<string name="advanced_sentry_reports">Segnalazioni di crash Sentry</string>
-<string name="advanced_sentry_reports_subtitle">Invia segnalazioni di crash e ANR con contesto sicuro. Attivo per impostazione predefinita.</string>
-<string name="advanced_playback_issue_reports">Resoconti dei problemi di riproduzione</string>
-<string name="advanced_playback_issue_reports_subtitle">Mostra i pulsanti di segnalazione durante la riproduzione, nei caricamenti lunghi e negli errori di riproduzione</string>
 <string name="advanced_player_stats_hud">Overlay statistiche di riproduzione</string>
 <string name="advanced_player_stats_hud_subtitle">Mostra un pulsante nelle info dello stream per attivare/disattivare le letture in tempo reale di CPU, memoria, buffer, bitrate e temperatura durante la riproduzione</string>
-<string name="sentry_enable_dialog_title">Attivare le segnalazioni di crash?</string>
-<string name="sentry_enable_dialog_subtitle">Le segnalazioni di crash aiutano a identificare i problemi specifici del dispositivo senza doverti chiedere di riprodurre il problema con i log ADB.</string>
-<string name="sentry_disable_dialog_title">Disattivare le segnalazioni di crash?</string>
-<string name="sentry_disable_dialog_subtitle">I crash futuri e gli ANR attuali di questo dispositivo non verranno segnalati. Questo può rendere molto più difficile risolvere i bug specifici del dispositivo.</string>
-<string name="sentry_help_title">Come aiuta</string>
-<string name="sentry_help_body">Le segnalazioni sono raggruppate per versione dell\'app, modello del dispositivo, versione Android e stack trace, così i crash reali più comuni possono essere risolti per primi.</string>
-<string name="sentry_sent_title">Inviati</string>
-<string name="sentry_sent_body">Crash, ANR attuali, stack trace, versione dell\'app, tipo di build, flavor, metadati del dispositivo e del sistema operativo, oltre a informazioni di rete sicure con metodo, host, percorso, stato, durata e tipo di eccezione.</string>
-<string name="sentry_not_sent_title">Non inviati</string>
-<string name="sentry_not_sent_body">Password, token di accesso, token di aggiornamento, corpi delle richieste, corpi delle risposte, header, cookie, screenshot, gerarchia delle viste, replay di sessione, diagnostiche grezze e valori di query o frammento degli URL degli stream.</string>
-<string name="sentry_keep_enabled">Mantieni attivo</string>
-<string name="sentry_turn_off">Disattiva</string>
-<string name="sentry_turn_on">Attiva</string>
 <string name="advanced_section_cache">Cache</string>
 <string name="advanced_section_dv_diagnostics" translatable="false">Diagnostica DV</string>
 <string name="advanced_fast_horizontal_navigation">Navigazione Orizzontale Rapida</string>
@@ -638,53 +619,8 @@
 <string name="supporters_contributors_qr_title">Scansiona per donare</string>
 <string name="supporters_contributors_qr_subtitle">Apri il link sul tuo telefono per supportare Nuvio.</string>
 <string name="supporters_contributors_qr_hint">Punta la fotocamera verso il QR code o usa il bottone in basso.</string>
-<string name="supporters_contributors_back_button">Torna ai dettagli</string>
-<string name="supporter_membership_title">Iscrizione Supporter di Nuvio</string>
-<string name="supporter_membership_description">Sostenere Nuvio aiuta a coprire l\'infrastruttura e lo sviluppo continuo, mantenendo l\'esperienza principale gratuita per tutti.</string>
-<string name="supporter_membership_view">Visualizza iscrizione</string>
-<string name="supporter_membership_manage">Gestisci iscrizione</string>
-<string name="supporter_membership_refresh">Aggiorna</string>
-<string name="supporter_membership_refreshing">Aggiornamento in corso</string>
-<string name="supporter_membership_loading">Caricamento iscrizione…</string>
-<string name="supporter_membership_unable_load">Impossibile caricare lo stato dell\'iscrizione. Riprova.</string>
-<string name="supporter_membership_you_are">Sei un</string>
-<string name="supporter_membership_thank_you">Grazie.</string>
-<string name="supporter_membership_supporter_since">Supporter dal %1$s.</string>
-<string name="supporter_membership_tier_supporter">Supporter</string>
-<string name="supporter_membership_tier_supporter_plus">Supporter Plus</string>
-<string name="supporter_membership_connected_title">Patreon è connesso</string>
-<string name="supporter_membership_connected_description">Nessun livello Nuvio attivo trovato su questo account Patreon. Visualizza le opzioni disponibili o aggiorna dopo aver modificato la tua iscrizione Patreon.</string>
-<string name="supporter_membership_scan_support">Scansiona per visualizzare l\'iscrizione</string>
-<string name="supporter_membership_scan_support_description">Apri la pagina dell\'iscrizione Supporter sul tuo telefono.</string>
-<string name="supporter_membership_scan_manage">Scansiona per gestire l\'iscrizione</string>
-<string name="supporter_membership_scan_manage_description">Apri le impostazioni dell\'iscrizione Patreon sul tuo telefono.</string>
-<string name="cd_membership_qr">Codice QR della pagina iscrizione</string>
-<string name="supporters_tab">Sostenitori</string>
-<string name="sponsors_tab">Sponsor</string>
-<string name="contributors_tab">Collaboratori</string>
-<string name="supporters_loading">Caricamento sostenitori…</string>
-<string name="supporters_empty">Nessun sostenitore trovato per ora.</string>
-<string name="supporters_error_title">Impossibile caricare i sostenitori</string>
 <string name="supporters_no_message">Nessun messaggio condiviso.</string>
-<string name="supporters_level_supporter">Supporter</string>
-<string name="supporters_level_supporter_plus">Supporter+</string>
-<string name="supporters_since">Sostenitore di Nuvio dal %1$s</string>
-<string name="supporters_since_unknown">Orgogliosamente sostenitore di Nuvio</string>
-<string name="supporters_open_donations">Apri pagina donatori</string>
-<string name="sponsors_loading">Caricamento sponsor…</string>
-<string name="sponsors_empty">Nessuno sponsor trovato.</string>
-<string name="sponsors_error_title">Impossibile caricare gli sponsor</string>
-<string name="sponsors_detail_copy">Gli sponsor aiutano Nuvio a progredire supportando le diverse fasi dello sviluppo.</string>
-<string name="sponsors_channel_unavailable">Canale sponsor non disponibile.</string>
-<string name="sponsors_open_channel">Apri canale sponsor</string>
-<string name="contributors_loading">Caricamento collaboratori GitHub…</string>
-<string name="contributors_empty">Nessun collaboratore trovato per ora.</string>
-<string name="contributors_error_title">Impossibile caricare i collaboratori</string>
 <string name="contributors_total_contributions">%1$d contributi totali</string>
-<string name="contributors_open_github">Apri Profilo GitHub</string>
-<string name="contributors_show_kofi_qr">Mostra QR Code di Ko-fi</string>
-<string name="contributors_hide_kofi_qr">Nascondi QR Code di Ko-fi</string>
-<string name="contributors_profile_unavailable">Link profilo GitHub non disponibile.</string>
 
 <string name="playback_loading_overlay">Overlay di caricamento</string>
 <string name="playback_loading_overlay_sub">Mostra la schermata di caricamento fino alla comparsa del primo fotogramma video.</string>
@@ -1417,11 +1353,6 @@
 <string name="debug_account_tab_subtitle">Mostra la scheda Account nella navigazione Impostazioni</string>
 <string name="debug_sync_code_title">Funzionalità Codice di Sincronizzazione</string>
 <string name="debug_sync_code_subtitle">Mostra i pulsanti Genera/Inserisci Codice Sincronizzazione nelle impostazioni Account</string>
-<string name="debug_member_tier_title">Simula livello Supporter</string>
-<string name="debug_member_tier_subtitle">Scegli il livello supporter verificato restituito in questa build di debug</string>
-<string name="debug_member_tier_none">Nessuno</string>
-<string name="debug_member_tier_one">Supporter</string>
-<string name="debug_member_tier_two">Supporter+</string>
 <string name="debug_buffer_logs_title">Attiva log BUFFER</string>
 <string name="debug_buffer_logs_subtitle">Emetti diagnostica periodica del buffer del player su logcat (disattivato per impostazione predefinita)</string>
 <string name="debug_section_account">Account</string>
@@ -1680,17 +1611,6 @@
 <string name="player_subtitle_delay">Ritardo sottotitoli</string>
 <string name="player_error_title">Errore di riproduzione</string>
 <string name="player_go_back">Torna indietro</string>
-<string name="player_report_issue">Segnala problema</string>
-<string name="player_report_issue_sending">Invio del resoconto di riproduzione...</string>
-<string name="player_report_issue_sending_button">Invio...</string>
-<string name="player_report_issue_sent">Resoconto inviato: %1$s</string>
-<string name="player_report_issue_sent_button">Resoconto inviato</string>
-<string name="player_report_issue_failed">Impossibile inviare il resoconto</string>
-<string name="player_report_loading_issue">Segnala problema di caricamento</string>
-    <plurals name="player_report_loading_issue_prompt">
-        <item quantity="one">Ancora in caricamento da %1$d secondo</item>
-        <item quantity="other">Ancora in caricamento da %1$d secondi</item>
-    </plurals>
 <string name="player_speed_title">Velocità di riproduzione</string>
 <string name="player_more_actions_title">Altre azioni</string>
 <string name="player_more_speed">Velocità di riproduzione</string>
@@ -2070,7 +1990,6 @@
 <string name="auth_qr_code_label">Codice: %1$s</string>
 <string name="auth_qr_expires">Scade in %1$s</string>
 <string name="auth_qr_scan_instruction">Scansiona il QR Code, approva sul browser e poi ritorna qui.</string>
-<string name="auth_qr_code_display">Codice: %1$s</string>
 <string name="auth_qr_manual_instruction">Oppure vai su %1$s e inserisci</string>
 <string name="auth_qr_refresh">Aggiorna QR</string>
 <string name="auth_qr_continue_without_account">Continua senza account</string>
@@ -2385,7 +2304,6 @@
 <string name="cd_clear_search">Cancella ricerca</string>
 <string name="cd_voice_search">Ricerca vocale</string>
 <string name="cd_donation_qr">Codice QR donazione</string>
-<string name="cd_contributor_qr">Codice QR supporto contributore</string>
 <string name="cd_expand">Espandi %1$s</string>
 <string name="cd_collapse">Riduci %1$s</string>
 <string name="cd_qr_login">Codice QR login</string>
@@ -2870,16 +2788,10 @@
 <string name="language_english">Inglese</string>
 
     <!-- Supporters / contributors / sponsors errors -->
-<string name="supporters_error_load">Impossibile caricare i sostenitori.</string>
-<string name="contributors_error_load">Impossibile caricare i collaboratori.</string>
-<string name="sponsors_error_load">Impossibile caricare gli sponsor.</string>
 <string name="contributors_error_api_not_configured">L\'API dei collaboratori non è configurata.</string>
-<string name="contributors_error_api_http">Errore API collaboratori: %1$d</string>
-<string name="supporters_error_api_http">Errore API donazioni: %1$d</string>
 <string name="sponsors_error_api_http">Errore API sponsor: %1$d</string>
 
     <!-- Contributor role badges -->
-<string name="contributor_role_translator">Traduttore</string>
 
     <!-- Network / safe API errors -->
 <string name="network_error_empty_response_body">Corpo della risposta vuoto</string>

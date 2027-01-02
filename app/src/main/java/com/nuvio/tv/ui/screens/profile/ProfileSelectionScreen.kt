@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.profile
 
+import com.nuvio.tv.ui.components.BrandWordmark
 import com.nuvio.tv.ui.util.towardEnd
 import com.nuvio.tv.ui.util.isRtlLayout
 import androidx.tv.material3.MaterialTheme
@@ -122,14 +123,12 @@ import com.nuvio.tv.data.remote.supabase.ProfileBackgroundCatalogItem
 import com.nuvio.tv.domain.model.UserProfile
 import com.nuvio.tv.ui.components.AvatarPickerGrid
 import com.nuvio.tv.ui.components.CustomProfileBackgroundImage
-import com.nuvio.tv.ui.components.MemberBrandWordmark
 import com.nuvio.tv.ui.components.NuvioDialog
 import com.nuvio.tv.ui.components.ProfileBackgroundImage
 import com.nuvio.tv.ui.components.ProfileBackgroundPicker
 import com.nuvio.tv.ui.components.ProfileAvatarCircle
 import com.nuvio.tv.ui.components.ProfileEditorTab
 import com.nuvio.tv.ui.components.ProfileEditorTabs
-import com.nuvio.tv.ui.membership.Membership
 import com.nuvio.tv.ui.util.rememberLongPressKeyTracker
 import com.nuvio.tv.domain.model.ProfileBackgroundSelection
 import com.nuvio.tv.domain.model.resolveProfileBackgroundSelection
@@ -222,7 +221,6 @@ fun ProfileSelectionScreen(
     val activeProfileId by viewModel.activeProfileId.collectAsState()
     val avatarCatalog by viewModel.avatarCatalog.collectAsState()
     val profileBackgroundCatalog by viewModel.profileBackgroundCatalog.collectAsState()
-    val hasProfileBackgroundAccess by viewModel.hasProfileBackgroundAccess.collectAsState()
     val isCreating by viewModel.isCreating.collectAsState()
     val isSaving by viewModel.isSaving.collectAsState()
     val isCopyingSettings by viewModel.isCopyingSettings.collectAsState()
@@ -239,7 +237,6 @@ fun ProfileSelectionScreen(
     val profileBackgroundsById = remember(profileBackgroundCatalog) {
         profileBackgroundCatalog.associateBy { it.id }
     }
-    val memberAccess = Membership.access
     var focusedAvatarColor by remember { mutableStateOf(NuvioPrimitives.blue500) }
     var focusedProfileId by remember { mutableStateOf<Int?>(null) }
     var showCreateProfile by remember { mutableStateOf(false) }
@@ -312,8 +309,8 @@ fun ProfileSelectionScreen(
         }
     }
 
-    LaunchedEffect(profileToEdit, hasProfileBackgroundAccess) {
-        if (profileToEdit != null && hasProfileBackgroundAccess) {
+    LaunchedEffect(profileToEdit) {
+        if (profileToEdit != null) {
             viewModel.preloadProfileBackgrounds()
         }
     }
@@ -329,8 +326,7 @@ fun ProfileSelectionScreen(
         val overlayProfileColor = pinOverlayState?.profile?.avatarColorHex?.let(::parseProfileColor)
         val backgroundProfile = pinOverlayState?.profile ?: focusedProfile
         val backgroundSelection = resolveProfileBackgroundSelection(
-            profile = backgroundProfile,
-            entitlements = memberAccess.entitlements
+            profile = backgroundProfile
         )
         LaunchedEffect(backgroundSelection) {
             val selectedId = (backgroundSelection as? ProfileBackgroundSelection.Catalog)?.id
@@ -600,7 +596,6 @@ fun ProfileSelectionScreen(
                 profile = profile,
                 avatarCatalog = avatarCatalog,
                 profileBackgroundCatalog = profileBackgroundCatalog,
-                hasProfileBackgroundAccess = hasProfileBackgroundAccess,
                 isSaving = isSaving,
                 avatarUrlResolver = { avatarId -> viewModel.getAvatarImageUrl(avatarId) },
                 onDismiss = { profileToEdit = null },
@@ -928,8 +923,9 @@ private fun ProfileSelectionMainContent(
             ),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        MemberBrandWordmark(
-            height = ProfileSelectionSpacing.LogoHeight,
+        BrandWordmark(
+            modifier = Modifier.height(ProfileSelectionSpacing.LogoHeight),
+            contentScale = androidx.compose.ui.layout.ContentScale.Fit,
             contentDescription = stringResource(R.string.cd_nuvio_logo),
             drawableOverride = brandWordmarkRes
         )
@@ -1776,7 +1772,6 @@ internal fun EditProfileOverlay(
     profile: UserProfile,
     avatarCatalog: List<AvatarCatalogItem>,
     profileBackgroundCatalog: List<ProfileBackgroundCatalogItem>,
-    hasProfileBackgroundAccess: Boolean,
     isSaving: Boolean,
     avatarUrlResolver: (String?) -> String?,
     onDismiss: () -> Unit,
@@ -1815,10 +1810,6 @@ internal fun EditProfileOverlay(
     LaunchedEffect(Unit) {
         repeat(2) { withFrameNanos { } }
         runCatching { nameFocusRequester.requestFocus() }
-    }
-
-    LaunchedEffect(hasProfileBackgroundAccess) {
-        if (!hasProfileBackgroundAccess) selectedEditorTab = ProfileEditorTab.Avatar
     }
 
     Box(
@@ -1970,7 +1961,7 @@ internal fun EditProfileOverlay(
                 ) {
                     ProfileEditorTabs(
                         selectedTab = selectedEditorTab,
-                        showBackgroundTab = hasProfileBackgroundAccess,
+                        showBackgroundTab = true,
                         onTabSelected = { selectedEditorTab = it },
                         modifier = Modifier.align(Alignment.CenterHorizontally)
                     )
