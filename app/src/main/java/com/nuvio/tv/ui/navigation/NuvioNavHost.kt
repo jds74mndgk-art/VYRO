@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.navigation
 
+import com.nuvio.tv.data.tmdb.TmdbKey
 import com.nuvio.tv.ui.theme.NuvioMotion
 import com.nuvio.tv.ui.components.PlaybackAvailabilityProvider
 import com.nuvio.tv.ui.components.LocalPlaybackAvailability
@@ -141,6 +142,13 @@ private fun PlaybackNavHost(
         return from.startsWith("player/") && to.startsWith("stream/")
     }
 
+    // Back from a title to a menu page: TopNavScaffold fades the whole screen in, so no transition here.
+    val menuRoutes = setOf(
+        Screen.Home.route, Screen.Search.route, Screen.Library.route,
+        Screen.Calendar.route, Screen.Settings.route, Screen.Discover.route
+    )
+    fun isTitleToMenu(from: String, to: String) = from.startsWith("detail/") && to in menuRoutes
+
     NavHost(
         navController = navController,
         startDestination = startDestination,
@@ -176,7 +184,7 @@ private fun PlaybackNavHost(
             val isAutoPlayNav = initialState.arguments
                 ?.getString("autoPlayNav")
                 ?.toBooleanStrictOrNull() == true
-            if (isPlayerToStream(from, to) && isAutoPlayNav) {
+            if (isTitleToMenu(from, to) || (isPlayerToStream(from, to) && isAutoPlayNav)) {
                 EnterTransition.None
             } else if (coversPreviousScreen(from)) {
                 fadeIn(animationSpec = tween(NuvioMotion.tokens.durations.medium), initialAlpha = 1f)
@@ -190,7 +198,7 @@ private fun PlaybackNavHost(
             val isAutoPlayNav = initialState.arguments
                 ?.getString("autoPlayNav")
                 ?.toBooleanStrictOrNull() == true
-            if (isPlayerToStream(from, to) && isAutoPlayNav) {
+            if (isTitleToMenu(from, to) || (isPlayerToStream(from, to) && isAutoPlayNav)) {
                 ExitTransition.None
             } else {
                 fadeOut(animationSpec = tween(NuvioMotion.tokens.durations.medium))
@@ -1314,7 +1322,7 @@ private fun PlaybackNavHost(
 
         rootComposable(Screen.Search.route) { backStackEntry ->
             // The VYRO search runs on TMDB. Without a key the addon search stays.
-            if (com.nuvio.tv.BuildConfig.TMDB_API_KEY.isNotBlank()) {
+            if (TmdbKey.value.isNotBlank()) {
                 com.nuvio.tv.ui.screens.search.VyroSearchScreen(
                     onOpenTitle = { itemId, itemType ->
                         navController.navigate(Screen.Detail.createRoute(itemId, itemType, ""))

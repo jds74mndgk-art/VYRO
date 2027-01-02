@@ -1,9 +1,10 @@
 package com.nuvio.tv.data.local
 
+import kotlinx.coroutines.flow.combine
+import com.nuvio.tv.data.tmdb.TmdbKey
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
-import com.nuvio.tv.BuildConfig
 import com.nuvio.tv.core.profile.ProfileManager
 import com.nuvio.tv.domain.model.TmdbSettings
 import kotlinx.coroutines.CoroutineScope
@@ -50,10 +51,10 @@ class TmdbSettingsDataStore @Inject constructor(
     private val useCollectionsKey = booleanPreferencesKey("tmdb_use_collections")
 
     val settings: StateFlow<TmdbSettings> = profileManager.activeProfileId.flatMapLatest { pid ->
-        factory.get(pid, FEATURE).data.map { prefs ->
+        factory.get(pid, FEATURE).data.combine(TmdbKey.changes) { prefs, _ ->
             TmdbSettings(
                 // VYRO gets its metadata from TMDB. Without a key there is nothing to ask.
-                enabled = prefs[enabledKey] ?: BuildConfig.TMDB_API_KEY.isNotBlank(),
+                enabled = prefs[enabledKey] ?: TmdbKey.value.isNotBlank(),
                 modernHomeEnabled = prefs[modernHomeEnabledKey] ?: false,
                 enrichContinueWatching = prefs[enrichContinueWatchingKey] ?: true,
                 language = prefs[languageKey] ?: "en",

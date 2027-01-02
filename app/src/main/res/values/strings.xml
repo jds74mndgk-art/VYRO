@@ -105,7 +105,7 @@
 
     <string name="home_no_addons">No addons installed. Add one to get started.</string>
     <string name="home_no_catalog_addons">No catalog addons installed. Install a catalog addon to see content.</string>
-    <string name="auth_notice_nuvio_logged_out">You have been signed out of Nuvio. Please sign in again.</string>
+    <string name="auth_notice_nuvio_logged_out">You have been signed out of VYRO. Please sign in again.</string>
     <string name="auth_notice_trakt_logged_out">You have been signed out of Trakt. Please reconnect.</string>
     <string name="error_generic">An error occurred</string>
 
@@ -1465,21 +1465,21 @@
     <string name="trakt_watch_progress_title">Watch Progress</string>
     <string name="trakt_watch_progress_subtitle">Choose which progress source powers resume and continue watching</string>
     <string name="trakt_watch_progress_dialog_title">Watch Progress</string>
-    <string name="trakt_watch_progress_dialog_subtitle">Choose whether resume and continue watching should use Trakt or Nuvio Sync while Trakt scrobbling stays active.</string>
+    <string name="trakt_watch_progress_dialog_subtitle">Choose whether resume and continue watching should use Trakt or VYRO Sync while Trakt scrobbling stays active.</string>
     <string name="trakt_watch_progress_source_trakt">Trakt</string>
-    <string name="trakt_watch_progress_source_nuvio">Nuvio Sync</string>
+    <string name="trakt_watch_progress_source_nuvio">VYRO Sync</string>
     <string name="trakt_library_source_title">Library Source</string>
     <string name="trakt_library_source_subtitle">Choose which source VYRO reads for your Library</string>
     <string name="trakt_library_source_dialog_title">Library Source</string>
     <string name="trakt_library_source_dialog_subtitle">Choose where to save and manage your library items</string>
     <string name="trakt_library_source_trakt">Trakt</string>
-    <string name="trakt_library_source_nuvio">Nuvio Library</string>
+    <string name="trakt_library_source_nuvio">VYRO Library</string>
     <string name="trakt_library_source_trakt_selected">Trakt library selected</string>
-    <string name="trakt_library_source_nuvio_selected">Nuvio library selected</string>
+    <string name="trakt_library_source_nuvio_selected">VYRO library selected</string>
     <string name="trakt_setting_on">On</string>
     <string name="trakt_setting_off">Off</string>
     <string name="trakt_watch_progress_trakt_selected">Watch progress source set to Trakt</string>
-    <string name="trakt_watch_progress_nuvio_selected">Watch progress source set to Nuvio Sync</string>
+    <string name="trakt_watch_progress_nuvio_selected">Watch progress source set to VYRO Sync</string>
     <string name="trakt_continue_watching_window">Continue Watching Window</string>
     <string name="trakt_continue_watching_subtitle">Trakt history considered for continue watching</string>
     <string name="trakt_unaired_next_up">Unaired Next Up Episodes</string>
@@ -1580,11 +1580,11 @@
     <string name="profile_addons">addons</string>
     <string name="profile_plugins">plugins</string>
     <string name="profile_choose_avatar">Choose Avatar</string>
-    <string name="profile_custom_avatar_web_panel_note">Custom avatar URLs can be configured from the Nuvio web panel.</string>
+    <string name="profile_custom_avatar_web_panel_note">Custom avatar URLs can be configured from the VYRO web panel.</string>
     <string name="profile_editor_tab_avatar">Avatar</string>
     <string name="profile_editor_tab_background">Background</string>
     <string name="profile_choose_background">Choose Profile Background</string>
-    <string name="profile_background_member_note">Custom background URLs can be configured from the Nuvio web panel.</string>
+    <string name="profile_background_member_note">Custom background URLs can be configured from the VYRO web panel.</string>
     <string name="profile_background_normal">Normal</string>
     <string name="profile_background_custom">Custom</string>
     <string name="profile_avatar_none_selected">No avatar selected</string>
@@ -1652,7 +1652,7 @@
     <string name="profile_pin_overlay_set_support">This PIN will be required before opening this profile.</string>
     <string name="profile_pin_overlay_confirm_support">Re-enter the same 4 digits to finish setup.</string>
     <string name="profile_pin_overlay_mismatch">PINs did not match. Enter a new PIN again.</string>
-    <string name="profile_pin_overlay_forgot_hint">Forgot PIN? Reset it from your Nuvio account on nuvio website.</string>
+    <string name="profile_pin_overlay_forgot_hint">Forgot PIN? Reset it from your VYRO account on nuvio website.</string>
     <string name="profile_pin_overlay_back_hint">Press back to cancel</string>
 
 
@@ -2118,7 +2118,7 @@
     <string name="library_delete_subtitle">This removes the list and all list items from Trakt.</string>
     <string name="library_delete_confirm">Delete</string>
     <string name="library_source_local">LOCAL</string>
-    <string name="library_source_nuvio">NUVIO</string>
+    <string name="library_source_nuvio">VYRO</string>
     <string name="library_source_trakt">TRAKT</string>
     <string name="library_watchlist">Watchlist</string>
     <string name="library_status_watching">Watching</string>
@@ -2297,7 +2297,7 @@
     <string name="update_unknown_sources">Allow installs from unknown sources to continue.</string>
     <!-- AccountScreen -->
     <string name="account_title">Account</string>
-    <string name="account_sign_in_description">Sign in to sync your library, watch progress, addons, and plugins across devices. Library sync uses Nuvio Sync when Trakt is not connected, and watch progress can use either Trakt or Nuvio Sync.</string>
+    <string name="account_sign_in_description">Sign in to sync your library, watch progress, addons, and plugins across devices. Library sync uses VYRO Sync when Trakt is not connected, and watch progress can use either Trakt or VYRO Sync.</string>
     <string name="account_sync_code_title">Sync Code</string>
     <string name="account_sync_code_description">Sync across devices without creating an account.</string>
     <string name="account_linked_devices">Linked Devices (%1$d)</string>
@@ -3347,4 +3347,21 @@
     <string name="vyro_player_episode_line">Season %1$d · Episode %2$d</string>
     <string name="vyro_player_paused">Paused · OK to keep watching</string>
     <string name="vyro_player_paused_left">Paused · %1$d min left · OK to keep watching</string>
+    <string name="welcome_title">Welcome to VYRO</string>
+    <string name="welcome_subtitle">Scan the code with your phone and fill in your AIOStreams address and TMDB key.</string>
+    <string name="welcome_later">Later</string>
+    <string name="welcome_start">Start watching</string>
+    <string name="setup_web_title">Set up VYRO</string>
+    <string name="setup_web_hint">Fill in one or both. A field you leave empty stays as it is.</string>
+    <string name="setup_address_label">AIOStreams address</string>
+    <string name="setup_key_label">TMDB key</string>
+    <string name="setup_busy">Checking…</string>
+    <string name="setup_nothing">Nothing filled in.</string>
+    <string name="setup_key_saved">TMDB key saved.</string>
+    <string name="setup_key_wrong">TMDB does not accept this key. Use the short API key, not the long access token.</string>
+    <string name="setup_key_unreachable">TMDB could not be reached. Try again.</string>
+    <string name="setup_key_row_subtitle">Enter or replace it with your phone</string>
+    <string name="settings_addons_subtitle">Your AIOStreams link, TMDB key and addons</string>
+    <string name="about_subtitle_short">Version and licenses</string>
+    <string name="next_episode_watch_credits">Watch credits</string>
 </resources>

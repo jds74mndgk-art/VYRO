@@ -1,6 +1,5 @@
 package com.nuvio.tv.data.tmdb
 
-import com.nuvio.tv.BuildConfig
 import com.nuvio.tv.data.local.TmdbSettingsDataStore
 import com.nuvio.tv.data.local.database.MetadataCacheDao
 import com.nuvio.tv.data.remote.api.TmdbApi
@@ -91,15 +90,17 @@ class TmdbCatalogRepository internal constructor(
     private val api: TmdbApi,
     dao: MetadataCacheDao,
     private val language: () -> String,
-    private val apiKey: String,
+    private val keyProvider: () -> String,
     nowMs: () -> Long
 ) {
+    private val apiKey: String get() = keyProvider()
+
     @Inject
     constructor(api: TmdbApi, cache: MetadataCacheDao, settings: TmdbSettingsDataStore) : this(
         api = api,
         dao = cache,
         language = { settings.settings.value.language },
-        apiKey = BuildConfig.TMDB_API_KEY,
+        keyProvider = { TmdbKey.value },
         nowMs = System::currentTimeMillis
     )
 

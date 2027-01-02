@@ -2,6 +2,9 @@
 
 package com.nuvio.tv.ui.screens.settings
 
+import com.nuvio.tv.ui.screens.setup.VyroSetupDialog
+import com.nuvio.tv.ui.screens.setup.VyroSetupViewModel
+import androidx.compose.material.icons.filled.QrCode2
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -66,6 +69,8 @@ internal fun ContentDiscoverySettingsContent(
     }
 
     NuvioImportDialog(nuvioImport)
+    val setup: VyroSetupViewModel = hiltViewModel()
+    VyroSetupDialog(setup)
 
     if (showAioStreams) {
         AioStreamsSettingsContent(initialFocusRequester = aioStreamsPageRequester)
@@ -88,6 +93,7 @@ internal fun ContentDiscoverySettingsContent(
                 showAioStreams = true
             },
             onImportFromNuvio = nuvioImport::showPhoneCode,
+            onEnterTmdbKey = setup::showPhoneCode,
             showCatalogOrder = showCatalogOrder,
             showCollections = showCollections,
             initialFocusRequester = initialFocusRequester,
@@ -109,6 +115,7 @@ private fun ContentDiscoveryHub(
     onNavigateToCollections: () -> Unit,
     onNavigateToAioStreams: () -> Unit,
     onImportFromNuvio: () -> Unit,
+    onEnterTmdbKey: () -> Unit,
     showCatalogOrder: Boolean,
     showCollections: Boolean,
     initialFocusRequester: FocusRequester?,
@@ -131,8 +138,8 @@ private fun ContentDiscoveryHub(
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
             SettingsDetailHeader(
-                title = stringResource(R.string.settings_content_discovery),
-                subtitle = stringResource(R.string.settings_content_discovery_subtitle)
+                title = stringResource(R.string.addon_title),
+                subtitle = stringResource(R.string.settings_addons_subtitle)
             )
             SettingsGroupCard(
                 modifier = Modifier.fillMaxWidth(),
@@ -144,6 +151,12 @@ private fun ContentDiscoveryHub(
                     onClick = onNavigateToAioStreams,
                     leadingIcon = Icons.Default.Link,
                     modifier = rowModifier(AIOSTREAMS_ROW).focusRequester(aioStreamsFocusRequester)
+                )
+                SettingsActionRow(
+                    title = stringResource(R.string.setup_key_label),
+                    subtitle = stringResource(R.string.setup_key_row_subtitle),
+                    onClick = onEnterTmdbKey,
+                    leadingIcon = Icons.Default.QrCode2
                 )
                 SettingsActionRow(
                     title = stringResource(R.string.nuvio_import_title),

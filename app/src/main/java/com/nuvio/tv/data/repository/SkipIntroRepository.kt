@@ -86,6 +86,9 @@ class SkipIntroRepository @Inject constructor(
         return fetchFromIntroDb(imdbId, isMovie = true, onFailure = onFailure).also { if (complete) cache[key] = it }
     }
 
+    suspend fun imdbIdForTmdbSeries(id: String): String? =
+        id.removePrefix("tmdb:").substringBefore(':').toIntOrNull()?.let { tmdbService.tmdbToImdb(it, "series") }
+
     /**
      * Standard path for IMDB-identified content.
      */

@@ -2,6 +2,11 @@
 
 package com.nuvio.tv.ui.screens.player
 
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.tv.material3.ExperimentalTvMaterial3Api
 import com.nuvio.tv.ui.util.towardEnd
 import com.nuvio.tv.ui.util.isRtlLayout
 import com.nuvio.tv.ui.theme.NuvioMotion
@@ -82,6 +87,7 @@ fun PostPlayOverlay(
     progressBarFocusRequester: FocusRequester?,
     leftFocusRequester: FocusRequester?,
     onPlayNext: () -> Unit,
+    onWatchCredits: () -> Unit,
     onContinueStillWatching: () -> Unit,
     onDismissStillWatching: () -> Unit,
     modifier: Modifier = Modifier,
@@ -102,9 +108,30 @@ fun PostPlayOverlay(
             fadeOut(animationSpec = tween(160)),
         modifier = modifier,
     ) {
-        val onCardClick: () -> Unit = when {
-            isAutoPlay && isAutoPlayPlayable -> onPlayNext
-            mode is PostPlayMode.StillWatching -> onContinueStillWatching
+        val autoPlay = mode as? PostPlayMode.AutoPlay ?: transition.currentState as? PostPlayMode.AutoPlay
+        if (mode !is PostPlayMode.StillWatching && autoPlay != null) {
+            NextEpisodeButtons(
+                mode = autoPlay,
+                onPlayNext = onPlayNext,
+                onWatchCredits = onWatchCredits,
+                primaryModifier = Modifier
+                    .focusRequester(nextEpisodeFocusRequester)
+                    .onPlaced {
+                        if (!controlsVisible && !placedFocused) {
+                            placedFocused = true
+                            runCatching { nextEpisodeFocusRequester.requestFocus() }
+                        }
+                    }
+                    .focusProperties { progressBarFocusRequester?.let { down = it } },
+                secondaryModifier = Modifier.focusProperties {
+                    progressBarFocusRequester?.let { down = it }
+                    leftFocusRequester?.let { left = it }
+                }
+            )
+            return@AnimatedVisibility
+        }
+        val onCardClick: () -> Unit = when (mode) {
+            is PostPlayMode.StillWatching -> onContinueStillWatching
             else -> ({})
         }
         Card(
@@ -153,10 +180,7 @@ fun PostPlayOverlay(
                 contentKey = { it?.let { current -> current::class } },
             ) { current ->
                 when (current) {
-                    is PostPlayMode.AutoPlay -> AutoPlayBody(
-                        mode = current,
-                        blurUnwatchedEpisodes = blurUnwatchedEpisodes,
-                    )
+                    is PostPlayMode.AutoPlay -> Unit
                     is PostPlayMode.StillWatching -> StillWatchingBody(
                         mode = current,
                         blurUnwatchedEpisodes = blurUnwatchedEpisodes,
@@ -170,81 +194,96 @@ fun PostPlayOverlay(
     }
 }
 
+/** "Watch credits" next to a button that fills up while it counts down. */
+@OptIn(ExperimentalTvMaterial3Api::class)
 @Composable
-private fun AutoPlayBody(
+private fun NextEpisodeButtons(
     mode: PostPlayMode.AutoPlay,
-    blurUnwatchedEpisodes: Boolean,
+    onPlayNext: () -> Unit,
+    onWatchCredits: () -> Unit,
+    primaryModifier: Modifier,
+    secondaryModifier: Modifier
 ) {
-    val nextEpisode = mode.nextEpisode
-    val isPlayable = nextEpisode.hasAired
-    Row(
-        modifier = Modifier.padding(horizontal = 10.dp, vertical = 9.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        NextEpisodeThumbnail(
-            thumbnail = nextEpisode.thumbnail,
-            contentDescription = stringResource(R.string.cd_next_episode_thumbnail),
-            blurred = blurUnwatchedEpisodes,
-        )
-
-        Spacer(modifier = Modifier.width(10.dp))
-
-        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.Center) {
-            Text(
-                text = stringResource(R.string.next_episode_label),
-                color = Color.White.copy(alpha = 0.8f),
-                fontSize = 11.sp,
-                fontWeight = FontWeight.Medium,
-            )
-            Spacer(modifier = Modifier.height(NuvioTheme.spacing.xxs))
-            Text(
-                text = nextEpisodeDisplayLabel(nextEpisode),
-                color = Color.White,
-                fontSize = 14.sp,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-                fontWeight = FontWeight.SemiBold,
-            )
-            val statusText = when {
-                !isPlayable && !nextEpisode.unairedMessage.isNullOrBlank() -> nextEpisode.unairedMessage
-                mode.searching -> stringResource(R.string.next_episode_finding_source)
-                !mode.sourceName.isNullOrBlank() && mode.countdownSec != null ->
-                    stringResource(R.string.next_episode_playing_via, mode.sourceName, mode.countdownSec)
-                else -> null
+    val total = 10f
+    val fill by animateFloatAsState(
+        targetValue = mode.countdownSec?.let { (total - it + 1f) / total } ?: 1f,
+        animationSpec = tween(durationMillis = 1000, easing = LinearEasing),
+        label = "nextEpisodeCountdown"
+    )
+    val shape = RoundedCornerShape(percent = 50)
+    val accent = NuvioTheme.palette.accentGradient
+    Column(horizontalAlignment = Alignment.End) {
+        val status = nextEpisodeDisplayLabel(mode.nextEpisode) +
+            if (mode.searching && mode.countdownSec == null) {
+                "  ·  " + stringResource(R.string.next_episode_finding_source)
+            } else {
+                ""
             }
-            if (statusText != null) {
-                Spacer(modifier = Modifier.height(NuvioTheme.spacing.xxs))
-                NextEpisodeStatusLine(text = statusText)
+        NextEpisodeStatusLine(text = status)
+        Spacer(modifier = Modifier.height(NuvioTheme.spacing.sm))
+        Row(horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)) {
+            Card(
+                onClick = onWatchCredits,
+                shape = CardDefaults.shape(shape = shape),
+                colors = CardDefaults.colors(
+                    containerColor = Color(0xCC2A2A2A),
+                    focusedContainerColor = Color(0xFF4A4A4A)
+                ),
+                border = CardDefaults.border(
+                    focusedBorder = Border(border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs), shape = shape)
+                ),
+                scale = CardDefaults.scale(focusedScale = 1.06f),
+                modifier = secondaryModifier
+            ) {
+                Box(Modifier.width(180.dp).height(44.dp), contentAlignment = Alignment.Center) {
+                    Text(
+                        text = stringResource(R.string.next_episode_watch_credits),
+                        color = Color.White,
+                        fontSize = 14.sp,
+                        fontWeight = FontWeight.SemiBold
+                    )
+                }
             }
-        }
-
-        Row(
-            modifier = Modifier
-                .padding(start = NuvioTheme.spacing.sm)
-                .clip(CircleShape)
-                .border(
-                    BorderStroke(NuvioTheme.spacing.hairline, Color.White.copy(alpha = 0.2f)),
-                    CircleShape,
-                )
-                .padding(horizontal = 10.dp, vertical = 6.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Icon(
-                imageVector = Icons.Default.PlayArrow,
-                contentDescription = null,
-                tint = if (isPlayable) Color.White else Color.White.copy(alpha = 0.65f),
-                modifier = Modifier.size(14.dp),
-            )
-            Text(
-                text = if (isPlayable) {
-                    stringResource(R.string.next_episode_play)
-                } else {
-                    stringResource(R.string.next_episode_unaired)
-                },
-                color = if (isPlayable) Color.White else Color.White.copy(alpha = 0.72f),
-                fontSize = 12.sp,
-                modifier = Modifier.padding(start = 3.dp),
-            )
+            Card(
+                onClick = onPlayNext,
+                shape = CardDefaults.shape(shape = shape),
+                colors = CardDefaults.colors(
+                    containerColor = Color(0xE3191919),
+                    focusedContainerColor = Color(0xE3191919)
+                ),
+                border = CardDefaults.border(
+                    focusedBorder = Border(border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs), shape = shape)
+                ),
+                scale = CardDefaults.scale(focusedScale = 1.06f),
+                modifier = primaryModifier
+            ) {
+                Box(Modifier.width(210.dp).height(44.dp)) {
+                    Box(
+                        Modifier
+                            .fillMaxHeight()
+                            .fillMaxWidth(fill)
+                            .background(Brush.horizontalGradient(accent))
+                    )
+                    Row(
+                        modifier = Modifier.align(Alignment.Center),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.PlayArrow,
+                            contentDescription = null,
+                            tint = Color.White,
+                            modifier = Modifier.size(18.dp)
+                        )
+                        Text(
+                            text = stringResource(R.string.next_episode_label),
+                            color = Color.White,
+                            fontSize = 14.sp,
+                            fontWeight = FontWeight.SemiBold,
+                            modifier = Modifier.padding(start = 4.dp)
+                        )
+                    }
+                }
+            }
         }
     }
 }

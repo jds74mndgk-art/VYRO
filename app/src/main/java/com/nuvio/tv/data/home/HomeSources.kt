@@ -1,8 +1,8 @@
 package com.nuvio.tv.data.home
 
+import com.nuvio.tv.data.tmdb.TmdbKey
 import android.content.Context
 import androidx.annotation.StringRes
-import com.nuvio.tv.BuildConfig
 import com.nuvio.tv.R
 import com.nuvio.tv.data.tmdb.TmdbMediaType
 import com.nuvio.tv.domain.model.Addon
@@ -99,7 +99,7 @@ abstract class HomeModule {
         /** Without a TMDB key the catalogs of the addons stay on the homepage. */
         @Provides
         fun provideHomeSources(@ApplicationContext context: Context) = HomeSources { installed, mode ->
-            if (BuildConfig.TMDB_API_KEY.isBlank()) installed else listOf(vyroHome(mode, context::getString))
+            if (TmdbKey.value.isBlank()) installed else listOf(vyroHome(mode, context::getString))
         }
     }
 }
