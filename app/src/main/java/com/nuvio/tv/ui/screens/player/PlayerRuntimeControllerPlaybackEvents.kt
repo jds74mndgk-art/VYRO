@@ -36,6 +36,8 @@ internal const val CENTER_MIX_LEVEL_MAX_DB = 30
 internal const val AUDIO_DELAY_MIN_MS = com.nuvio.tv.domain.model.AUDIO_DELAY_MIN_MS
 internal const val AUDIO_DELAY_MAX_MS = com.nuvio.tv.domain.model.AUDIO_DELAY_MAX_MS
 internal const val AUDIO_DELAY_STEP_MS = 25
+/** Pausing shows the pause screen almost at once; going idle again waits longer. */
+internal const val PAUSE_OVERLAY_AFTER_PAUSE_MS = 600L
 internal const val AUDIO_DELAY_HOLD_STEP_MS = 50
 internal const val AUDIO_DELAY_HOLD_FAST_STEP_MS = 100
 internal const val AUDIO_DELAY_HOLD_THRESHOLD_MS = 1000L
@@ -1331,7 +1333,7 @@ internal fun PlayerRuntimeController.scheduleHideSubtitleDelayOverlay() {
     }
 }
 
-internal fun PlayerRuntimeController.schedulePauseOverlay() {
+internal fun PlayerRuntimeController.schedulePauseOverlay(delayMs: Long = pauseOverlayDelayMs) {
     pauseOverlayJob?.cancel()
 
     if (!_uiState.value.pauseOverlayEnabled || !hasRenderedFirstFrame || !userPausedManually) {
@@ -1341,7 +1343,7 @@ internal fun PlayerRuntimeController.schedulePauseOverlay() {
 
     _uiState.update { it.copy(showPauseOverlay = false) }
     pauseOverlayJob = scope.launch {
-        delay(pauseOverlayDelayMs)
+        delay(delayMs)
         val s = _uiState.value
         val anyPanelOpen = s.showSubtitleOverlay || s.showSubtitleStylePanel ||
             s.showSpeedDialog || s.showMoreDialog || s.showDiscTitlesDialog || s.showEpisodesPanel ||
@@ -1403,7 +1405,7 @@ fun PlayerRuntimeController.onEvent(
                     emitPauseScrobbleForCurrentProgress()
                     // Same as Exo's pause: a paused player left alone can be killed by the system.
                     saveWatchProgress()
-                    schedulePauseOverlay()
+                    schedulePauseOverlay(PAUSE_OVERLAY_AFTER_PAUSE_MS)
                 } else {
                     userPausedManually = false
                     cancelPauseOverlay()
@@ -1421,7 +1423,7 @@ fun PlayerRuntimeController.onEvent(
                         emitPauseScrobbleForCurrentProgress()
                         saveWatchProgress()
                     }
-                    schedulePauseOverlay()
+                    schedulePauseOverlay(PAUSE_OVERLAY_AFTER_PAUSE_MS)
                 } else {
                     userPausedManually = false
                     cancelPauseOverlay()
