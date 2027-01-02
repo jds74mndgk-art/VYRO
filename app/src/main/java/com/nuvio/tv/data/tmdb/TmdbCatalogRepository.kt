@@ -55,6 +55,26 @@ data class TmdbPerson(
     val popularity: Double = 0.0
 ) : TmdbItem
 
+/** Filters for a list that TMDB has no ready-made version of. Dates are `yyyy-MM-dd`. */
+data class TmdbDiscoverQuery(
+    val type: TmdbMediaType,
+    /** Only titles on a streaming service in this country. */
+    val streamingIn: String? = null,
+    val firstReleaseFrom: String? = null,
+    val minRating: Double? = null,
+    val minVotes: Int? = null,
+    val withoutGenres: String? = null
+)
+
+/** Films with a release of one of [types] in [region] between two dates. */
+data class TmdbReleaseQuery(
+    val region: String,
+    val types: String,
+    val from: String? = null,
+    val to: String? = null,
+    val minVotes: Int? = null
+)
+
 @Serializable
 data class TmdbPage(val items: List<TmdbItem>, val page: Int, val totalPages: Int)
 
@@ -92,6 +112,12 @@ class TmdbCatalogRepository internal constructor(
     @Volatile
     private var lastCleanupMs = 0L
 
+    /** Films and series together, in the order of TMDB. */
+    suspend fun trendingAll(window: TmdbTrendingWindow, page: Int = 1): TmdbResult =
+        load("trending/all/${window.path}", page, LIST_FRESH_MS, null) { key, language ->
+            api.getTrending("all", window.path, key, language, page)
+        }
+
     suspend fun trending(type: TmdbMediaType, window: TmdbTrendingWindow, page: Int = 1): TmdbResult =
         load("trending/${type.path}/${window.path}", page, LIST_FRESH_MS, type) { key, language ->
             api.getTrending(type.path, window.path, key, language, page)
@@ -105,6 +131,51 @@ class TmdbCatalogRepository internal constructor(
     suspend fun topRated(type: TmdbMediaType, page: Int = 1): TmdbResult =
         load("top_rated/${type.path}", page, LIST_FRESH_MS, type) { key, language ->
             api.getTopRated(type.path, key, language, page)
+        }
+
+    suspend fun recommendations(type: TmdbMediaType, id: Int): TmdbResult =
+        load("recommendations/${type.path}/$id", 1, SEARCH_FRESH_MS, type) { key, language ->
+            api.getRecommendedTitles(type.path, id, key, language)
+        }
+
+    /** Most popular first. */
+    suspend fun discover(query: TmdbDiscoverQuery, page: Int = 1): TmdbResult =
+        load("discover/$query", page, LIST_FRESH_MS, query.type) { key, language ->
+            val offers = query.streamingIn?.let { "flatrate|free|ads" }
+            when (query.type) {
+                TmdbMediaType.MOVIE -> api.discoverMovies(
+                    apiKey = key,
+                    language = language,
+                    page = page,
+                    sortBy = SORT_POPULAR,
+                    voteCountGte = query.minVotes,
+                    releaseDateGte = query.firstReleaseFrom,
+                    voteAverageGte = query.minRating,
+                    watchRegion = query.streamingIn,
+                    withWatchMonetizationTypes = offers,
+                    withoutGenres = query.withoutGenres
+                )
+                TmdbMediaType.TV -> api.discoverTv(
+                    apiKey = key,
+                    language = language,
+                    page = page,
+                    sortBy = SORT_POPULAR,
+                    voteCountGte = query.minVotes,
+                    firstAirDateGte = query.firstReleaseFrom,
+                    voteAverageGte = query.minRating,
+                    watchRegion = query.streamingIn,
+                    withWatchMonetizationTypes = offers,
+                    withoutGenres = query.withoutGenres
+                )
+            }
+        }
+
+    /** Most popular first. */
+    suspend fun filmReleases(query: TmdbReleaseQuery, page: Int = 1): TmdbResult =
+        load("releases/$query", page, LIST_FRESH_MS, TmdbMediaType.MOVIE) { key, language ->
+            api.discoverReleases(
+                key, language, page, SORT_POPULAR, query.region, query.types, query.from, query.to, query.minVotes
+            )
         }
 
     /** Films, series and people together, in the order of TMDB. */
@@ -196,6 +267,7 @@ class TmdbCatalogRepository internal constructor(
 
     private companion object {
         const val TAG = "TmdbCatalog"
+        const val SORT_POPULAR = "popularity.desc"
         val LIST_FRESH_MS = TimeUnit.HOURS.toMillis(6)
         val SEARCH_FRESH_MS = TimeUnit.DAYS.toMillis(1)
         val KEEP_MS = TimeUnit.DAYS.toMillis(30)

@@ -1,5 +1,7 @@
 package com.nuvio.tv.ui.screens.home
 
+import com.nuvio.tv.domain.model.withoutRepeatedTitles
+import com.nuvio.tv.domain.model.isVyroHome
 import com.nuvio.tv.core.logging.Log
 import androidx.lifecycle.viewModelScope
 import com.nuvio.tv.R
@@ -162,8 +164,9 @@ internal fun HomeViewModel.observeInstalledAddonsPipeline() {
             .distinctUntilChanged()
             .collectLatest { (addons, installedLoaded) ->
                 if (addons.isEmpty() && !installedLoaded) return@collectLatest
-                addonsCache = addons
-                loadAllCatalogsPipeline(addons, installedAddonsLoaded = installedLoaded)
+                val sources = homeSources.sourcesFor(addons)
+                addonsCache = sources
+                loadAllCatalogsPipeline(sources, installedAddonsLoaded = installedLoaded)
             }
     }
 }
@@ -309,7 +312,7 @@ internal suspend fun HomeViewModel.loadAllCatalogsPipeline(
             val custom = titlesSnapshot[key]
             val baseName = if (!custom.isNullOrBlank()) custom else catalog.name
             val catalogName = baseName.replaceFirstChar { it.uppercase() }
-            if (!showTypeSuffix) return catalogName
+            if (!showTypeSuffix || isVyroHome(addon.id)) return catalogName
             val typeLabel = when (catalog.apiType.lowercase()) {
                 "movie" -> strTypeMovie.ifBlank { catalog.apiType.replaceFirstChar { it.uppercase() } }
                 "series" -> strTypeSeries.ifBlank { catalog.apiType.replaceFirstChar { it.uppercase() } }
@@ -743,7 +746,8 @@ internal fun HomeViewModel.loadMoreCatalogItemsPipeline(catalogId: String, addon
 internal suspend fun HomeViewModel.updateCatalogRowsPipeline() {
     val (orderedKeys, catalogSnapshot) = snapshotCatalogState()
     val collectionsSnapshot = collectionsCache.associateBy { "collection_${it.id}" }
-    val heroCatalogKeys = currentHeroCatalogKeys
+    // Saved hero sources name addon catalogs, which the VYRO rows replace.
+    val heroCatalogKeys = if (addonsCache.any { isVyroHome(it.id) }) emptyList() else currentHeroCatalogKeys
     val currentLayout = _uiState.value.homeLayout
     val currentGridItems = _uiState.value.gridItems
     val heroSectionEnabled = _uiState.value.heroSectionEnabled
@@ -848,7 +852,7 @@ internal suspend fun HomeViewModel.updateCatalogRowsPipeline() {
             else -> emptyList()
         }
 
-        val computedDisplayRows = orderedRows.map { row ->
+        val computedDisplayRows = withoutRepeatedTitles(orderedRows).map { row ->
             val shouldKeepFullRowInModern = currentLayout == HomeLayout.MODERN
             val gridTruncateLimit = 24
             if (row.items.size > gridTruncateLimit && !shouldKeepFullRowInModern) {

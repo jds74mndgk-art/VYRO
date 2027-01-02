@@ -1,5 +1,7 @@
 package com.nuvio.tv.data.repository
 
+import com.nuvio.tv.data.home.HomeCatalogs
+import com.nuvio.tv.domain.model.isVyroHome
 import android.content.Context
 import android.os.SystemClock
 import com.nuvio.tv.core.logging.Log
@@ -44,21 +46,24 @@ class CatalogRepositoryImpl(
     private val layoutPreferenceDataStore: LayoutPreferenceDataStore,
     private val activeProfileIdFlow: StateFlow<Int>? = null,
     prefetchDispatcher: CoroutineDispatcher = Dispatchers.IO,
-    private val elapsedRealtimeMs: () -> Long = SystemClock::elapsedRealtime
+    private val elapsedRealtimeMs: () -> Long = SystemClock::elapsedRealtime,
+    private val homeCatalogs: HomeCatalogs? = null
 ) : CatalogRepository {
     @Inject
     constructor(
         @ApplicationContext context: Context,
         api: AddonApi,
         layoutPreferenceDataStore: LayoutPreferenceDataStore,
-        profileManager: ProfileManager
+        profileManager: ProfileManager,
+        homeCatalogs: HomeCatalogs
     ) : this(
         context = context,
         api = api,
         layoutPreferenceDataStore = layoutPreferenceDataStore,
         activeProfileIdFlow = profileManager.activeProfileId,
         prefetchDispatcher = Dispatchers.IO,
-        elapsedRealtimeMs = SystemClock::elapsedRealtime
+        elapsedRealtimeMs = SystemClock::elapsedRealtime,
+        homeCatalogs = homeCatalogs
     )
 
     companion object {
@@ -297,6 +302,16 @@ class CatalogRepositoryImpl(
         supportsSkip: Boolean,
         posterScreen: com.nuvio.tv.core.poster.CustomPosterScreen
     ): NetworkResult<CatalogRow> {
+        if (homeCatalogs != null && isVyroHome(addonId)) {
+            val result = homeCatalogs.load(catalogId, catalogName, type, skip)
+            if (result !is NetworkResult.Success) return result
+            val pattern = com.nuvio.tv.core.poster.patternForScreen(
+                layoutPreferenceDataStore.customPosterUrlPattern.first(),
+                posterScreen,
+                layoutPreferenceDataStore.customPosterEnabledScreens.first()
+            )
+            return NetworkResult.Success(result.data.copy(items = result.data.items.withCustomPosterUrls(pattern)))
+        }
         Log.d(
             TAG,
             "Fetching catalog addonId=$addonId addonName=$addonName type=$type catalogId=$catalogId skip=$skip skipStep=$skipStep supportsSkip=$supportsSkip url=$url"

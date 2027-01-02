@@ -37,10 +37,15 @@ data class MetaPreview(
     val voteCount: Int? = null,
     val sourceAddonBaseUrl: String? = null,
     val mdbListRatings: MDBListRatings? = null,
-    val mdbListRatingOrder: List<String> = MDBListSettings.DEFAULT_RATING_ORDER
+    val mdbListRatingOrder: List<String> = MDBListSettings.DEFAULT_RATING_ORDER,
+    /** Shown in place of the year for a film that is not available at home yet. */
+    val releaseNote: String? = null
 ) {
     val apiType: String
         get() = type.toApiString(rawType)
+
+    val cardSubtitle: String?
+        get() = releaseNote ?: releaseInfo
 
     val backdropUrl: String?
         get() = background ?: landscapePoster ?: poster

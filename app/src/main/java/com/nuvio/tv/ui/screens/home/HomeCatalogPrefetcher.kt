@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.home
 
+import com.nuvio.tv.data.home.HomeSources
 import com.nuvio.tv.core.logging.Log
 import com.nuvio.tv.core.profile.ProfileManager
 import com.nuvio.tv.data.local.LayoutPreferenceDataStore
@@ -55,7 +56,8 @@ class HomeCatalogPrefetcher @Inject constructor(
     private val profileManager: ProfileManager,
     private val addonRepository: AddonRepository,
     private val layoutPreferenceDataStore: LayoutPreferenceDataStore,
-    private val catalogRepository: CatalogRepository
+    private val catalogRepository: CatalogRepository,
+    private val homeSources: HomeSources
 ) {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val started = AtomicBoolean(false)
@@ -70,7 +72,7 @@ class HomeCatalogPrefetcher @Inject constructor(
                     addonRepository.installedAddonsLoaded.first { it }
                 } ?: return@launch
                 if (!addonsLoaded) return@launch
-                val addons = addonRepository.getInstalledAddons().first().enabledAddons()
+                val addons = homeSources.sourcesFor(addonRepository.getInstalledAddons().first().enabledAddons())
                 if (addons.isEmpty()) return@launch
 
                 val (layout, disabledKeys, heroKeys) = coroutineScope {

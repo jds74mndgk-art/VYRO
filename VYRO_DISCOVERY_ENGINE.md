@@ -13,8 +13,8 @@ Paden staan onder `app/src/main/java/com/nuvio/tv/`. Gecontroleerd op commit `26
 | Standaardaddons | `data/local/AddonPreferences.kt` | Cinemeta en OpenSubtitles |
 | Tv-startscherm | `core/recommendations/TvRecommendationManager.kt`, `ProgramBuilder.kt` | Vult alleen rijen van Android TV. Geen basis voor de engine |
 | TMDB-discover | `data/remote/api/TmdbApi.kt` | Films en series, ook met `watch_region` |
-| Trending, populair, best beoordeeld, kijkaanbieders | Geen aanroepen in `TmdbApi.kt` | Ontbreekt |
-| Releasedatums | `movie/{movie_id}/release_dates` | Alleen de leeftijdsclassificatie wordt gelezen, niet de datum of het type |
+| Trending, populair, best beoordeeld, kijkaanbieders | `data/tmdb/TmdbCatalogRepository.kt`, `data/tmdb/FilmReleaseRepository.kt` | Aanwezig sinds fase 3 en 5 |
+| Releasedatums | `data/tmdb/FilmReleaseRepository.kt` | Aanwezig sinds fase 5 |
 
 ## Hergebruiken, verbeteren en bouwen
 
@@ -53,7 +53,21 @@ Zoeken toont zulke films wel, met een label dat ze in de bioscoop draaien. Zie [
 
 Een tabblad Binnenkort voor verwachte films en films in de bioscoop is alleen een idee. Daarover is niets besloten.
 
-Hiervoor moet VYRO de datum en het type uit `release_dates` gaan lezen en watch providers gaan opvragen. Beide ontbreken nu.
+Sinds fase 5 doet `data/tmdb/FilmReleaseRepository.kt` dit met één aanroep per film. Het antwoord blijft in de database. Een film die nog niet thuis te zien is, wordt na een dag opnieuw nagekeken. Films ouder dan twee jaar tellen zonder aanroep als thuis te zien. Ontbreken de gegevens van een recente film, dan blijft die uit de rijen.
+
+## Rijen in de code (fase 5)
+
+`data/home/HomeSources.kt` beschrijft de rijen als ingebouwde bron, zodat laden, bladeren en focus hetzelfde blijven. `data/home/HomeCatalogs.kt` vult ze vanuit TMDB. Zonder TMDB-sleutel blijven de catalogi van de addons staan.
+
+| Rij | Bron nu |
+|---|---|
+| Top Picks | TMDB-aanbevelingen bij de zes laatst bekeken titels. Zonder kijkgeschiedenis recente titels met een hoge score |
+| Trending in Nederland | TMDB-populariteit van titels die nu op een Nederlandse streamingdienst staan. Geen echte Nederlandse ranglijst, die komt in fase 10 |
+| Trending | TMDB-weeklijst, wereldwijd |
+| Populair | TMDB-populariteit, zonder nieuws, soaps en talkshows |
+| Binnenkort te streamen | Films met een datum voor thuis, daarna films in de bioscoop zonder datum |
+
+Voor de schakelaar Alles, Films, Series bestaat `HomeMode`. Elke stand levert eigen rijen via `vyroHome(mode)`.
 
 ## Nederlandse ranglijsten
 

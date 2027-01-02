@@ -3248,4 +3248,13 @@
         <item quantity="other">%d clips</item>
     </plurals>
     <string name="home_empty_no_sources_title">No content sources</string>
+    <string name="home_row_top_picks">Top Picks for You</string>
+    <string name="home_row_trending_netherlands">Trending in the Netherlands</string>
+    <string name="home_row_trending">Trending</string>
+    <string name="home_row_popular">Popular</string>
+    <string name="home_row_coming_home">Coming to Streaming</string>
+    <string name="release_in_cinemas">Now in cinemas</string>
+    <string name="release_at_home_from">At home from %1$s</string>
+    <string name="home_rows_unavailable">TMDB could not be reached</string>
+    <string name="home_rows_invalid_key">The TMDB key is not valid</string>
 </resources>

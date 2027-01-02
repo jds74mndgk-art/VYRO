@@ -368,7 +368,7 @@ fun GridContentCard(
                     .then(if (globalLandscape) Modifier.fillMaxWidth() else Modifier.width(posterCardStyle.width))
                     .padding(top = NuvioTheme.spacing.sm, start = NuvioTheme.spacing.xxs, end = NuvioTheme.spacing.xxs)
             )
-            item.releaseInfo?.takeIf { showReleaseInfo }?.let { info ->
+            item.cardSubtitle?.takeIf { showReleaseInfo }?.let { info ->
                 FocusMarqueeText(
                     text = info,
                     focused = isFocused,
