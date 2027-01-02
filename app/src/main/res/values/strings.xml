@@ -2095,6 +2095,9 @@
     <string name="library_sort_trakt_order">Trakt Order</string>
     <string name="library_sort_provider_order">Provider Order</string>
     <string name="library_sort_added_desc">Added ↓</string>
+    <string name="library_sort_button_added">Recently added</string>
+    <string name="library_sort_button_released">Newest first</string>
+    <string name="library_sort_button_title">A–Z</string>
     <string name="library_sort_added_asc">Added ↑</string>
     <string name="library_sort_released_desc">Released ↓</string>
     <string name="library_sort_released_asc">Released ↑</string>

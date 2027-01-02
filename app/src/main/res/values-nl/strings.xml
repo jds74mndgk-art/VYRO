@@ -2011,6 +2011,9 @@
     <string name="library_sort_trakt_order">Trakt-volgorde</string>
     <string name="library_sort_provider_order">Providervolgorde</string>
     <string name="library_sort_added_desc">Toegevoegd ↓</string>
+    <string name="library_sort_button_added">Laatst toegevoegd</string>
+    <string name="library_sort_button_released">Nieuwste eerst</string>
+    <string name="library_sort_button_title">A–Z</string>
     <string name="library_sort_added_asc">Toegevoegd ↑</string>
     <string name="library_sort_released_desc">Uitgebracht ↓</string>
     <string name="library_sort_released_asc">Uitgebracht ↑</string>
