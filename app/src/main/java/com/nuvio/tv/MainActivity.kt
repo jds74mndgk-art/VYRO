@@ -1,5 +1,7 @@
 package com.nuvio.tv
 
+import androidx.compose.runtime.SideEffect
+import androidx.compose.animation.core.Animatable
 import com.nuvio.tv.data.tmdb.TmdbKey
 import com.nuvio.tv.domain.model.HomeLayout
 import com.nuvio.tv.ui.theme.pageBackground
@@ -1541,6 +1543,16 @@ private fun TopNavScaffold(
         navController.currentBackStackEntry?.arguments?.getString("playOnLoad") != "true"
     val isRoot = currentRoute in rootRoutes
     val showBar = isRoot || onDetail
+    // Back from a title: the menu and the page come in together, once the page has been built.
+    val leftDetail = remember { booleanArrayOf(false) }
+    val reveal = remember(currentRoute) { Animatable(if (leftDetail[0] && isRoot) 0f else 1f) }
+    SideEffect { leftDetail[0] = onDetail }
+    LaunchedEffect(reveal) {
+        if (reveal.value < 1f) {
+            repeat(2) { withFrameNanos { } }
+            reveal.animateTo(1f, tween(durationMillis = 280))
+        }
+    }
     val contentFocusRequester = remember { FocusRequester() }
     var barHasFocus by remember { mutableStateOf(false) }
     val mode by com.nuvio.tv.data.home.HomeModeState.selected.collectAsState()
@@ -1611,6 +1623,7 @@ private fun TopNavScaffold(
         modifier = Modifier
             .fillMaxSize()
             .pageBackground()
+            .graphicsLayer { alpha = reveal.value }
     ) {
         if (showBar) {
             TopNavBar(
