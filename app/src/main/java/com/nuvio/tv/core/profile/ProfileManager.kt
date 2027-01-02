@@ -110,6 +110,13 @@ class ProfileManager internal constructor(
      */
     fun isProfileDeleted(profileId: Int): Boolean = factory.isProfileDeleted(profileId)
 
+    /** True while the only profile still is the untouched default. Reads the store, not the placeholder. */
+    suspend fun needsProfileSetup(): Boolean {
+        val only = profileDataStore.profilesList.first().singleOrNull() ?: return false
+        return only.avatarId == null && only.avatarUrl.isNullOrBlank() &&
+            only.name == context.getString(R.string.profile_default_name, only.id)
+    }
+
     suspend fun setActiveProfile(id: Int) {
         val exists = profiles.value.any { it.id == id }
         if (exists) {
