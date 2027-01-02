@@ -43,7 +43,7 @@ internal class TmdbCache(
             }
             when (response.code()) {
                 401 -> return DetailResult.InvalidKey
-                404 -> return DetailResult.NotFound
+                404 -> DetailResult.NotFound
                 else -> DetailResult.Unavailable
             }
         } catch (e: CancellationException) {
