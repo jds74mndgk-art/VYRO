@@ -30,7 +30,7 @@ fun CatalogRow.filterReleasedItems(
     today: LocalDate,
     clock: Clock = Clock.systemDefaultZone()
 ): CatalogRow {
-    val filtered = items.filterNot { it.isUnreleased(today, clock) }
+    val filtered = items.filterNot { it.releaseNote == null && it.isUnreleased(today, clock) }
     return if (filtered.size == items.size) this else copy(items = filtered)
 }
 

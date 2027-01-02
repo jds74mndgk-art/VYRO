@@ -97,6 +97,13 @@ interface TmdbApi {
         @Query("api_key") apiKey: String
     ): Response<TmdbMovieReleaseDatesResponse>
 
+    /** Release dates per country and the services that offer the film, in one call. */
+    @GET("movie/{movie_id}?append_to_response=release_dates,watch/providers")
+    suspend fun getMovieAvailability(
+        @Path("movie_id") movieId: Int,
+        @Query("api_key") apiKey: String
+    ): Response<TmdbMovieAvailabilityResponse>
+
     @GET("tv/{tv_id}/content_ratings")
     suspend fun getTvContentRatings(
         @Path("tv_id") tvId: Int,
@@ -186,6 +193,20 @@ interface TmdbApi {
         @Query("without_watch_providers") withoutWatchProviders: String? = null
     ): Response<TmdbDiscoverResponse>
 
+    /** Films released in [region] between two dates. [releaseTypes] are numbers separated by a pipe. */
+    @GET("discover/movie")
+    suspend fun discoverReleases(
+        @Query("api_key") apiKey: String,
+        @Query("language") language: String?,
+        @Query("page") page: Int,
+        @Query("sort_by") sortBy: String,
+        @Query("region") region: String,
+        @Query("with_release_type") releaseTypes: String?,
+        @Query("release_date.gte") releasedFrom: String?,
+        @Query("release_date.lte") releasedTo: String?,
+        @Query("vote_count.gte") voteCountGte: Int?
+    ): Response<TmdbDiscoverResponse>
+
     @GET("discover/tv")
     suspend fun discoverTv(
         @Query("api_key") apiKey: String,
@@ -237,6 +258,14 @@ interface TmdbApi {
         @Query("api_key") apiKey: String,
         @Query("language") language: String? = null,
         @Query("page") page: Int = 1
+    ): Response<TmdbDiscoverResponse>
+
+    @GET("{media_type}/{id}/recommendations")
+    suspend fun getRecommendedTitles(
+        @Path("media_type") mediaType: String,
+        @Path("id") id: Int,
+        @Query("api_key") apiKey: String,
+        @Query("language") language: String? = null
     ): Response<TmdbDiscoverResponse>
 
     /** Films, series and people in one answer. `media_type` tells them apart. */
@@ -562,8 +591,33 @@ data class TmdbMovieReleaseDateCountry(
 
 @JsonClass(generateAdapter = true)
 data class TmdbMovieReleaseDateItem(
-    @Json(name = "certification") val certification: String? = null
+    @Json(name = "certification") val certification: String? = null,
+    /** 1 premiere, 2 limited cinema, 3 cinema, 4 digital, 5 disc, 6 tv. */
+    @Json(name = "type") val type: Int? = null,
+    @Json(name = "release_date") val releaseDate: String? = null
 )
+
+@JsonClass(generateAdapter = true)
+data class TmdbMovieAvailabilityResponse(
+    @Json(name = "release_dates") val releaseDates: TmdbMovieReleaseDatesResponse? = null,
+    @Json(name = "watch/providers") val watchProviders: TmdbWatchProvidersResponse? = null
+)
+
+@JsonClass(generateAdapter = true)
+data class TmdbWatchProvidersResponse(
+    @Json(name = "results") val results: Map<String, TmdbWatchProviderCountry>? = null
+)
+
+@JsonClass(generateAdapter = true)
+data class TmdbWatchProviderCountry(
+    @Json(name = "flatrate") val flatrate: List<TmdbWatchProvider>? = null,
+    @Json(name = "free") val free: List<TmdbWatchProvider>? = null,
+    @Json(name = "ads") val ads: List<TmdbWatchProvider>? = null,
+    @Json(name = "rent") val rent: List<TmdbWatchProvider>? = null
+)
+
+@JsonClass(generateAdapter = true)
+data class TmdbWatchProvider(@Json(name = "provider_id") val id: Int? = null)
 
 @JsonClass(generateAdapter = true)
 data class TmdbTvContentRatingsResponse(

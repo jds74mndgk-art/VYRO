@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.search
 
+import com.nuvio.tv.data.home.ReleaseNotes
 import com.nuvio.tv.domain.model.catalogRowLegacyKey
 import android.content.Context
 import androidx.lifecycle.ViewModel
@@ -57,7 +58,8 @@ class SearchViewModel @Inject constructor(
     private val watchProgressRepository: com.nuvio.tv.domain.repository.WatchProgressRepository,
     private val watchedSeriesStateHolder: com.nuvio.tv.data.local.WatchedSeriesStateHolder,
     val posterOptions: com.nuvio.tv.ui.components.posteroptions.PosterOptionsController,
-    @ApplicationContext private val context: Context
+    @ApplicationContext private val context: Context,
+    private val releaseNotes: ReleaseNotes = ReleaseNotes { emptyMap() }
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(SearchUiState())
@@ -755,6 +757,7 @@ class SearchViewModel @Inject constructor(
                         catalogId = catalog.id
                     )
                     catalogsMap[key] = result.data
+                    addReleaseNotes(key, result.data.items, query, generation)
                     pendingCatalogResponses = (pendingCatalogResponses - 1).coerceAtLeast(0)
                     scheduleCatalogRowsUpdate()
                 }
@@ -772,6 +775,21 @@ class SearchViewModel @Inject constructor(
                 }
             }
         }
+    }
+
+    /** Labels cinema films once their release dates are known. The results do not wait for it. */
+    private fun addReleaseNotes(key: String, items: List<MetaPreview>, query: String, generation: Long) {
+        val job = viewModelScope.launch {
+            val notes = releaseNotes.notesFor(items)
+            if (notes.isEmpty() || !isCurrentSearch(generation, query)) return@launch
+            val row = catalogsMap[key] ?: return@launch
+            catalogsMap[key] = row.copy(
+                items = row.items.map { item -> notes[item.id]?.let { item.copy(releaseNote = it) } ?: item }
+            )
+            scheduleCatalogRowsUpdate()
+        }
+        activeLoadMoreJobs.add(job)
+        job.invokeOnCompletion { activeLoadMoreJobs.remove(job) }
     }
 
     private fun isCurrentSearch(generation: Long, query: String): Boolean =
@@ -827,6 +845,7 @@ class SearchViewModel @Inject constructor(
                         if (!isCurrentSearch(generation, query)) return@collect
                         val latestRow = catalogsMap[key] ?: return@collect
                         catalogsMap[key] = latestRow.mergeCatalogPage(result.data)
+                        addReleaseNotes(key, result.data.items, query, generation)
                         scheduleCatalogRowsUpdate()
                     }
                     is NetworkResult.Error -> {

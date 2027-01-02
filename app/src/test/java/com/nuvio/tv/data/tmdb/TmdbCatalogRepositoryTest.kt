@@ -30,6 +30,7 @@ class TmdbCatalogRepositoryTest {
 
     private val cache = MemoryCache()
     private val paths = mutableListOf<String>()
+    private val queries = mutableListOf<Map<String, String?>>()
     private var code = 200
     private var now = TimeUnit.DAYS.toMillis(1000)
     private val body = """{"page":1,"total_pages":3,"results":[
@@ -39,7 +40,9 @@ class TmdbCatalogRepositoryTest {
         {"id":3,"media_type":"collection","name":"Skip me"},{"id":4,"media_type":"movie"}]}"""
 
     private val client = OkHttpClient.Builder().addInterceptor(Interceptor { chain ->
-        paths += chain.request().url.encodedPath
+        val url = chain.request().url
+        paths += url.encodedPath
+        queries += url.queryParameterNames.associateWith(url::queryParameter)
         Response.Builder().request(chain.request()).protocol(Protocol.HTTP_1_1).code(code).message("x")
             .body(body.toResponseBody("application/json".toMediaType())).build()
     }).build()
@@ -72,6 +75,19 @@ class TmdbCatalogRepositoryTest {
         now += TimeUnit.HOURS.toMillis(7)
         repository().trending(TmdbMediaType.TV, TmdbTrendingWindow.DAY)
         assertEquals(4, paths.size)
+    }
+
+    @Test
+    fun `discover sends the filters that TMDB needs together`() = runTest {
+        repository().discover(TmdbDiscoverQuery(TmdbMediaType.TV, streamingIn = "NL"))
+        repository().filmReleases(TmdbReleaseQuery("US", "4|5|6", to = "2027-01-02"))
+        assertEquals(listOf("/3/discover/tv", "/3/discover/movie"), paths)
+        assertEquals("NL", queries[0]["watch_region"])
+        assertEquals("flatrate|free|ads", queries[0]["with_watch_monetization_types"])
+        assertEquals("US", queries[1]["region"])
+        assertEquals("4|5|6", queries[1]["with_release_type"])
+        assertEquals("2027-01-02", queries[1]["release_date.lte"])
+        assertFalse("release_date.gte" in queries[1])
     }
 
     @Test

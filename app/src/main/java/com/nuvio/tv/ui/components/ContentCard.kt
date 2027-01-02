@@ -665,7 +665,7 @@ fun ContentCard(
                 if (!effectiveExpandEnabled) {
                     ContentCardCollapsedLabels(
                         name = item.name,
-                        releaseInfo = item.releaseInfo,
+                        releaseInfo = item.cardSubtitle,
                         focused = isFocused,
                         reserveExpandSpace = false
                     )
@@ -739,7 +739,7 @@ fun ContentCard(
                 } else {
                     ContentCardCollapsedLabels(
                         name = item.name,
-                        releaseInfo = item.releaseInfo,
+                        releaseInfo = item.cardSubtitle,
                         focused = isFocused,
                         reserveExpandSpace = true
                     )

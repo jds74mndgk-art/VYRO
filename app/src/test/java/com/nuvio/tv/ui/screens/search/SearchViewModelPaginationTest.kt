@@ -2,6 +2,7 @@ package com.nuvio.tv.ui.screens.search
 
 import android.content.Context
 import com.nuvio.tv.core.network.NetworkResult
+import com.nuvio.tv.data.home.ReleaseNotes
 import com.nuvio.tv.data.local.LayoutPreferenceDataStore
 import com.nuvio.tv.data.local.SearchHistoryDataStore
 import com.nuvio.tv.data.local.WatchedSeriesStateHolder
@@ -128,6 +129,22 @@ class SearchViewModelPaginationTest {
         assertEquals(listOf(0, 50), repository.skips)
     }
 
+    @Test
+    fun `a cinema film is labelled and stays in the results`() = runTest {
+        val viewModel = newViewModel(
+            RecordingCatalogRepository(),
+            releaseNotes = ReleaseNotes { items -> items.associate { it.id to "Now in cinemas" } }
+        )
+        viewModel.onEvent(SearchEvent.QueryChanged("wolf"))
+        advanceUntilIdle()
+        viewModel.onEvent(SearchEvent.LoadMoreCatalog(CATALOG_ID, ADDON_ID, "movie"))
+        advanceUntilIdle()
+
+        val items = viewModel.uiState.value.catalogRows.single().items
+        assertEquals(listOf("wolf", "wolf page 100"), items.map { it.name })
+        assertEquals(listOf("Now in cinemas", "Now in cinemas"), items.map { it.cardSubtitle })
+    }
+
     /** Answers every query, recording what it was asked for and paging indefinitely. */
     private class RecordingCatalogRepository(
         private val pageDelayMs: Long = 0L,
@@ -198,7 +215,8 @@ class SearchViewModelPaginationTest {
 
     private fun newViewModel(
         repository: CatalogRepository,
-        discoverLocation: DiscoverLocation = DiscoverLocation.OFF
+        discoverLocation: DiscoverLocation = DiscoverLocation.OFF,
+        releaseNotes: ReleaseNotes = ReleaseNotes { emptyMap() }
     ): SearchViewModel {
         val addon = Addon(
             id = ADDON_ID,
@@ -248,7 +266,8 @@ class SearchViewModelPaginationTest {
             watchProgressRepository = watchProgress,
             watchedSeriesStateHolder = watchedSeries,
             posterOptions = mockk<PosterOptionsController>(relaxed = true),
-            context = mockk<Context>(relaxed = true)
+            context = mockk<Context>(relaxed = true),
+            releaseNotes = releaseNotes
         )
     }
 }

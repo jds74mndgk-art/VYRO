@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.home
 
+import com.nuvio.tv.data.home.HomeSources
 import com.nuvio.tv.core.logging.Log
 import android.content.Context
 import android.os.SystemClock
@@ -107,7 +108,8 @@ class HomeViewModel @Inject constructor(
         tmdbService,
         tmdbMetadataService,
         mdbListRepository
-    )
+    ),
+    internal val homeSources: HomeSources = HomeSources { it }
 ) : ViewModel() {
     companion object {
         internal const val TAG = "HomeViewModel"

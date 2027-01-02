@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.home
 
+import com.nuvio.tv.domain.model.isVyroHome
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.Stable
 import androidx.compose.ui.graphics.Brush
@@ -591,7 +592,7 @@ internal fun buildCatalogItem(
     return ModernCarouselItem(
         key = "catalog_${row.key()}_${item.id}_${occurrence}",
         title = item.name,
-        subtitle = item.releaseInfo,
+        subtitle = item.cardSubtitle,
         imageUrl = if (useLandscapePosters) {
             item.landscapePoster ?: item.backdropUrl ?: item.poster
         } else {
@@ -679,7 +680,7 @@ internal fun catalogRowTitle(
     strTypeSeries: String = ""
 ): String {
     val catalogName = row.catalogName.replaceFirstChar { it.uppercase() }
-    if (!showCatalogTypeSuffix) return catalogName
+    if (!showCatalogTypeSuffix || isVyroHome(row.addonId)) return catalogName
     val typeLabel = when (row.apiType.lowercase()) {
         "movie" -> strTypeMovie.ifBlank { row.apiType.replaceFirstChar { it.uppercase() } }
         "series" -> strTypeSeries.ifBlank { row.apiType.replaceFirstChar { it.uppercase() } }
