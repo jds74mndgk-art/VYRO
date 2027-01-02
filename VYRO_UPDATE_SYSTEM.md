@@ -28,14 +28,14 @@ De reden: de oude instellingen zouden in een VYRO-build updates van Nuvio aanbie
 | Stille installatie op Android 12 en hoger | `UpdatePreferences.kt`, `UpdateJobService.kt` | Bestaat als optie, standaard uit |
 | Versievergelijking | `app/src/main/java/com/nuvio/tv/updater/VersionUtils.kt` | Op versienaam |
 | SHA-256, certificaat, app-id, minimale Android-versie | Geen | Ontbreekt volledig |
-| Releaseworkflow | `.github/workflows/android-release.yml` | Handmatig, met dry-run, draft en publish. Vraagt Trakt- en usenetonderdelen |
+| Releaseworkflow | `.github/workflows/android-release.yml` | Handmatig, met dry-run, draft en publish. Vraagt Trakt-gegevens |
 | Keuze per variant | `app/src/full/` en `app/src/playstore/` met elk een `AppFeaturePolicy.kt` | `playstore` heeft geen updater |
 
 ## Hergebruiken, verbeteren en bouwen
 
 Hergebruiken: releases ophalen, kanalen, APK-keuze, download en installatie.
 
-Verbeteren: vergelijken op versionCode en de releaseworkflow. Trakt- en usenetvereisten gaan eruit.
+Verbeteren: vergelijken op versionCode en de releaseworkflow. De Traktvereiste gaat eruit.
 
 Nieuw bouwen: de controles vóór installatie, het bestand `vyro-release.json` en een eigen releaseproces.
 

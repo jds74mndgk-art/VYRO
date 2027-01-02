@@ -4,7 +4,6 @@ import androidx.lifecycle.SavedStateHandle
 import com.nuvio.tv.domain.model.Stream
 import com.nuvio.tv.domain.model.StreamBehaviorHints
 import kotlinx.serialization.json.Json
-import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import org.junit.Assert.assertEquals
@@ -119,33 +118,5 @@ class PlayerStreamRouteStateTest {
         assertFalse(args.startFromBeginning)
         assertNull(args.headersJson)
         assertNull(args.initialEpisodeTitle)
-    }
-
-    @Test
-    fun `restored torrent episode keeps the torrent launch form`() {
-        val args = restore(
-            playerStreamRouteValues(
-                stream = stream(
-                    url = null,
-                    infoHash = "0123456789abcdef0123456789abcdef01234567",
-                    fileIdx = 4,
-                    sources = listOf("tracker:udp://tracker.example:1337/announce", "dht:0123")
-                ),
-                streamUrl = "torrent://0123456789abcdef0123456789abcdef01234567",
-                headers = emptyMap(),
-                videoId = "tt1234567:1:6",
-                season = 1,
-                episode = 6,
-                episodeTitle = null
-            )
-        )
-
-        assertEquals("torrent://0123456789abcdef0123456789abcdef01234567", args.streamUrl)
-        assertEquals("0123456789abcdef0123456789abcdef01234567", args.infoHash)
-        assertEquals(4, args.fileIdx)
-        assertEquals(
-            listOf("tracker:udp://tracker.example:1337/announce", "dht:0123"),
-            Json.parseToJsonElement(args.sourcesJson!!).jsonArray.map { it.jsonPrimitive.content }
-        )
     }
 }

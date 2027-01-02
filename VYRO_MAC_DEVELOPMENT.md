@@ -15,7 +15,7 @@ Dagelijks werk gebeurt op de Mac en de emulator. De echte tv is nodig voor beeld
 | Gradle | 8.13, via de meegeleverde `./gradlew` |
 | Geheugen | De build geeft Gradle maximaal 6 GB. 16 GB in de Mac is het praktische minimum |
 
-Voor de eerste build is internet nodig. Gradle haalt dan bibliotheken op, plus een usenetprogramma en sherpa-onnx.
+Voor de eerste build is internet nodig. Gradle haalt dan bibliotheken op, plus sherpa-onnx.
 
 ## Eenmalig instellen
 

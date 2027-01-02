@@ -11,10 +11,8 @@ import android.system.OsConstants
 import androidx.annotation.OptIn
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -28,14 +26,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.media3.common.Player
@@ -43,16 +36,10 @@ import androidx.media3.common.util.UnstableApi
 import androidx.tv.material3.LocalTextStyle
 import androidx.tv.material3.Text
 import com.nuvio.tv.core.network.StreamSpeedTester
-import com.nuvio.tv.core.player.streamFallbackMessages
-import com.nuvio.tv.core.usenet.UsenetLiveStats
-import com.nuvio.tv.core.usenet.UsenetProviderLive
-import com.nuvio.tv.core.usenet.UsenetSidecar
-import com.nuvio.tv.core.usenet.UsenetSourceStats
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 import java.io.File
-import java.net.URI
 import java.util.Locale
 
 internal enum class DebugStatSeverity {
@@ -64,9 +51,7 @@ internal enum class DebugStatSeverity {
 internal data class DebugStat(
     val label: String,
     val value: String,
-    val severity: DebugStatSeverity = DebugStatSeverity.NORMAL,
-    val inSection: Boolean = false,
-    val highlights: List<IntRange> = emptyList()
+    val severity: DebugStatSeverity = DebugStatSeverity.NORMAL
 ) {
     val warn: Boolean get() = severity != DebugStatSeverity.NORMAL
 
@@ -99,9 +84,6 @@ internal fun PlayerDebugStatsOverlay(
 ) {
     val context = LocalContext.current
     val sampler = remember { DebugStatsSampler(context) }
-    val labelMeasurer = rememberTextMeasurer()
-    val density = LocalDensity.current
-    val labelStyle = LocalTextStyle.current.merge(LabelStyle)
     var stats by remember { mutableStateOf(emptyList<DebugStat>()) }
     var probedFileSize by remember { mutableStateOf<Long?>(null) }
 
@@ -143,9 +125,8 @@ internal fun PlayerDebugStatsOverlay(
                     positionMs = it.currentPosition
                 )
             }
-            val streamUrl = viewModel.getCurrentStreamUrl()
             val type = DebugStat("type", viewModel.getStreamTypeLabel())
-            stats = listOf(type) + withContext(Dispatchers.IO) { sampler.sample(snapshot, streamUrl) }
+            stats = listOf(type) + withContext(Dispatchers.IO) { sampler.sample(snapshot) }
             delay(1000L)
         }
     }
@@ -159,39 +140,11 @@ internal fun PlayerDebugStatsOverlay(
             .padding(horizontal = 14.dp, vertical = 10.dp),
         verticalArrangement = Arrangement.spacedBy(3.dp)
     ) {
-        var index = 0
-        while (index < stats.size) {
-            if (stats[index].inSection) {
-                val section = stats.drop(index).takeWhile { it.inSection }
-                val labelWidth = with(density) {
-                    section.maxOf { labelMeasurer.measure(it.label, labelStyle).size.width }.toDp()
-                }
-                Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                    SectionDivider(labelWidth)
-                    section.forEach { DebugStatRow(it) }
-                    SectionDivider(labelWidth)
-                }
-                index += section.size
-            } else {
-                DebugStatRow(stats[index])
-                index++
-            }
-        }
+        stats.forEach { DebugStatRow(it) }
     }
 }
 
 private val LabelStyle = TextStyle(fontFamily = FontFamily.Monospace, fontSize = 11.sp, fontWeight = FontWeight.Medium)
-
-@Composable
-private fun SectionDivider(width: Dp) {
-    Box(
-        modifier = Modifier
-            .padding(vertical = 2.dp)
-            .width(width)
-            .height(1.dp)
-            .background(Color(0x33FFFFFF))
-    )
-}
 
 @Composable
 private fun DebugStatRow(stat: DebugStat) {
@@ -208,10 +161,7 @@ private fun DebugStatRow(stat: DebugStat) {
             DebugStatSeverity.NORMAL -> Color(0xFFF0F0F0) to FontWeight.Normal
         }
         Text(
-            text = buildAnnotatedString {
-                append(stat.value)
-                stat.highlights.forEach { addStyle(SpanStyle(color = Color(0xFF4CAF50)), it.first, it.last + 1) }
-            },
+            text = stat.value,
             fontFamily = FontFamily.Monospace,
             fontSize = 11.sp,
             fontWeight = fontWeight,
@@ -244,20 +194,12 @@ private class DebugStatsSampler(context: Context) {
     private var faultTotal = 0.0
     private var faultSamples = 0
     private var headroomMisses = 0
-    private var usenetUrl: String? = null
-    private val providerBytes = mutableMapOf<Int, Long>()
-    private val providerActiveAtMs = mutableMapOf<Int, Long>()
-    private var lastProviderSampleAtMs = 0L
-    private var lastMissing = -1L
-    private var lastErrors = -1L
     private var lastPositionMs = -1L
     private var lastPositionAtMs = 0L
     private var stalledSinceMs = 0L
     private var seeking = false
-    private val failureReasons by lazy { streamFallbackMessages(appContext).reasons }
 
-    fun sample(snapshot: PlayerSnapshot?, streamUrl: String? = null): List<DebugStat> = buildList {
-        val live = usenetLive(streamUrl)
+    fun sample(snapshot: PlayerSnapshot?): List<DebugStat> = buildList {
         val proc = readProcTimes()
         val now = System.currentTimeMillis()
         val elapsedSeconds = if (lastProcAtMs > 0L) (now - lastProcAtMs) / 1000.0 else 0.0
@@ -272,14 +214,9 @@ private class DebugStatsSampler(context: Context) {
 
         add(memoryStat(snapshot))
         add(bufferStat(snapshot))
-        stalledStat(snapshot, live)?.let(::add)
+        stalledStat(snapshot)?.let(::add)
         add(bitrateStat(snapshot))
         add(networkStat())
-        if (live != null) addAll(usenetStats(live, now))
-        live?.let {
-            lastMissing = it.missing
-            lastErrors = it.errors
-        }
         add(droppedStat(snapshot))
         addAll(thermalStats())
     }.filterNot { it.value == UNAVAILABLE }
@@ -414,106 +351,7 @@ private class DebugStatsSampler(context: Context) {
         )
     }
 
-    private fun usenetLive(streamUrl: String?): UsenetLiveStats? {
-        val url = streamUrl?.takeIf { UsenetSidecar.isSessionUrl(it) }
-        if (url != usenetUrl) {
-            usenetUrl = url
-            lastMissing = -1L
-            lastErrors = -1L
-            providerBytes.clear()
-            providerActiveAtMs.clear()
-            lastProviderSampleAtMs = 0L
-        }
-        if (url == null) return null
-        return UsenetSidecar.peek()?.liveStats(url)
-    }
-
-    private fun usenetStats(live: UsenetLiveStats, now: Long): List<DebugStat> {
-        val asked = live.providers.filter { it.articles + it.missing > 0 }.sortedByDescending { it.bytes }
-        val completion = live.completion
-        val articles = when {
-            completion == null -> "..."
-            live.filledArticles > 0 -> String.format(Locale.US, "%.1f%%  (%d missing, %d filled)", completion, live.missing, live.filledArticles)
-            else -> String.format(Locale.US, "%.1f%%  (%d missing)", completion, live.missing)
-        }
-        val articlesSeverity = when {
-            live.failure != null -> DebugStatSeverity.DANGER
-            live.missing > live.filledArticles -> DebugStatSeverity.WARNING
-            else -> DebugStatSeverity.NORMAL
-        }
-        val ttfb = live.ttfbMs
-        return listOfNotNull(
-            providerStat(live, asked, now),
-            engineMemoryStat(),
-            DebugStat("articles", articles, articlesSeverity, inSection = true),
-            ttfb?.let {
-                DebugStat("ttfb", String.format(Locale.US, "%.0f ms", it),
-                    if (it >= SLOW_TTFB_MS) DebugStatSeverity.WARNING else DebugStatSeverity.NORMAL, inSection = true)
-            },
-            errorStat(live)
-        )
-    }
-
-    private fun engineMemoryStat(): DebugStat? {
-        val memory = UsenetSidecar.peek()?.engineMemory() ?: return null
-        return DebugStat("u.memory", "${memory.rssMiB} MB   target ${memory.targetMiB} MB (${memory.profile})", inSection = true)
-    }
-
-    private fun providerStat(live: UsenetLiveStats, asked: List<UsenetProviderLive>, now: Long): DebugStat? {
-        val elapsedMs = if (lastProviderSampleAtMs > 0L) now - lastProviderSampleAtMs else 0L
-        lastProviderSampleAtMs = now
-        val showCompletion = asked.size > 1 && asked.any { it.missing > 0 }
-        val parts = asked.mapNotNull { provider ->
-            val received = provider.bytes - (providerBytes.put(provider.server, provider.bytes) ?: provider.bytes)
-            if (received > 0L) providerActiveAtMs[provider.server] = now
-            val active = providerActiveAtMs[provider.server]?.let { now - it <= ACTIVE_PROVIDER_HOLD_MS } == true
-            live.server(provider)?.let { server ->
-                val requested = provider.articles + provider.missing
-                val completion = if (!showCompletion || requested <= 0L) ""
-                    else " (${if (provider.missing == 0L) 100 else provider.articles * 100 / requested}%)"
-                val rate = if (received > 0L && elapsedMs > 0L) {
-                    String.format(Locale.US, " %.1f MB/s", received * 1000.0 / elapsedMs / MB)
-                } else {
-                    ""
-                }
-                Triple(providerName(server) + rate, completion, active)
-            }
-        }.ifEmpty { live.servers.map(::providerName).distinct().map { Triple(it, "", false) } }
-        if (parts.isEmpty()) return null
-        val text = StringBuilder()
-        val highlights = mutableListOf<IntRange>()
-        parts.forEachIndexed { index, (name, completion, active) ->
-            if (index > 0) text.append("  •  ")
-            if (active) highlights.add(text.length until text.length + name.length)
-            text.append(name).append(completion)
-        }
-        return DebugStat("provider", text.toString(), inSection = true, highlights = highlights)
-    }
-
-    private fun errorStat(live: UsenetLiveStats): DebugStat? {
-        if (live.errors <= 0 && live.failure == null) return null
-        val failing = live.providers.filter { it.errors > 0 }
-        val who = when {
-            live.servers.size <= 1 -> null
-            failing.size == 1 -> live.server(failing.single())?.let(::providerName)
-            else -> failing.mapNotNull { provider -> live.server(provider)?.let { "${providerName(it)} ${provider.errors}" } }
-                .joinToString(", ").ifEmpty { null }
-        }
-        val parts = listOfNotNull(
-            live.errors.takeIf { it > 0 }?.toString(),
-            who,
-            live.failure?.let { failureReasons[it] ?: it }
-        )
-        return DebugStat("nntp err", parts.joinToString("  ·  "),
-            if (live.failure != null) DebugStatSeverity.DANGER else DebugStatSeverity.WARNING, inSection = true)
-    }
-
-    private fun providerName(server: String): String =
-        UsenetSourceStats.get(appContext).providerName(server)
-            ?: runCatching { URI(server).host }.getOrNull()?.takeIf { it.isNotBlank() }
-            ?: "?"
-
-    private fun stalledStat(snapshot: PlayerSnapshot?, live: UsenetLiveStats?): DebugStat? {
+    private fun stalledStat(snapshot: PlayerSnapshot?): DebugStat? {
         val now = System.currentTimeMillis()
         val previousPosition = lastPositionMs
         val elapsedMs = now - lastPositionAtMs
@@ -538,16 +376,11 @@ private class DebugStatsSampler(context: Context) {
         if (stalledSinceMs == 0L) stalledSinceMs = now
         val seconds = (now - stalledSinceMs) / 1000.0
         val reason = when {
-            live?.failure != null -> failureReasons[live.failure] ?: live.failure
-            live != null && lastMissing >= 0L && live.missing > lastMissing -> "missing articles"
-            live != null && lastErrors >= 0L && live.errors > lastErrors -> "provider errors"
             frozen -> "picture frozen, position not moving"
-            seeking && live != null -> "loading the new position from the provider"
             seeking -> "loading the new position"
-            live != null -> "waiting on the Usenet provider"
             else -> "waiting for data"
         }
-        if (seeking && live?.failure == null && seconds < SEEK_STALL_SECONDS) {
+        if (seeking && seconds < SEEK_STALL_SECONDS) {
             return DebugStat("seeking", String.format(Locale.US, "%.0fs  ·  %s", seconds, reason), DebugStatSeverity.WARNING)
         }
         return DebugStat("stalled", String.format(Locale.US, "%.0fs  ·  %s", seconds, reason), DebugStatSeverity.DANGER)
@@ -595,8 +428,6 @@ private class DebugStatsSampler(context: Context) {
     private companion object {
         const val MB = 1024L * 1024L
         const val MAX_HEADROOM_MISSES = 3
-        const val SLOW_TTFB_MS = 300.0
-        const val ACTIVE_PROVIDER_HOLD_MS = 3_000L
         const val SEEK_SLACK_MS = 2_000L
         const val SEEK_STALL_SECONDS = 15.0
 

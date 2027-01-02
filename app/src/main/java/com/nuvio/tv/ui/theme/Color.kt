@@ -73,7 +73,6 @@ data class NuvioStatusColors(
     val watched: Color,
     val unwatched: Color,
     val cached: Color,
-    val torrent: Color,
     val premium: Color
 )
 
@@ -147,7 +146,6 @@ class NuvioColorScheme(
     val Watched = NuvioPrimitives.success
     val Unwatched = NuvioPrimitives.neutral600
     val Cached = NuvioPrimitives.blue300
-    val Torrent = NuvioPrimitives.torrent
     val Premium = NuvioPrimitives.premium
 
     val Border = NuvioPrimitives.neutral750
@@ -226,7 +224,6 @@ class NuvioColorScheme(
         watched = Watched,
         unwatched = Unwatched,
         cached = Cached,
-        torrent = Torrent,
         premium = Premium
     )
 

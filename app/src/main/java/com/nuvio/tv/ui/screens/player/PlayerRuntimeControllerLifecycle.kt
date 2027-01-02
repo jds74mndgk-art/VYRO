@@ -8,13 +8,7 @@ internal fun PlayerRuntimeController.releasePlayer() {
     releasePlayer(flushPlaybackState = true)
 }
 
-// A rebuild on the same stream passes keepTorrentStream: currentStreamUrl is then the torrent
-// engine's local url, which stops serving once the torrent stream is stopped.
-internal fun PlayerRuntimeController.releasePlayer(
-    flushPlaybackState: Boolean,
-    keepTorrentStream: Boolean = false
-) {
-    if (flushPlaybackState) cancelStreamFallback()
+internal fun PlayerRuntimeController.releasePlayer(flushPlaybackState: Boolean) {
     logScrobbleDiagnostic("release_player", "flushPlaybackState=$flushPlaybackState")
 
     // Preserve current subtitle selection across any rebuild. When the user explicitly
@@ -58,7 +52,6 @@ internal fun PlayerRuntimeController.releasePlayer(
     isReleasingPlayer = true
     com.nuvio.tv.core.recommendations.TvRecommendationManager.isPlaybackActive.value = false
     if (flushPlaybackState) {
-        if (!keepTorrentStream) stopTorrentStream()
         flushPlaybackSnapshotForSwitchOrExit()
     }
 
@@ -104,8 +97,8 @@ internal fun PlayerRuntimeController.releasePlayer(
     nextEpisodeAutoPlayJob?.cancel()
     nextEpisodeAutoPlayJob = null
     cancelNextEpisodePreload()
-    debridResolveJob?.cancel()
-    debridResolveJob = null
+    streamResolveJob?.cancel()
+    streamResolveJob = null
     stillWatchingPromptJob?.cancel()
     stillWatchingPromptJob = null
     errorRetryJob?.cancel()

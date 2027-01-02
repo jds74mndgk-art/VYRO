@@ -51,4 +51,19 @@ class AddonStreamSourceTest {
         val link = """{"name":"Trailer site","externalUrl":"https://example.com/watch"}"""
         assertEquals(1, (load(link) as NetworkResult.Success).data.size)
     }
+
+    @Test
+    fun `streams without a link are left out and direct links stay`() = runTest {
+        val direct = """{"name":"Direct","url":"https://cdn.example.com/f.mkv","infoHash":"abc","fileIdx":1}"""
+        val torrent = """{"name":"Torrent","infoHash":"abc","fileIdx":1}"""
+        val magnet = """{"name":"Magnet","url":"magnet:?xt=urn:btih:abc"}"""
+        val nzb = """{"name":"Nzb","nzbUrl":"https://indexer.example.com/get.nzb"}"""
+
+        val result = (load(torrent, direct, magnet, nzb) as NetworkResult.Success).data
+
+        assertEquals(listOf("Direct"), result.map { it.name })
+        assertEquals("https://cdn.example.com/f.mkv", result.single().getStreamUrl())
+        assertEquals("abc", result.single().infoHash)
+        assertTrue(load(torrent, nzb) is NetworkResult.Error)
+    }
 }

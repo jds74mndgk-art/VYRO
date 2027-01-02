@@ -9,7 +9,7 @@ import org.junit.Test
 class CachedSourceRefreshCandidateTest {
     private val failedUrl = "https://cdn.example.com/dld/old?token=expired"
     private val expected = CachedSourceIdentity(
-        addonName = "Torrents",
+        addonName = "AIOStreams",
         streamName = "4K",
         infoHash = null,
         filename = null,
@@ -20,9 +20,8 @@ class CachedSourceRefreshCandidateTest {
         name: String = "4K",
         url: String? = null,
         infoHash: String? = null,
-        addonName: String = "Torrents",
-        filename: String? = null,
-        debridResolved: Boolean = false
+        addonName: String = "AIOStreams",
+        filename: String? = null
     ) = Stream(
         name = name,
         title = null,
@@ -36,22 +35,14 @@ class CachedSourceRefreshCandidateTest {
             StreamBehaviorHints(notWebReady = null, bingeGroup = null, countryWhitelist = null, proxyHeaders = null, filename = it)
         },
         addonName = addonName,
-        addonLogo = null,
-        debridResolved = debridResolved
+        addonLogo = null
     )
 
     @Test
-    fun torrentThatNeedsDebridResolveIsACandidate() {
-        val torrent = stream(infoHash = "abc")
+    fun renewedLinkToTheSameReleaseIsACandidate() {
+        val renewed = stream(url = "https://cdn.example.com/dld/new?token=fresh", infoHash = "abc")
 
-        assertEquals(torrent, findCachedSourceRefreshCandidate(listOf(torrent), failedUrl, expected))
-    }
-
-    @Test
-    fun preparedDebridStreamWithTheFailedUrlIsStillACandidate() {
-        val prepared = stream(url = failedUrl, infoHash = "abc", debridResolved = true)
-
-        assertEquals(prepared, findCachedSourceRefreshCandidate(listOf(prepared), failedUrl, expected))
+        assertEquals(renewed, findCachedSourceRefreshCandidate(listOf(renewed), failedUrl, expected))
     }
 
     @Test
@@ -62,9 +53,9 @@ class CachedSourceRefreshCandidateTest {
     }
 
     @Test
-    fun sameTorrentWinsOverAnotherStreamWithTheSameName() {
-        val other = stream(infoHash = "other")
-        val same = stream(name = "4K HDR", infoHash = "abc", filename = "Movie.mkv")
+    fun sameReleaseWinsOverAnotherStreamWithTheSameName() {
+        val other = stream(url = "https://cdn.example.com/dld/other", infoHash = "other")
+        val same = stream(name = "4K HDR", url = "https://cdn.example.com/dld/new", infoHash = "abc", filename = "Movie.mkv")
 
         val candidate = findCachedSourceRefreshCandidate(
             listOf(other, same),

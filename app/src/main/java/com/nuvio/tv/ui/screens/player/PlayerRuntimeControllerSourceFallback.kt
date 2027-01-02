@@ -2,7 +2,6 @@ package com.nuvio.tv.ui.screens.player
 
 import com.nuvio.tv.core.logging.Log
 import com.nuvio.tv.R
-import com.nuvio.tv.core.debrid.DirectDebridPlayableResult
 import com.nuvio.tv.core.player.StreamAutoPlaySelector
 import com.nuvio.tv.data.local.PlayerSettings
 import com.nuvio.tv.domain.model.Stream
@@ -48,7 +47,7 @@ internal fun PlayerRuntimeController.restartSourceFallback(
 ) {
     sourceFallbackJob?.cancel()
     autoSelectedSourceUrl = playbackUrl.takeIf { url ->
-        autoSelection != null && url.isNotBlank() && !url.startsWith("torrent://")
+        autoSelection != null && url.isNotBlank()
     }
     sourceFallbackAttempts = autoSelection?.attempts ?: 0
     sourceFallbackTriedKeys.clear()
@@ -92,8 +91,6 @@ internal fun PlayerRuntimeController.tryFallbackToNextSourceAfterError(errorMess
     val failedAddonName = currentAddonName
     val failedInfoHash = state.currentStreamInfoHash ?: navigationArgs.infoHash
     sourceFallbackTriedKeys += "url:$failedUrl"
-    val season = currentSeason
-    val episode = currentEpisode
 
     sourceFallbackJob = scope.launch {
         showRecoveryOverlay()
@@ -124,18 +121,16 @@ internal fun PlayerRuntimeController.tryFallbackToNextSourceAfterError(errorMess
             sourceFallbackTriedKeys += next.sourceFallbackKey()
             sourceFallbackAttempts++
 
-            val playable = (directDebridResolver.resolveToPlayableStream(next, season, episode)
-                as? DirectDebridPlayableResult.Success)?.stream
-            val url = playable?.getStreamUrl()
-            if (playable == null || url.isNullOrBlank() || url == failedUrl) {
+            val url = next.getStreamUrl()
+            if (url.isNullOrBlank() || url == failedUrl) {
                 Log.d(PlayerRuntimeController.TAG, "Fallback source from ${next.addonName} has no playable link, trying the next one")
                 continue
             }
             Log.i(
                 PlayerRuntimeController.TAG,
-                "Source failed to start, falling back to ${playable.name ?: playable.addonName} from ${playable.addonName}"
+                "Source failed to start, falling back to ${next.name ?: next.addonName} from ${next.addonName}"
             )
-            switchToSourceStream(playable)
+            switchToSourceStream(next)
             autoSelectedSourceUrl = currentStreamUrl
             sourceFallbackTriedKeys += "url:$currentStreamUrl"
             return@launch
@@ -157,7 +152,7 @@ internal fun PlayerRuntimeController.tryFallbackToNextSourceAfterError(errorMess
 
 /**
  * The best stream auto source selection would pick from [streams], leaving out the sources
- * already tried and other copies of the torrent that failed.
+ * already tried and other copies of the release that failed.
  */
 internal fun nextSourceFallbackCandidate(
     streams: List<Stream>,
@@ -182,7 +177,7 @@ internal fun nextSourceFallbackCandidate(
     )
 }
 
-/** Identifies a source across fresh, prepared and resolved copies of the same stream. */
+/** Identifies a source across fresh copies of the same stream. */
 internal fun Stream.sourceFallbackKey(): String =
     getEffectiveInfoHash()?.lowercase()?.let { hash -> "torrent:$addonName:$hash:${getEffectiveFileIdx() ?: -1}" }
         ?: getStreamUrl()?.let { url -> "url:$url" }

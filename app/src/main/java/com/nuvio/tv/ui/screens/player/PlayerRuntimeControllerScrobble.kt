@@ -98,13 +98,10 @@ internal fun PlayerRuntimeController.preparePlaybackBeforeStart(
         // callback fired before the DB read completed, causing the resume
         // seek to be silently skipped — the player would start from 0:00
         // or hang in buffering after a late seek.
-        if (streamFallbackResumePosition != null) {
-            pendingResumeProgress = null
-            _uiState.update { it.copy(pendingSeekPosition = streamFallbackResumePosition) }
-        } else if (loadSavedProgress) {
+        if (loadSavedProgress) {
             loadSavedProgressSuspend(currentSeason, currentEpisode)
         }
-        initializePlayer(playbackUrl, playbackHeaders, startPaused = streamFallbackResumePosition != null && streamFallbackStartPaused)
+        initializePlayer(playbackUrl, playbackHeaders)
     }
 }
 

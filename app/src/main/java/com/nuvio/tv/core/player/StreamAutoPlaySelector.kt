@@ -1,12 +1,10 @@
 package com.nuvio.tv.core.player
 
 import com.nuvio.tv.core.build.AppFeaturePolicy
-import com.nuvio.tv.core.usenet.BuiltInUsenetService
 import com.nuvio.tv.data.local.StreamAutoPlayMode
 import com.nuvio.tv.data.local.StreamAutoPlaySource
 import com.nuvio.tv.domain.model.AddonStreams
 import com.nuvio.tv.domain.model.Stream
-import com.nuvio.tv.domain.model.StreamDebridCacheState
 
 object StreamAutoPlaySelector {
     fun orderAddonStreams(
@@ -15,7 +13,7 @@ object StreamAutoPlaySelector {
         firstAddonName: String? = null
     ): List<AddonStreams> {
         if (streams.isEmpty()) return streams
-        // The addon being watched goes ahead of every other source, debrid included.
+        // The addon being watched goes ahead of every other source.
         if (!firstAddonName.isNullOrBlank()) {
             val (first, rest) = streams.partition { isFromAddon(it, firstAddonName) }
             if (first.isNotEmpty()) return first + orderAddonStreams(rest, installedOrder)
@@ -28,17 +26,9 @@ object StreamAutoPlaySelector {
             }
         }
 
-        val (directDebridEntries, remainingEntries) = streams.partition {
-            it.streams.any { stream -> stream.isDirectDebrid() }
-        }
-        if (installedOrder.isEmpty()) return directDebridEntries + remainingEntries
-        fun orderName(group: AddonStreams): String =
-            if (group.streams.isNotEmpty() && group.streams.all { it.builtInUsenetRank != null }) {
-                BuiltInUsenetService.GROUP_NAME
-            } else group.addonName
-        val (addonEntries, otherEntries) = remainingEntries.partition { orderName(it) in addonRankByName }
-        val orderedAddons = addonEntries.sortedBy { addonRankByName.getValue(orderName(it)) }
-        return directDebridEntries + orderedAddons + otherEntries
+        if (installedOrder.isEmpty()) return streams
+        val (addonEntries, otherEntries) = streams.partition { it.addonName in addonRankByName }
+        return addonEntries.sortedBy { addonRankByName.getValue(it.addonName) } + otherEntries
     }
 
     fun isFromAddon(group: AddonStreams, name: String): Boolean =
@@ -48,21 +38,10 @@ object StreamAutoPlaySelector {
         // External URL streams (e.g. error pages, web links) are not playable,
         // except nuvio:// links, which open a page inside Nuvio.
         if (stream.isExternal()) return stream.externalUrl?.startsWith("nuvio://", ignoreCase = true) == true
-        // Streams with a direct URL are always playable regardless of debrid cache status.
         if (stream.getStreamUrl() != null) return true
-        when (stream.debridCacheStatus?.state) {
-            StreamDebridCacheState.CHECKING,
-            StreamDebridCacheState.NOT_CACHED,
-            StreamDebridCacheState.UNKNOWN -> return false
-            StreamDebridCacheState.CACHED,
-            null -> Unit
-        }
-        return stream.isTorrent() ||
-            stream.isDirectDebrid() ||
-            stream.isUsenet() ||
-            // A YouTube id is resolved to a playable URL on the device when the stream is played.
-            // Builds without in-app YouTube playback open the watch page instead, an external link.
-            (AppFeaturePolicy.youTubeTrailerPlaybackEnabled && stream.youTubeIdToResolve() != null)
+        // A YouTube id is resolved to a playable URL on the device when the stream is played.
+        // Builds without in-app YouTube playback open the watch page instead, an external link.
+        return AppFeaturePolicy.youTubeTrailerPlaybackEnabled && stream.youTubeIdToResolve() != null
     }
 
     /** Only playable streams are considered, matching the autoplay selector. */
@@ -75,8 +54,8 @@ object StreamAutoPlaySelector {
     }
 
     /**
-     * Filename and info-hash binge matches run as soon as a stream arrives, before a
-     * torrent's debrid check finishes, so they are not required to be playable yet.
+     * Filename and info-hash binge matches run as soon as a stream arrives and check the
+     * stream themselves, so the binge group is all that is matched here.
      */
     fun selectEarlyBingeGroupMatch(streams: List<Stream>, targetBingeGroup: String): Stream? {
         if (targetBingeGroup.isBlank()) return null
@@ -97,17 +76,13 @@ object StreamAutoPlaySelector {
     ): Stream? {
         if (streams.isEmpty()) return null
 
-        // Built-in Usenet is a source the user set up like an addon, not an extra source.
-        fun sourceName(stream: Stream) =
-            if (stream.builtInUsenetRank != null) BuiltInUsenetService.GROUP_NAME else stream.addonName
-        fun isAddonStream(stream: Stream) =
-            sourceName(stream) in installedAddonNames || sourceName(stream) == BuiltInUsenetService.GROUP_NAME
+        fun isAddonStream(stream: Stream) = stream.addonName in installedAddonNames
         val sourceScopedStreams = when (source) {
             StreamAutoPlaySource.ALL_SOURCES -> streams
             StreamAutoPlaySource.INSTALLED_ADDONS_ONLY -> streams.filter(::isAddonStream)
         }
         val candidateStreams = sourceScopedStreams.filter { stream ->
-            !isAddonStream(stream) || selectedAddons.isEmpty() || sourceName(stream) in selectedAddons
+            !isAddonStream(stream) || selectedAddons.isEmpty() || stream.addonName in selectedAddons
         }
         // Binge group matching takes priority over mode and source filters — even in MANUAL mode,
         // a persisted binge group should auto-play without showing the picker.
@@ -165,7 +140,6 @@ object StreamAutoPlaySelector {
                         append(stream.title.orEmpty()).append(' ')
                         append(stream.description.orEmpty()).append(' ')
                         append(stream.getStreamUrl().orEmpty())
-                        if (stream.isTorrent()) append(' ').append(stream.infoHash.orEmpty())
                     }
 
                     // Must match include pattern

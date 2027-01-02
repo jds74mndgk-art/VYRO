@@ -39,19 +39,6 @@ class StreamYouTubeTest {
     }
 
     @Test
-    fun `a torrent takes precedence over the ytId`() {
-        assertNull(stream(ytId = "dQw4w9WgXcQ", infoHash = "0123456789abcdef0123456789abcdef01234567").youTubeIdToResolve())
-        assertNull(stream(ytId = "dQw4w9WgXcQ", url = "magnet:?xt=urn:btih:0123456789abcdef0123456789abcdef01234567").youTubeIdToResolve())
-    }
-
-    @Test
-    fun `a cached debrid stream takes precedence over the ytId`() {
-        val stream = stream(ytId = "dQw4w9WgXcQ", clientResolve = cachedTorboxResolve())
-
-        assertNull(stream.youTubeIdToResolve())
-    }
-
-    @Test
     fun `a resolved stream is no longer treated as needing resolution`() {
         val resolved = stream(ytId = "dQw4w9WgXcQ").copy(url = "https://manifest.googlevideo.com/master.m3u8")
 
@@ -62,41 +49,18 @@ class StreamYouTubeTest {
     private fun stream(
         ytId: String?,
         url: String? = null,
-        externalUrl: String? = null,
-        infoHash: String? = null,
-        clientResolve: StreamClientResolve? = null
+        externalUrl: String? = null
     ): Stream = Stream(
         name = "Video",
         title = null,
         description = null,
         url = url,
         ytId = ytId,
-        infoHash = infoHash,
+        infoHash = null,
         fileIdx = null,
         externalUrl = externalUrl,
         behaviorHints = null,
         addonName = "Addon",
-        addonLogo = null,
-        clientResolve = clientResolve
-    )
-
-    private fun cachedTorboxResolve(): StreamClientResolve = StreamClientResolve(
-        type = "debrid",
-        infoHash = "abcdef",
-        fileIdx = null,
-        magnetUri = "magnet:?xt=urn:btih:abcdef",
-        sources = null,
-        torrentName = "Torrent",
-        filename = "video.mkv",
-        mediaType = "movie",
-        mediaId = "tt1",
-        mediaOnlyId = "tt1",
-        title = "Title",
-        season = null,
-        episode = null,
-        service = "torbox",
-        serviceIndex = 0,
-        serviceExtension = null,
-        isCached = true
+        addonLogo = null
     )
 }

@@ -411,7 +411,6 @@ internal object StreamBadgeMatcher {
             resolve?.filename,
             stream.behaviorHints?.filename,
             stream.behaviorHints?.bingeGroup?.takeIf { it.length <= MAX_BINGE_GROUP_LENGTH },
-            stream.debridCacheStatus?.cachedName,
             raw?.torrentName,
             resolve?.torrentName,
             stream.name,

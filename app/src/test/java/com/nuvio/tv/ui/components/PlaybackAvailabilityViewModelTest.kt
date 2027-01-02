@@ -4,10 +4,6 @@ import androidx.lifecycle.viewModelScope
 import com.nuvio.tv.MainDispatcherRule
 import com.nuvio.tv.domain.model.Addon
 import com.nuvio.tv.domain.model.AddonResource
-import com.nuvio.tv.core.usenet.UsenetIndexer
-import com.nuvio.tv.core.usenet.UsenetProvider
-import com.nuvio.tv.core.usenet.UsenetSourceConfiguration
-import com.nuvio.tv.core.usenet.UsenetSourceSettings
 import com.nuvio.tv.domain.repository.AddonRepository
 import com.nuvio.tv.domain.repository.MetaRepository
 import io.mockk.coVerify
@@ -17,7 +13,6 @@ import io.mockk.verify
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.job
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.TestScope
@@ -40,12 +35,9 @@ class PlaybackAvailabilityViewModelTest {
         val metaRepository = mockk<MetaRepository>()
         every { addonRepository.getInstalledAddons() } returns addons
         every { metaRepository.getCachedMeta(any(), any()) } returns null
-        val usenetSettings = mockk<UsenetSourceSettings>()
-        every { usenetSettings.snapshots } returns flowOf(0 to Result.success(UsenetSourceConfiguration()))
         val viewModel = PlaybackAvailabilityViewModel(
             addonRepository,
-            metaRepository,
-            usenetSettings
+            metaRepository
         )
         try {
             backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) {
@@ -79,39 +71,7 @@ class PlaybackAvailabilityViewModelTest {
         }
     }
 
-    @Test
-    fun `ready usenet sources make movies playable and a failed read does not`() = runTest {
-        val addonRepository = mockk<AddonRepository>()
-        val metaRepository = mockk<MetaRepository>()
-        every { addonRepository.getInstalledAddons() } returns MutableStateFlow(emptyList())
-        every { metaRepository.getCachedMeta(any(), any()) } returns null
-        val ready = UsenetSourceConfiguration(enabled = true,
-            providers = listOf(UsenetProvider(name = "News", host = "news.test")),
-            indexers = listOf(UsenetIndexer(name = "Indexer", apiUrl = "https://indexer.test/api")))
-        val snapshots = MutableStateFlow<Pair<Int, Result<UsenetSourceConfiguration>>>(0 to Result.success(ready))
-        val usenetSettings = mockk<UsenetSourceSettings>()
-        every { usenetSettings.snapshots } returns snapshots
-        val viewModel = PlaybackAvailabilityViewModel(
-            addonRepository, metaRepository, usenetSettings
-        )
-        try {
-            backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) {
-                viewModel.availability.collect {}
-            }
-            settle { viewModel.availability.value.canStream("movie", "tt123") }
-            assertTrue(viewModel.availability.value.canStream("movie", "tt123"))
-            assertFalse(viewModel.availability.value.canStream("series", "tt123"))
-
-            // Settings that cannot be read (a keystore failure) are not ready.
-            snapshots.value = 0 to Result.failure(IllegalStateException("keystore"))
-            settle { !viewModel.availability.value.canStream("movie", "tt123") }
-            assertFalse(viewModel.availability.value.canStream("movie", "tt123"))
-        } finally {
-            viewModel.viewModelScope.coroutineContext.job.cancelAndJoin()
-        }
-    }
-
-    /** The Usenet settings are read on Dispatchers.IO, outside the test scheduler: wait for them. */
+    /** Availability is computed outside the test scheduler: wait for it. */
     private fun TestScope.settle(condition: () -> Boolean) {
         repeat(200) {
             runCurrent()
