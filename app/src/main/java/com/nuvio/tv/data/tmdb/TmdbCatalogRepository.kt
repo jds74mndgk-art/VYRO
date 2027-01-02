@@ -60,7 +60,8 @@ data class TmdbDiscoverQuery(
     val firstReleaseFrom: String? = null,
     val minRating: Double? = null,
     val minVotes: Int? = null,
-    val withoutGenres: String? = null
+    val withoutGenres: String? = null,
+    val withGenres: String? = null
 )
 
 /** Films with a release of one of [types] in [region] between two dates. */
@@ -145,6 +146,7 @@ class TmdbCatalogRepository internal constructor(
                     page = page,
                     sortBy = SORT_POPULAR,
                     voteCountGte = query.minVotes,
+                    withGenres = query.withGenres,
                     releaseDateGte = query.firstReleaseFrom,
                     voteAverageGte = query.minRating,
                     watchRegion = query.streamingIn,
@@ -157,6 +159,7 @@ class TmdbCatalogRepository internal constructor(
                     page = page,
                     sortBy = SORT_POPULAR,
                     voteCountGte = query.minVotes,
+                    withGenres = query.withGenres,
                     firstAirDateGte = query.firstReleaseFrom,
                     voteAverageGte = query.minRating,
                     watchRegion = query.streamingIn,
