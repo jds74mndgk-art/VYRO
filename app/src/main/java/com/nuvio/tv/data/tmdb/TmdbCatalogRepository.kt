@@ -1,18 +1,15 @@
 package com.nuvio.tv.data.tmdb
 
 import com.nuvio.tv.BuildConfig
-import com.nuvio.tv.core.logging.Log
 import com.nuvio.tv.data.local.TmdbSettingsDataStore
-import com.nuvio.tv.data.local.database.CachedMetadata
 import com.nuvio.tv.data.local.database.MetadataCacheDao
 import com.nuvio.tv.data.remote.api.TmdbApi
 import com.nuvio.tv.data.remote.api.TmdbDiscoverResponse
 import com.nuvio.tv.data.remote.api.TmdbDiscoverResult
-import java.io.IOException
+import com.nuvio.tv.domain.repository.DetailResult
 import java.util.concurrent.TimeUnit
 import javax.inject.Inject
 import javax.inject.Singleton
-import kotlinx.coroutines.CancellationException
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.SerializationException
 import kotlinx.serialization.Serializable
@@ -90,15 +87,15 @@ sealed interface TmdbResult {
 @Singleton
 class TmdbCatalogRepository internal constructor(
     private val api: TmdbApi,
-    private val cache: MetadataCacheDao,
+    dao: MetadataCacheDao,
     private val language: () -> String,
     private val apiKey: String,
-    private val nowMs: () -> Long
+    nowMs: () -> Long
 ) {
     @Inject
     constructor(api: TmdbApi, cache: MetadataCacheDao, settings: TmdbSettingsDataStore) : this(
         api = api,
-        cache = cache,
+        dao = cache,
         language = { settings.settings.value.language },
         apiKey = BuildConfig.TMDB_API_KEY,
         nowMs = System::currentTimeMillis
@@ -109,8 +106,7 @@ class TmdbCatalogRepository internal constructor(
         classDiscriminator = "kind"
     }
 
-    @Volatile
-    private var lastCleanupMs = 0L
+    private val cache = TmdbCache(dao, nowMs)
 
     /** Films and series together, in the order of TMDB. */
     suspend fun trendingAll(window: TmdbTrendingWindow, page: Int = 1): TmdbResult =
@@ -196,43 +192,23 @@ class TmdbCatalogRepository internal constructor(
     ): TmdbResult {
         if (apiKey.isBlank()) return TmdbResult.MissingKey
         val language = language()
-        val key = "tmdb/$language/$name/$page"
-        val cached = cache.get(key)?.takeIf { nowMs() - it.fetchedAtMs in 0 until KEEP_MS }
-        if (cached != null && nowMs() - cached.fetchedAtMs < freshMs) {
-            cached.decode()?.let { return TmdbResult.Success(it) }
+        val result = cache.load(
+            key = "tmdb/$language/$name/$page",
+            freshMs = freshMs,
+            encode = { json.encodeToString(TmdbPage.serializer(), it) },
+            decode = ::decode,
+            request = { request(apiKey, language) },
+            convert = { it.toPage(type, page) }
+        )
+        return when (result) {
+            is DetailResult.Success -> TmdbResult.Success(result.value, result.isStale)
+            DetailResult.InvalidKey -> TmdbResult.InvalidKey
+            else -> TmdbResult.Unavailable
         }
-
-        val failure = try {
-            val response = request(apiKey, language)
-            val body = response.body()
-            if (response.isSuccessful && body != null) {
-                val result = body.toPage(type, page)
-                cache.put(CachedMetadata(key, json.encodeToString(TmdbPage.serializer(), result), nowMs()))
-                cleanUp()
-                return TmdbResult.Success(result)
-            }
-            if (response.code() == 401) TmdbResult.InvalidKey else TmdbResult.Unavailable
-        } catch (e: CancellationException) {
-            throw e
-        } catch (e: IOException) {
-            Log.w(TAG, "Request $name failed: ${e.javaClass.simpleName}")
-            TmdbResult.Unavailable
-        } catch (e: com.squareup.moshi.JsonDataException) {
-            Log.w(TAG, "Unexpected answer for $name", e)
-            TmdbResult.Unavailable
-        }
-        if (failure == TmdbResult.InvalidKey) return failure
-        return cached?.decode()?.let { TmdbResult.Success(it, isStale = true) } ?: failure
     }
 
-    private suspend fun cleanUp() {
-        if (nowMs() - lastCleanupMs < TimeUnit.DAYS.toMillis(1)) return
-        lastCleanupMs = nowMs()
-        cache.deleteFetchedBefore(nowMs() - KEEP_MS)
-    }
-
-    private fun CachedMetadata.decode(): TmdbPage? = try {
-        this@TmdbCatalogRepository.json.decodeFromString(TmdbPage.serializer(), json)
+    private fun decode(stored: String): TmdbPage? = try {
+        json.decodeFromString(TmdbPage.serializer(), stored)
     } catch (e: SerializationException) {
         null
     }
@@ -266,10 +242,8 @@ class TmdbCatalogRepository internal constructor(
     }
 
     private companion object {
-        const val TAG = "TmdbCatalog"
         const val SORT_POPULAR = "popularity.desc"
         val LIST_FRESH_MS = TimeUnit.HOURS.toMillis(6)
         val SEARCH_FRESH_MS = TimeUnit.DAYS.toMillis(1)
-        val KEEP_MS = TimeUnit.DAYS.toMillis(30)
     }
 }

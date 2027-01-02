@@ -12,6 +12,7 @@ import com.nuvio.tv.data.tmdb.TmdbMediaType
 import com.nuvio.tv.data.tmdb.TmdbReleaseQuery
 import com.nuvio.tv.data.tmdb.TmdbResult
 import com.nuvio.tv.data.tmdb.TmdbTitle
+import com.nuvio.tv.data.tmdb.onlyAtHome
 import com.nuvio.tv.data.tmdb.TmdbTrendingWindow
 import com.nuvio.tv.data.tmdb.toDate
 import com.nuvio.tv.domain.model.CatalogRow
@@ -204,16 +205,8 @@ class HomeCatalogs @Inject constructor(
         return titles to (page < minOf(lastPage, MAX_PAGES))
     }
 
-    private suspend fun atHome(titles: List<TmdbTitle>): List<MetaPreview> {
-        val today = releases.today()
-        return titles.zip(statuses(titles)).mapNotNull { (title, status) ->
-            val available = when (title.type) {
-                TmdbMediaType.MOVIE -> status == FilmStatus.AtHome
-                TmdbMediaType.TV -> title.date.toDate()?.let { it <= today } == true
-            }
-            if (available) title.toPreview() else null
-        }
-    }
+    private suspend fun atHome(titles: List<TmdbTitle>): List<MetaPreview> =
+        releases.onlyAtHome(titles.map { it.toPreview() })
 
     private suspend fun statuses(titles: List<TmdbTitle>): List<FilmStatus?> = coroutineScope {
         titles.map { async { if (it.type == TmdbMediaType.MOVIE) releases.status(it.id, it.date) else null } }.awaitAll()
