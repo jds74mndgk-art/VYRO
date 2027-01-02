@@ -3189,4 +3189,17 @@
     <string name="home_mode_all">Alles</string>
     <string name="home_mode_movies">Films</string>
     <string name="home_mode_series">Series</string>
+    <string name="detail_btn_watched">Gezien</string>
+    <string name="detail_tab_overview">Overzicht</string>
+    <string name="detail_tab_episodes">Afleveringen</string>
+    <string name="detail_cast">Cast</string>
+    <string name="detail_original_title">Originele titel</string>
+    <string name="detail_btn_from_start">Vanaf begin</string>
+    <string name="detail_known_for">Bekend van</string>
+    <string name="detail_minutes">%1$d min</string>
+    <string name="detail_runtime_hours">%1$d u %2$02d min</string>
+    <plurals name="detail_seasons">
+        <item quantity="one">%d seizoen</item>
+        <item quantity="other">%d seizoenen</item>
+    </plurals>
 </resources>
