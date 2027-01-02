@@ -3177,6 +3177,21 @@
     </plurals>
 
     <string name="home_empty_no_sources_title">Geen inhoudsbronnen</string>
+    <string name="home_row_because">Omdat je keek</string>
+    <string name="home_row_because_title">Omdat je %1$s keek</string>
+    <string name="home_row_hidden_gems">Verborgen parels</string>
+    <string name="home_row_top_picks_why">Op basis van wat je kijkt en wat nu populair is</string>
+    <string name="home_row_because_why">Mensen die dit keken, kijken ook deze</string>
+    <string name="home_row_hidden_gems_why">Hoog beoordeeld, nog weinig gezien</string>
+    <string name="reason_because">Na %1$s</string>
+    <string name="reason_person">Met %1$s</string>
+    <string name="reason_genre">%1$s</string>
+    <string name="reason_well_rated">Hoog beoordeeld</string>
+    <string name="reason_popular_nl">Populair in NL</string>
+    <string name="reason_popular">Populair</string>
+    <string name="reason_new">Eens iets anders</string>
+    <string name="taste_clear">Wis mijn aanbevelingen</string>
+    <string name="taste_clear_confirm">Druk nogmaals om te wissen</string>
     <string name="home_row_top_picks">Top Picks voor jou</string>
     <string name="home_row_trending_netherlands">Trending in Nederland</string>
     <string name="home_row_trending">Trending</string>

@@ -54,6 +54,8 @@ import com.nuvio.tv.ui.util.asStable
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.ExperimentalTvMaterial3Api
 import com.nuvio.tv.domain.model.MetaPreview
+import com.nuvio.tv.domain.model.VYRO_HOME_ID
+import com.nuvio.tv.data.home.HomeRowKind
 import com.nuvio.tv.domain.model.Collection
 import com.nuvio.tv.domain.model.CollectionFolder
 import com.nuvio.tv.domain.model.legacyKey
@@ -118,7 +120,9 @@ fun ClassicHomeContent(
     onSaveFocusState: (Int, Int, String?, Map<String, String>, Map<String, Int>, Map<String, String>, Int, Int) -> Unit,
     onFocusedRowKeyChanged: (String?) -> Unit = {},
     scrollToTopTrigger: Int = 0,
-    onRequestLazyCatalogLoad: (String) -> Unit = {}
+    onRequestLazyCatalogLoad: (String) -> Unit = {},
+    /** The suggestions that are on screen, or the one that is [opened], so the engine can vary them. */
+    onTopPicks: (items: List<MetaPreview>, opened: Boolean) -> Unit = { _, _ -> }
 ) {
     val defaultBringIntoViewSpec = LocalBringIntoViewSpec.current
     val homeMode = uiState.homeMode
@@ -836,6 +840,18 @@ fun ClassicHomeContent(
                     }
                     val rowFocusRequester = rowFocusRequesters.getOrPut(catalogKey) { FocusRequester() }
 
+                    val isTopPicks = catalogRow.addonId == VYRO_HOME_ID &&
+                        catalogRow.catalogId == HomeRowKind.TOP_PICKS.id
+                    if (isTopPicks) {
+                        LaunchedEffect(listState, catalogRow.items) {
+                            // Only titles that stay on screen for a moment count as shown.
+                            delay(2000)
+                            val shown = listState.layoutInfo.visibleItemsInfo
+                                .mapNotNull { catalogRow.items.getOrNull(it.index) }
+                            if (shown.isNotEmpty()) onTopPicks(shown, false)
+                        }
+                    }
+
                     CatalogRowSection(
                         catalogRow = catalogRow,
                         posterCardStyle = classicCatalogPosterCardStyle,
@@ -856,6 +872,7 @@ fun ClassicHomeContent(
                         onItemLongPress = onCatalogItemLongPress,
                         seeAllLabel = catalogSeeAllLabel,
                         onItemClick = { id, type, addonBaseUrl ->
+                            if (isTopPicks) onTopPicks(catalogRow.items.filter { it.id == id && it.apiType == type }, true)
                             onNavigateToDetail(id, type, addonBaseUrl)
                         },
                         onSeeAll = {

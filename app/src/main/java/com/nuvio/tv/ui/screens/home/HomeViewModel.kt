@@ -2,6 +2,10 @@ package com.nuvio.tv.ui.screens.home
 
 import com.nuvio.tv.data.home.HomeModeState
 import com.nuvio.tv.data.home.HomeSources
+import com.nuvio.tv.domain.model.ContentType
+import com.nuvio.tv.data.recommend.Recommender
+import com.nuvio.tv.data.recommend.TitleKey
+import com.nuvio.tv.data.tmdb.TmdbMediaType
 import com.nuvio.tv.core.logging.Log
 import android.content.Context
 import android.os.SystemClock
@@ -110,7 +114,8 @@ class HomeViewModel @Inject constructor(
         tmdbMetadataService,
         mdbListRepository
     ),
-    internal val homeSources: HomeSources = HomeSources { installed, _ -> installed }
+    internal val homeSources: HomeSources = HomeSources { installed, _ -> installed },
+    private val recommender: Recommender? = null
 ) : ViewModel() {
     companion object {
         internal const val TAG = "HomeViewModel"
@@ -822,6 +827,28 @@ class HomeViewModel @Inject constructor(
     fun onItemFocus(item: MetaPreview) = onItemFocusPipeline(item)
 
     fun preloadAdjacentItem(item: MetaPreview) = preloadAdjacentItemPipeline(item)
+
+    fun onTopPicks(items: List<MetaPreview>, opened: Boolean) {
+        val recommender = recommender ?: return
+        val profileId = profileManager.activeProfileId.value
+        val keys = items.mapNotNull { item ->
+            val type = if (item.type == ContentType.SERIES) TmdbMediaType.TV else TmdbMediaType.MOVIE
+            item.id.removePrefix("tmdb:").toIntOrNull()?.let { TitleKey(type, it) }
+        }
+        viewModelScope.launch {
+            if (opened) keys.forEach { recommender.onOpened(profileId, it) } else recommender.onShown(profileId, keys)
+        }
+    }
+
+    /** Forgets what the recommendations learned about this profile and loads the rows again. */
+    fun clearTaste() {
+        val recommender = recommender ?: return
+        viewModelScope.launch {
+            recommender.clear(profileManager.activeProfileId.value)
+            catalogRepository.clearPrefetchedCatalogs()
+            loadAllCatalogsPipeline(addonsCache, forceReload = true)
+        }
+    }
 
     private fun loadHomeCatalogOrderPreference() = loadHomeCatalogOrderPreferencePipeline()
 

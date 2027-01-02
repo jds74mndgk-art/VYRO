@@ -474,6 +474,15 @@ fun HomeScreen(
                     viewModel.togglePosterMovieWatched(item)
                 }
                 posterOptionsTarget = null
+            },
+            // Only the VYRO rows have no addon address.
+            onClearTaste = if (selectedPoster.addonBaseUrl.isEmpty()) {
+                {
+                    viewModel.clearTaste()
+                    posterOptionsTarget = null
+                }
+            } else {
+                null
             }
         )
     }
@@ -527,6 +536,7 @@ private fun ClassicHomeRoute(
     val focusState by viewModel.focusState.collectAsStateWithLifecycle()
     val scrollToTopTrigger by viewModel.scrollToTopTrigger.collectAsStateWithLifecycle()
     ClassicHomeContent(
+        onTopPicks = viewModel::onTopPicks,
         uiState = uiState,
         posterCardStyle = posterCardStyle,
         focusState = focusState,

@@ -3262,6 +3262,21 @@
         <item quantity="other">%d clips</item>
     </plurals>
     <string name="home_empty_no_sources_title">No content sources</string>
+    <string name="home_row_because">Because You Watched</string>
+    <string name="home_row_because_title">Because You Watched %1$s</string>
+    <string name="home_row_hidden_gems">Hidden Gems</string>
+    <string name="home_row_top_picks_why">Based on what you watch and what is popular now</string>
+    <string name="home_row_because_why">People who watched it also watch these</string>
+    <string name="home_row_hidden_gems_why">Highly rated, not widely seen</string>
+    <string name="reason_because">After %1$s</string>
+    <string name="reason_person">With %1$s</string>
+    <string name="reason_genre">%1$s</string>
+    <string name="reason_well_rated">Highly rated</string>
+    <string name="reason_popular_nl">Popular in NL</string>
+    <string name="reason_popular">Popular</string>
+    <string name="reason_new">Something new</string>
+    <string name="taste_clear">Clear my recommendations</string>
+    <string name="taste_clear_confirm">Press again to clear</string>
     <string name="home_row_top_picks">Top Picks for You</string>
     <string name="home_row_trending_netherlands">Trending in the Netherlands</string>
     <string name="home_row_trending">Trending</string>

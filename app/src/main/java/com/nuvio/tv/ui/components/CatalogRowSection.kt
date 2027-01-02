@@ -59,6 +59,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.style.TextDirection
 import com.nuvio.tv.R
+import com.nuvio.tv.data.home.HomeRowKind
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.Border
 import androidx.tv.material3.Card
@@ -305,6 +306,18 @@ fun CatalogRowSection(
                     maxLines = 3,
                     overflow = TextOverflow.Clip
                 )
+                val explanation = if (isVyroHome(catalogRow.addonId)) {
+                    HomeRowKind.entries.firstOrNull { it.id == catalogRow.catalogId }?.explanation
+                } else {
+                    null
+                }
+                if (explanation != null) {
+                    Text(
+                        text = stringResource(explanation),
+                        style = MaterialTheme.typography.labelMedium,
+                        color = NuvioTheme.colors.TextTertiary
+                    )
+                }
                 if (showAddonName && !isVyroHome(catalogRow.addonId)) {
                     val addonText = if (catalogTitle.isBlank()) " " else stringResource(R.string.catalog_from_addon, catalogRow.addonName)
                     Text(
