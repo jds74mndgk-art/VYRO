@@ -26,6 +26,12 @@ Verbeteren: suggesties en rangschikking.
 
 Nieuw bouwen: films en series in één lijst, personen, genres, alternatieve titels, typefouten, sorteren, filters en trending titels. De motor wordt vervangen, de bediening blijft bruikbaar.
 
+## De zoekmachine (fase 7, deel 1)
+
+De logica staat in `data/search/` en wordt nog niet door een scherm gebruikt. `SearchEngine.search(tekst, filter)` geeft eerst wat al op het apparaat staat, dan het antwoord van TMDB en daarna hetzelfde antwoord met het bioscooplabel (`SearchHit.release`). Een leeg zoekveld geeft trending films en series, zonder films die thuis nog niet te zien zijn. Het scherm verzamelt met `flatMapLatest` of `collectLatest`, zodat een nieuwe letter de vorige zoekopdracht annuleert.
+
+Typefouten worden opgevangen met een index in het geheugen van populaire en eerder gevonden titels, en door TMDB opnieuw te vragen met een deel van de tekst. Sorteren zit er niet in: het goedgekeurde schermontwerp heeft er geen knop voor.
+
 ## Ontwerp
 
 Zoeken toont films, series en personen meteen door elkaar. Filters komen erna en zijn nooit verplicht.
