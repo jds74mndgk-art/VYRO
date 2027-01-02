@@ -483,15 +483,7 @@ private fun Header(
 ) {
     val title = detail?.title ?: meta.name
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-        Text(
-            title,
-            fontSize = if (title.length > 14) 30.sp else 40.sp,
-            fontWeight = FontWeight.Bold,
-            color = NuvioTheme.colors.TextPrimary,
-            maxLines = 2,
-            overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.weight(1f)
-        )
+        TitleMark(title, detail?.logo, Modifier.weight(1f))
         detail?.rating?.let {
             Column(horizontalAlignment = Alignment.End) {
                 Text("★ " + formatScore(it), style = MaterialTheme.typography.titleMedium, color = NuvioTheme.colors.TextPrimary)
@@ -515,6 +507,32 @@ private fun Header(
         color = NuvioTheme.colors.TextSecondary,
         modifier = Modifier.padding(top = 4.dp, bottom = 10.dp)
     )
+}
+
+/** The title's own logo, or the name in text when there is none or it does not load. */
+@Composable
+private fun TitleMark(title: String, logo: String?, modifier: Modifier) {
+    var failed by remember(logo) { mutableStateOf(false) }
+    if (logo != null && !failed) {
+        AsyncImage(
+            logo,
+            contentDescription = title,
+            contentScale = ContentScale.Fit,
+            alignment = Alignment.CenterStart,
+            onError = { failed = true },
+            modifier = modifier.height(72.dp).padding(end = 24.dp)
+        )
+    } else {
+        Text(
+            title,
+            fontSize = if (title.length > 14) 30.sp else 40.sp,
+            fontWeight = FontWeight.Bold,
+            color = NuvioTheme.colors.TextPrimary,
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis,
+            modifier = modifier
+        )
+    }
 }
 
 /** Play (which reads "Watched" once seen), the library plus, and the watched and restart buttons. */
