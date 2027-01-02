@@ -35,7 +35,7 @@ class StartupSplashOverlayInstrumentedTest {
 
     @Test
     fun firstAppFrameShowsTheLauncherIconBeforeMotion() {
-        val intro = LaunchAnimationState(R.raw.splash_copper, R.drawable.ic_splash_logo_copper)
+        val intro = LaunchAnimationState(R.raw.splash, R.drawable.ic_splash_logo)
         val logo = InstrumentationRegistry.getInstrumentation().targetContext.getString(R.string.cd_nuvio_logo)
         intro.windowEntered.complete(Unit)
         compose.mainClock.autoAdvance = false
