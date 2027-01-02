@@ -201,8 +201,7 @@ fun ContentCard(
         remember(metaTokensContext, item.type, item.rawType, item.genres, item.releaseInfo, item.imdbRating, item.seasonCount, showImdbRatings) {
             buildList {
                 add(
-                    item.apiType
-                        .replaceFirstChar { ch -> ch.uppercase() }
+                    com.nuvio.tv.ui.util.localizedContentType(metaTokensContext, item.apiType)
                 )
                 item.genres.firstOrNull()?.let { add(localizedGenreLabel(metaTokensContext, it)) }
                 if ((item.type == ContentType.SERIES || item.apiType.equals("series", ignoreCase = true)) &&

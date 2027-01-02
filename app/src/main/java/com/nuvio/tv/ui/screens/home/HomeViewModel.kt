@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.home
 
+import com.nuvio.tv.data.home.HomeModeState
 import com.nuvio.tv.data.home.HomeSources
 import com.nuvio.tv.core.logging.Log
 import android.content.Context
@@ -109,7 +110,7 @@ class HomeViewModel @Inject constructor(
         tmdbMetadataService,
         mdbListRepository
     ),
-    internal val homeSources: HomeSources = HomeSources { it }
+    internal val homeSources: HomeSources = HomeSources { installed, _ -> installed }
 ) : ViewModel() {
     companion object {
         internal const val TAG = "HomeViewModel"
@@ -255,6 +256,7 @@ class HomeViewModel @Inject constructor(
     internal val catalogItemKeyIndex = mutableMapOf<String, MutableSet<String>>()
     internal val catalogOrder = mutableListOf<String>()
     internal var addonsCache: List<Addon> = emptyList()
+    internal val homeModeSelection = HomeModeState.selected
     internal var collectionsCache: List<Collection> = emptyList()
     internal var homeCatalogOrderKeys: List<String> = emptyList()
     internal var disabledHomeCatalogKeys: Set<String> = emptySet()

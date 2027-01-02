@@ -115,8 +115,8 @@ internal fun resolveHeroNextIndex(activeIndex: Int, itemCount: Int, delta: Int):
     return target.takeIf { it in 0 until itemCount }
 }
 
-private val HERO_HEIGHT = 400.dp
-private val HERO_INFO_HEIGHT = 264.dp
+private val HERO_HEIGHT = 380.dp
+private val HERO_INFO_HEIGHT = 180.dp
 private const val HERO_INFO_WIDTH_FRACTION = 0.5f
 
 /**
@@ -202,7 +202,7 @@ fun HeroCarousel(
         if (showBackdrop) {
             HeroCarouselBackdrop(
                 item = items[safeActiveIndex],
-                fullPage = false,
+                fullPage = true,
                 modifier = Modifier.fillMaxSize()
             )
         }
@@ -223,7 +223,7 @@ fun HeroCarousel(
                 val item = items.getOrNull(index) ?: return@Crossfade
                 HeroCarouselSlide(
                     item = item,
-                    rank = if (showRank) index + 1 else null,
+                    rank = null,
                     showImdbRatings = showImdbRatings,
                     mdbListShowOnHero = mdbListShowOnHero,
                     mdbListRatingOrder = mdbListRatingOrder,
@@ -284,14 +284,31 @@ fun HeroCarousel(
             }
         }
 
-        if (items.size > 1) {
-            HeroIndicators(
-                count = items.size,
-                active = safeActiveIndex,
-                modifier = Modifier
-                    .align(Alignment.BottomEnd)
-                    .padding(end = NuvioTheme.spacing.xxxl, bottom = NuvioTheme.spacing.xl)
-            )
+        // Bottom right: the place in the top list, and where the carousel is.
+        Column(
+            modifier = Modifier
+                .align(Alignment.BottomEnd)
+                .padding(end = NuvioTheme.spacing.xxl, bottom = NuvioTheme.spacing.xl),
+            horizontalAlignment = Alignment.End,
+            verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
+        ) {
+            if (showRank) {
+                val type = items[safeActiveIndex].apiType
+                val isSeries = type.equals("series", ignoreCase = true) || type.equals("tv", ignoreCase = true)
+                Text(
+                    text = stringResource(
+                        if (isSeries) R.string.hero_rank_series else R.string.hero_rank_movie,
+                        safeActiveIndex + 1
+                    ),
+                    style = MaterialTheme.typography.labelLarge,
+                    fontWeight = FontWeight.Bold,
+                    color = Color.White,
+                    modifier = Modifier
+                        .background(Color.Black.copy(alpha = 0.55f), RoundedCornerShape(8.dp))
+                        .padding(horizontal = NuvioTheme.spacing.md, vertical = NuvioTheme.spacing.sm)
+                )
+            }
+            if (items.size > 1) HeroIndicators(count = items.size, active = safeActiveIndex)
         }
     }
 }
@@ -532,19 +549,6 @@ private fun HeroCarouselSlide(
                         )
                     }
                 }
-            }
-
-            item.description?.takeIf { it.isNotBlank() }?.let { description ->
-                AutoScrollingText(
-                    text = description,
-                    style = MaterialTheme.typography.bodyMedium.copy(
-                        textDirection = description.contentTextDirection()
-                    ),
-                    color = NuvioTheme.colors.TextPrimary,
-                    maxLines = 2,
-                    autoScrollEnabled = descriptionAutoScrollEnabled,
-                    onScrollHoldChanged = onDescriptionScrollHoldChanged
-                )
             }
         }
     }

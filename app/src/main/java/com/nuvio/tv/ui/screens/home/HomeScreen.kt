@@ -123,11 +123,6 @@ fun HomeScreen(
         }
     }
 
-    SideEffect {
-        HeroArtworkState.reachesUnderSidebar =
-            uiState.homeLayout == HomeLayout.MODERN && uiState.homeBackgroundMode != BackgroundMode.NORMAL
-    }
-
     // Notify ViewModel of locale changes after activity recreation
     LaunchedEffect(Unit) {
         viewModel.notifyLocaleChanged()
