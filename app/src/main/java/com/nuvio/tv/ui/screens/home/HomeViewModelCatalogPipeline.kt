@@ -160,16 +160,25 @@ internal fun HomeViewModel.observeInstalledAddonsPipeline() {
     viewModelScope.launch {
         combine(
             addonRepository.getInstalledAddons(),
-            addonRepository.installedAddonsLoaded
-        ) { installed, installedLoaded ->
-            installed.enabledAddons() to installedLoaded
+            addonRepository.installedAddonsLoaded,
+            homeModeSelection
+        ) { installed, installedLoaded, mode ->
+            Triple(installed.enabledAddons(), installedLoaded, mode)
         }
             .distinctUntilChanged()
-            .collectLatest { (addons, installedLoaded) ->
+            .collectLatest { (addons, installedLoaded, mode) ->
                 if (addons.isEmpty() && !installedLoaded) return@collectLatest
-                val sources = homeSources.sourcesFor(addons)
+                val sources = homeSources.sourcesFor(addons, mode)
+                val shownMode = mode.takeIf { sources.any { isVyroHome(it.id) } }
+                val previousMode = _uiState.value.homeMode
+                val switched = previousMode != null && shownMode != null && previousMode != shownMode
+                _uiState.update { it.copy(homeMode = shownMode) }
                 addonsCache = sources
-                loadAllCatalogsPipeline(sources, installedAddonsLoaded = installedLoaded)
+                loadAllCatalogsPipeline(
+                    sources,
+                    installedAddonsLoaded = installedLoaded,
+                    holdUntilLoaded = switched
+                )
             }
     }
 }
@@ -177,7 +186,9 @@ internal fun HomeViewModel.observeInstalledAddonsPipeline() {
 internal suspend fun HomeViewModel.loadAllCatalogsPipeline(
     addons: List<Addon>,
     forceReload: Boolean = false,
-    installedAddonsLoaded: Boolean = addonRepository.installedAddonsLoaded.value
+    installedAddonsLoaded: Boolean = addonRepository.installedAddonsLoaded.value,
+    // Keeps the current page up until the new rows are in, so it changes in one step.
+    holdUntilLoaded: Boolean = false
 ) {
     val signature = buildHomeCatalogLoadSignature(addons)
     val hasActiveLoads = synchronized(activeCatalogLoadJobs) { activeCatalogLoadJobs.any { it.isActive } }
@@ -378,7 +389,7 @@ internal suspend fun HomeViewModel.loadAllCatalogsPipeline(
         )
 
         val eagerCatalogs = eagerHomeCatalogs + heroOnlyCatalogs
-        val shouldHoldStartupFlush = !isReload && !forceReload && !isGridLayout && eagerCatalogs.isNotEmpty()
+        val shouldHoldStartupFlush = (holdUntilLoaded || (!isReload && !forceReload)) && !isGridLayout && eagerCatalogs.isNotEmpty()
         startupFlushHold = shouldHoldStartupFlush
         pendingCatalogLoads += eagerCatalogs.size
         eagerCatalogs.forEach { (addon, catalog) ->

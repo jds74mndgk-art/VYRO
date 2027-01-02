@@ -1,5 +1,11 @@
 package com.nuvio.tv
 
+import com.nuvio.tv.BuildConfig
+import com.nuvio.tv.ui.components.topNavIcon
+import com.nuvio.tv.ui.components.TopNavEntry
+import com.nuvio.tv.ui.components.TopNavBar
+import com.nuvio.tv.data.home.HomeModeState
+import com.nuvio.tv.data.home.HomeMode
 import com.nuvio.tv.ui.util.isRtlLayout
 import android.content.Context
 import android.content.Intent
@@ -194,7 +200,6 @@ import com.nuvio.tv.ui.navigation.Screen
 import com.nuvio.tv.ui.navigation.rememberNavSessionViewModelStoreOwner
 import com.nuvio.tv.ui.screens.account.AuthQrSignInScreen
 import com.nuvio.tv.ui.screens.addon.EssentialAddonSetupScreen
-import com.nuvio.tv.ui.screens.home.HeroArtworkState
 import com.nuvio.tv.ui.screens.profile.ProfileSelectionScreen
 import com.nuvio.tv.ui.theme.NuvioComponents
 import com.nuvio.tv.ui.theme.NuvioLayout
@@ -926,12 +931,7 @@ open class MainActivity : ComponentActivity() {
                     } else {
                     val sidebarCollapsed = mainUiPrefs.sidebarCollapsed
                     val modernSidebarEnabled = mainUiPrefs.modernSidebarEnabled
-                    val modernSidebarGlass = if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.S) {
-                        mainUiPrefs.modernSidebarGlass
-                    } else {
-                        SidebarGlass.NONE
-                    }
-                    val hideBuiltInHeadersForFloatingPill = modernSidebarEnabled && !sidebarCollapsed
+                    val hideBuiltInHeadersForFloatingPill = false
 
                     val startDestination = when {
                         needsExperienceSelection -> Screen.ExperienceModeSelection.route
@@ -1223,7 +1223,6 @@ open class MainActivity : ComponentActivity() {
                     val selectedDrawerRoute = drawerItems.firstOrNull { item ->
                         currentRoute == item.route || currentRoute?.startsWith("${item.route}/") == true
                     }?.route
-                    val selectedDrawerItem = drawerItems.firstOrNull { it.route == selectedDrawerRoute } ?: drawerItems.first()
 
                     val confirmExitEnabled by profileManager.confirmExitEnabled.collectAsState()
                     var backPressedOnce by remember { mutableStateOf(false) }
@@ -1277,47 +1276,22 @@ open class MainActivity : ComponentActivity() {
                         }
                         Box(modifier = Modifier.fillMaxSize()) {
                             CompositionLocalProvider(LocalNavViewModelStoreOwner provides navViewModelStoreOwner) {
-                                if (modernSidebarEnabled) {
-                                    ModernSidebarScaffold(
-                                        longPressBackHeld = longPressBackHeld,
-                                        navController = navController,
-                                        startDestination = startDestination,
-                                        currentRoute = currentRoute,
-                                        rootRoutes = rootRoutes,
-                                        drawerItems = drawerItems,
-                                        selectedDrawerRoute = selectedDrawerRoute,
-                                        selectedDrawerItem = selectedDrawerItem,
-                                        sidebarCollapsed = sidebarCollapsed,
-                                        modernSidebarGlass = modernSidebarGlass,
-                                        hideBuiltInHeaders = hideBuiltInHeadersForFloatingPill,
-                                        activeProfileName = activeProfile?.name ?: "",
-                                        activeProfileColorHex = activeProfile?.avatarColorHex ?: "#1E88E5",
-                                        activeProfileAvatarImageUrl = activeProfileAvatarImageUrl,
-                                        showProfileSelector = profiles.size > 1,
-                                        onSwitchProfile = handleSwitchProfile,
-                                        onNavigate = { optimisticRoute = it },
-                                        onExitApp = handleExitApp
-                                    )
-                                } else {
-                                    LegacySidebarScaffold(
-                                        longPressBackHeld = longPressBackHeld,
-                                        navController = navController,
-                                        startDestination = startDestination,
-                                        currentRoute = currentRoute,
-                                        rootRoutes = rootRoutes,
-                                        drawerItems = drawerItems,
-                                        selectedDrawerRoute = selectedDrawerRoute,
-                                        sidebarCollapsed = sidebarCollapsed,
-                                        hideBuiltInHeaders = false,
-                                        activeProfileName = activeProfile?.name ?: "",
-                                        activeProfileColorHex = activeProfile?.avatarColorHex ?: "#1E88E5",
-                                        activeProfileAvatarImageUrl = activeProfileAvatarImageUrl,
-                                        showProfileSelector = profiles.size > 1,
-                                        onSwitchProfile = handleSwitchProfile,
-                                        onNavigate = { optimisticRoute = it },
-                                        onExitApp = handleExitApp
-                                    )
-                                }
+                                TopNavScaffold(
+                                    longPressBackHeld = longPressBackHeld,
+                                    navController = navController,
+                                    startDestination = startDestination,
+                                    currentRoute = currentRoute,
+                                    rootRoutes = rootRoutes,
+                                    drawerItems = drawerItems,
+                                    selectedDrawerRoute = selectedDrawerRoute,
+                                    activeProfileName = activeProfile?.name ?: "",
+                                    activeProfileColorHex = activeProfile?.avatarColorHex ?: "#1E88E5",
+                                    activeProfileAvatarImageUrl = activeProfileAvatarImageUrl,
+                                    showProfileSelector = profiles.size > 1,
+                                    onSwitchProfile = handleSwitchProfile,
+                                    onNavigate = { optimisticRoute = it },
+                                    onExitApp = handleExitApp
+                                )
                             }
 
                             val autoNextOverlay by externalPlaybackTracker.autoNextOverlay.collectAsState()
@@ -1524,33 +1498,7 @@ open class MainActivity : ComponentActivity() {
 }
 
 @Composable
-private fun SidebarFocusRecoveryEffect(
-    drawerItems: List<DrawerItem>,
-    selectedDrawerRoute: String?,
-    drawerItemFocusRequesters: Map<String, FocusRequester>,
-    sidebarOwnsFocus: Boolean,
-    sidebarHasFocus: Boolean
-) {
-    LaunchedEffect(drawerItems, sidebarOwnsFocus, selectedDrawerRoute, sidebarHasFocus) {
-        if (!sidebarOwnsFocus) {
-            return@LaunchedEffect
-        }
-        val selectedVisible = selectedDrawerRoute != null && drawerItems.any { it.route == selectedDrawerRoute }
-        if (selectedVisible && sidebarHasFocus) {
-            return@LaunchedEffect
-        }
-        val targetRoute = if (selectedVisible) selectedDrawerRoute else drawerItems.firstOrNull()?.route
-        val requester = targetRoute?.let { drawerItemFocusRequesters[it] } ?: return@LaunchedEffect
-        repeat(SIDEBAR_FOCUS_RECOVERY_ATTEMPTS) {
-            repeat(2) { withFrameNanos { } }
-            if (runCatching { requester.requestFocus() }.getOrDefault(false)) return@LaunchedEffect
-        }
-    }
-}
-
-@OptIn(ExperimentalTvMaterial3Api::class)
-@Composable
-private fun LegacySidebarScaffold(
+private fun TopNavScaffold(
     longPressBackHeld: MutableState<Boolean>,
     navController: NavHostController,
     startDestination: String,
@@ -1558,8 +1506,6 @@ private fun LegacySidebarScaffold(
     rootRoutes: Set<String>,
     drawerItems: List<DrawerItem>,
     selectedDrawerRoute: String?,
-    sidebarCollapsed: Boolean,
-    hideBuiltInHeaders: Boolean,
     activeProfileName: String,
     activeProfileColorHex: String,
     activeProfileAvatarImageUrl: String?,
@@ -1568,1014 +1514,112 @@ private fun LegacySidebarScaffold(
     onNavigate: (String) -> Unit,
     onExitApp: () -> Unit
 ) {
-    val drawerState = rememberDrawerState(initialValue = DrawerValue.Closed)
-    val drawerItemFocusRequesters = rememberDrawerItemFocusRequesters(drawerItems)
-    val keyboardController = androidx.compose.ui.platform.LocalSoftwareKeyboardController.current
-    val showSidebar = currentRoute in rootRoutes
-    var sidebarRoute by remember { mutableStateOf(currentRoute) }
-    if (showSidebar) sidebarRoute = currentRoute
-    val legacySidebarPresence by animateFloatAsState(
-        targetValue = if (showSidebar) 1f else 0f,
-        animationSpec = tween(
-            durationMillis = if (showSidebar) NuvioMotion.tokens.durations.medium else 520,
-            easing = FastOutSlowInEasing
-        ),
-        label = "legacySidebarPresence"
-    )
+    val showBar = currentRoute in rootRoutes
+    val contentFocusRequester = remember { FocusRequester() }
+    var barHasFocus by remember { mutableStateOf(false) }
+    val mode by com.nuvio.tv.data.home.HomeModeState.selected.collectAsState()
+    // Without the VYRO rows there is nothing to filter.
+    val showModes = BuildConfig.TMDB_API_KEY.isNotBlank()
+    val moviesLabel = stringResource(R.string.home_mode_movies)
+    val seriesLabel = stringResource(R.string.home_mode_series)
+    val requesters = remember { mutableMapOf<String, FocusRequester>() }
+    fun requester(key: String) = requesters.getOrPut(key) { FocusRequester() }
 
-    LaunchedEffect(currentRoute) {
+    fun open(route: String) {
         longPressBackHeld.value = false
-        drawerState.setValue(DrawerValue.Closed)
+        onNavigate(route)
+        navigateToDrawerRoute(navController = navController, currentRoute = currentRoute, targetRoute = route)
     }
 
-    val sidebarTokens = NuvioComponents.tokens.sidebar
-    val closedDrawerWidth = if (sidebarCollapsed) NuvioTheme.spacing.none else sidebarTokens.legacyCollapsedWidth
-    val openDrawerWidth = sidebarTokens.legacyExpandedWidth
-    val openDrawerItemWidth = sidebarTokens.itemWidth
-
-    val focusManager = LocalFocusManager.current
-    val isRtl = isRtlLayout()
-    val contentFocusRequester = remember { FocusRequester() }
-    var pendingContentFocusTransfer by remember { mutableStateOf(false) }
-    var pendingSidebarFocusRequest by remember { mutableStateOf(false) }
-    var drawerHasFocus by remember { mutableStateOf(false) }
-    // Bumped on every key event the drawer sees so the auto-collapse timer
-    // resets while the user navigates between drawer items.
-    var legacyDrawerInteractionVersion by remember { mutableStateOf(0) }
-
-
-    BackHandler(enabled = currentRoute in rootRoutes && drawerState.currentValue == DrawerValue.Closed) {
-        pendingSidebarFocusRequest = true
-        drawerState.setValue(DrawerValue.Open)
-    }
-
-    BackHandler(enabled = currentRoute in rootRoutes && drawerState.currentValue == DrawerValue.Open) {
-        if (longPressBackHeld.value) return@BackHandler
-        onExitApp()
-    }
-
-    LaunchedEffect(drawerState.currentValue, pendingContentFocusTransfer) {
-        if (!pendingContentFocusTransfer || drawerState.currentValue != DrawerValue.Closed) {
-            return@LaunchedEffect
-        }
-        repeat(2) { withFrameNanos { } }
-        runCatching { contentFocusRequester.requestFocus() }
-        pendingContentFocusTransfer = false
-    }
-
-    LaunchedEffect(drawerState.currentValue, selectedDrawerRoute, showSidebar, pendingSidebarFocusRequest) {
-        if (!showSidebar || !pendingSidebarFocusRequest || drawerState.currentValue != DrawerValue.Open) {
-            return@LaunchedEffect
-        }
-        val targetRoute = selectedDrawerRoute ?: drawerItems.firstOrNull()?.route ?: run {
-            pendingSidebarFocusRequest = false
-            return@LaunchedEffect
-        }
-        val requester = drawerItemFocusRequesters[targetRoute] ?: run {
-            pendingSidebarFocusRequest = false
-            return@LaunchedEffect
-        }
-        repeat(2) { withFrameNanos { } }
-        runCatching { requester.requestFocus() }
-        pendingSidebarFocusRequest = false
-    }
-
-    SidebarFocusRecoveryEffect(
-        drawerItems = drawerItems,
-        selectedDrawerRoute = selectedDrawerRoute,
-        drawerItemFocusRequesters = drawerItemFocusRequesters,
-        sidebarOwnsFocus = showSidebar && drawerState.currentValue == DrawerValue.Open,
-        sidebarHasFocus = drawerHasFocus
-    )
-
-    ModalNavigationDrawer(
-        drawerState = drawerState,
-        drawerContent = { drawerValue ->
-            if (showSidebar || legacySidebarPresence > 0.01f) {
-                val drawerWidth = if (drawerValue == DrawerValue.Open) openDrawerWidth else closedDrawerWidth
-                val drawerBackground = NuvioTheme.colors.Background
-                val drawerBackgroundAlpha = animateFloatAsState(
-                    targetValue = if (
-                        drawerValue == DrawerValue.Closed &&
-                        sidebarRoute == Screen.Home.route &&
-                        HeroArtworkState.reachesUnderSidebar
-                    ) 0f else 1f,
-                    animationSpec = tween(NuvioMotion.tokens.durations.medium),
-                    label = "legacySidebarBackground"
-                )
-                Box(
-                    modifier = Modifier
-                        .fillMaxHeight()
-                        .width(drawerWidth)
-                        .graphicsLayer {
-                            alpha = legacySidebarPresence
-                            translationX = -(1f - legacySidebarPresence) * 80.dp.toPx()
-                        }
-                        .drawBehind { drawRect(drawerBackground, alpha = drawerBackgroundAlpha.value) }
-                        .padding(NuvioTheme.spacing.card.outer)
-                        .selectableGroup()
-                        .onFocusChanged { drawerHasFocus = it.hasFocus }
-                        .onPreviewKeyEvent { keyEvent ->
-                            if (keyEvent.type == KeyEventType.KeyDown) {
-                                legacyDrawerInteractionVersion++
-                            }
-                            val closeKey = if (isRtl) Key.DirectionLeft else Key.DirectionRight
-                            if (keyEvent.key == closeKey && keyEvent.type == KeyEventType.KeyDown) {
-                                drawerState.setValue(DrawerValue.Closed)
-                                pendingContentFocusTransfer = false
-                                true
-                            } else {
-                                false
-                            }
-                        }
-                ) {
-                    val isExpanded = drawerValue == DrawerValue.Open
-                    val itemWidth by animateDpAsState(
-                        targetValue = if (isExpanded) openDrawerItemWidth else NuvioTheme.sizes.avatars.md,
-                        animationSpec = tween(durationMillis = NuvioMotion.tokens.durations.fast, easing = NuvioMotion.tokens.easings.standard),
-                        label = "legacySidebarItemWidth"
-                    )
-
-                    if (isExpanded) {
-                        Column(
-                            modifier = Modifier
-                                .align(Alignment.TopStart)
-                                .fillMaxWidth()
-                        ) {
-                            Spacer(modifier = Modifier.height(30.dp))
-                            if (showProfileSelector && activeProfileName.isNotEmpty()) {
-                                var isProfileFocused by remember { mutableStateOf(false) }
-                                val profileItemShape = NuvioTheme.shapes.navItem
-                                val profileLeadingInset = NuvioTheme.spacing.lg + NuvioTheme.spacing.xxs
-                                val profileAvatarSize = NuvioTheme.sizes.sidebar.leadingVisual
-                                val profileLabelStart = 60.dp
-                                val profileGapAfterAvatar =
-                                    (profileLabelStart - profileLeadingInset - profileAvatarSize).coerceAtLeast(NuvioTheme.spacing.none)
-                                val profileBgColor = if (isProfileFocused) NuvioTheme.colors.FocusBackground else Color.Transparent
-                                Box(
-                                    modifier = Modifier.fillMaxWidth(),
-                                    contentAlignment = Alignment.Center
-                                ) {
-                                    Row(
-                                        modifier = Modifier
-                                            .width(itemWidth)
-                                            .height(sidebarTokens.itemHeight)
-                                            .background(color = profileBgColor, shape = profileItemShape)
-                                            .onFocusChanged { isProfileFocused = it.isFocused }
-                                            .clickable {
-                                                onSwitchProfile()
-                                                drawerState.setValue(DrawerValue.Closed)
-                                            }
-                                            .semantics { role = Role.Button },
-                                        verticalAlignment = Alignment.CenterVertically
-                                    ) {
-                                        Spacer(modifier = Modifier.width(profileLeadingInset))
-                                        ProfileAvatarCircle(
-                                            name = activeProfileName,
-                                            colorHex = activeProfileColorHex,
-                                            size = profileAvatarSize,
-                                            avatarImageUrl = activeProfileAvatarImageUrl,
-                                            imageCrossfade = false
-                                        )
-                                        Spacer(modifier = Modifier.width(profileGapAfterAvatar))
-                                        Text(
-                                            text = activeProfileName,
-                                            color = if (isProfileFocused) NuvioTheme.colors.TextPrimary else NuvioTheme.colors.TextSecondary,
-                                            maxLines = 1,
-                                            overflow = TextOverflow.Ellipsis,
-                                            textAlign = TextAlign.Start,
-                                            fontWeight = FontWeight.SemiBold
-                                        )
-                                    }
-                                }
-                            } else {
-                                BrandWordmark(
-                                    contentDescription = stringResource(R.string.app_name),
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .height(42.dp)
-                                )
-                            }
-                        }
+    val entries = buildList {
+        // Search leads, as on most TV apps.
+        drawerItems.sortedBy { if (it.route == Screen.Search.route) 0 else 1 }.forEach { item ->
+            val isHome = item.route == Screen.Home.route
+            val routeSelected = selectedDrawerRoute == item.route
+            add(
+                TopNavEntry(
+                    label = item.label,
+                    selected = routeSelected && (!isHome || !showModes || mode == HomeMode.ALL),
+                    requester = requester(item.route),
+                    icon = topNavIcon(item.route),
+                    onClick = {
+                        if (isHome) HomeModeState.selected.value = HomeMode.ALL
+                        open(item.route)
                     }
-
-                    if (!isExpanded && !sidebarCollapsed) {
-                        // The closed rail: logo on top, the active profile at the bottom.
-                        Image(
-                            painter = painterResource(R.drawable.vyro_logo),
-                            contentDescription = stringResource(R.string.app_name),
-                            modifier = Modifier
-                                .align(Alignment.TopCenter)
-                                .padding(top = NuvioTheme.spacing.lg)
-                                .size(32.dp)
+                )
+            )
+            if (isHome && showModes) {
+                listOf(HomeMode.MOVIES to moviesLabel, HomeMode.SERIES to seriesLabel).forEach { (entryMode, label) ->
+                    add(
+                        TopNavEntry(
+                            label = label,
+                            selected = routeSelected && mode == entryMode,
+                            requester = requester(entryMode.name),
+                            onClick = {
+                                HomeModeState.selected.value = entryMode
+                                open(Screen.Home.route)
+                            }
                         )
-                        if (showProfileSelector && activeProfileName.isNotEmpty()) {
-                            Box(
-                                modifier = Modifier
-                                    .align(Alignment.BottomCenter)
-                                    .padding(bottom = NuvioTheme.spacing.lg)
-                            ) {
-                                ProfileAvatarCircle(
-                                    name = activeProfileName,
-                                    colorHex = activeProfileColorHex,
-                                    size = 32.dp,
-                                    avatarImageUrl = activeProfileAvatarImageUrl,
-                                    imageCrossfade = false
-                                )
-                            }
-                        }
-                    }
-
-                    Column(
-                        modifier = Modifier
-                            .align(Alignment.CenterStart)
-                            .offset(y = 28.dp)
-                            .fillMaxWidth(),
-                        verticalArrangement = Arrangement.spacedBy(10.dp),
-                        horizontalAlignment = Alignment.Start
-                    ) {
-                        drawerItems.forEach { item ->
-                            key(item.route) {
-                                LegacySidebarButton(
-                                    label = item.label,
-                                    iconRes = item.iconRes,
-                                    icon = item.icon,
-                                    selected = selectedDrawerRoute == item.route,
-                                    expanded = isExpanded,
-                                    onClick = {
-                                        keyboardController?.hide()
-                                        onNavigate(item.route)
-                                        navigateToDrawerRoute(
-                                            navController = navController,
-                                            currentRoute = currentRoute,
-                                            targetRoute = item.route
-                                        )
-                                        drawerState.setValue(DrawerValue.Closed)
-                                        pendingContentFocusTransfer = currentRoute == item.route
-                                    },
-                                    modifier = Modifier.focusRequester(
-                                        drawerItemFocusRequesters.getValue(item.route)
-                                    )
-                                        .width(itemWidth)
-                                        .offset(x = NuvioTheme.spacing.md)
-                                )
-                        }
-                    }
+                    )
                 }
             }
         }
-        }
-    ) {
-        // Applied per root destination (not on the NavHost container) so it only changes
-        // with the collapse setting, never during a navigation transition.
-        val rootContentInset by animateDpAsState(
-            targetValue = if (sidebarCollapsed) {
-                NuvioTheme.spacing.none
-            } else {
-                NuvioLayout.tokens.sidebarContentOffset
-            },
-            animationSpec = tween(NuvioMotion.tokens.durations.medium),
-            label = "rootContentInset"
-        )
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .onPreviewKeyEvent { keyEvent ->
-                    // Long-press Back on a root route directly opens the sidebar,
-                    // bypassing the "scroll row to start" BackHandler in home content.
-                    if (keyEvent.key == Key.Back) {
-                        if (
-                            keyEvent.type == KeyEventType.KeyDown &&
-                            showSidebar &&
-                            drawerState.currentValue == DrawerValue.Closed &&
-                            currentRoute in rootRoutes &&
-                            keyEvent.nativeKeyEvent.isLongPress
-                        ) {
-                            if (!longPressBackHeld.value) {
-                                longPressBackHeld.value = true
-                                pendingSidebarFocusRequest = true
-                                drawerState.setValue(DrawerValue.Open)
-                            }
-                            return@onPreviewKeyEvent true
-                        }
-                        if (longPressBackHeld.value) {
-                            if (keyEvent.type == KeyEventType.KeyUp) longPressBackHeld.value = false
-                            return@onPreviewKeyEvent true
-                        }
-                    }
-                    false
-                }
-                .onKeyEvent { keyEvent ->
-                    val openKey = if (isRtl) Key.DirectionRight else Key.DirectionLeft
-                    if (
-                        showSidebar &&
-                        drawerState.currentValue == DrawerValue.Closed &&
-                        keyEvent.type == KeyEventType.KeyDown &&
-                        keyEvent.key == openKey
-                    ) {
-                        if (focusManager.moveFocus(if (isRtl) FocusDirection.Right else FocusDirection.Left)) {
-                            true
-                        } else {
-                            pendingSidebarFocusRequest = true
-                            drawerState.setValue(DrawerValue.Open)
-                            true
-                        }
-                    } else {
-                        false
-                    }
-                }
-        ) {
-            CompositionLocalProvider(
-                LocalSidebarExpanded provides (drawerState.currentValue == DrawerValue.Open),
-                LocalRootContentInset provides rootContentInset,
-                LocalContentFocusRequester provides contentFocusRequester
-            ) {
-                NuvioNavHost(
-                    navController = navController,
-                    startDestination = startDestination,
-                    hideBuiltInHeaders = hideBuiltInHeaders,
-                    discoverIsRoot = Screen.Discover.route in rootRoutes
-                )
-            }
-        }
-    }
-}
-
-@Composable
-private fun LegacySidebarButton(
-    label: String,
-    iconRes: Int?,
-    icon: ImageVector?,
-    selected: Boolean,
-    expanded: Boolean,
-    modifier: Modifier = Modifier,
-    onClick: () -> Unit
-) {
-    var isFocused by remember { mutableStateOf(false) }
-    val itemShape = NuvioTheme.shapes.navItem
-    val backgroundColor by animateColorAsState(
-        targetValue = when {
-            isFocused -> NuvioTheme.colors.FocusBackground
-            expanded && selected -> NuvioTheme.colors.Secondary
-            selected -> NuvioTheme.colors.FocusBackground
-            else -> Color.Transparent
-        },
-        label = "legacySidebarItemBackground"
-    )
-    val contentColor by animateColorAsState(
-        targetValue = when {
-            isFocused -> NuvioTheme.colors.TextPrimary
-            expanded && selected -> NuvioTheme.colors.OnSecondary
-            else -> NuvioTheme.colors.TextSecondary
-        },
-        label = "legacySidebarItemContent"
-    )
-    val iconTint by animateColorAsState(
-        targetValue = when {
-            isFocused -> NuvioTheme.colors.TextPrimary
-            expanded && selected -> NuvioTheme.colors.OnSecondary
-            selected -> NuvioTheme.colors.Secondary
-            !expanded -> NuvioTheme.colors.TextTertiary
-            else -> NuvioTheme.colors.TextSecondary
-        },
-        label = "legacySidebarItemIconTint"
-    )
-    val selectedCollapsedIconBrush = if (selected && !expanded) {
-        NuvioTheme.palette.accentBrush()
-    } else {
-        null
-    }
-    val itemScale by animateFloatAsState(
-        targetValue = if (isFocused && expanded) 1.1f else 1f,
-        animationSpec = tween(durationMillis = NuvioMotion.tokens.durations.fast, easing = NuvioMotion.tokens.easings.standard),
-        label = "legacySidebarItemScale"
-    )
-
-    Card(
-        onClick = onClick,
-        modifier = modifier
-            .height(NuvioComponents.tokens.sidebar.itemHeight)
-            .graphicsLayer {
-                scaleX = itemScale
-                scaleY = itemScale
-                transformOrigin = TransformOrigin.Center
-            }
-            .focusProperties { canFocus = expanded }
-            .onFocusChanged { isFocused = it.hasFocus },
-        colors = CardDefaults.colors(
-            containerColor = backgroundColor,
-            focusedContainerColor = backgroundColor,
-        ),
-        border = CardDefaults.border(
-            border = androidx.tv.material3.Border.None,
-            focusedBorder = androidx.tv.material3.Border(
-                border = androidx.compose.foundation.BorderStroke(NuvioStrokes.tokens.thin, Color.Transparent),
-                shape = itemShape
-            )
-        ),
-        shape = CardDefaults.shape(shape = itemShape),
-        scale = CardDefaults.scale(focusedScale = 1f, pressedScale = 1f)
-    ) {
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .semantics {
-                    contentDescription = label
-                    role = Role.Tab
-                    this.selected = selected
-                }
-        ) {
-        DrawerItemIcon(
-            iconRes = iconRes,
-            icon = icon,
-            tint = iconTint,
-            brush = selectedCollapsedIconBrush,
-            modifier = Modifier
-                .size(NuvioComponents.tokens.sidebar.iconSize)
-                .align(Alignment.CenterStart)
-                .offset(x = 13.dp)
-        )
-        if (expanded) {
-            com.nuvio.tv.ui.components.AutoResizeText(
-                text = label,
-                color = contentColor,
-                textAlign = TextAlign.Start,
-                modifier = Modifier
-                    .align(Alignment.CenterStart)
-                    .padding(start = 54.dp, end = 14.dp)
-            )
-        }
-    }
-}
-}
-
-// Auto-collapse the floating pill back to icon-only when the user reveals
-// its label (DPAD UP from content) and then leaves it idle. The DPAD DOWN
-// path already collapses it instantly, this just covers the case where the
-// user releases UP and walks away.
-@Composable
-private fun FloatingPillAutoCollapseEffect(
-    showSidebar: Boolean,
-    isFloatingPillIconOnly: Boolean,
-    keepFloatingPillExpanded: Boolean,
-    isSidebarExpanded: Boolean,
-    pillExpandRequestCount: androidx.compose.runtime.IntState,
-    onCollapse: () -> Unit
-) {
-    val requestCount = pillExpandRequestCount.intValue
-    LaunchedEffect(isFloatingPillIconOnly, keepFloatingPillExpanded, showSidebar, isSidebarExpanded, requestCount) {
-        if (!showSidebar || isFloatingPillIconOnly || keepFloatingPillExpanded || isSidebarExpanded) {
-            return@LaunchedEffect
-        }
-        delay(SIDEBAR_AUTO_COLLAPSE_DELAY_MS)
-        onCollapse()
-    }
-}
-
-@Composable
-private fun ModernSidebarScaffold(
-    longPressBackHeld: MutableState<Boolean>,
-    navController: NavHostController,
-    startDestination: String,
-    currentRoute: String?,
-    rootRoutes: Set<String>,
-    drawerItems: List<DrawerItem>,
-    selectedDrawerRoute: String?,
-    selectedDrawerItem: DrawerItem,
-    sidebarCollapsed: Boolean,
-    modernSidebarGlass: SidebarGlass,
-    hideBuiltInHeaders: Boolean,
-    activeProfileName: String,
-    activeProfileColorHex: String,
-    activeProfileAvatarImageUrl: String?,
-    showProfileSelector: Boolean,
-    onSwitchProfile: () -> Unit,
-    onNavigate: (String) -> Unit,
-    onExitApp: () -> Unit
-) {
-    val showSidebar = currentRoute in rootRoutes
-    val sidebarTokens = NuvioComponents.tokens.sidebar
-    val collapsedSidebarWidth = if (sidebarCollapsed) NuvioTheme.spacing.none else sidebarTokens.collapsedWidth
-    val openSidebarWidth = sidebarTokens.expandedWidth
-
-    val focusManager = LocalFocusManager.current
-    val isRtl = isRtlLayout()
-    val contentFocusRequester = remember { FocusRequester() }
-    val drawerItemFocusRequesters = rememberDrawerItemFocusRequesters(drawerItems)
-    val keyboardController = androidx.compose.ui.platform.LocalSoftwareKeyboardController.current
-
-    var isSidebarExpanded by remember { mutableStateOf(false) }
-    var sidebarCollapsePending by remember { mutableStateOf(false) }
-    var pendingContentFocusTransfer by remember { mutableStateOf(false) }
-    var pendingSidebarFocusRequest by remember { mutableStateOf(false) }
-    var sidebarHasFocus by remember { mutableStateOf(false) }
-    val focusedDrawerIndexState = remember { mutableIntStateOf(-1) }
-    var isFloatingPillIconOnly by remember { mutableStateOf(false) }
-    val pillExpandRequestCountState = remember { mutableIntStateOf(0) }
-    val keepFloatingPillExpanded = false
-    val keepSidebarFocusDuringCollapse =
-        isSidebarExpanded || sidebarCollapsePending || pendingContentFocusTransfer
-    val hasSidebarProfileItem = showProfileSelector && activeProfileName.isNotEmpty()
-    val sidebarTopBoundaryIndex = if (hasSidebarProfileItem) drawerItems.size else 0
-
-    LaunchedEffect(showSidebar) {
-        if (!showSidebar) {
-            isSidebarExpanded = false
-            sidebarCollapsePending = false
-            pendingContentFocusTransfer = false
-            pendingSidebarFocusRequest = false
-            isFloatingPillIconOnly = false
-        }
     }
 
-    // Collapse sidebar when navigating between root routes (e.g. Settings -> Home via Back)
-    LaunchedEffect(currentRoute) {
-        if (isSidebarExpanded && showSidebar) {
-            sidebarCollapsePending = true
-        }
+    // Back first goes to the menu, and from the menu leaves the app.
+    BackHandler(enabled = showBar && !barHasFocus) {
+        runCatching { entries.firstOrNull { it.selected }?.requester?.requestFocus() }
     }
-
-    LaunchedEffect(keepFloatingPillExpanded, showSidebar) {
-        if (!showSidebar || keepFloatingPillExpanded) {
-            isFloatingPillIconOnly = false
-        }
-    }
-
-    // Expand pill label briefly after navigating to a different root route
-    LaunchedEffect(selectedDrawerRoute) {
-        if (showSidebar && !isSidebarExpanded) {
-            isFloatingPillIconOnly = false
-            pillExpandRequestCountState.intValue += 1
-        }
-    }
-
-    BackHandler(enabled = currentRoute in rootRoutes && !isSidebarExpanded && !sidebarCollapsePending) {
-        isSidebarExpanded = true
-        sidebarCollapsePending = false
-        pendingSidebarFocusRequest = true
-    }
-
-    BackHandler(enabled = currentRoute in rootRoutes && isSidebarExpanded && !sidebarCollapsePending) {
-        if (longPressBackHeld.value) return@BackHandler
+    BackHandler(enabled = showBar && barHasFocus) {
         onExitApp()
     }
 
-    LaunchedEffect(sidebarCollapsePending, isSidebarExpanded, showSidebar) {
-        if (!showSidebar || !sidebarCollapsePending) {
-            return@LaunchedEffect
-        }
-        if (!isSidebarExpanded) {
-            sidebarCollapsePending = false
-            return@LaunchedEffect
-        }
-        delay(95L)
-        isSidebarExpanded = false
-        sidebarCollapsePending = false
-    }
-
-    FloatingPillAutoCollapseEffect(
-        showSidebar = showSidebar,
-        isFloatingPillIconOnly = isFloatingPillIconOnly,
-        keepFloatingPillExpanded = keepFloatingPillExpanded,
-        isSidebarExpanded = isSidebarExpanded,
-        pillExpandRequestCount = pillExpandRequestCountState,
-        onCollapse = { isFloatingPillIconOnly = true }
-    )
-
-    val sidebarVisible = showSidebar && (isSidebarExpanded || !sidebarCollapsed)
-    val sidebarHazeState = remember { HazeState() }
-    // Panel is always laid out at full expanded width; open/close is
-    // purely a graphicsLayer transform (scale + alpha) so Compose never
-    // re-layouts and haze doesn't re-render blur every frame.
-    val sidebarWidth = if (sidebarVisible) openSidebarWidth else collapsedSidebarWidth
-    val animationDuration = if (sidebarVisible) 400 else 300
-    val animationEasing = if (sidebarVisible) FastOutSlowInEasing else FastOutLinearInEasing
-
-    val sidebarSlideX = NuvioTheme.spacing.none
-    // Slides the sidebar/pill in and out when moving between root and non-root routes.
-    val sidebarPresenceState = animateFloatAsState(
-        targetValue = if (showSidebar) 1f else 0f,
-        animationSpec = tween(
-            durationMillis = if (showSidebar) NuvioMotion.tokens.durations.medium else 520,
-            easing = FastOutSlowInEasing
-        ),
-        label = "sidebarPresence"
-    )
-    val sidebarHasPresence by remember { derivedStateOf { sidebarPresenceState.value > 0.01f } }
-    val sidebarSurfaceAlphaState = animateFloatAsState(
-        targetValue = if (isSidebarExpanded) 1f else 0f,
-        animationSpec = tween(durationMillis = if (isSidebarExpanded) 280 else 200, easing = animationEasing),
-        label = "sidebarSurfaceAlpha"
-    )
-    val modernSidebarBlurEnabled = modernSidebarGlass != SidebarGlass.NONE
-    val shouldApplySidebarHaze = showSidebar && modernSidebarBlurEnabled
-    val sidebarTransition = updateTransition(
-        targetState = isSidebarExpanded,
-        label = "sidebarTransition"
-    )
-    // Labels and icons are always at full size — the panel is rendered
-    // complete and the open/close animation is purely graphicsLayer.
-    val sidebarLabelAlpha = 1f
-    val sidebarExpandProgressState = sidebarTransition.animateFloat(
-        transitionSpec = {
-            if (targetState) {
-                tween(durationMillis = NuvioMotion.tokens.durations.sidebarPanelIn, easing = FastOutSlowInEasing)
-            } else {
-                tween(durationMillis = NuvioMotion.tokens.durations.sidebarPanelOut, easing = LinearOutSlowInEasing)
-            }
-        },
-        label = "sidebarExpandProgress"
-    ) { expanded ->
-        if (expanded) 1f else 0f
-    }
-
-    // derivedStateOf prevents per-frame recomposition — only triggers when the boolean crosses the threshold
-    val sidebarBlocksContentKeys by remember { derivedStateOf { sidebarExpandProgressState.value > 0.2f } }
-    val sidebarShowExpandedPanel by remember { derivedStateOf { sidebarExpandProgressState.value > 0.01f } }
-    val sidebarShowCollapsedPill by remember { derivedStateOf { sidebarExpandProgressState.value < 0.98f } }
-
-    val sidebarIconScale = 1f
-    val sidebarBloomScale = 1f
-    val sidebarDeflateOffsetX = NuvioTheme.spacing.none
-    val sidebarDeflateOffsetY = NuvioTheme.spacing.none
-
-    LaunchedEffect(isSidebarExpanded, sidebarCollapsePending, pendingContentFocusTransfer, showSidebar) {
-        if (!showSidebar || !pendingContentFocusTransfer || isSidebarExpanded || sidebarCollapsePending) {
-            return@LaunchedEffect
-        }
-        repeat(2) { withFrameNanos { } }
-        runCatching { contentFocusRequester.requestFocus() }
-        pendingContentFocusTransfer = false
-    }
-
-    LaunchedEffect(isSidebarExpanded, pendingSidebarFocusRequest, showSidebar, selectedDrawerRoute) {
-        if (!showSidebar || !pendingSidebarFocusRequest || !isSidebarExpanded) {
-            return@LaunchedEffect
-        }
-        val targetRoute = selectedDrawerRoute ?: drawerItems.firstOrNull()?.route ?: run {
-            pendingSidebarFocusRequest = false
-            return@LaunchedEffect
-        }
-        val requester = drawerItemFocusRequesters[targetRoute] ?: run {
-            pendingSidebarFocusRequest = false
-            return@LaunchedEffect
-        }
-        repeat(2) { withFrameNanos { } }
-        runCatching { requester.requestFocus() }
-        pendingSidebarFocusRequest = false
-    }
-
-    SidebarFocusRecoveryEffect(
-        drawerItems = drawerItems,
-        selectedDrawerRoute = selectedDrawerRoute,
-        drawerItemFocusRequesters = drawerItemFocusRequesters,
-        sidebarOwnsFocus = showSidebar && isSidebarExpanded && !sidebarCollapsePending,
-        sidebarHasFocus = sidebarHasFocus
-    )
-
-    Box(
+    Column(
         modifier = Modifier
             .fillMaxSize()
-            .onPreviewKeyEvent { keyEvent ->
-                // Consume all Back key events after long-press until released,
-                // preventing the exit-app BackHandler from firing during the hold.
-                if (longPressBackHeld.value && keyEvent.key == Key.Back) {
-                    if (keyEvent.type == KeyEventType.KeyUp) longPressBackHeld.value = false
-                    return@onPreviewKeyEvent true
-                }
-                false
-            }
+            .background(NuvioTheme.colors.Background)
     ) {
+        if (showBar) {
+            TopNavBar(
+                entries = entries,
+                modifier = Modifier.onFocusChanged { barHasFocus = it.hasFocus },
+                profile = if (showProfileSelector && activeProfileName.isNotEmpty()) {
+                    {
+                        Box(
+                            modifier = Modifier
+                                .clip(CircleShape)
+                                .clickable(onClick = onSwitchProfile)
+                        ) {
+                            ProfileAvatarCircle(
+                                name = activeProfileName,
+                                colorHex = activeProfileColorHex,
+                                size = 32.dp,
+                                avatarImageUrl = activeProfileAvatarImageUrl,
+                                imageCrossfade = false
+                            )
+                        }
+                    }
+                } else {
+                    null
+                }
+            )
+        }
         Box(
             modifier = Modifier
-                .fillMaxSize()
-                .then(
-                    if (shouldApplySidebarHaze) Modifier.hazeSource(state = sidebarHazeState)
-                    else Modifier
-                )
-                .onPreviewKeyEvent { keyEvent ->
-                    // Long-press Back on a root route directly opens the sidebar,
-                    // bypassing the "scroll row to start" BackHandler in home content.
-                    if (keyEvent.key == Key.Back) {
-                        if (
-                            keyEvent.type == KeyEventType.KeyDown &&
-                            showSidebar &&
-                            !isSidebarExpanded &&
-                            !sidebarCollapsePending &&
-                            currentRoute in rootRoutes &&
-                            keyEvent.nativeKeyEvent.isLongPress
-                        ) {
-                            if (!longPressBackHeld.value) {
-                                longPressBackHeld.value = true
-                                isSidebarExpanded = true
-                                sidebarCollapsePending = false
-                                pendingSidebarFocusRequest = true
-                            }
-                            return@onPreviewKeyEvent true
-                        }
-                        if (longPressBackHeld.value) {
-                            if (keyEvent.type == KeyEventType.KeyUp) longPressBackHeld.value = false
-                            return@onPreviewKeyEvent true
-                        }
-                    }
-                    if (
-                        isSidebarExpanded &&
-                        !sidebarCollapsePending &&
-                        sidebarBlocksContentKeys &&
-                        keyEvent.type == KeyEventType.KeyDown &&
-                        isBlockedContentKey(keyEvent.key)
-                    ) {
-                        true
-                    } else {
-                        false
-                    }
-                }
-                .onKeyEvent { keyEvent ->
-                    if (showSidebar && !isSidebarExpanded && keyEvent.type == KeyEventType.KeyDown) {
-                        if (!keepFloatingPillExpanded) {
-                            when (keyEvent.key) {
-                                Key.DirectionDown -> isFloatingPillIconOnly = true
-                                Key.DirectionUp -> {
-                                    isFloatingPillIconOnly = false
-                                    pillExpandRequestCountState.intValue += 1
-                                }
-                                else -> Unit
-                            }
-                        }
-                        val openKey = if (isRtl) Key.DirectionRight else Key.DirectionLeft
-                        if (keyEvent.key == openKey) {
-                            if (focusManager.moveFocus(if (isRtl) FocusDirection.Right else FocusDirection.Left)) {
-                                true
-                            } else {
-                                isSidebarExpanded = true
-                                sidebarCollapsePending = false
-                                pendingSidebarFocusRequest = true
-                                true
-                            }
-                        } else {
-                            false
-                        }
-                    } else {
-                        false
-                    }
-                }
+                .weight(1f)
+                .fillMaxWidth()
         ) {
             CompositionLocalProvider(
-                LocalSidebarExpanded provides isSidebarExpanded,
+                LocalSidebarExpanded provides false,
+                LocalRootContentInset provides 0.dp,
                 LocalContentFocusRequester provides contentFocusRequester
             ) {
                 NuvioNavHost(
                     navController = navController,
                     startDestination = startDestination,
-                    hideBuiltInHeaders = hideBuiltInHeaders
+                    hideBuiltInHeaders = false,
+                    discoverIsRoot = Screen.Discover.route in rootRoutes
                 )
-            }
-        }
-
-        if ((showSidebar && (sidebarVisible || sidebarShowExpandedPanel)) || sidebarHasPresence) {
-            val panelShape = remember(sidebarTokens.panelRadius) {
-                RoundedCornerShape(sidebarTokens.panelRadius)
-            }
-            val showExpandedPanel = isSidebarExpanded || sidebarShowExpandedPanel
-
-            if (showSidebar && (sidebarVisible || sidebarShowExpandedPanel)) Box(
-                modifier = Modifier
-                    .align(Alignment.TopStart)
-                    .width(openSidebarWidth)
-                    .padding(start = NuvioTheme.spacing.lg - NuvioTheme.spacing.xxs, top = NuvioTheme.spacing.lg, bottom = NuvioTheme.spacing.md, end = NuvioTheme.spacing.sm)
-                    .graphicsLayer {
-                        val progress = sidebarExpandProgressState.value
-                        alpha = sidebarSurfaceAlphaState.value
-                        val s = 0.92f + 0.08f * progress
-                        scaleX = s
-                        scaleY = s
-                        transformOrigin = TransformOrigin(0f, 0f)
-                    }
-                    .selectableGroup()
-                    .onFocusChanged { sidebarHasFocus = it.hasFocus }
-                    .onPreviewKeyEvent { keyEvent ->
-                        if (!isSidebarExpanded || keyEvent.type != KeyEventType.KeyDown) {
-                            return@onPreviewKeyEvent false
-                        }
-                        val focusedDrawerIndex = focusedDrawerIndexState.intValue
-                        when (keyEvent.key) {
-                            Key.DirectionUp -> {
-                                if (focusedDrawerIndex == sidebarTopBoundaryIndex) {
-                                    true
-                                } else {
-                                    // Move focus within the sidebar; consume unconditionally
-                                    // so focus never escapes into the content behind.
-                                    focusManager.moveFocus(FocusDirection.Up)
-                                    true
-                                }
-                            }
-
-                            Key.DirectionDown -> {
-                                if (focusedDrawerIndex == drawerItems.lastIndex) {
-                                    // Already at the bottom drawer item — stay put.
-                                    true
-                                } else if (focusedDrawerIndex == drawerItems.size && hasSidebarProfileItem) {
-                                    // Profile → first drawer item: skip moveFocus (the
-                                    // Spacer gap causes it to land in content) and
-                                    // request the first drawer item directly.
-                                    drawerItems.firstOrNull()?.route?.let { route ->
-                                        drawerItemFocusRequesters[route]?.requestFocus()
-                                    }
-                                    true
-                                } else {
-                                    focusManager.moveFocus(FocusDirection.Down)
-                                    true
-                                }
-                            }
-
-                            Key.DirectionRight, Key.DirectionLeft -> {
-                                val collapseKey = if (isRtl) Key.DirectionLeft else Key.DirectionRight
-                                if (keyEvent.key == collapseKey) {
-                                    pendingContentFocusTransfer = false
-                                    sidebarCollapsePending = true
-                                    true
-                                } else {
-                                    false
-                                }
-                            }
-
-                            else -> false
-                        }
-                    }
-            ) {
-                if (showExpandedPanel) {
-                    ModernSidebarBlurPanel(
-                        drawerItems = drawerItems,
-                        selectedDrawerRoute = selectedDrawerRoute,
-                        keepSidebarFocusDuringCollapse = keepSidebarFocusDuringCollapse,
-                        sidebarLabelAlpha = sidebarLabelAlpha,
-                        sidebarIconScale = sidebarIconScale,
-                        sidebarExpandProgressState = sidebarExpandProgressState,
-                        glass = modernSidebarGlass,
-                        sidebarHazeState = sidebarHazeState,
-                        panelShape = panelShape,
-                        drawerItemFocusRequesters = drawerItemFocusRequesters,
-                        onDrawerItemFocused = { focusedDrawerIndexState.intValue = it },
-                        onDrawerItemClick = { targetRoute ->
-                            keyboardController?.hide()
-                            onNavigate(targetRoute)
-                            navigateToDrawerRoute(
-                                navController = navController,
-                                currentRoute = currentRoute,
-                                targetRoute = targetRoute
-                            )
-                            pendingSidebarFocusRequest = false
-                            isSidebarExpanded = false
-                            sidebarCollapsePending = false
-                            pendingContentFocusTransfer = currentRoute == targetRoute
-                        },
-                        activeProfileName = activeProfileName,
-                        activeProfileColorHex = activeProfileColorHex,
-                        activeProfileAvatarImageUrl = activeProfileAvatarImageUrl,
-                        showProfileSelector = showProfileSelector,
-                        onSwitchProfile = onSwitchProfile
-                    )
-                }
-            }
-
-            if (
-                !sidebarCollapsed &&
-                sidebarShowCollapsedPill &&
-                selectedDrawerRoute != Screen.Search.route
-            ) {
-                CollapsedSidebarPill(
-                    label = selectedDrawerItem.label,
-                    iconRes = selectedDrawerItem.iconRes,
-                    icon = selectedDrawerItem.icon,
-                    iconOnly = isFloatingPillIconOnly && !keepFloatingPillExpanded,
-                    glass = modernSidebarGlass,
-                    hazeState = if (modernSidebarBlurEnabled) sidebarHazeState else null,
-                    modifier = Modifier
-                        .align(Alignment.TopStart)
-                        .offset {
-                            IntOffset(
-                                (NuvioTheme.spacing.lg - NuvioTheme.spacing.xxs).roundToPx(),
-                                (NuvioTheme.spacing.lg + sidebarDeflateOffsetY).roundToPx()
-                            )
-                        }
-                        .graphicsLayer {
-                            val progress = sidebarExpandProgressState.value
-                            val presence = sidebarPresenceState.value
-                            alpha = (1f - progress) * presence
-                            translationX = -(1f - presence) * 80.dp.toPx()
-                            val s = 0.9f + (0.1f * (1f - progress))
-                            scaleX = s
-                            scaleY = s
-                            transformOrigin = TransformOrigin(0f, 0f)
-                        },
-                    onExpand = {
-                        isSidebarExpanded = true
-                        sidebarCollapsePending = false
-                        pendingSidebarFocusRequest = true
-                    }
-                )
-            }
-        }
-    }
-}
-
-@Composable
-private fun CollapsedSidebarPill(
-    label: String,
-    iconRes: Int?,
-    icon: ImageVector?,
-    iconOnly: Boolean,
-    glass: SidebarGlass,
-    hazeState: HazeState? = null,
-    modifier: Modifier = Modifier,
-    onExpand: () -> Unit
-) {
-    val pillShape = RoundedCornerShape(NuvioRadii.tokens.full)
-    val colors = NuvioTheme.colors
-    val bgElevated = colors.BackgroundElevated
-    val bgCard = colors.BackgroundCard
-    val borderBase = colors.Border
-    val mediaColors = colors.media
-    val blurEnabled = glass != SidebarGlass.NONE
-    val pillColor = sidebarGlassColor(glass, Color(0xFF1C1C1E).copy(alpha = if (blurEnabled) 0.65f else 0.96f))
-    val pillBackgroundBrush = remember(pillColor) { Brush.verticalGradient(listOf(pillColor, pillColor)) }
-    val behindGlass = colors.Background
-
-    Row(
-        modifier = modifier
-            .focusProperties { canFocus = false }
-            .clickable(onClick = onExpand)
-            .semantics {
-                role = Role.Button
-                contentDescription = label
-            }
-            .padding(horizontal = NuvioTheme.spacing.hairline, vertical = NuvioTheme.spacing.xxs),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Box(
-            modifier = Modifier
-                .height(NuvioTheme.sizes.player.control)
-                .clip(pillShape)
-                .then(
-                    if (blurEnabled && hazeState != null) {
-                        Modifier.hazeEffect(state = hazeState) {
-                            blurRadius = 24.dp
-                            inputScale = HazeInputScale.Fixed(0.66f)
-                            applySidebarGlass(glass, behindGlass)
-                        }
-                    } else {
-                        Modifier
-                    }
-                )
-                .background(brush = pillBackgroundBrush, shape = pillShape)
-        ) {
-            Row(
-                modifier = Modifier
-                    .align(Alignment.CenterStart)
-                    .fillMaxHeight()
-                    .padding(start = 5.dp, end = 5.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Box(
-                    modifier = Modifier
-                        .size(NuvioTheme.sizes.sidebar.leadingVisual),
-                    contentAlignment = Alignment.Center
-                ) {
-                    DrawerItemIcon(
-                        iconRes = iconRes,
-                        icon = icon,
-                        tint = NuvioTheme.colors.text.onOverlay,
-                        modifier = Modifier
-                            .size(NuvioTheme.sizes.sidebar.leadingVisual - NuvioTheme.spacing.md)
-                            .offset(y = (-0.5).dp)
-                    )
-                }
-
-                AnimatedVisibility(
-                    visible = !iconOnly,
-                    enter = expandHorizontally(
-                            animationSpec = tween(NuvioMotion.tokens.durations.fast, easing = FastOutSlowInEasing),
-                            expandFrom = Alignment.Start,
-                            clip = true
-                        ),
-                    exit = shrinkHorizontally(
-                            animationSpec = tween(NuvioMotion.tokens.durations.fast, easing = FastOutSlowInEasing),
-                            shrinkTowards = Alignment.Start,
-                            clip = true
-                        )
-                ) {
-                    Text(
-                        text = label,
-                        color = NuvioTheme.colors.text.onOverlay,
-                        style = androidx.tv.material3.MaterialTheme.typography.titleLarge.copy(
-                            lineHeight = 30.sp
-                        ),
-                        modifier = Modifier
-                            .padding(start = 9.dp, end = NuvioTheme.spacing.md - 5.dp)
-                            .offset(y = (-0.5).dp),
-                        maxLines = 1
-                    )
-                }
             }
         }
     }

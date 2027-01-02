@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.home
 
+import com.nuvio.tv.data.home.HomeMode
 import com.nuvio.tv.data.home.HomeSources
 import com.nuvio.tv.core.logging.Log
 import com.nuvio.tv.core.profile.ProfileManager
@@ -72,7 +73,10 @@ class HomeCatalogPrefetcher @Inject constructor(
                     addonRepository.installedAddonsLoaded.first { it }
                 } ?: return@launch
                 if (!addonsLoaded) return@launch
-                val addons = homeSources.sourcesFor(addonRepository.getInstalledAddons().first().enabledAddons())
+                val addons = homeSources.sourcesFor(
+                    addonRepository.getInstalledAddons().first().enabledAddons(),
+                    HomeMode.ALL
+                )
                 if (addons.isEmpty()) return@launch
 
                 val (layout, disabledKeys, heroKeys) = coroutineScope {

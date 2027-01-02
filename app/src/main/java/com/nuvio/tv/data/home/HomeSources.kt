@@ -24,6 +24,11 @@ enum class HomeMode(val type: String, val media: List<TmdbMediaType>) {
     SERIES("series", listOf(TmdbMediaType.TV))
 }
 
+/** The mode picked in the top bar. Home follows it. */
+object HomeModeState {
+    val selected = kotlinx.coroutines.flow.MutableStateFlow(HomeMode.ALL)
+}
+
 /** The rows below "Continue watching", in the order of the homepage. */
 enum class HomeRowKind(
     val id: String,
@@ -45,7 +50,7 @@ enum class HomeRowKind(
 
 /** Decides which catalogs fill the homepage. */
 fun interface HomeSources {
-    fun sourcesFor(installed: List<Addon>): List<Addon>
+    fun sourcesFor(installed: List<Addon>, mode: HomeMode): List<Addon>
 }
 
 /** The VYRO rows in the shape of an addon, so they use the loading, paging and focus that Home already has. */
@@ -79,8 +84,8 @@ abstract class HomeModule {
     companion object {
         /** Without a TMDB key the catalogs of the addons stay on the homepage. */
         @Provides
-        fun provideHomeSources(@ApplicationContext context: Context) = HomeSources { installed ->
-            if (BuildConfig.TMDB_API_KEY.isBlank()) installed else listOf(vyroHome(HomeMode.ALL, context::getString))
+        fun provideHomeSources(@ApplicationContext context: Context) = HomeSources { installed, mode ->
+            if (BuildConfig.TMDB_API_KEY.isBlank()) installed else listOf(vyroHome(mode, context::getString))
         }
     }
 }

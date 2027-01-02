@@ -836,6 +836,7 @@ fun ContinueWatchingCard(
                         modifier = Modifier
                             .align(Alignment.BottomStart)
                             .padding(NuvioTheme.spacing.md)
+                            .padding(bottom = if (progress != null) NuvioTheme.spacing.md else 0.dp)
                     ) {
                         ContinueWatchingCardText(
                             episodeStr = episodeStr,
@@ -849,7 +850,8 @@ fun ContinueWatchingCard(
 
                 // Remaining time badge - hide progress labels in poster style (only show next-up/new episode badges)
                 val showBadgeInPoster = progress == null
-                if ((!isPosterStyle || showBadgeInPoster) && !hideAiredBadge) {
+                val timeBesideBar = cardStyle == ContinueWatchingCardStyle.CARD && progress != null
+                if ((!isPosterStyle || showBadgeInPoster) && !hideAiredBadge && !timeBesideBar) {
                     Box(
                         modifier = Modifier
                             .align(Alignment.TopEnd)
@@ -866,7 +868,37 @@ fun ContinueWatchingCard(
                     }
                 }
 
-                if (progress != null) {
+                if (timeBesideBar) {
+                    Row(
+                        modifier = Modifier
+                            .align(Alignment.BottomStart)
+                            .fillMaxWidth()
+                            .padding(horizontal = NuvioTheme.spacing.md, vertical = NuvioTheme.spacing.sm),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)
+                    ) {
+                        Box(
+                            modifier = Modifier
+                                .weight(1f)
+                                .height(3.dp)
+                                .clip(RoundedCornerShape(1.5.dp))
+                                .background(Color.White.copy(alpha = 0.3f))
+                        ) {
+                            Box(
+                                modifier = Modifier
+                                    .fillMaxWidth(progressFraction)
+                                    .height(3.dp)
+                                    .background(NuvioTheme.colors.Secondary)
+                            )
+                        }
+                        Text(
+                            text = badgeText,
+                            style = MaterialTheme.typography.labelSmall,
+                            color = NuvioTheme.colors.TextPrimary,
+                            maxLines = 1
+                        )
+                    }
+                } else if (progress != null) {
                     // The poster card lifts its bar off the bottom edge and sits it on a pill, matching mobile.
                     val barInset =
                         if (isPosterStyle) NuvioTheme.spacing.sm else NuvioTheme.spacing.xs
