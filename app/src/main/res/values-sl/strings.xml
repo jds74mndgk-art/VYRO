@@ -499,7 +499,6 @@
     <string name="settings_content_discovery_addons_list_subtitle">Namestite, odstranite in razvrstite dodatke</string>
     <string name="settings_content_discovery_section_sources">Viri</string>
     <string name="settings_content_discovery_section_home">Domov</string>
-    <string name="settings_content_discovery_plugins_subtitle">Upravljajte repozitorije in ponudnike virov</string>
     <string name="settings_plugins">Vtičniki</string>
     <string name="settings_plugins_subtitle">Repozitoriji in ponudniki.</string>
     <string name="settings_integration">Integracije</string>
@@ -999,7 +998,6 @@
     <string name="autoplay_threshold_min_sub">Rezerva, ko ne obstaja časovni žig odjave.</string>
     <string name="autoplay_scope_all">Vsi viri</string>
     <string name="autoplay_scope_addons">Samo nameščeni dodatki</string>
-    <string name="autoplay_scope_plugins">Samo omogočeni vtičniki</string>
     <string name="autoplay_scope">Obseg samodejnega predvajanja virov</string>
     <string name="autoplay_timeout_title">Časovna omejitev izbire vira</string>
     <string name="autoplay_timeout_sub">Čas čakanja na dodatke pred izbiro.</string>
@@ -1007,8 +1005,6 @@
     <string name="autoplay_timeout_unlimited">Neomejeno</string>
     <string name="autoplay_allowed_addons">Dovoljeni dodatki</string>
     <string name="autoplay_all_addons">Vsi nameščeni dodatki</string>
-    <string name="autoplay_allowed_plugins">Dovoljeni vtičniki</string>
-    <string name="autoplay_all_plugins">Vsi omogočeni vtičniki</string>
     <string name="autoplay_regex_placeholder">Vzorec ni nastavljen. Primer: 4K|2160p|Remux</string>
     <string name="autoplay_regex_title">Vzorec regularnega izraza</string>
     <string name="autoplay_no_items">Ni razpoložljivih elementov</string>
@@ -1017,7 +1013,6 @@
     <string name="autoplay_mode_regex_desc">Predvajaj prvi vir, katerega besedilo se ujema z vašim regularnim izrazom.</string>
     <string name="autoplay_scope_all_desc">Samodejno predvajanje lahko uporablja nameščene dodatke in omogočene vtičnike.</string>
     <string name="autoplay_scope_addons_desc">Samodejno predvajanje upošteva le prenose iz nameščenih dodatkov.</string>
-    <string name="autoplay_scope_plugins_desc">Samodejno predvajanje upošteva le prenose iz omogočenih vtičnikov.</string>
     <string name="autoplay_threshold_pct_desc">Prikaži po odstotku predvajanja, ko ni na voljo časovnega žiga odjave.</string>
     <string name="autoplay_threshold_min_desc">Prikaži toliko minut pred koncem epizode, ko ni na voljo časovnega žiga odjave.</string>
     <string name="autoplay_regex_matches">Ujemanje z imenom prenosa/naslovom/opisom/dodatkom/url. Primer: 4K|2160p|Remux</string>
@@ -2400,51 +2395,9 @@
     <string name="sync_claim_pin_placeholder">Vnesite PIN</string>
     <string name="sync_claim_linking">Povezovanje\u2026</string>
 
-    <string name="plugin_readonly_notice">Uporaba vtičnikov glavnega profila in se jih ne da spremeniti</string>
-    <string name="plugin_repositories_section">Repozitoriji (%1$d)</string>
-    <string name="plugin_providers_section">Ponudniki (%1$d)</string>
-    <string name="plugin_title">Vtičniki</string>
     <string name="plugin_subtitle">Upravljanje lokalnih iskalnikov (scrapers) in ponudnikov</string>
-    <string name="plugin_enable_plugins_title">Omogoči ponudnike vtičnikov</string>
-    <string name="plugin_enable_plugins_subtitle">Uporabi ponudnike vtičnikov med iskanjem pretokov</string>
-    <string name="plugin_group_by_repository_title">Združi ponudnike vtičnikov po repozitoriju</string>
-    <string name="plugin_group_by_repository_subtitle">V razdelku Pretoki prikaži enega ponudnika na repozitorij namesto enega na vir</string>
-    <string name="plugin_add_repository">Dodaj repozitorij</string>
-    <string name="plugin_add_btn">Dodaj</string>
-    <string name="plugin_manage_from_phone_title">Upravljajte s telefonom</string>
-    <string name="plugin_manage_from_phone_subtitle">Skenirajte QR kodo, da dodate ali odstranite repozitorije s telefona</string>
-    <string name="plugin_qr_instruction">Skenirajte s telefonom za upravljanje repozitorijev</string>
-    <string name="plugin_qr_close">Zapri</string>
-    <string name="plugin_confirm_title">Potrdi spremembe repozitorija</string>
-    <string name="plugin_confirm_subtitle">S telefona so bile narejene naslednje spremembe:</string>
-    <string name="plugin_confirm_added">Dodano:</string>
-    <string name="plugin_confirm_removed">Odstranjeno:</string>
-    <string name="plugin_confirm_no_changes">Ni zaznanih sprememb</string>
-    <string name="plugin_confirm_total">Skupno število repozitorijev: %1$d</string>
-    <string name="plugin_confirm_reject">Zavrni</string>
-    <string name="plugin_confirm_confirm">Potrdi</string>
-    <string name="plugin_url_or_short_code_placeholder">Naslov URL ali kratka koda</string>
-    <string name="plugin_diagnostics_collapse">Diagnostika (kliknite za strnitev)</string>
-    <string name="plugin_diagnostics_expand">Diagnostika (kliknite za razširitev)</string>
-    <string name="plugin_risky_enable_title">Želite omogočiti ponudnika?</string>
-    <string name="plugin_risky_enable_message">Znano je, da %1$s povzroča sesutje aplikacije pri nekaterih vsebinah. Želite ponudnika vseeno omogočiti?</string>
-    <string name="plugin_risky_enable_cancel">Prekliči</string>
-    <string name="plugin_risky_enable_confirm">Omogoči</string>
-    <string name="plugin_updated_format">Posodobljeno: %1$s</string>
-    <string name="plugin_test_btn">Preizkusi</string>
-    <string name="plugin_test_results">Rezultati preizkusa (št. pretokov: %1$d)</string>
-    <string name="plugin_and_more">... in še %1$d</string>
-    <string name="plugin_providers_count">%1$d ponudnikov</string>
     <string name="plugin_enabled">Omogočeno</string>
     <string name="plugin_disabled">Onemogočeno</string>
-    <string name="plugin_no_repos">Ni še dodanih repozitorijev.\nDodajte repozitorij za začetek.</string>
-    <string name="plugin_error_invalid_url">Vnesite veljaven URL</string>
-    <string name="plugin_error_add_repo">Dodajanje repozitorija ni uspelo: %1$s</string>
-    <string name="plugin_error_refresh">Osveževanje ni uspelo: %1$s</string>
-    <string name="plugin_error_test">Preizkus ni uspel: %1$s</string>
-    <string name="plugin_test_no_results">Ni najdenih rezultatov</string>
-    <string name="plugin_test_found_streams">Najdenih virov: %1$d</string>
-    <string name="plugin_version">Različica %1$s</string>
 
     <string name="profile_selection_title">Kdo gleda?</string>
     <string name="profile_selection_subtitle">Izberite profil za nadaljevanje</string>
@@ -2583,13 +2536,6 @@
     <string name="error_server_ports_unavailable">Strežnika ni bilo mogoče zagnati. Vsa vrata so v uporabi.</string>
 
     <!-- Plugin errors -->
-    <string name="plugin_repo_added_with_providers">Dodan %1$s z %2$d ponudniki</string>
-    <string name="plugin_repo_removed">Repozitorij odstranjen</string>
-    <string name="plugin_repo_refreshed">Repozitorij osvežen</string>
-    <string name="plugin_repo_delete_confirm_title">Izbrišem repozitorij?</string>
-    <string name="plugin_repo_delete_confirm_message">Ste prepričani, da ga želite izbrisati?</string>
-    <string name="plugin_repo_delete_no">Ne</string>
-    <string name="plugin_repo_delete_yes">Da</string>
 
     <!-- Trakt errors -->
 
@@ -2664,12 +2610,9 @@
     <string name="cd_edit">Uredi</string>
     <string name="cd_delete">Izbriši</string>
     <string name="cd_qr_code">Koda QR</string>
-    <string name="cd_add">Dodaj</string>
     <string name="cd_refresh">Osveži</string>
     <string name="cd_remove">Odstrani</string>
     <string name="cd_preview">Predogled</string>
-    <string name="cd_test">Preizkus</string>
-    <string name="cd_enable_scraper">Omogoči %1$s</string>
     <string name="cd_enable_addon">Omogoči %1$s</string>
     <string name="cd_color_swatch">Barva %1$s</string>
     <string name="cd_emoji_option">Emodži %1$s</string>

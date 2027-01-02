@@ -491,7 +491,6 @@
     <string name="settings_content_discovery_addons_list_subtitle">Instale, remova e ordene seus addons</string>
     <string name="settings_content_discovery_section_sources">Fontes</string>
     <string name="settings_content_discovery_section_home">Tela inicial</string>
-    <string name="settings_content_discovery_plugins_subtitle">Gerenciar repositórios e provedores de stream</string>
     <string name="settings_plugins">Plugins</string>
     <string name="settings_plugins_subtitle">Repositórios e provedores</string>
     <string name="settings_integration">Integrações</string>
@@ -1006,7 +1005,6 @@
     <string name="autoplay_threshold_min_sub">Ative se não houver marcação de créditos.</string>
     <string name="autoplay_scope_all">Todas as fontes</string>
     <string name="autoplay_scope_addons">Apenas addons instalados</string>
-    <string name="autoplay_scope_plugins">Apenas plugins ativos</string>
     <string name="autoplay_scope">Escopo da autorreprodução</string>
     <string name="autoplay_timeout_title">Tempo limite de seleção</string>
     <string name="autoplay_timeout_sub">Aguarde os addons antes de selecionar a fonte.</string>
@@ -1014,8 +1012,6 @@
     <string name="autoplay_timeout_unlimited">Ilimitado</string>
     <string name="autoplay_allowed_addons">Addons permitidos</string>
     <string name="autoplay_all_addons">Todos os addons instalados</string>
-    <string name="autoplay_allowed_plugins">Plugins permitidos</string>
-    <string name="autoplay_all_plugins">Todos os plugins ativos</string>
     <string name="autoplay_regex_placeholder">Nenhuma palavra definida. Ex: 4K|2160p|Remux</string>
     <string name="autoplay_regex_title">Filtro de palavras (Regex)</string>
     <string name="autoplay_no_items">Nenhum item disponível</string>
@@ -1024,7 +1020,6 @@
     <string name="autoplay_mode_regex_desc">Reproduza fonte que coincidir com as palavras-chave (Regex).</string>
     <string name="autoplay_scope_all_desc">Use tanto addons quanto plugins.</string>
     <string name="autoplay_scope_addons_desc">Considere apenas fontes de addons instalados.</string>
-    <string name="autoplay_scope_plugins_desc">Considere apenas fontes de plugins ativos.</string>
     <string name="autoplay_threshold_pct_desc">Exibir por porcentagem de reprodução sem marca de créditos.</string>
     <string name="autoplay_threshold_min_desc">Ative por tempo se não houver marcação de créditos.</string>
     <string name="autoplay_regex_matches">Filtre nome, descrição ou URL. Ex: 4K|Remux</string>
@@ -2405,51 +2400,9 @@
     <string name="sync_claim_pin_placeholder">Digite o PIN</string>
     <string name="sync_claim_linking">Vinculando\u2026</string>
 
-    <string name="plugin_readonly_notice">Usando plugins do perfil principal (somente leitura)</string>
-    <string name="plugin_repositories_section">Repositórios (%1$d)</string>
-    <string name="plugin_providers_section">Provedores (%1$d)</string>
-    <string name="plugin_title">Plugins</string>
     <string name="plugin_subtitle">Gerencie buscadores (scrapers) e provedores locais</string>
-    <string name="plugin_enable_plugins_title">Ativar provedores de plugin globalmente</string>
-    <string name="plugin_enable_plugins_subtitle">Utilizar provedores de plugin durante a busca de fontes de reprodução.</string>
-    <string name="plugin_group_by_repository_title">Agrupar provedores por repositório</string>
-    <string name="plugin_group_by_repository_subtitle">Na lista de fontes, exibir um provedor por repositório em vez de um por fonte individual.</string>
-    <string name="plugin_add_repository">Adicionar repositório</string>
-    <string name="plugin_add_btn">Adicionar</string>
-    <string name="plugin_manage_from_phone_title">Gerenciar pelo celular</string>
-    <string name="plugin_manage_from_phone_subtitle">Use o QR Code para gerenciar repositórios pelo celular</string>
-    <string name="plugin_qr_instruction">Escaneie com seu celular para gerenciar os repositórios</string>
-    <string name="plugin_qr_close">Fechar</string>
-    <string name="plugin_confirm_title">Confirmar alterações</string>
-    <string name="plugin_confirm_subtitle">Mudanças detectadas pelo celular:</string>
-    <string name="plugin_confirm_added">Adicionado:</string>
-    <string name="plugin_confirm_removed">Removido:</string>
-    <string name="plugin_confirm_no_changes">Nenhuma alteração detectada</string>
-    <string name="plugin_confirm_total">Total de repositórios: %1$d</string>
-    <string name="plugin_confirm_reject">Recusar</string>
-    <string name="plugin_confirm_confirm">Confirmar</string>
-    <string name="plugin_url_or_short_code_placeholder">URL ou código curto</string>
-    <string name="plugin_diagnostics_collapse">Diagnóstico (selecione para recolher)</string>
-    <string name="plugin_diagnostics_expand">Diagnóstico (selecione para expandir)</string>
-    <string name="plugin_risky_enable_title">Ativar provedor?</string>
-    <string name="plugin_risky_enable_message">%1$s é conhecido por causar falhas em alguns conteúdos. Deseja ativar mesmo assim?</string>
-    <string name="plugin_risky_enable_cancel">Cancelar</string>
-    <string name="plugin_risky_enable_confirm">Ativar</string>
-    <string name="plugin_updated_format">Atualizado: %1$s</string>
-    <string name="plugin_test_btn">Testar</string>
-    <string name="plugin_test_results">Resultados do Teste (%1$d fontes)</string>
-    <string name="plugin_and_more">... e mais %1$d</string>
-    <string name="plugin_providers_count">%1$d provedores</string>
     <string name="plugin_enabled">Ativado</string>
     <string name="plugin_disabled">Desativado</string>
-    <string name="plugin_no_repos">Nenhum repositório adicionado.\nAdicione um repositório para começar.</string>
-    <string name="plugin_error_invalid_url">Por favor, insira uma URL válida</string>
-    <string name="plugin_error_add_repo">Falha ao adicionar repositório: %1$s</string>
-    <string name="plugin_error_refresh">Falha ao atualizar: %1$s</string>
-    <string name="plugin_error_test">Falha no teste: %1$s</string>
-    <string name="plugin_test_no_results">Nenhum resultado encontrado</string>
-    <string name="plugin_test_found_streams">%1$d fontes encontradas</string>
-    <string name="plugin_version">Versão %1$s</string>
 
     <string name="profile_selection_title">Quem está assistindo?</string>
     <string name="profile_selection_subtitle">Selecione um perfil para continuar</string>
@@ -2588,13 +2541,6 @@
     <string name="error_server_ports_unavailable">Não foi possível iniciar o servidor. Todas as portas estão em uso.</string>
 
     <!-- Plugin errors -->
-    <string name="plugin_repo_added_with_providers">%1$s adicionado com %2$d provedores</string>
-    <string name="plugin_repo_removed">Repositório removido</string>
-    <string name="plugin_repo_refreshed">Repositório atualizado</string>
-    <string name="plugin_repo_delete_confirm_title">Excluir repositório?</string>
-    <string name="plugin_repo_delete_confirm_message">Tem certeza de que deseja excluí-lo?</string>
-    <string name="plugin_repo_delete_no">Não</string>
-    <string name="plugin_repo_delete_yes">Sim</string>
 
     <!-- Trakt errors -->
 
@@ -2669,12 +2615,9 @@
     <string name="cd_edit">Editar</string>
     <string name="cd_delete">Deletar</string>
     <string name="cd_qr_code">Código QR</string>
-    <string name="cd_add">Adicionar</string>
     <string name="cd_refresh">Atualizar</string>
     <string name="cd_remove">Remover</string>
     <string name="cd_preview">Pré-visualizar</string>
-    <string name="cd_test">Testar</string>
-    <string name="cd_enable_scraper">Ativar %1$s</string>
     <string name="cd_enable_addon">Ativar %1$s</string>
     <string name="cd_color_swatch">Cor %1$s</string>
     <string name="cd_emoji_option">Emoji %1$s</string>

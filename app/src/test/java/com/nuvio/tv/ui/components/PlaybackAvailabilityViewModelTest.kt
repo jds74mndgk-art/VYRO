@@ -2,8 +2,6 @@ package com.nuvio.tv.ui.components
 
 import androidx.lifecycle.viewModelScope
 import com.nuvio.tv.MainDispatcherRule
-import com.nuvio.tv.core.build.AppFeaturePolicy
-import com.nuvio.tv.data.local.PluginDataStore
 import com.nuvio.tv.data.mediaserver.ServerRepository
 import com.nuvio.tv.data.mediaserver.ServerStreams
 import com.nuvio.tv.data.mediaserver.ServersUiState
@@ -13,8 +11,6 @@ import com.nuvio.tv.core.usenet.UsenetIndexer
 import com.nuvio.tv.core.usenet.UsenetProvider
 import com.nuvio.tv.core.usenet.UsenetSourceConfiguration
 import com.nuvio.tv.core.usenet.UsenetSourceSettings
-import com.nuvio.tv.domain.model.PluginRepository
-import com.nuvio.tv.domain.model.ScraperInfo
 import com.nuvio.tv.domain.repository.AddonRepository
 import com.nuvio.tv.domain.repository.MetaRepository
 import io.mockk.coVerify
@@ -43,17 +39,9 @@ class PlaybackAvailabilityViewModelTest {
     @Test
     fun `source changes update availability without fetching metadata or executing sources`() = runTest {
         val addons = MutableStateFlow<List<Addon>>(emptyList())
-        val scrapers = MutableStateFlow<List<ScraperInfo>>(emptyList())
-        val pluginsEnabled = MutableStateFlow(true)
         val addonRepository = mockk<AddonRepository>()
-        val pluginDataStore = mockk<PluginDataStore>()
         val metaRepository = mockk<MetaRepository>()
         every { addonRepository.getInstalledAddons() } returns addons
-        every { pluginDataStore.scrapers } returns scrapers
-        every { pluginDataStore.repositories } returns flowOf(
-            listOf(PluginRepository(id = "repo", name = "Repository", url = "https://repo.example"))
-        )
-        every { pluginDataStore.pluginsEnabled } returns pluginsEnabled
         every { metaRepository.getCachedMeta(any(), any()) } returns null
         val usenetSettings = mockk<UsenetSourceSettings>()
         every { usenetSettings.snapshots } returns flowOf(0 to Result.success(UsenetSourceConfiguration()))
@@ -65,7 +53,6 @@ class PlaybackAvailabilityViewModelTest {
         }
         val viewModel = PlaybackAvailabilityViewModel(
             addonRepository,
-            pluginDataStore,
             metaRepository,
             usenetSettings,
             serverRepository,
@@ -91,18 +78,7 @@ class PlaybackAvailabilityViewModelTest {
             runCurrent()
             assertFalse(viewModel.availability.value.canStream("movie", "tt123"))
 
-            scrapers.value = listOf(ScraperInfo(
-                id = "scraper", name = "Scraper", description = "", version = "1", filename = "scraper.js",
-                supportedTypes = listOf("movie"), enabled = true, manifestEnabled = true, logo = null,
-                contentLanguage = emptyList(), repositoryId = "repo", formats = null
-            ))
-            runCurrent()
-            assertTrue(viewModel.availability.value.canStream("movie", "tt123") == AppFeaturePolicy.pluginsEnabled)
-            pluginsEnabled.value = false
-            runCurrent()
-            assertFalse(viewModel.availability.value.canStream("movie", "tt123"))
             addons.value = emptyList()
-            scrapers.value = emptyList()
             runCurrent()
             assertFalse(viewModel.availability.value.canStream("movie", "tt123"))
 
@@ -117,12 +93,8 @@ class PlaybackAvailabilityViewModelTest {
     @Test
     fun `ready usenet sources make movies playable and a failed read does not`() = runTest {
         val addonRepository = mockk<AddonRepository>()
-        val pluginDataStore = mockk<PluginDataStore>()
         val metaRepository = mockk<MetaRepository>()
         every { addonRepository.getInstalledAddons() } returns MutableStateFlow(emptyList())
-        every { pluginDataStore.scrapers } returns MutableStateFlow(emptyList())
-        every { pluginDataStore.repositories } returns flowOf(emptyList())
-        every { pluginDataStore.pluginsEnabled } returns MutableStateFlow(true)
         every { metaRepository.getCachedMeta(any(), any()) } returns null
         val ready = UsenetSourceConfiguration(enabled = true,
             providers = listOf(UsenetProvider(name = "News", host = "news.test")),
@@ -138,7 +110,7 @@ class PlaybackAvailabilityViewModelTest {
             every { canServe("movie", "server-item") } returns true
         }
         val viewModel = PlaybackAvailabilityViewModel(
-            addonRepository, pluginDataStore, metaRepository, usenetSettings, serverRepository, serverStreams
+            addonRepository, metaRepository, usenetSettings, serverRepository, serverStreams
         )
         try {
             backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) {

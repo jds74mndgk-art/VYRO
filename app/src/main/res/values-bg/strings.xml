@@ -468,7 +468,6 @@
     <string name="settings_layout">Оформление</string>
     <string name="settings_content_discovery">Съдържание и откриване</string>
     <string name="settings_content_discovery_subtitle">Добавки, плъгини, каталози и източници за откриване</string>
-    <string name="settings_content_discovery_plugins_subtitle">Управление на хранилища и доставчици на стрийминг</string>
     <string name="settings_plugins">Плъгини</string>
     <string name="settings_plugins_subtitle">Хранилища и доставчици</string>
     <string name="settings_integration">Интеграции</string>
@@ -898,7 +897,6 @@
     <string name="autoplay_threshold_min_sub">Резервна функция, когато няма времеви печат за завършване.</string>
     <string name="autoplay_scope_all">Всички източници</string>
     <string name="autoplay_scope_addons">Само инсталирани добавки</string>
-    <string name="autoplay_scope_plugins">Само активирани плъгини</string>
     <string name="autoplay_scope">Обхват на източника за автоматично възпроизвеждане</string>
     <string name="autoplay_timeout_title">Време за изчакване при избор на източник</string>
     <string name="autoplay_timeout_sub">Изчакайте времето за добавяне на добавки, преди да изберете.</string>
@@ -906,8 +904,6 @@
     <string name="autoplay_timeout_unlimited">Неограничен</string>
     <string name="autoplay_allowed_addons">Разрешени добавки</string>
     <string name="autoplay_all_addons">Всички инсталирани добавки</string>
-    <string name="autoplay_allowed_plugins">Разрешени плъгини</string>
-    <string name="autoplay_all_plugins">Всички активирани плъгини</string>
     <string name="autoplay_regex_placeholder">Няма зададен шаблон. Пример: 4K|2160p|Remux</string>
     <string name="autoplay_regex_title">Регулярен шаблон</string>
     <string name="autoplay_no_items">Няма налични артикули</string>
@@ -916,7 +912,6 @@
     <string name="autoplay_mode_regex_desc">Възпроизвеждане на първия източник, чийто текст съответства на вашия шаблон за регулярни изрази.</string>
     <string name="autoplay_scope_all_desc">Автоматичното възпроизвеждане може да използва както инсталирани добавки, така и активирани плъгини.</string>
     <string name="autoplay_scope_addons_desc">Автоматичното възпроизвеждане взема предвид само потоци, идващи от инсталираните ви добавки.</string>
-    <string name="autoplay_scope_plugins_desc">Автоматичното възпроизвеждане взема предвид само потоци, идващи от активирани плъгини.</string>
     <string name="autoplay_threshold_pct_desc">Показване по процент на възпроизвеждане, когато няма наличен времеви отпечатък за завършване.</string>
     <string name="autoplay_threshold_min_desc">Показване на този брой минути преди края на епизода, когато няма наличен времеви отпечатък за завършек.</string>
     <string name="autoplay_regex_matches">Съвпадения с името/заглавието/описанието/добавката/url адреса на източника. Пример: 4K|2160p|Remux</string>
@@ -2207,51 +2202,9 @@
     <string name="sync_claim_pin_placeholder">Въведете ПИН код</string>
     <string name="sync_claim_linking">Свързване\u2026</string>
     
-    <string name="plugin_readonly_notice">Използват се плъгините на основния профил и не могат да бъдат променяни</string>
-    <string name="plugin_repositories_section">Хранилища (%1$d)</string>
-    <string name="plugin_providers_section">Доставчици (%1$d)</string>
-    <string name="plugin_title">Плъгини</string>
     <string name="plugin_subtitle">Управление на локални скрепери и доставчици</string>
-    <string name="plugin_enable_plugins_title">Активиране на доставчиците на плъгини глобално</string>
-    <string name="plugin_enable_plugins_subtitle">Използване на доставчици на плъгини по време на откриване на поточно предаване</string>
-    <string name="plugin_group_by_repository_title">Групиране на доставчиците на плъгини по хранилище</string>
-    <string name="plugin_group_by_repository_subtitle">В „Източници“ се показва един доставчик на хранилище вместо един на източник</string>
-    <string name="plugin_add_repository">Добавяне на хранилище</string>
-    <string name="plugin_add_btn">Добавяне</string>
-    <string name="plugin_manage_from_phone_title">Управление от телефон</string>
-    <string name="plugin_manage_from_phone_subtitle">Сканирайте QR код, за да добавите или премахнете хранилища от телефона си</string>
-    <string name="plugin_qr_instruction">Сканирайте с телефона си, за да управлявате хранилища</string>
-    <string name="plugin_qr_close">Затвори</string>
-    <string name="plugin_confirm_title">Потвърждаване на промените в хранилището</string>
-    <string name="plugin_confirm_subtitle">Следните промени бяха направени от вашия телефон:</string>
-    <string name="plugin_confirm_added">Добавено:</string>
-    <string name="plugin_confirm_removed">Премахнато:</string>
-    <string name="plugin_confirm_no_changes">Не са открити промени</string>
-    <string name="plugin_confirm_total">Общо хранилища: %1$d</string>
-    <string name="plugin_confirm_reject">Отхвърляне</string>
-    <string name="plugin_confirm_confirm">Потвърди</string>
-    <string name="plugin_url_or_short_code_placeholder">URL адрес или кратък код</string>
-    <string name="plugin_diagnostics_collapse">Диагностика (докоснете, за да свиете)</string>
-    <string name="plugin_diagnostics_expand">Диагностика (докоснете, за да разгънете)</string>
-    <string name="plugin_risky_enable_title">Да се активира ли доставчикът?</string>
-    <string name="plugin_risky_enable_message">Известно е, че %1$s причинява сривове при някои видове съдържание. Да се активира ли въпреки това?</string>
-    <string name="plugin_risky_enable_cancel">Отказ</string>
-    <string name="plugin_risky_enable_confirm">Активиране</string>
-    <string name="plugin_updated_format">Актуализирано: %1$s</string>
-    <string name="plugin_test_btn">Тест</string>
-    <string name="plugin_test_results">Резултати от теста (%1$d източника)</string>
-    <string name="plugin_and_more">... и още %1$d</string>
-    <string name="plugin_providers_count">%1$d доставчици</string>
     <string name="plugin_enabled">Активирано</string>
     <string name="plugin_disabled">Деактивиран</string>
-    <string name="plugin_no_repos">Все още няма добавени хранилища.\nДобавете хранилище, за да започнете.</string>
-    <string name="plugin_error_invalid_url">Моля, въведете валиден URL адрес</string>
-    <string name="plugin_error_add_repo">Неуспешно добавяне на хранилище: %1$s</string>
-    <string name="plugin_error_refresh">Неуспешно обновяване: %1$s</string>
-    <string name="plugin_error_test">Тестът е неуспешен: %1$s</string>
-    <string name="plugin_test_no_results">Няма намерени резултати</string>
-    <string name="plugin_test_found_streams">Намерени са %1$d източника</string>
-    <string name="plugin_version">Версия %1$s</string>
     
     <string name="profile_selection_title">Кой гледа?</string>
     <string name="profile_selection_subtitle">Изберете профил, за да продължите</string>
@@ -2382,9 +2335,6 @@
     <string name="error_server_ports_unavailable">Сървърът не можа да се стартира. Всички портове са заети.</string>
 
 <!-- Plugin errors --> 
-    <string name="plugin_repo_added_with_providers">Добавен е %1$s с %2$d доставчици</string>
-    <string name="plugin_repo_removed">Хранилището е премахнато</string>
-    <string name="plugin_repo_refreshed">Хранилището е обновено</string>
 
 <!-- Trakt errors -->
     
@@ -2458,12 +2408,9 @@
     <string name="cd_edit">Редактиране</string>
     <string name="cd_delete">Изтриване</string>
     <string name="cd_qr_code">QR код</string>
-    <string name="cd_add">Добавяне</string>
     <string name="cd_refresh">Обновяване</string>
     <string name="cd_remove">Премахване</string>
     <string name="cd_preview">Преглед</string>
-    <string name="cd_test">Тест</string>
-    <string name="cd_enable_scraper">Активиране на %1$s</string>
     <string name="cd_enable_addon">Активиране на %1$s</string>
     <string name="cd_color_swatch">Цвят %1$s</string>
     <string name="cd_emoji_option">Емотикон %1$s</string>

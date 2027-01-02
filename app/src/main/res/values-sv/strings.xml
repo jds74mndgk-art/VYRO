@@ -269,7 +269,6 @@
     <string name="settings_layout">Layout</string>
     <string name="settings_content_discovery">Innehåll och upptäckt</string>
     <string name="settings_content_discovery_subtitle">Tillägg, insticksmoduler, kataloger och källor till nytt innehåll</string>
-    <string name="settings_content_discovery_plugins_subtitle">Hantera kodförråd och uppspelningskällor</string>
     <string name="settings_plugins">Insticksmoduler</string>
     <string name="settings_plugins_subtitle">Kodförråd och leverantörer</string>
     <string name="settings_integration">Integrationer</string>
@@ -603,7 +602,6 @@
     <string name="autoplay_threshold_min_sub">Reserv när ingen outro-tidsstämpel finns.</string>
     <string name="autoplay_scope_all">Alla källor</string>
     <string name="autoplay_scope_addons">Endast installerade tillägg</string>
-    <string name="autoplay_scope_plugins">Endast aktiverade insticksmoduler</string>
     <string name="autoplay_scope">Källomfång för automatisk uppspelning</string>
     <string name="autoplay_timeout_title">Tidsgräns för strömval</string>
     <string name="autoplay_timeout_sub">Väntetid för tillägg innan val görs.</string>
@@ -611,8 +609,6 @@
     <string name="autoplay_timeout_unlimited">Obegränsad</string>
     <string name="autoplay_allowed_addons">Tillåtna tillägg</string>
     <string name="autoplay_all_addons">Alla installerade tillägg</string>
-    <string name="autoplay_allowed_plugins">Tillåtna insticksmoduler</string>
-    <string name="autoplay_all_plugins">Alla aktiverade insticksmoduler</string>
     <string name="autoplay_regex_placeholder">Inget mönster inställt. Exempel: 4K|2160p|Remux</string>
     <string name="autoplay_regex_title">Regex-mönster</string>
     <string name="autoplay_no_items">Inga objekt tillgängliga</string>
@@ -621,7 +617,6 @@
     <string name="autoplay_mode_regex_desc">Spela första källan vars text matchar ditt regex-mönster.</string>
     <string name="autoplay_scope_all_desc">Automatisk uppspelning kan använda både installerade tillägg och aktiverade insticksmoduler.</string>
     <string name="autoplay_scope_addons_desc">Automatisk uppspelning använder bara strömmar från dina installerade tillägg.</string>
-    <string name="autoplay_scope_plugins_desc">Automatisk uppspelning använder bara strömmar från aktiverade insticksmoduler.</string>
     <string name="autoplay_threshold_pct_desc">Visa efter uppspelningsprocent när ingen outro-tidsstämpel finns tillgänglig.</string>
     <string name="autoplay_threshold_min_desc">Visa så här många minuter före avsnittets slut när ingen outro-tidsstämpel finns tillgänglig.</string>
     <string name="autoplay_regex_matches">Matchar mot strömnamn/titel/beskrivning/tillägg/url. Exempel: 4K|2160p|Remux</string>
@@ -1722,35 +1717,7 @@
     <string name="sync_claim_pin_placeholder">Ange PIN-kod</string>
 
     <!-- PluginScreen -->
-    <string name="plugin_readonly_notice">Den här profilen använder huvudprofilens insticksmoduler. Ändra dem i huvudprofilen.</string>
-    <string name="plugin_repositories_section">Kodförråd (%1$d)</string>
-    <string name="plugin_providers_section">Leverantörer (%1$d)</string>
-    <string name="plugin_title">Insticksmoduler</string>
     <string name="plugin_subtitle">Hantera lokala verktyg för strömsökning och strömleverantörer</string>
-    <string name="plugin_enable_plugins_title">Aktivera insticksmodulernas källor i hela appen</string>
-    <string name="plugin_enable_plugins_subtitle">Sök efter strömmar även bland insticksmodulernas källor</string>
-    <string name="plugin_group_by_repository_title">Gruppera insticksmodulernas källor efter kodförråd</string>
-    <string name="plugin_group_by_repository_subtitle">Visa en leverantör per kodförråd i vyn Strömmar i stället för en per källa</string>
-    <string name="plugin_add_repository">Lägg till kodförråd</string>
-    <string name="plugin_add_btn">Lägg till</string>
-    <string name="plugin_manage_from_phone_title">Hantera från telefon</string>
-    <string name="plugin_manage_from_phone_subtitle">Skanna QR-koden för att lägga till eller ta bort kodförråd från telefonen</string>
-    <string name="plugin_qr_instruction">Skanna med telefonen för att hantera kodförråd</string>
-    <string name="plugin_qr_close">Stäng</string>
-    <string name="plugin_confirm_title">Bekräfta ändringar av kodförråden</string>
-    <string name="plugin_confirm_subtitle">Följande ändringar gjordes från din telefon:</string>
-    <string name="plugin_confirm_added">Tillagda:</string>
-    <string name="plugin_confirm_removed">Borttagna:</string>
-    <string name="plugin_confirm_no_changes">Inga ändringar upptäckta</string>
-    <string name="plugin_confirm_total">Antal kodförråd: %1$d</string>
-    <string name="plugin_confirm_reject">Avvisa</string>
-    <string name="plugin_confirm_confirm">Bekräfta</string>
-    <string name="plugin_url_or_short_code_placeholder">Webbadress eller kortkod</string>
-    <string name="plugin_diagnostics_collapse">Diagnostik (tryck för att fälla ihop)</string>
-    <string name="plugin_diagnostics_expand">Diagnostik (tryck för att fälla ut)</string>
-    <string name="plugin_updated_format">Uppdaterad: %1$s</string>
-    <string name="plugin_test_btn">Testa</string>
-    <string name="plugin_test_results">Testresultat (%1$d strömmar)</string>
 
     <!-- ProfileSelectionScreen -->
     <string name="profile_selection_title">Vem tittar?</string>
@@ -1827,11 +1794,8 @@
     <string name="addon_catalogs_types">Kataloger: %1$d - Typer: %2$s</string>
 
     <!-- PluginScreen -->
-    <string name="plugin_and_more">... och %1$d till</string>
-    <string name="plugin_providers_count">%1$d leverantörer</string>
     <string name="plugin_enabled">Aktiverad</string>
     <string name="plugin_disabled">Inaktiverad</string>
-    <string name="plugin_no_repos">Inga kodförråd har lagts till än.\nLägg till ett kodförråd för att komma igång.</string>
 
     <!-- ProfileSettingsContent -->
     <string name="profile_edit_title_id">Redigera profil %1$d</string>
@@ -2917,26 +2881,8 @@
     <string name="error_network_required">Anslut till Wi-Fi eller Ethernet för att använda denna funktion</string>
     <string name="error_server_ports_unavailable">Kunde inte starta servern. Alla portar är upptagna.</string>
     <!-- Plugin errors -->
-    <string name="plugin_repo_added_with_providers">Lade till %1$s med %2$d leverantörer</string>
-    <string name="plugin_repo_removed">Kodförrådet har tagits bort</string>
-    <string name="plugin_repo_refreshed">Kodförrådet har uppdaterats</string>
-    <string name="plugin_repo_delete_confirm_title">Ta bort kodförrådet?</string>
-    <string name="plugin_repo_delete_confirm_message">Vill du ta bort det?</string>
-    <string name="plugin_repo_delete_no">Nej</string>
-    <string name="plugin_repo_delete_yes">Ja</string>
 
     <!-- Plugin errors -->
-    <string name="plugin_error_invalid_url">Ange en giltig URL</string>
-    <string name="plugin_error_add_repo">Det gick inte att lägga till kodförrådet: %1$s</string>
-    <string name="plugin_error_refresh">Det gick inte att uppdatera: %1$s</string>
-    <string name="plugin_error_test">Testet misslyckades: %1$s</string>
-    <string name="plugin_test_no_results">Inga resultat hittades</string>
-    <string name="plugin_test_found_streams">Hittade %1$d strömmar</string>
-    <string name="plugin_risky_enable_title">Aktivera leverantör?</string>
-    <string name="plugin_risky_enable_message">%1$s kan få appen att krascha för visst innehåll. Aktivera ändå?</string>
-    <string name="plugin_risky_enable_cancel">Avbryt</string>
-    <string name="plugin_risky_enable_confirm">Aktivera</string>
-    <string name="plugin_version">Version %1$s</string>
 
     <!-- Trakt errors -->
     <string name="trakt_error_code_expired">Enhetskoden har gått ut. Börja om.</string>
@@ -3029,12 +2975,9 @@
     <string name="cd_edit">Redigera</string>
     <string name="cd_delete">Radera</string>
     <string name="cd_qr_code">QR-kod</string>
-    <string name="cd_add">Lägg till</string>
     <string name="cd_refresh">Uppdatera</string>
     <string name="cd_remove">Ta bort</string>
     <string name="cd_preview">Förhandsvisning</string>
-    <string name="cd_test">Testa</string>
-    <string name="cd_enable_scraper">Aktivera %1$s</string>
     <string name="cd_enable_addon">Aktivera %1$s</string>
     <string name="cd_color_swatch">Färg %1$s</string>
     <string name="cd_emoji_option">Emoji %1$s</string>

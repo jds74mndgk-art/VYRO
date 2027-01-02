@@ -11,7 +11,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.nuvio.tv.core.build.AppFeaturePolicy
 import com.nuvio.tv.core.streams.PlaybackAvailability
 import com.nuvio.tv.core.usenet.UsenetSourceSettings
-import com.nuvio.tv.data.local.PluginDataStore
 import com.nuvio.tv.data.mediaserver.ServerRepository
 import com.nuvio.tv.data.mediaserver.ServerStreams
 import com.nuvio.tv.domain.repository.AddonRepository
@@ -33,25 +32,11 @@ internal val LocalPlaybackAvailability = compositionLocalOf { PlaybackAvailabili
 @HiltViewModel
 internal class PlaybackAvailabilityViewModel @Inject constructor(
     addonRepository: AddonRepository,
-    pluginDataStore: PluginDataStore,
     metaRepository: MetaRepository,
     usenetSettings: UsenetSourceSettings,
     serverRepository: ServerRepository,
     serverStreams: ServerStreams
 ) : ViewModel() {
-    private val enabledScrapers = if (AppFeaturePolicy.pluginsEnabled) {
-        combine(
-            pluginDataStore.scrapers,
-            pluginDataStore.repositories,
-            pluginDataStore.pluginsEnabled
-        ) { scrapers, repos, enabled ->
-            if (!enabled) return@combine emptyList()
-            val repoIds = repos.mapTo(HashSet(repos.size)) { it.id }
-            scrapers.filter { it.enabled && it.repositoryId in repoIds }
-        }
-    } else {
-        flowOf(emptyList())
-    }
 
     // Reading the settings decrypts them: keep it off the main thread, and only pass on changes.
     private val usenetReady = usenetSettings.snapshots.map { (_, result) -> result.getOrNull()?.ready == true }
@@ -59,13 +44,11 @@ internal class PlaybackAvailabilityViewModel @Inject constructor(
 
     val availability = combine(
         addonRepository.getInstalledAddons(),
-        enabledScrapers,
         serverRepository.uiState,
         usenetReady
-    ) { addons, scrapers, _, usenet ->
+    ) { addons, _, usenet ->
         PlaybackAvailability(
             addons,
-            scrapers,
             isLoaded = true,
             usenetReady = usenet,
             cachedMeta = metaRepository::getCachedMeta,

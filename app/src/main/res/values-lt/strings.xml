@@ -324,7 +324,6 @@
     <string name="autoplay_threshold_min_sub">Naudojama, kai nėra pabaigos kadrų (outro) laiko žymos.</string>
     <string name="autoplay_scope_all">Visi šaltiniai</string>
     <string name="autoplay_scope_addons">Tik įdiegti priedai</string>
-    <string name="autoplay_scope_plugins">Tik įjungti įskiepiai</string>
     <string name="autoplay_scope">Automatinio paleidimo šaltinių apimtis</string>
     <string name="autoplay_timeout_title">Srauto pasirinkimo laikas</string>
     <string name="autoplay_timeout_sub">Laukimo laikas priedams prieš pasirenkant.</string>
@@ -332,8 +331,6 @@
     <string name="autoplay_timeout_unlimited">Neribotas</string>
     <string name="autoplay_allowed_addons">Leidžiami priedai</string>
     <string name="autoplay_all_addons">Visi įdiegti priedai</string>
-    <string name="autoplay_allowed_plugins">Leidžiami įskiepiai</string>
-    <string name="autoplay_all_plugins">Visi įjungti įskiepiai</string>
     <string name="autoplay_regex_placeholder">Šablonas nenustatytas. Pavyzdys: 4K|2160p|Remux</string>
     <string name="autoplay_regex_title">Regex šablonas</string>
     <string name="autoplay_no_items">Elementų nėra</string>
@@ -342,7 +339,6 @@
     <string name="autoplay_mode_regex_desc">Paleisti pirmą šaltinį, kurio tekstas atitinka jūsų „Regex“ šabloną.</string>
     <string name="autoplay_scope_all_desc">Automatinis paleidimas gali naudoti tiek įdiegtus priedus, tiek įjungtus įskiepius.</string>
     <string name="autoplay_scope_addons_desc">Automatinis paleidimas atsižvelgia tik į srautus iš jūsų įdiegtų priedų.</string>
-    <string name="autoplay_scope_plugins_desc">Automatinis paleidimas atsižvelgia tik į srautus iš jūsų įjungtų įskiepių.</string>
     <string name="autoplay_threshold_pct_desc">Rodyti pagal atkūrimo procentą, kai pabaigos kadrų žymų nėra.</string>
     <string name="autoplay_threshold_min_desc">Rodyti likus tam tikram skaičiui minučių iki serijos pabaigos, kai pabaigos kadrų žymų nėra.</string>
     <string name="autoplay_regex_matches">Tikrinama pagal srauto pavadinimą/antraštę/aprašymą/priedą/URL. Pavyzdys: 4K|2160p|Remux</string>
@@ -852,28 +848,7 @@
     <string name="sync_claim_pin_placeholder">Įveskite PIN kodą</string>
 
     <!-- PluginScreen -->
-    <string name="plugin_readonly_notice">Naudojami pagrindinio profilio įskiepiai; jų pakeisti negalima</string>
-    <string name="plugin_repositories_section">Repozitorijos (%1$d)</string>
-    <string name="plugin_providers_section">Teikėjai (%1$d)</string>
-    <string name="plugin_title">Įskiepiai</string>
     <string name="plugin_subtitle">Tvarkykite vietinius paieškos įrankius ir teikėjus</string>
-    <string name="plugin_add_repository">Pridėti repozitoriją</string>
-    <string name="plugin_add_btn">Pridėti</string>
-    <string name="plugin_manage_from_phone_title">Valdyti iš telefono</string>
-    <string name="plugin_manage_from_phone_subtitle">Nuskenuokite QR kodą, kad pridėtumėte arba pašalintumėte repozitorijas telefonu</string>
-    <string name="plugin_qr_instruction">Nuskenuokite telefonu, kad tvarkytumėte repozitorijas</string>
-    <string name="plugin_qr_close">Uždaryti</string>
-    <string name="plugin_confirm_title">Patvirtinti repozitorijų pakeitimus</string>
-    <string name="plugin_confirm_subtitle">Padaryti šie pakeitimai:</string>
-    <string name="plugin_confirm_added">Pridėta:</string>
-    <string name="plugin_confirm_removed">Pašalinta:</string>
-    <string name="plugin_confirm_no_changes">Pakeitimų neaptikta</string>
-    <string name="plugin_confirm_total">Iš viso repozitorijų: %1$d</string>
-    <string name="plugin_confirm_reject">Atmesti</string>
-    <string name="plugin_confirm_confirm">Patvirtinti</string>
-    <string name="plugin_updated_format">Atnaujinta: %1$s</string>
-    <string name="plugin_test_btn">Testuoti</string>
-    <string name="plugin_test_results">Testo rezultatai (srautų: %1$d)</string>
 
     <!-- ProfileSelectionScreen -->
     <string name="profile_selection_title">Kas žiūri?</string>
@@ -943,11 +918,8 @@
     <string name="addon_catalogs_types">Katalogai: %1$d - Tipai: %2$s</string>
 
     <!-- PluginScreen -->
-    <string name="plugin_and_more">ir dar %1$d</string>
-    <string name="plugin_providers_count">Teikėjų: %1$d</string>
     <string name="plugin_enabled">Įjungta</string>
     <string name="plugin_disabled">Išjungta</string>
-    <string name="plugin_no_repos">Repozitorijų dar nepridėta.\nPridėkite repozitoriją, kad pradėtumėte.</string>
 
     <!-- ProfileSettingsContent -->
     <string name="profile_edit_title_id">Redaguoti profilį #%1$d</string>
@@ -1264,7 +1236,6 @@
     <string name="settings_experience">Naudojimo režimas</string>
     <string name="settings_content_discovery">Turinys ir atradimas</string>
     <string name="settings_content_discovery_subtitle">Priedai, įskiepiai, katalogai ir atradimo šaltiniai</string>
-    <string name="settings_content_discovery_plugins_subtitle">Tvarkyti repozitorijas ir srautų teikėjus</string>
     <string name="settings_tracking_title">Stebėjimas</string>
     <string name="settings_tracking_description">Prijunkite stebėjimo paslaugas ir pasirinkite, kuri naudojama bibliotekai ir „Tęsti žiūrėjimą“.</string>
     <string name="tracking_accounts_title">Paskyros</string>
@@ -2366,24 +2337,6 @@
     <string name="sync_generate_generating">Generuojama…</string>
     <string name="sync_generate_code_btn">Generuoti kodą</string>
     <string name="sync_claim_linking">Susiejama…</string>
-    <string name="plugin_enable_plugins_title">Įjungti įskiepių teikėjus visur</string>
-    <string name="plugin_enable_plugins_subtitle">Naudoti įskiepių teikėjus ieškant srautų</string>
-    <string name="plugin_group_by_repository_title">Grupuoti įskiepių teikėjus pagal repozitoriją</string>
-    <string name="plugin_group_by_repository_subtitle">Srautuose rodyti po vieną teikėją kiekvienai repozitorijai, o ne kiekvienam šaltiniui</string>
-    <string name="plugin_url_or_short_code_placeholder">URL arba trumpasis kodas</string>
-    <string name="plugin_diagnostics_collapse">Diagnostika (palieskite, kad suskleistumėte)</string>
-    <string name="plugin_diagnostics_expand">Diagnostika (palieskite, kad išskleistumėte)</string>
-    <string name="plugin_risky_enable_title">Įjungti teikėją?</string>
-    <string name="plugin_risky_enable_message">Žinoma, kad %1$s gali sukelti programos strigčių leidžiant tam tikrą turinį. Vis tiek įjungti?</string>
-    <string name="plugin_risky_enable_cancel">Atšaukti</string>
-    <string name="plugin_risky_enable_confirm">Įjungti</string>
-    <string name="plugin_error_invalid_url">Įveskite galiojantį URL</string>
-    <string name="plugin_error_add_repo">Nepavyko pridėti repozitorijos: %1$s</string>
-    <string name="plugin_error_refresh">Nepavyko atnaujinti: %1$s</string>
-    <string name="plugin_error_test">Testas nepavyko: %1$s</string>
-    <string name="plugin_test_no_results">Rezultatų nerasta</string>
-    <string name="plugin_test_found_streams">Rasta srautų: %1$d</string>
-    <string name="plugin_version">Versija %1$s</string>
     <string name="cast_detail_born">Gimė: %1$s</string>
     <string name="cast_detail_born_died">Gimė: %1$s — †%2$s</string>
     <string name="cast_detail_age">amžius: %1$d</string>
@@ -2416,9 +2369,6 @@
     <string name="discover_disabled_subtitle">Įjunkite skiltį „Atrasti“ išdėstymo nustatymuose</string>
     <string name="error_network_required">Norėdami naudoti šią funkciją, prisijunkite prie „Wi-Fi“ arba eterneto tinklo</string>
     <string name="error_server_ports_unavailable">Nepavyko paleisti serverio. Visi prievadai užimti.</string>
-    <string name="plugin_repo_added_with_providers">Pridėta %1$s, teikėjų: %2$d</string>
-    <string name="plugin_repo_removed">Repozitorija pašalinta</string>
-    <string name="plugin_repo_refreshed">Repozitorija atnaujinta</string>
     <string name="trakt_error_code_expired">Įrenginio kodas nebegalioja. Pradėkite iš naujo.</string>
     <string name="trakt_error_code_used">Įrenginio kodas jau panaudotas. Pradėkite iš naujo.</string>
     <string name="trakt_error_denied">„Trakt“ prieiga nesuteikta.</string>
@@ -2475,12 +2425,9 @@
     <string name="cd_edit">Redaguoti</string>
     <string name="cd_delete">Ištrinti</string>
     <string name="cd_qr_code">QR kodas</string>
-    <string name="cd_add">Pridėti</string>
     <string name="cd_refresh">Atnaujinti</string>
     <string name="cd_remove">Pašalinti</string>
     <string name="cd_preview">Peržiūra</string>
-    <string name="cd_test">Testuoti</string>
-    <string name="cd_enable_scraper">Įjungti %1$s</string>
     <string name="cd_enable_addon">Įjungti %1$s</string>
     <string name="cd_color_swatch">Spalva %1$s</string>
     <string name="cd_emoji_option">Jaustukas %1$s</string>

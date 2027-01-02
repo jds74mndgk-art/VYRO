@@ -491,7 +491,6 @@
     <string name="settings_content_discovery_addons_list_subtitle">アドオンのインストール、削除、並べ替え</string>
     <string name="settings_content_discovery_section_sources">ソース</string>
     <string name="settings_content_discovery_section_home">ホーム</string>
-    <string name="settings_content_discovery_plugins_subtitle">リポジトリとストリームプロバイダーを管理</string>
     <string name="settings_plugins">プラグイン</string>
     <string name="settings_plugins_subtitle">リポジトリとプロバイダー</string>
     <string name="settings_integration">連携</string>
@@ -1006,7 +1005,6 @@
     <string name="autoplay_threshold_min_sub">アウトロのタイムスタンプがない場合のフォールバック</string>
     <string name="autoplay_scope_all">すべてのソース</string>
     <string name="autoplay_scope_addons">インストール済みアドオンのみ</string>
-    <string name="autoplay_scope_plugins">有効なプラグインのみ</string>
     <string name="autoplay_scope">自動再生ソースの範囲</string>
     <string name="autoplay_timeout_title">ストリーム選択タイムアウト</string>
     <string name="autoplay_timeout_sub">選択前のアドオン待機時間</string>
@@ -1014,8 +1012,6 @@
     <string name="autoplay_timeout_unlimited">無制限</string>
     <string name="autoplay_allowed_addons">許可するアドオン</string>
     <string name="autoplay_all_addons">インストール済みのすべてのアドオン</string>
-    <string name="autoplay_allowed_plugins">許可するプラグイン</string>
-    <string name="autoplay_all_plugins">有効なすべてのプラグイン</string>
     <string name="autoplay_regex_placeholder">パターンが設定されていません。例: 4K|2160p|Remux</string>
     <string name="autoplay_regex_title">正規表現パターン</string>
     <string name="autoplay_no_items">利用可能なアイテムがありません</string>
@@ -1024,7 +1020,6 @@
     <string name="autoplay_mode_regex_desc">正規表現パターンに一致する最初のソースを再生</string>
     <string name="autoplay_scope_all_desc">自動再生はインストール済みアドオンと有効なプラグインの両方を使用できます</string>
     <string name="autoplay_scope_addons_desc">自動再生はインストール済みアドオンのストリームのみを対象とします</string>
-    <string name="autoplay_scope_plugins_desc">自動再生は有効なプラグインのストリームのみを対象とします</string>
     <string name="autoplay_threshold_pct_desc">アウトロのタイムスタンプがない場合、再生パーセントで表示</string>
     <string name="autoplay_threshold_min_desc">アウトロのタイムスタンプがない場合、エピソード終了のこの分数前に表示</string>
     <string name="autoplay_regex_matches">ストリーム名/タイトル/説明/アドオン/URLに対してマッチング。例: 4K|2160p|Remux</string>
@@ -2405,51 +2400,9 @@
     <string name="sync_claim_pin_placeholder">PINを入力</string>
     <string name="sync_claim_linking">リンク中\u2026</string>
 
-    <string name="plugin_readonly_notice">プライマリプロフィールのプラグインを使用しており、変更できません</string>
-    <string name="plugin_repositories_section">リポジトリ (%1$d)</string>
-    <string name="plugin_providers_section">プロバイダー (%1$d)</string>
-    <string name="plugin_title">プラグイン</string>
     <string name="plugin_subtitle">ローカルスクレイパーとプロバイダーを管理</string>
-    <string name="plugin_enable_plugins_title">プラグインプロバイダーをグローバルに有効にする</string>
-    <string name="plugin_enable_plugins_subtitle">ストリーム検出中にプラグインプロバイダーを使用</string>
-    <string name="plugin_group_by_repository_title">プラグインプロバイダーをリポジトリ別にグループ化</string>
-    <string name="plugin_group_by_repository_subtitle">ストリームで、ソースごとではなくリポジトリごとに1つのプロバイダーを表示</string>
-    <string name="plugin_add_repository">リポジトリを追加</string>
-    <string name="plugin_add_btn">追加</string>
-    <string name="plugin_manage_from_phone_title">スマートフォンから管理</string>
-    <string name="plugin_manage_from_phone_subtitle">QRコードをスキャンしてスマートフォンからリポジトリを追加・削除</string>
-    <string name="plugin_qr_instruction">スマートフォンでスキャンしてリポジトリを管理</string>
-    <string name="plugin_qr_close">閉じる</string>
-    <string name="plugin_confirm_title">リポジトリの変更を確認</string>
-    <string name="plugin_confirm_subtitle">スマートフォンから以下の変更が行われました:</string>
-    <string name="plugin_confirm_added">追加:</string>
-    <string name="plugin_confirm_removed">削除:</string>
-    <string name="plugin_confirm_no_changes">変更は検出されませんでした</string>
-    <string name="plugin_confirm_total">リポジトリの合計: %1$d</string>
-    <string name="plugin_confirm_reject">拒否</string>
-    <string name="plugin_confirm_confirm">確認</string>
-    <string name="plugin_url_or_short_code_placeholder">URLまたはショートコード</string>
-    <string name="plugin_diagnostics_collapse">診断(タップで折りたたむ)</string>
-    <string name="plugin_diagnostics_expand">診断(タップで展開)</string>
-    <string name="plugin_risky_enable_title">プロバイダーを有効にしますか？</string>
-    <string name="plugin_risky_enable_message">%1$sは一部のコンテンツでクラッシュを引き起こすことが知られています。それでも有効にしますか？</string>
-    <string name="plugin_risky_enable_cancel">キャンセル</string>
-    <string name="plugin_risky_enable_confirm">有効にする</string>
-    <string name="plugin_updated_format">更新: %1$s</string>
-    <string name="plugin_test_btn">テスト</string>
-    <string name="plugin_test_results">テスト結果 (%1$dストリーム)</string>
-    <string name="plugin_and_more">... あと%1$d件</string>
-    <string name="plugin_providers_count">%1$dプロバイダー</string>
     <string name="plugin_enabled">有効</string>
     <string name="plugin_disabled">無効</string>
-    <string name="plugin_no_repos">リポジトリはまだ追加されていません。\nリポジトリを追加して始めましょう</string>
-    <string name="plugin_error_invalid_url">有効なURLを入力してください</string>
-    <string name="plugin_error_add_repo">リポジトリの追加に失敗しました: %1$s</string>
-    <string name="plugin_error_refresh">更新に失敗しました: %1$s</string>
-    <string name="plugin_error_test">テストに失敗しました: %1$s</string>
-    <string name="plugin_test_no_results">結果が見つかりません</string>
-    <string name="plugin_test_found_streams">%1$d個のストリームが見つかりました</string>
-    <string name="plugin_version">バージョン %1$s</string>
 
     <string name="profile_selection_title">誰が視聴しますか？</string>
     <string name="profile_selection_subtitle">続けるプロフィールを選択</string>
@@ -2588,13 +2541,6 @@
     <string name="error_server_ports_unavailable">サーバーを起動できませんでした。すべてのポートが使用中です。</string>
 
     <!-- Plugin errors -->
-    <string name="plugin_repo_added_with_providers">%1$s を %2$d 個のプロバイダーと共に追加しました</string>
-    <string name="plugin_repo_removed">リポジトリを削除しました</string>
-    <string name="plugin_repo_refreshed">リポジトリを更新しました</string>
-    <string name="plugin_repo_delete_confirm_title">リポジトリを削除しますか？</string>
-    <string name="plugin_repo_delete_confirm_message">本当に削除しますか？</string>
-    <string name="plugin_repo_delete_no">いいえ</string>
-    <string name="plugin_repo_delete_yes">はい</string>
 
     <!-- Trakt errors -->
 
@@ -2669,12 +2615,9 @@
     <string name="cd_edit">編集</string>
     <string name="cd_delete">削除</string>
     <string name="cd_qr_code">QRコード</string>
-    <string name="cd_add">追加</string>
     <string name="cd_refresh">更新</string>
     <string name="cd_remove">削除</string>
     <string name="cd_preview">プレビュー</string>
-    <string name="cd_test">テスト</string>
-    <string name="cd_enable_scraper">%1$sを有効にする</string>
     <string name="cd_enable_addon">%1$sを有効にする</string>
     <string name="cd_color_swatch">色 %1$s</string>
     <string name="cd_emoji_option">絵文字 %1$s</string>

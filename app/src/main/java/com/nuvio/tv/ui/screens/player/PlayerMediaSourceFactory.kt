@@ -144,7 +144,6 @@ internal class PlayerMediaSourceFactory(private val context: Context) {
     private val playbackHttpClient by lazy {
         val http1Client = PlayerPlaybackNetworking.playbackHttpClient.newBuilder()
             .socketFactory(NoDelaySocketFactory)
-            .cookieJar(NuvioApplication.extensionCookieJar)
             .let { NuvioExoPlayerPerformanceHelper.applyNetworkOptimizations(it) }
             .build()
         PlayerPlaybackNetworking.withHttp2On426Fallback(http1Client)

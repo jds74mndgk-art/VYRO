@@ -232,7 +232,6 @@ private fun SyncOverviewCard(overview: SyncOverview) {
                     horizontalArrangement = Arrangement.SpaceEvenly
                 ) {
                     ProfileStatValue(overview.totalAddons, stringResource(R.string.account_stat_addons))
-                    ProfileStatValue(overview.totalPlugins, stringResource(R.string.account_stat_plugins))
                     ProfileStatValue(overview.totalLibrary, stringResource(R.string.account_stat_library))
                     ProfileStatValue(overview.totalWatchProgress, stringResource(R.string.account_stat_progress))
                     ProfileStatValue(overview.totalWatchedItems, stringResource(R.string.account_stat_watched))

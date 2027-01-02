@@ -474,7 +474,6 @@
     <string name="settings_layout">Düzen</string>
     <string name="settings_content_discovery">İçerik ve Keşif</string>
     <string name="settings_content_discovery_subtitle">Eklentiler, eklenti paketleri, kataloglar ve içerik bulma kaynakları</string>
-    <string name="settings_content_discovery_plugins_subtitle">Depoları ve yayın sağlayıcılarını yönetin</string>
     <string name="settings_plugins">Uzantılar</string>
     <string name="settings_plugins_subtitle">Depolar ve sağlayıcılar</string>
     <string name="settings_integration">Entegrasyonlar</string>
@@ -971,7 +970,6 @@
     <string name="autoplay_threshold_min_sub">Bitiş zaman damgası olmadığında kullanılacak alternatif süre.</string>
     <string name="autoplay_scope_all">Tüm kaynaklar</string>
     <string name="autoplay_scope_addons">Yalnızca kurulu eklentiler</string>
-    <string name="autoplay_scope_plugins">Yalnızca etkin uzantılar</string>
     <string name="autoplay_scope">Otomatik Oynatma Kaynak Kapsamı</string>
     <string name="autoplay_timeout_title">Kaynak Seçim Zaman Aşımı</string>
     <string name="autoplay_timeout_sub">Seçim yapılmadan önce eklentiler için beklenecek süre.</string>
@@ -979,8 +977,6 @@
     <string name="autoplay_timeout_unlimited">Sınırsız</string>
     <string name="autoplay_allowed_addons">İzin Verilen Eklentiler</string>
     <string name="autoplay_all_addons">Tüm kurulu eklentiler</string>
-    <string name="autoplay_allowed_plugins">İzin Verilen Uzantılar</string>
-    <string name="autoplay_all_plugins">Tüm etkin uzantılar</string>
     <string name="autoplay_regex_placeholder">Desen ayarlanmadı. Örnek: 4K|2160p|Remux</string>
     <string name="autoplay_regex_title">Regex Deseni</string>
     <string name="autoplay_no_items">Öğe bulunamadı</string>
@@ -989,7 +985,6 @@
     <string name="autoplay_mode_regex_desc">Metni regex deseninizle eşleşen ilk kaynağı oynat.</string>
     <string name="autoplay_scope_all_desc">Otomatik oynatma, hem kurulu eklentileri hem de etkin uzantıları kullanabilir.</string>
     <string name="autoplay_scope_addons_desc">Otomatik oynatma yalnızca kurulu eklentilerinizden gelen yayınları dikkate alır.</string>
-    <string name="autoplay_scope_plugins_desc">Otomatik oynatma yalnızca etkin uzantılarınızdan gelen yayınları dikkate alır.</string>
     <string name="autoplay_threshold_pct_desc">Bitiş zaman damgası mevcut olmadığında yüzdeye göre göster.</string>
     <string name="autoplay_threshold_min_desc">Bitiş zaman damgası mevcut olmadığında bölümün bitmesine bu kadar dakika kala göster.</string>
     <string name="autoplay_regex_matches">Yayın adı/başlık/açıklama/eklenti/url ile eşleşir. Örnek: 4K|2160p|Remux</string>
@@ -2307,39 +2302,7 @@
     <string name="sync_claim_pin_placeholder">PIN numarasını gir</string>
 
     <!-- PluginScreen -->
-    <string name="plugin_readonly_notice">Birincil profilin uzantıları eşleştirildi. Başka değişiklik yapmanız kısıtlanmıştır</string>
-    <string name="plugin_repositories_section">Depolar (%1$d)</string>
-    <string name="plugin_providers_section">Sağlayıcılar (%1$d)</string>
-    <string name="plugin_title">Uzantılar</string>
     <string name="plugin_subtitle">Sağlayıcıları ve bağımsız geliştirici depolarını yönet</string>
-    <string name="plugin_add_repository">Depo ekle</string>
-    <string name="plugin_add_btn">Ekle</string>
-    <string name="plugin_manage_from_phone_title">Telefondan Yönet</string>
-    <string name="plugin_manage_from_phone_subtitle">Yeni bir uzantı deposu eklemek ya da silmek için telefondan kodu tarayın</string>
-    <string name="plugin_qr_instruction">Depoları yönetmek için bu adresi açıp kontrol edin</string>
-    <string name="plugin_qr_close">Kapat</string>
-    <string name="plugin_confirm_title">Depo Değişikliklerini Uygula</string>
-    <string name="plugin_confirm_subtitle">Telefon aracılığıyla aşağıdaki eşitleme başlatıldı:</string>
-    <string name="plugin_confirm_added">Gelenler:</string>
-    <string name="plugin_confirm_removed">Silinenler:</string>
-    <string name="plugin_confirm_no_changes">Durum: Güncel</string>
-    <string name="plugin_confirm_total">Listeye kayıtlı toplam depo: %1$d</string>
-    <string name="plugin_confirm_reject">Reddet</string>
-    <string name="plugin_confirm_confirm">Tamam, Uygula</string>
-    <string name="plugin_url_or_short_code_placeholder">URL veya kısa kod</string>
-    <string name="plugin_diagnostics_collapse">Tanılama (daraltmak için seçin)</string>
-    <string name="plugin_diagnostics_expand">Tanılama (genişletmek için seçin)</string>
-    <string name="plugin_risky_enable_title">Sağlayıcı etkinleştirilsin mi?</string>
-    <string name="plugin_risky_enable_message">%1$s bazı içeriklerde çökmeye yol açabileceği bilinmektedir. Yine de etkinleştirmek istiyor musunuz?</string>
-    <string name="plugin_risky_enable_cancel">İptal</string>
-    <string name="plugin_risky_enable_confirm">Etkinleştir</string>
-    <string name="plugin_updated_format">Güncellenme: %1$s</string>
-    <string name="plugin_test_btn">Test Et</string>
-    <string name="plugin_test_results">Deneme Sonucu (%1$d Bağlantı bulundu)</string>
-    <string name="plugin_enable_plugins_title">Uzantı sağlayıcılarını etkinleştir</string>
-    <string name="plugin_enable_plugins_subtitle">Yayın keşfinde uzantı sağlayıcılarını kullan</string>
-    <string name="plugin_group_by_repository_title">Uzantıları depoya göre gruplandır</string>
-    <string name="plugin_group_by_repository_subtitle">Yayınlarda kaynak başına değil depo başına bir sağlayıcı göster</string>
 
     <!-- ProfileSelectionScreen -->
     <string name="profile_selection_title">Kim izliyor?</string>
@@ -2418,11 +2381,8 @@
     <string name="addon_catalogs_types">%1$d Katalog | Tür: %2$s</string>
 
     <!-- PluginScreen -->
-    <string name="plugin_and_more">... ve %1$d daha</string>
-    <string name="plugin_providers_count">%1$d sağlayıcı</string>
     <string name="plugin_enabled">Etkin</string>
     <string name="plugin_disabled">Devre Dışı</string>
-    <string name="plugin_no_repos">Henüz depo eklenmedi.\nBaşlamak için bir depo ekleyin.</string>
 
     <!-- ProfileSettingsContent -->
     <string name="profile_edit_title_id">Profili Düzenle: %1$d</string>
@@ -2716,19 +2676,6 @@
     <string name="error_server_ports_unavailable">Sunucu başlatılamadı. Tüm portlar kullanımda.</string>
 
     <!-- Plugin errors -->
-    <string name="plugin_error_invalid_url">Lütfen geçerli bir URL girin</string>
-    <string name="plugin_error_add_repo">Depo eklenemedi: %1$s</string>
-    <string name="plugin_error_refresh">Yenilenemedi: %1$s</string>
-    <string name="plugin_error_test">Test başarısız: %1$s</string>
-    <string name="plugin_test_no_results">Sonuç bulunamadı</string>
-    <string name="plugin_test_found_streams">%1$d yayın bulundu</string>
-    <string name="plugin_repo_added_with_providers">%1$s, %2$d sağlayıcı ile eklendi</string>
-    <string name="plugin_repo_removed">Uzantı deposu kaldırıldı</string>
-    <string name="plugin_repo_refreshed">Uzantı deposu yenilendi</string>
-    <string name="plugin_repo_delete_confirm_title">Depo silinsin mi?</string>
-    <string name="plugin_repo_delete_confirm_message">Silmek istediğinizden emin misiniz?</string>
-    <string name="plugin_repo_delete_no">Hayır</string>
-    <string name="plugin_repo_delete_yes">Evet</string>
 
     <!-- Trakt errors -->
     <string name="trakt_error_code_expired">Cihaz kodunun süresi doldu. Yeniden başlayın.</string>
@@ -2786,7 +2733,6 @@
     <string name="subtitle_style_weight">Kalınlık</string>
 
     <!-- Plugin screen -->
-    <string name="plugin_version">Sürüm %1$s</string>
 
     <!-- Stream screen -->
     <string name="stream_episode_label">S%1$d B%2$d</string>
@@ -2824,12 +2770,9 @@
     <string name="cd_edit">Düzenle</string>
     <string name="cd_delete">Sil</string>
     <string name="cd_qr_code">QR kod</string>
-    <string name="cd_add">Ekle</string>
     <string name="cd_refresh">Yenile</string>
     <string name="cd_remove">Kaldır</string>
     <string name="cd_preview">Önizle</string>
-    <string name="cd_test">Test et</string>
-    <string name="cd_enable_scraper">%1$s sağlayıcısını etkinleştir</string>
     <string name="cd_enable_addon">%1$s eklentisini etkinleştir</string>
     <string name="cd_color_swatch">Renk %1$s</string>
     <string name="cd_emoji_option">Emoji %1$s</string>

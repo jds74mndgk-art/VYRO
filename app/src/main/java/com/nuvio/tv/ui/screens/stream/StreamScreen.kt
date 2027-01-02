@@ -214,11 +214,9 @@ fun StreamScreen(
             context.startActivity(browserIntent)
         }.isSuccess
         if (!openedInBrowser) {
-            // The external player records the provider after its own launch succeeds.
             launchExternalPlayer(playbackInfo)
             return true
         }
-        viewModel.rememberPlayedPlugin(playbackInfo.bingeGroup)
         return true
     }
 
@@ -1283,7 +1281,6 @@ private fun StreamsList(
                 modifier = Modifier.padding(vertical = NuvioTheme.spacing.xs),
                 verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)
             ) {
-                StreamProviderHeader(streamProviderHeader(stream, streams.getOrNull(index - 1)))
                 StreamCard(
                     stream = stream,
                     showFileSizeBadges = showFileSizeBadges,
@@ -1312,20 +1309,6 @@ private fun StreamsList(
                 )
             }
         }
-    }
-}
-
-@Composable
-private fun StreamProviderHeader(sourceName: String?) {
-    sourceName?.let { sourceName ->
-        Text(
-            text = sourceName,
-            modifier = Modifier.padding(start = NuvioTheme.spacing.lg),
-            style = MaterialTheme.typography.labelSmall.copy(
-                textDirection = sourceName.contentTextDirection()
-            ),
-            color = NuvioTheme.extendedColors.textSecondary
-        )
     }
 }
 

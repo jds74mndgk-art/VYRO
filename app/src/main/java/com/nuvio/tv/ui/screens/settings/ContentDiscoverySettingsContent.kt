@@ -35,10 +35,8 @@ import com.nuvio.tv.R
 @Composable
 internal fun ContentDiscoverySettingsContent(
     onNavigateToAddons: () -> Unit,
-    onNavigateToPlugins: () -> Unit,
     onNavigateToCatalogOrder: () -> Unit,
     onNavigateToCollections: () -> Unit,
-    showPlugins: Boolean,
     showCatalogOrder: Boolean,
     showCollections: Boolean,
     initialFocusRequester: FocusRequester?
@@ -74,10 +72,6 @@ internal fun ContentDiscoverySettingsContent(
                 returnFocusRow = ADDONS_ROW
                 onNavigateToAddons()
             },
-            onNavigateToPlugins = {
-                returnFocusRow = PLUGINS_ROW
-                onNavigateToPlugins()
-            },
             onNavigateToCatalogOrder = {
                 returnFocusRow = CATALOG_ORDER_ROW
                 onNavigateToCatalogOrder()
@@ -94,13 +88,11 @@ internal fun ContentDiscoverySettingsContent(
                 returnFocusRow = AIOSTREAMS_ROW
                 serverPage = AIOSTREAMS_PAGE
             },
-            showPlugins = showPlugins,
             showCatalogOrder = showCatalogOrder,
             showCollections = showCollections,
             initialFocusRequester = initialFocusRequester,
             returnFocusRow = when (returnFocusRow) {
                 ADDONS_ROW -> returnFocusRow
-                PLUGINS_ROW -> returnFocusRow.takeIf { showPlugins }
                 CATALOG_ORDER_ROW -> returnFocusRow.takeIf { showCatalogOrder }
                 COLLECTIONS_ROW -> returnFocusRow.takeIf { showCollections }
                 else -> null
@@ -125,12 +117,10 @@ internal fun ContentDiscoverySettingsContent(
 @Composable
 private fun ContentDiscoveryHub(
     onNavigateToAddons: () -> Unit,
-    onNavigateToPlugins: () -> Unit,
     onNavigateToCatalogOrder: () -> Unit,
     onNavigateToCollections: () -> Unit,
     onNavigateToServers: () -> Unit,
     onNavigateToAioStreams: () -> Unit,
-    showPlugins: Boolean,
     showCatalogOrder: Boolean,
     showCollections: Boolean,
     initialFocusRequester: FocusRequester?,
@@ -182,15 +172,6 @@ private fun ContentDiscoveryHub(
                     leadingIcon = Icons.Default.Dns,
                     modifier = Modifier.focusRequester(serversFocusRequester)
                 )
-                if (showPlugins) {
-                    SettingsActionRow(
-                        title = stringResource(R.string.plugin_title),
-                        subtitle = stringResource(R.string.settings_content_discovery_plugins_subtitle),
-                        onClick = onNavigateToPlugins,
-                        leadingIcon = Icons.Default.Power,
-                        modifier = rowModifier(PLUGINS_ROW)
-                    )
-                }
             }
             if (showCatalogOrder || showCollections) {
                 SettingsGroupCard(
@@ -227,6 +208,5 @@ private const val AIOSTREAMS_PAGE = "aiostreams"
 private const val AIOSTREAMS_ROW = "aiostreams"
 private const val SERVERS_ROW = "servers"
 private const val ADDONS_ROW = "addons"
-private const val PLUGINS_ROW = "plugins"
 private const val CATALOG_ORDER_ROW = "catalog_order"
 private const val COLLECTIONS_ROW = "collections"

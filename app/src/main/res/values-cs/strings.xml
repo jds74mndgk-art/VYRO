@@ -392,7 +392,6 @@
     <string name="settings_layout">Rozvržení</string>
     <string name="settings_content_discovery">Obsah a objevování</string>
     <string name="settings_content_discovery_subtitle">Doplňky, pluginy, katalogy a zdroje objevování</string>
-    <string name="settings_content_discovery_plugins_subtitle">Spravovat repozitáře a poskytovatele streamů</string>
     <string name="settings_plugins">Pluginy</string>
     <string name="settings_plugins_subtitle">Repozitáře a poskytovatelé</string>
     <string name="settings_integration">Integrace</string>
@@ -736,7 +735,6 @@
     <string name="autoplay_threshold_min_sub">Náhradní řešení, když není k dispozici časová značka outra.</string>
     <string name="autoplay_scope_all">Všechny zdroje</string>
     <string name="autoplay_scope_addons">Pouze nainstalované doplňky</string>
-    <string name="autoplay_scope_plugins">Pouze povolené pluginy</string>
     <string name="autoplay_scope">Rozsah zdrojů pro automatické přehrávání</string>
     <string name="autoplay_timeout_title">Časový limit výběru streamu</string>
     <string name="autoplay_timeout_sub">Doba čekání na doplňky před výběrem.</string>
@@ -744,8 +742,6 @@
     <string name="autoplay_timeout_unlimited">Neomezeně</string>
     <string name="autoplay_allowed_addons">Povolené doplňky</string>
     <string name="autoplay_all_addons">Všechny nainstalované doplňky</string>
-    <string name="autoplay_allowed_plugins">Povolené pluginy</string>
-    <string name="autoplay_all_plugins">Všechny povolené pluginy</string>
     <string name="autoplay_regex_placeholder">Není nastaven žádný vzor. Příklad: 4K|2160p|Remux</string>
     <string name="autoplay_regex_title">Vzor regex</string>
     <string name="autoplay_no_items">Žádné položky nejsou k dispozici</string>
@@ -754,7 +750,6 @@
     <string name="autoplay_mode_regex_desc">Přehrát první zdroj, jehož text odpovídá vašemu vzoru regex.</string>
     <string name="autoplay_scope_all_desc">Automatické přehrávání může používat jak nainstalované doplňky, tak povolené pluginy.</string>
     <string name="autoplay_scope_addons_desc">Automatické přehrávání bere v úvahu pouze streamy pocházející z vašich nainstalovaných doplňků.</string>
-    <string name="autoplay_scope_plugins_desc">Automatické přehrávání bere v úvahu pouze streamy pocházející z povolených pluginů.</string>
     <string name="autoplay_threshold_pct_desc">Zobrazit podle procenta přehrávání, když není k dispozici časová značka outra.</string>
     <string name="autoplay_threshold_min_desc">Zobrazit tolik minut před koncem epizody, když není k dispozici časová značka outra.</string>
     <string name="autoplay_regex_matches">Porovnává se s názvem streamu/titulkem/popisem/doplňkem/url. Příklad: 4K|2160p|Remux</string>
@@ -1781,51 +1776,9 @@
     <string name="sync_claim_pin_placeholder">Zadejte PIN</string>
     <string name="sync_claim_linking">Propojování…</string>
 
-    <string name="plugin_readonly_notice">Používá pluginy primárního profilu a nelze je změnit</string>
-    <string name="plugin_repositories_section">Repozitáře (%1$d)</string>
-    <string name="plugin_providers_section">Poskytovatelé (%1$d)</string>
-    <string name="plugin_title">Pluginy</string>
     <string name="plugin_subtitle">Spravovat místní scrapers a poskytovatele</string>
-    <string name="plugin_enable_plugins_title">Globálně zapnout poskytovatele pluginů</string>
-    <string name="plugin_enable_plugins_subtitle">Používat poskytovatele pluginů při vyhledávání streamů</string>
-    <string name="plugin_group_by_repository_title">Seskupit poskytovatele pluginů podle repozitáře</string>
-    <string name="plugin_group_by_repository_subtitle">Ve Streamech zobrazit jednoho poskytovatele na repozitář místo jednoho na zdroj</string>
-    <string name="plugin_add_repository">Přidat repozitář</string>
-    <string name="plugin_add_btn">Přidat</string>
-    <string name="plugin_manage_from_phone_title">Spravovat z telefonu</string>
-    <string name="plugin_manage_from_phone_subtitle">Naskenujte QR kód pro přidání nebo odebrání repozitářů z telefonu</string>
-    <string name="plugin_qr_instruction">Naskenujte telefonem pro správu repozitářů</string>
-    <string name="plugin_qr_close">Zavřít</string>
-    <string name="plugin_confirm_title">Potvrdit změny repozitáře</string>
-    <string name="plugin_confirm_subtitle">Následující změny byly provedeny z vašeho telefonu:</string>
-    <string name="plugin_confirm_added">Přidáno:</string>
-    <string name="plugin_confirm_removed">Odebráno:</string>
-    <string name="plugin_confirm_no_changes">Nebyly zjištěny žádné změny</string>
-    <string name="plugin_confirm_total">Celkem repozitářů: %1$d</string>
-    <string name="plugin_confirm_reject">Odmítnout</string>
-    <string name="plugin_confirm_confirm">Potvrdit</string>
-    <string name="plugin_url_or_short_code_placeholder">URL nebo krátký kód</string>
-    <string name="plugin_diagnostics_collapse">Diagnostika (klepnutím sbalit)</string>
-    <string name="plugin_diagnostics_expand">Diagnostika (klepnutím rozbalit)</string>
-    <string name="plugin_risky_enable_title">Povolit poskytovatele?</string>
-    <string name="plugin_risky_enable_message">%1$s je známo, že způsobuje pády u některého obsahu. Přesto povolit?</string>
-    <string name="plugin_risky_enable_cancel">Zrušit</string>
-    <string name="plugin_risky_enable_confirm">Povolit</string>
-    <string name="plugin_updated_format">Aktualizováno: %1$s</string>
-    <string name="plugin_test_btn">Test</string>
-    <string name="plugin_test_results">Výsledky testu (%1$d streamů)</string>
-    <string name="plugin_and_more">... a %1$d dalších</string>
-    <string name="plugin_providers_count">%1$d poskytovatelů</string>
     <string name="plugin_enabled">Povoleno</string>
     <string name="plugin_disabled">Zakázáno</string>
-    <string name="plugin_no_repos">Zatím nebyly přidány žádné repozitáře.\nPro začátek přidejte repozitář.</string>
-    <string name="plugin_error_invalid_url">Zadejte prosím platnou URL</string>
-    <string name="plugin_error_add_repo">Nepodařilo se přidat repozitář: %1$s</string>
-    <string name="plugin_error_refresh">Nepodařilo se obnovit: %1$s</string>
-    <string name="plugin_error_test">Test selhal: %1$s</string>
-    <string name="plugin_test_no_results">Nebyly nalezeny žádné výsledky</string>
-    <string name="plugin_test_found_streams">Nalezeno %1$d streamů</string>
-    <string name="plugin_version">Verze %1$s</string>
 
     <string name="profile_selection_title">Kdo se dívá?</string>
     <string name="profile_selection_subtitle">Vyberte profil pro pokračování</string>
@@ -1948,9 +1901,6 @@
     <string name="error_server_ports_unavailable">Nepodařilo se spustit server. Všechny porty jsou obsazeny.</string>
 
     <!-- Plugin errors -->
-    <string name="plugin_repo_added_with_providers">Přidáno %1$s s %2$d poskytovateli</string>
-    <string name="plugin_repo_removed">Repozitář odebrán</string>
-    <string name="plugin_repo_refreshed">Repozitář obnoven</string>
 
     <!-- Trakt errors -->
 
@@ -2020,11 +1970,9 @@
     <string name="cd_edit">Upravit</string>
     <string name="cd_delete">Smazat</string>
     <string name="cd_qr_code">QR kód</string>
-    <string name="cd_add">Přidat</string>
     <string name="cd_refresh">Obnovit</string>
     <string name="cd_remove">Odebrat</string>
     <string name="cd_preview">Náhled</string>
-    <string name="cd_test">Test</string>
     <string name="cd_unlink">Odpojit</string>
     <string name="cd_nuvio_logo">NuvioTV</string>
     <string name="cd_trakt_logo">Logo Trakt</string>

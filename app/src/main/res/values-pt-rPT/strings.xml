@@ -471,7 +471,6 @@
     <string name="settings_layout">Disposição</string>
     <string name="settings_content_discovery">Conteúdo e descoberta</string>
     <string name="settings_content_discovery_subtitle">Extensões, plugins, catálogos e fontes de descoberta</string>
-    <string name="settings_content_discovery_plugins_subtitle">Gere repositórios e fornecedores de fontes</string>
     <string name="settings_plugins">Plugins</string>
     <string name="settings_plugins_subtitle">Repositórios e fornecedores</string>
     <string name="settings_integration">Integrações</string>
@@ -960,7 +959,6 @@
     <string name="autoplay_threshold_min_sub">Alternativa quando não existe marca temporal de encerramento.</string>
     <string name="autoplay_scope_all">Todas as fontes</string>
     <string name="autoplay_scope_addons">Apenas extensões instaladas</string>
-    <string name="autoplay_scope_plugins">Apenas plugins ativados</string>
     <string name="autoplay_scope">Âmbito das fontes de reprodução automática</string>
     <string name="autoplay_timeout_title">Tempo limite de seleção de fonte</string>
     <string name="autoplay_timeout_sub">Tempo de espera pelas extensões antes de selecionar.</string>
@@ -968,8 +966,6 @@
     <string name="autoplay_timeout_unlimited">Ilimitado</string>
     <string name="autoplay_allowed_addons">Extensões permitidas</string>
     <string name="autoplay_all_addons">Todas as extensões instaladas</string>
-    <string name="autoplay_allowed_plugins">Plugins permitidos</string>
-    <string name="autoplay_all_plugins">Todos os plugins ativados</string>
     <string name="autoplay_regex_placeholder">Nenhum padrão definido. Exemplo: 4K|2160p|Remux</string>
     <string name="autoplay_regex_title">Padrão regex</string>
     <string name="autoplay_no_items">Nenhum item disponível</string>
@@ -978,7 +974,6 @@
     <string name="autoplay_mode_regex_desc">Reproduzir a primeira fonte cujo texto corresponda ao teu padrão regex.</string>
     <string name="autoplay_scope_all_desc">A reprodução automática pode usar tanto extensões instaladas como plugins ativados.</string>
     <string name="autoplay_scope_addons_desc">A reprodução automática considera apenas fontes provenientes das tuas extensões instaladas.</string>
-    <string name="autoplay_scope_plugins_desc">A reprodução automática considera apenas fontes provenientes de plugins ativados.</string>
     <string name="autoplay_threshold_pct_desc">Mostrar por percentagem de reprodução quando não existir marca temporal de encerramento.</string>
     <string name="autoplay_threshold_min_desc">Mostrar estes minutos antes do fim do episódio quando não existir marca temporal de encerramento.</string>
     <string name="autoplay_regex_matches">Corresponde ao nome/título/descrição/extensão/URL da fonte. Exemplo: 4K|2160p|Remux</string>
@@ -2317,51 +2312,9 @@
     <string name="sync_claim_pin_placeholder">Introduzir PIN</string>
     <string name="sync_claim_linking">A ligar\u2026</string>
 
-    <string name="plugin_readonly_notice">A usar os plugins do perfil principal, não é possível alterar</string>
-    <string name="plugin_repositories_section">Repositórios (%1$d)</string>
-    <string name="plugin_providers_section">Fornecedores (%1$d)</string>
-    <string name="plugin_title">Plugins</string>
     <string name="plugin_subtitle">Gerir scrapers e fornecedores locais</string>
-    <string name="plugin_enable_plugins_title">Ativar fornecedores de plugins globalmente</string>
-    <string name="plugin_enable_plugins_subtitle">Usar fornecedores de plugins durante a descoberta de fontes</string>
-    <string name="plugin_group_by_repository_title">Agrupar fornecedores de plugins por repositório</string>
-    <string name="plugin_group_by_repository_subtitle">Em Fontes, mostrar um fornecedor por repositório em vez de um por fonte</string>
-    <string name="plugin_add_repository">Adicionar repositório</string>
-    <string name="plugin_add_btn">Adicionar</string>
-    <string name="plugin_manage_from_phone_title">Gerir a partir do telemóvel</string>
-    <string name="plugin_manage_from_phone_subtitle">Lê um código QR para adicionar ou remover repositórios a partir do teu telemóvel</string>
-    <string name="plugin_qr_instruction">Lê com o teu telemóvel para gerir repositórios</string>
-    <string name="plugin_qr_close">Fechar</string>
-    <string name="plugin_confirm_title">Confirmar alterações de repositórios</string>
-    <string name="plugin_confirm_subtitle">As seguintes alterações foram feitas a partir do teu telemóvel:</string>
-    <string name="plugin_confirm_added">Adicionados:</string>
-    <string name="plugin_confirm_removed">Removidos:</string>
-    <string name="plugin_confirm_no_changes">Nenhuma alteração detetada</string>
-    <string name="plugin_confirm_total">Total de repositórios: %1$d</string>
-    <string name="plugin_confirm_reject">Rejeitar</string>
-    <string name="plugin_confirm_confirm">Confirmar</string>
-    <string name="plugin_url_or_short_code_placeholder">URL ou código curto</string>
-    <string name="plugin_diagnostics_collapse">Diagnóstico (toca para recolher)</string>
-    <string name="plugin_diagnostics_expand">Diagnóstico (toca para expandir)</string>
-    <string name="plugin_risky_enable_title">Ativar fornecedor?</string>
-    <string name="plugin_risky_enable_message">Sabe-se que o %1$s causa falhas em alguns conteúdos. Ativar na mesma?</string>
-    <string name="plugin_risky_enable_cancel">Cancelar</string>
-    <string name="plugin_risky_enable_confirm">Ativar</string>
-    <string name="plugin_updated_format">Atualizado: %1$s</string>
-    <string name="plugin_test_btn">Testar</string>
-    <string name="plugin_test_results">Resultados do teste (%1$d fontes)</string>
-    <string name="plugin_and_more">... e mais %1$d</string>
-    <string name="plugin_providers_count">%1$d fornecedores</string>
     <string name="plugin_enabled">Ativado</string>
     <string name="plugin_disabled">Desativado</string>
-    <string name="plugin_no_repos">Ainda nenhum repositório adicionado.\nAdiciona um repositório para começar.</string>
-    <string name="plugin_error_invalid_url">Por favor, introduz um URL válido</string>
-    <string name="plugin_error_add_repo">Falha ao adicionar o repositório: %1$s</string>
-    <string name="plugin_error_refresh">Falha ao atualizar: %1$s</string>
-    <string name="plugin_error_test">O teste falhou: %1$s</string>
-    <string name="plugin_test_no_results">Nenhum resultado encontrado</string>
-    <string name="plugin_test_found_streams">Encontradas %1$d fontes</string>
-    <string name="plugin_version">Versão %1$s</string>
 
     <string name="profile_selection_title">Quem está a ver?</string>
     <string name="profile_selection_subtitle">Seleciona um perfil para continuar</string>
@@ -2499,13 +2452,6 @@
     <string name="error_server_ports_unavailable">Não foi possível iniciar o servidor. Todas as portas estão em uso.</string>
 
     <!-- Plugin errors -->
-    <string name="plugin_repo_added_with_providers">%1$s adicionado com %2$d fornecedores</string>
-    <string name="plugin_repo_removed">Repositório removido</string>
-    <string name="plugin_repo_refreshed">Repositório atualizado</string>
-    <string name="plugin_repo_delete_confirm_title">Eliminar repositório?</string>
-    <string name="plugin_repo_delete_confirm_message">Tens a certeza de que pretendes eliminá-lo?</string>
-    <string name="plugin_repo_delete_no">Não</string>
-    <string name="plugin_repo_delete_yes">Sim</string>
 
     <!-- Trakt errors -->
 
@@ -2580,12 +2526,9 @@
     <string name="cd_edit">Editar</string>
     <string name="cd_delete">Eliminar</string>
     <string name="cd_qr_code">Código QR</string>
-    <string name="cd_add">Adicionar</string>
     <string name="cd_refresh">Atualizar</string>
     <string name="cd_remove">Remover</string>
     <string name="cd_preview">Pré-visualizar</string>
-    <string name="cd_test">Testar</string>
-    <string name="cd_enable_scraper">Ativar %1$s</string>
     <string name="cd_enable_addon">Ativar %1$s</string>
     <string name="cd_color_swatch">Cor %1$s</string>
     <string name="cd_emoji_option">Emoji %1$s</string>

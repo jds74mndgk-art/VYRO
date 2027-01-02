@@ -490,7 +490,6 @@
     <string name="settings_content_discovery_addons_list_subtitle">Kiegészítők telepítése, eltávolítása és sorrendjük beállítása</string>
     <string name="settings_content_discovery_section_sources">Források</string>
     <string name="settings_content_discovery_section_home">Kezdőlap</string>
-    <string name="settings_content_discovery_plugins_subtitle">Tárolók és streamszolgáltatók kezelése</string>
     <string name="settings_plugins">Bővítmények</string>
     <string name="settings_plugins_subtitle">Tárolók és szolgáltatók</string>
     <string name="settings_integration">Integrációk</string>
@@ -1004,7 +1003,6 @@
     <string name="autoplay_threshold_min_sub">Tartalék megoldás, ha nincs outró-időbélyeg.</string>
     <string name="autoplay_scope_all">Minden forrás</string>
     <string name="autoplay_scope_addons">Csak telepített kiegészítők</string>
-    <string name="autoplay_scope_plugins">Csak engedélyezett bővítmények</string>
     <string name="autoplay_scope">Automatikus lejátszás forrásköre</string>
     <string name="autoplay_timeout_title">Stream-választás várakozási ideje</string>
     <string name="autoplay_timeout_sub">Ennyi ideig vár a kiegészítőkre a kiválasztás előtt.</string>
@@ -1012,8 +1010,6 @@
     <string name="autoplay_timeout_unlimited">Korlátlan</string>
     <string name="autoplay_allowed_addons">Engedélyezett kiegészítők</string>
     <string name="autoplay_all_addons">Minden telepített kiegészítő</string>
-    <string name="autoplay_allowed_plugins">Engedélyezett bővítmények</string>
-    <string name="autoplay_all_plugins">Minden engedélyezett bővítmény</string>
     <string name="autoplay_regex_placeholder">Nincs minta beállítva. Például: 4K|2160p|Remux</string>
     <string name="autoplay_regex_title">Regex-minta</string>
     <string name="autoplay_no_items">Nincsenek elérhető elemek</string>
@@ -1022,7 +1018,6 @@
     <string name="autoplay_mode_regex_desc">Az első olyan forrás lejátszása, amelynek szövege illeszkedik a regex-mintára.</string>
     <string name="autoplay_scope_all_desc">Az automatikus lejátszás a telepített kiegészítőket és az engedélyezett bővítményeket is használhatja.</string>
     <string name="autoplay_scope_addons_desc">Az automatikus lejátszás csak a telepített kiegészítőkből származó streameket veszi figyelembe.</string>
-    <string name="autoplay_scope_plugins_desc">Az automatikus lejátszás csak az engedélyezett bővítményekből származó streameket veszi figyelembe.</string>
     <string name="autoplay_threshold_pct_desc">Megjelenítés a lejátszási százalék alapján, ha nincs outró-jelző.</string>
     <string name="autoplay_threshold_min_desc">Megjelenítés ennyi perccel az epizód vége előtt, ha nincs outró-jelző.</string>
     <string name="autoplay_regex_matches">A stream nevére, címére, leírására, kiegészítőjére vagy URL-jére illeszkedik. Például: 4K|2160p|Remux</string>
@@ -2410,51 +2405,9 @@
     <string name="sync_claim_pin_placeholder">PIN-kód megadása</string>
     <string name="sync_claim_linking">Összekapcsolás...</string>
 
-    <string name="plugin_readonly_notice">Az elsődleges profil bővítményeit használod – ezek nem módosíthatók</string>
-    <string name="plugin_repositories_section">Tárolók (%1$d)</string>
-    <string name="plugin_providers_section">Szolgáltatók (%1$d)</string>
-    <string name="plugin_title">Bővítmények</string>
     <string name="plugin_subtitle">Helyi adatgyűjtők (scrapers) és szolgáltatók kezelése</string>
-    <string name="plugin_enable_plugins_title">Szolgáltatói bővítmények globális engedélyezése</string>
-    <string name="plugin_enable_plugins_subtitle">Szolgáltatói bővítmények használata a streamek felfedezése során</string>
-    <string name="plugin_group_by_repository_title">Bővítmények csoportosítása tároló szerint</string>
-    <string name="plugin_group_by_repository_subtitle">A Streamekben tárolónként egy szolgáltató megjelenítése forrásonként egy helyett</string>
-    <string name="plugin_add_repository">Tároló hozzáadása</string>
-    <string name="plugin_add_btn">Hozzáadás</string>
-    <string name="plugin_manage_from_phone_title">Kezelés telefonról</string>
-    <string name="plugin_manage_from_phone_subtitle">Olvasd be a QR-kódot tárolók hozzáadásához vagy törléséhez a telefonodról</string>
-    <string name="plugin_qr_instruction">Olvasd be a telefonoddal a tárolók kezeléséhez</string>
-    <string name="plugin_qr_close">Bezárás</string>
-    <string name="plugin_confirm_title">Tárolómódosítások megerősítése</string>
-    <string name="plugin_confirm_subtitle">A következő módosítások történtek a telefonról:</string>
-    <string name="plugin_confirm_added">Hozzáadva:</string>
-    <string name="plugin_confirm_removed">Eltávolítva:</string>
-    <string name="plugin_confirm_no_changes">Nem történt változás</string>
-    <string name="plugin_confirm_total">Összes tároló: %1$d</string>
-    <string name="plugin_confirm_reject">Elvetés</string>
-    <string name="plugin_confirm_confirm">Megerősítés</string>
-    <string name="plugin_url_or_short_code_placeholder">URL vagy rövid kód</string>
-    <string name="plugin_diagnostics_collapse">Diagnosztika (kattints az összecsukáshoz)</string>
-    <string name="plugin_diagnostics_expand">Diagnosztika (kattints a kibontáshoz)</string>
-    <string name="plugin_risky_enable_title">Engedélyezed a szolgáltatót?</string>
-    <string name="plugin_risky_enable_message">A(z) %1$s egyes tartalmaknál ismerten összeomlást okoz. Mégis engedélyezed?</string>
-    <string name="plugin_risky_enable_cancel">Mégse</string>
-    <string name="plugin_risky_enable_confirm">Engedélyezés</string>
-    <string name="plugin_updated_format">Frissítve: %1$s</string>
-    <string name="plugin_test_btn">Teszt</string>
-    <string name="plugin_test_results">Teszteredmények (%1$d stream)</string>
-    <string name="plugin_and_more">... és még %1$d</string>
-    <string name="plugin_providers_count">%1$d szolgáltató</string>
     <string name="plugin_enabled">Engedélyezve</string>
     <string name="plugin_disabled">Kikapcsolva</string>
-    <string name="plugin_no_repos">Nincsenek hozzáadott tárolók.\nAdj hozzá egyet a kezdéshez.</string>
-    <string name="plugin_error_invalid_url">Kérlek, adj meg egy érvényes URL-t</string>
-    <string name="plugin_error_add_repo">Nem sikerült hozzáadni a tárolót: %1$s</string>
-    <string name="plugin_error_refresh">Nem sikerült a frissítés: %1$s</string>
-    <string name="plugin_error_test">A teszt sikertelen: %1$s</string>
-    <string name="plugin_test_no_results">Nincs találat</string>
-    <string name="plugin_test_found_streams">Találat: %1$d stream</string>
-    <string name="plugin_version">Verzió: %1$s</string>
 
     <string name="profile_selection_title">Ki nézi?</string>
     <string name="profile_selection_subtitle">Válassz egy profilt a folytatáshoz</string>
@@ -2593,13 +2546,6 @@
     <string name="error_server_ports_unavailable">Nem sikerült elindítani a szervert. Minden port foglalt.</string>
 
     <!-- Plugin errors -->
-    <string name="plugin_repo_added_with_providers">Hozzáadva: %1$s, %2$d szolgáltatóval</string>
-    <string name="plugin_repo_removed">Tároló eltávolítva</string>
-    <string name="plugin_repo_refreshed">Tároló frissítve</string>
-    <string name="plugin_repo_delete_confirm_title">Törlöd a tárolót?</string>
-    <string name="plugin_repo_delete_confirm_message">Biztosan törölni szeretnéd?</string>
-    <string name="plugin_repo_delete_no">Nem</string>
-    <string name="plugin_repo_delete_yes">Igen</string>
 
     <!-- Trakt errors -->
 
@@ -2674,12 +2620,9 @@
     <string name="cd_edit">Szerkesztés</string>
     <string name="cd_delete">Törlés</string>
     <string name="cd_qr_code">QR-kód</string>
-    <string name="cd_add">Hozzáadás</string>
     <string name="cd_refresh">Frissítés</string>
     <string name="cd_remove">Eltávolítás</string>
     <string name="cd_preview">Előnézet</string>
-    <string name="cd_test">Teszt</string>
-    <string name="cd_enable_scraper">%1$s engedélyezése</string>
     <string name="cd_enable_addon">%1$s engedélyezése</string>
     <string name="cd_color_swatch">Szín: %1$s</string>
     <string name="cd_emoji_option">Hangulatjel: %1$s</string>

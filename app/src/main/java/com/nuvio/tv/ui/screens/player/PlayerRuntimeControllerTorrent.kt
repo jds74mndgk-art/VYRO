@@ -187,10 +187,6 @@ internal fun PlayerRuntimeController.launchTorrentSourceStream(
             currentHeaders = emptyMap()
             currentClearKeys = null
             currentStreamMimeType = null
-            recordDistinctPluginPlay(
-                bingeGroup = stream.behaviorHints?.bingeGroup ?: currentStreamBingeGroup,
-                playbackIdentity = infoHash
-            )
 
             preparePlaybackBeforeStart(
                 url = localUrl,

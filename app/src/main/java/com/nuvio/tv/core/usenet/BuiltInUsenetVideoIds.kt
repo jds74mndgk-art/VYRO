@@ -1,7 +1,7 @@
 package com.nuvio.tv.core.usenet
 
-import com.nuvio.tv.core.plugin.ANIME_ID_PREFIXES
-import com.nuvio.tv.core.plugin.absoluteAnimeEpisodeNumber
+import com.nuvio.tv.core.streams.absoluteAnimeEpisodeNumber
+import com.nuvio.tv.core.streams.ANIME_ID_PREFIXES
 import com.nuvio.tv.domain.model.Meta
 import com.nuvio.tv.domain.model.Stream
 import com.nuvio.tv.domain.model.Video

@@ -491,7 +491,6 @@
     <string name="settings_content_discovery_addons_list_subtitle">Cài đặt, xóa và sắp xếp các tiện ích</string>
     <string name="settings_content_discovery_section_sources">Nguồn</string>
     <string name="settings_content_discovery_section_home">Trang chủ</string>
-    <string name="settings_content_discovery_plugins_subtitle">Quản lý kho lưu trữ và nhà cung cấp luồng phát</string>
     <string name="settings_plugins">Trình mở rộng</string>
     <string name="settings_plugins_subtitle">Kho lưu trữ và nhà cung cấp</string>
     <string name="settings_integration">Tích hợp</string>
@@ -1006,7 +1005,6 @@
     <string name="autoplay_threshold_min_sub">Dự phòng nếu không có mốc thời gian đoạn kết.</string>
     <string name="autoplay_scope_all">Tất cả nguồn</string>
     <string name="autoplay_scope_addons">Chỉ tiện ích đã cài đặt</string>
-    <string name="autoplay_scope_plugins">Chỉ trình mở rộng đã bật</string>
     <string name="autoplay_scope">Phạm vi nguồn tự động phát</string>
     <string name="autoplay_timeout_title">Thời gian chờ khi chọn luồng</string>
     <string name="autoplay_timeout_sub">Thời gian chờ các tiện ích trước khi chọn luồng</string>
@@ -1014,8 +1012,6 @@
     <string name="autoplay_timeout_unlimited">Không giới hạn</string>
     <string name="autoplay_allowed_addons">Tiện ích được phép</string>
     <string name="autoplay_all_addons">Tất cả tiện ích đã cài đặt</string>
-    <string name="autoplay_allowed_plugins">Trình mở rộng được phép</string>
-    <string name="autoplay_all_plugins">Tất cả trình mở rộng đã bật</string>
     <string name="autoplay_regex_placeholder">Chưa đặt mẫu. Ví dụ: 4K|2160p|Remux</string>
     <string name="autoplay_regex_title">Mẫu biểu thức chính quy</string>
     <string name="autoplay_no_items">Không có mục nào</string>
@@ -1024,7 +1020,6 @@
     <string name="autoplay_mode_regex_desc">Phát nguồn đầu tiên có văn bản khớp với mẫu biểu thức chính quy.</string>
     <string name="autoplay_scope_all_desc">Tự động phát có thể dùng cả tiện ích đã cài đặt và trình mở rộng đã bật.</string>
     <string name="autoplay_scope_addons_desc">Tự động phát chỉ xem xét các luồng từ tiện ích đã cài đặt.</string>
-    <string name="autoplay_scope_plugins_desc">Tự động phát chỉ xem xét các luồng từ trình mở rộng đã bật.</string>
     <string name="autoplay_threshold_pct_desc">Hiển thị theo phần trăm thời lượng phát khi không có mốc thời gian đoạn kết.</string>
     <string name="autoplay_threshold_min_desc">Hiển thị trước khi tập phim kết thúc bao nhiêu phút khi không có mốc thời gian đoạn kết.</string>
     <string name="autoplay_regex_matches">Khớp với tên/tiêu đề/mô tả/tiện ích/url luồng. Ví dụ: 4K|2160p|Remux</string>
@@ -2418,51 +2413,9 @@
     <string name="sync_claim_pin_placeholder">Nhập mã PIN</string>
     <string name="sync_claim_linking">Đang liên kết\u2026</string>
 
-    <string name="plugin_readonly_notice">Đang dùng trình mở rộng của hồ sơ chính và không thể thay đổi</string>
-    <string name="plugin_repositories_section">Kho lưu trữ (%1$d)</string>
-    <string name="plugin_providers_section">Nhà cung cấp (%1$d)</string>
-    <string name="plugin_title">Trình mở rộng</string>
     <string name="plugin_subtitle">Quản lý các trình thu thập dữ liệu và nhà cung cấp nguồn cục bộ</string>
-    <string name="plugin_enable_plugins_title">Bật nhà cung cấp trình mở rộng trên toàn hệ thống</string>
-    <string name="plugin_enable_plugins_subtitle">Dùng các nhà cung cấp trình mở rộng trong quá trình tìm kiếm luồng phát</string>
-    <string name="plugin_group_by_repository_title">Nhóm các nhà cung cấp theo kho lưu trữ</string>
-    <string name="plugin_group_by_repository_subtitle">Trong danh sách nguồn phát, hiển thị một nhà cung cấp cho mỗi kho lưu trữ thay vì từng nguồn</string>
-    <string name="plugin_add_repository">Thêm kho lưu trữ</string>
-    <string name="plugin_add_btn">Thêm</string>
-    <string name="plugin_manage_from_phone_title">Quản lý từ điện thoại</string>
-    <string name="plugin_manage_from_phone_subtitle">Quét mã QR để thêm hoặc xóa kho lưu trữ từ điện thoại</string>
-    <string name="plugin_qr_instruction">Quét bằng điện thoại để quản lý kho lưu trữ</string>
-    <string name="plugin_qr_close">Đóng</string>
-    <string name="plugin_confirm_title">Xác nhận thay đổi kho lưu trữ</string>
-    <string name="plugin_confirm_subtitle">Những thay đổi sau đây được thực hiện từ điện thoại của bạn:</string>
-    <string name="plugin_confirm_added">Đã thêm:</string>
-    <string name="plugin_confirm_removed">Đã xóa:</string>
-    <string name="plugin_confirm_no_changes">Không phát hiện thay đổi nào</string>
-    <string name="plugin_confirm_total">Tổng số kho lưu trữ: %1$d</string>
-    <string name="plugin_confirm_reject">Từ chối</string>
-    <string name="plugin_confirm_confirm">Xác nhận</string>
-    <string name="plugin_url_or_short_code_placeholder">URL hoặc mã ngắn</string>
-    <string name="plugin_diagnostics_collapse">Chẩn đoán (nhấn để thu gọn)</string>
-    <string name="plugin_diagnostics_expand">Chẩn đoán (nhấn để mở rộng)</string>
-    <string name="plugin_risky_enable_title">Bật nhà cung cấp?</string>
-    <string name="plugin_risky_enable_message">%1$s được biết là có thể gây lỗi ứng dụng khi phát một số nội dung. Bạn vẫn muốn bật?</string>
-    <string name="plugin_risky_enable_cancel">Hủy</string>
-    <string name="plugin_risky_enable_confirm">Bật</string>
-    <string name="plugin_updated_format">Cập nhật: %1$s</string>
-    <string name="plugin_test_btn">Kiểm tra</string>
-    <string name="plugin_test_results">Kết quả kiểm tra (%1$d luồng)</string>
-    <string name="plugin_and_more">... và %1$d nữa</string>
-    <string name="plugin_providers_count">%1$d nhà cung cấp</string>
     <string name="plugin_enabled">Đã bật</string>
     <string name="plugin_disabled">Đã tắt</string>
-    <string name="plugin_no_repos">Chưa thêm kho lưu trữ nào.\nThêm kho lưu trữ để bắt đầu.</string>
-    <string name="plugin_error_invalid_url">Vui lòng nhập URL hợp lệ</string>
-    <string name="plugin_error_add_repo">Không thể thêm kho lưu trữ: %1$s</string>
-    <string name="plugin_error_refresh">Không thể làm mới: %1$s</string>
-    <string name="plugin_error_test">Kiểm tra thất bại: %1$s</string>
-    <string name="plugin_test_no_results">Không tìm thấy kết quả nào</string>
-    <string name="plugin_test_found_streams">Đã tìm thấy %1$d luồng</string>
-    <string name="plugin_version">Phiên bản %1$s</string>
 
     <string name="profile_selection_title">Ai đang xem?</string>
     <string name="profile_selection_subtitle">Chọn hồ sơ để tiếp tục</string>
@@ -2601,13 +2554,6 @@
     <string name="error_server_ports_unavailable">Không thể khởi động máy chủ. Tất cả các cổng đều đang được sử dụng.</string>
 
     <!-- Plugin errors -->
-    <string name="plugin_repo_added_with_providers">Đã thêm %1$s với %2$d nhà cung cấp</string>
-    <string name="plugin_repo_removed">Kho lưu trữ đã bị xóa</string>
-    <string name="plugin_repo_refreshed">Kho lưu trữ đã làm mới</string>
-    <string name="plugin_repo_delete_confirm_title">Xóa kho lưu trữ?</string>
-    <string name="plugin_repo_delete_confirm_message">Bạn có chắc chắn muốn xóa không?</string>
-    <string name="plugin_repo_delete_no">Không</string>
-    <string name="plugin_repo_delete_yes">Có</string>
 
     <!-- Trakt errors -->
 
@@ -2682,12 +2628,9 @@
     <string name="cd_edit">Sửa</string>
     <string name="cd_delete">Xóa</string>
     <string name="cd_qr_code">Mã QR</string>
-    <string name="cd_add">Thêm</string>
     <string name="cd_refresh">Làm mới</string>
     <string name="cd_remove">Xóa</string>
     <string name="cd_preview">Xem trước</string>
-    <string name="cd_test">Kiểm tra</string>
-    <string name="cd_enable_scraper">Bật %1$s</string>
     <string name="cd_enable_addon">Bật %1$s</string>
     <string name="cd_color_swatch">Màu %1$s</string>
     <string name="cd_emoji_option">Biểu tượng cảm xúc %1$s</string>

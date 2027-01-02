@@ -10,7 +10,6 @@ import com.nuvio.tv.core.debrid.DebridStreamPresentation
 import com.nuvio.tv.core.debrid.DirectDebridResolveResult
 import com.nuvio.tv.core.debrid.DirectDebridResolver
 import com.nuvio.tv.core.debrid.DirectDebridStreamPreparer
-import com.nuvio.tv.core.plugin.PluginManager
 import com.nuvio.tv.core.network.NetworkResult
 import com.nuvio.tv.core.torrent.TorrentSettings
 import com.nuvio.tv.core.torrent.TorrentService
@@ -86,7 +85,6 @@ class StreamScreenViewModel @Inject constructor(
     @ApplicationContext private val context: Context,
     private val streamRepository: StreamRepository,
     private val addonRepository: AddonRepository,
-    private val pluginManager: PluginManager,
     private val metaRepository: MetaRepository,
     private val playerSettingsDataStore: PlayerSettingsDataStore,
     private val streamLinkCacheDataStore: StreamLinkCacheDataStore,
@@ -245,7 +243,7 @@ class StreamScreenViewModel @Inject constructor(
                         }
                         val updatedAllStreams = updatedAddonStreams.flattenInSearchOrder()
                         val currentFilter = state.selectedAddonFilter
-                        val fullFiltered = groupStreamsByProvider(if (currentFilter == null) {
+                        val fullFiltered = (if (currentFilter == null) {
                             updatedAllStreams
                         } else {
                             updatedAllStreams.filter { it.addonGroupName == currentFilter }
@@ -365,7 +363,6 @@ class StreamScreenViewModel @Inject constructor(
                 usenetSelectionStarted = false
                 prefetchTopUsenet()
                 if (!externalPlaybackTracker.isTracking) {
-                    streamRepository.setLocalPluginSearchPaused(false)
                 }
                 // Reattach to the repository-owned session if playback stopped
                 // this screen's collector before every source finished.
@@ -396,7 +393,6 @@ class StreamScreenViewModel @Inject constructor(
     private fun loadStreams(forceRefresh: Boolean = false) {
         usenetSelectionStarted = false
         if (forceRefresh) com.nuvio.tv.core.usenet.UsenetSidecar.peek()?.cancelPrefetch(usenetPrefetchOwner)
-        streamRepository.setLocalPluginSearchPaused(false)
         streamLoadScope?.cancel()
         streamLoadScope = null
         streamLoadJob = null
@@ -661,7 +657,6 @@ class StreamScreenViewModel @Inject constructor(
                         source = playerSettings.streamAutoPlaySource,
                         installedAddonNames = installedAddonOrder.toSet(),
                         selectedAddons = playerSettings.streamAutoPlaySelectedAddons,
-                        selectedPlugins = playerSettings.streamAutoPlaySelectedPlugins,
                         preferredBingeGroup = persistedBingeGroup,
                         preferBingeGroupInSelection = true,
                         bingeGroupOnly = true
@@ -685,7 +680,6 @@ class StreamScreenViewModel @Inject constructor(
                         source = playerSettings.streamAutoPlaySource,
                         installedAddonNames = installedAddonOrder.toSet(),
                         selectedAddons = playerSettings.streamAutoPlaySelectedAddons,
-                        selectedPlugins = playerSettings.streamAutoPlaySelectedPlugins,
                         preferredBingeGroup = persistedBingeGroup,
                         preferBingeGroupInSelection = persistedBingeGroup != null
                     )
@@ -695,7 +689,7 @@ class StreamScreenViewModel @Inject constructor(
                 }
 
                 val currentFilter = _uiState.value.selectedAddonFilter?.takeIf { it in availableAddons }
-                val fullFiltered = groupStreamsByProvider(if (currentFilter == null) {
+                val fullFiltered = (if (currentFilter == null) {
                     allStreams
                 } else {
                     allStreams.filter { it.addonGroupName == currentFilter }
@@ -772,7 +766,6 @@ class StreamScreenViewModel @Inject constructor(
                 installedAddons = installedAddons,
                 directDebridSourceNames = directDebridSourceNames,
                 serverSourceNames = serverSourceNames,
-                includePlugins = !isNativeServerRequest,
                 alreadySucceededNames = alreadySucceededNames
             )
 
@@ -810,7 +803,7 @@ class StreamScreenViewModel @Inject constructor(
                                     addonStreams.streams
                                 }
                                 val currentFilter = state.selectedAddonFilter
-                                val fullFiltered = groupStreamsByProvider(if (currentFilter == null) {
+                                val fullFiltered = (if (currentFilter == null) {
                                     updatedAllStreams
                                 } else {
                                     updatedAllStreams.filter { it.addonGroupName == currentFilter }
@@ -838,7 +831,6 @@ class StreamScreenViewModel @Inject constructor(
                     season = season,
                     episode = episode,
                     forceRefresh = forceRefresh,
-                    priorityBingeGroup = persistedBingeGroup,
                     contentId = contentId
                 ).collect { result ->
                     when (result) {
@@ -894,7 +886,6 @@ class StreamScreenViewModel @Inject constructor(
                                     source = playerSettings.streamAutoPlaySource,
                                     installedAddonNames = installedAddonOrder.toSet(),
                                     selectedAddons = playerSettings.streamAutoPlaySelectedAddons,
-                                    selectedPlugins = playerSettings.streamAutoPlaySelectedPlugins,
                                     preferredBingeGroup = persistedBingeGroup,
                                     preferBingeGroupInSelection = true,
                                     bingeGroupOnly = true
@@ -1093,38 +1084,13 @@ class StreamScreenViewModel @Inject constructor(
         installedAddons: List<com.nuvio.tv.domain.model.Addon>,
         directDebridSourceNames: List<String>,
         serverSourceNames: List<String>,
-        includePlugins: Boolean,
         alreadySucceededNames: Set<String> = emptySet()
     ) {
         val addonNames = installedAddons
             .filter { it.supportsStreamResourceForChip(contentType) }
             .map { it.displayName }
 
-        val pluginNames = try {
-            if (includePlugins && pluginManager.pluginsEnabled.first()) {
-                val groupByRepository = pluginManager.groupStreamsByRepository.first()
-                val scrapers = pluginManager.enabledScrapers.first()
-                    .filter { it.supportsType(contentType) }
-                if (groupByRepository) {
-                    val repositoriesById = pluginManager.repositories.first().associateBy { it.id }
-                    scrapers
-                        .map { scraper ->
-                            repositoriesById[scraper.repositoryId]?.name?.takeIf { it.isNotBlank() } ?: scraper.name
-                        }
-                        .distinct()
-                } else {
-                    scrapers
-                        .map { it.name }
-                        .distinct()
-                }
-            } else {
-                emptyList()
-            }
-        } catch (_: Exception) {
-            emptyList()
-        }
-
-        val orderedNames = (directDebridSourceNames + serverSourceNames + addonNames + pluginNames).distinct()
+        val orderedNames = (directDebridSourceNames + serverSourceNames + addonNames).distinct()
         if (orderedNames.isEmpty()) {
             updateUiStateIfChanged { it.copy(sourceChips = emptyList()) }
             return
@@ -1330,7 +1296,7 @@ class StreamScreenViewModel @Inject constructor(
             if (state.selectedAddonFilter == addonName) {
                 return@updateUiStateIfChanged state
             }
-            val fullFiltered = groupStreamsByProvider(if (addonName == null) {
+            val fullFiltered = (if (addonName == null) {
                 state.allStreams
             } else {
                 state.allStreams.filter { it.addonGroupName == addonName }
@@ -1729,15 +1695,10 @@ class StreamScreenViewModel @Inject constructor(
         trackingScrobbleCoordinator.preparePlayback(item, progressPercent)
     }
 
-    fun rememberPlayedPlugin(bingeGroup: String?) {
-        pluginManager.recordPluginProviderPlay(bingeGroup)
-    }
-
     fun onInternalPlayerLaunching(playbackInfo: StreamPlaybackInfo) {
         pendingUsenetPlayback.handoff(playbackInfo.url)
         usenetSelectionStarted = true
         com.nuvio.tv.core.usenet.UsenetSidecar.peek()?.cancelPrefetch(usenetPrefetchOwner)
-        streamRepository.setLocalPluginSearchPaused(true)
         updateUiStateIfChanged {
             it.copy(showDirectAutoPlayOverlay = false, directAutoPlayMessage = null)
         }
@@ -1814,7 +1775,6 @@ class StreamScreenViewModel @Inject constructor(
         } else {
             externalPlaybackTracker.stopTracking()
         }
-        streamRepository.setLocalPluginSearchPaused(false)
         updateUiStateIfChanged {
             it.copy(
                 showDirectAutoPlayOverlay = false,
@@ -2061,11 +2021,6 @@ class StreamScreenViewModel @Inject constructor(
         autoLaunch: Boolean,
         context: android.content.Context
     ) {
-        /*
-         * The question is asked from the selected source before resolve; this path only launches
-         * the player after that answer. Do not ask again here.
-         */
-        streamRepository.setLocalPluginSearchPaused(true)
         externalOverlayHideJob?.cancel()
         // Preserve the current message; blanking it made the card's Crossfade flash
         // empty before the subtitle/skip fetch set the next one.
@@ -2207,7 +2162,6 @@ class StreamScreenViewModel @Inject constructor(
                     )
                 }
                 externalPlaybackTracker.releaseAutoNextOverlay(forceRelease = true)
-                streamRepository.setLocalPluginSearchPaused(false)
                 return
             } finally {
                 call?.cancel()
@@ -2282,7 +2236,6 @@ class StreamScreenViewModel @Inject constructor(
                 context = context
             )
             if (launched) {
-                rememberPlayedPlugin(playbackInfo.bingeGroup)
                 // The external player cannot close the Usenet session; stopExternalPlayerTracking does.
                 pendingUsenetPlayback.handoffExternal(playbackInfo.url)
             }
@@ -2296,7 +2249,6 @@ class StreamScreenViewModel @Inject constructor(
 
     private fun abortExternalHandoff() {
         if (externalPlaybackTracker.isOwningTorrentStream) return
-        streamRepository.setLocalPluginSearchPaused(false)
         externalPlayerLaunched = false
         externalPlayerLaunchTimeMs = 0L
         if (isTorrentStreamStarted) {

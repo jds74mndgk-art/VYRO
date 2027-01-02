@@ -497,7 +497,6 @@
     <string name="settings_layout">תצוגה</string>
     <string name="settings_content_discovery">תוכן וגילוי</string>
     <string name="settings_content_discovery_subtitle">תוספים, פלאגינים, קטלוגים ומקורות גילוי</string>
-    <string name="settings_content_discovery_plugins_subtitle">ניהול מאגרים וספקי מקורות</string>
     <string name="settings_plugins">פלאגינים</string>
     <string name="settings_plugins_subtitle">מאגרים וספקים</string>
     <string name="settings_integration">אינטגרציות</string>
@@ -1011,7 +1010,6 @@
     <string name="autoplay_threshold_min_sub">חלופה כאשר אין חותמת זמן outro.</string>
     <string name="autoplay_scope_all">כל המקורות</string>
     <string name="autoplay_scope_addons">תוספים מותקנים בלבד</string>
-    <string name="autoplay_scope_plugins">פלאגינים מופעלים בלבד</string>
     <string name="autoplay_scope">אילו מקורות לכלול בבחירה אוטומטית</string>
     <string name="autoplay_timeout_title">זמן קצוב לבחירת מקור</string>
     <string name="autoplay_timeout_sub">זמן המתנה לתוספים לפני הבחירה.</string>
@@ -1019,8 +1017,6 @@
     <string name="autoplay_timeout_unlimited">ללא הגבלה</string>
     <string name="autoplay_allowed_addons">תוספים מורשים</string>
     <string name="autoplay_all_addons">כל התוספים המותקנים</string>
-    <string name="autoplay_allowed_plugins">פלאגינים מורשים</string>
-    <string name="autoplay_all_plugins">כל הפלאגינים המופעלים</string>
     <string name="autoplay_regex_placeholder">אין תבנית. דוגמה: 4K|2160p|Remux</string>
     <string name="autoplay_regex_title">תבנית Regex</string>
     <string name="autoplay_no_items">אין פריטים זמינים</string>
@@ -1029,7 +1025,6 @@
     <string name="autoplay_mode_regex_desc">הפעלת המקור הראשון שהטקסט שלו תואם לתבנית ה-regex שהוגדרה.</string>
     <string name="autoplay_scope_all_desc">הבחירה האוטומטית יכולה להשתמש בתוספים מותקנים ופלאגינים מופעלים.</string>
     <string name="autoplay_scope_addons_desc">הבחירה האוטומטית שוקלת רק מקורות מתוספים מותקנים.</string>
-    <string name="autoplay_scope_plugins_desc">הבחירה האוטומטית שוקלת רק מקורות מפלאגינים מופעלים.</string>
     <string name="autoplay_threshold_pct_desc">אם לא ידוע מתי בדיוק הפרק מסתיים, האפליקציה תציע \"פרק הבא\" לפי האחוז שהגדרת.</string>
     <string name="autoplay_threshold_min_desc">אם לא ידוע מתי בדיוק הפרק מסתיים, האפליקציה תציע \"פרק הבא\" לפי הזמן שהגדרת.</string>
     <string name="autoplay_regex_matches">מחפש התאמה בשם, בכותרת, בתיאור, בתוסף או בכתובת ה-URL של המקור. דוגמה: 4K|2160p|Remux</string>
@@ -2395,51 +2390,9 @@
     <string name="sync_claim_pin_placeholder">סיסמה</string>
     <string name="sync_claim_linking">מקשר…</string>
 
-    <string name="plugin_readonly_notice">הפרופיל משתמש בפלאגינים של הפרופיל הראשי ולא ניתן לשנותם</string>
-    <string name="plugin_repositories_section">מאגרים (%1$d)</string>
-    <string name="plugin_providers_section">ספקים (%1$d)</string>
-    <string name="plugin_title">פלאגינים</string>
     <string name="plugin_subtitle">ניהול scrapers וספקים מקומיים</string>
-    <string name="plugin_enable_plugins_title">הפעלת ספקי פלאגינים גלובלית</string>
-    <string name="plugin_enable_plugins_subtitle">שימוש בספקי פלאגינים בעת חיפוש מקורות</string>
-    <string name="plugin_group_by_repository_title">קיבוץ ספקי פלאגינים לפי מאגר</string>
-    <string name="plugin_group_by_repository_subtitle">בעמוד המקורות, הצגת ספק אחד לכל מאגר במקום אחד לכל מקור</string>
-    <string name="plugin_add_repository">הוספת מאגר</string>
-    <string name="plugin_add_btn">הוספה</string>
-    <string name="plugin_manage_from_phone_title">ניהול מהטלפון</string>
-    <string name="plugin_manage_from_phone_subtitle">יש לסרוק קוד QR להוספה או הסרה של מאגרים מהטלפון</string>
-    <string name="plugin_qr_instruction">יש לסרוק עם הטלפון לניהול מאגרים</string>
-    <string name="plugin_qr_close">סגירה</string>
-    <string name="plugin_confirm_title">אישור שינויי מאגר</string>
-    <string name="plugin_confirm_subtitle">השינויים הבאים נעשו מהטלפון שלך:</string>
-    <string name="plugin_confirm_added">התווסף:</string>
-    <string name="plugin_confirm_removed">הוסר:</string>
-    <string name="plugin_confirm_no_changes">לא זוהו שינויים</string>
-    <string name="plugin_confirm_total">סה״כ מאגרים: %1$d</string>
-    <string name="plugin_confirm_reject">דחייה</string>
-    <string name="plugin_confirm_confirm">אישור</string>
-    <string name="plugin_url_or_short_code_placeholder">כתובת URL או קוד קצר</string>
-    <string name="plugin_diagnostics_collapse">אבחון (הקשה לכיווץ)</string>
-    <string name="plugin_diagnostics_expand">אבחון (הקשה להרחבה)</string>
-    <string name="plugin_risky_enable_title">להפעיל ספק?</string>
-    <string name="plugin_risky_enable_message">ידוע כי %1$s גורם לקריסות בחלק מהתכנים. להפעיל בכל זאת?</string>
-    <string name="plugin_risky_enable_cancel">ביטול</string>
-    <string name="plugin_risky_enable_confirm">הפעלה</string>
-    <string name="plugin_updated_format">עודכן: %1$s</string>
-    <string name="plugin_test_btn">בדיקה</string>
-    <string name="plugin_test_results">תוצאות בדיקה (%1$d מקורות)</string>
-    <string name="plugin_and_more">ועוד %1$d…</string>
-    <string name="plugin_providers_count">%1$d ספקים</string>
     <string name="plugin_enabled">מופעל</string>
     <string name="plugin_disabled">מושבת</string>
-    <string name="plugin_no_repos">לא נוספו מאגרים עדיין.\nיש להוסיף מאגר כדי להתחיל.</string>
-    <string name="plugin_error_invalid_url">יש להזין כתובת URL תקינה</string>
-    <string name="plugin_error_add_repo">הוספת המאגר נכשלה: %1$s</string>
-    <string name="plugin_error_refresh">הרענון נכשל: %1$s</string>
-    <string name="plugin_error_test">הבדיקה נכשלה: %1$s</string>
-    <string name="plugin_test_no_results">לא נמצאו תוצאות</string>
-    <string name="plugin_test_found_streams">נמצאו %1$d מקורות</string>
-    <string name="plugin_version">גרסה %1$s</string>
 
     <string name="profile_selection_title">מי צופה?</string>
     <string name="profile_selection_subtitle">בחירת פרופיל להמשך</string>
@@ -2578,13 +2531,6 @@
     <string name="error_server_ports_unavailable">לא ניתן היה להפעיל את השרת. כל היציאות בשימוש.</string>
 
     <!-- Plugin errors -->
-    <string name="plugin_repo_added_with_providers">התווסף %1$s עם %2$d ספקים</string>
-    <string name="plugin_repo_removed">המאגר הוסר</string>
-    <string name="plugin_repo_refreshed">המאגר רוענן</string>
-    <string name="plugin_repo_delete_confirm_title">למחוק את המאגר?</string>
-    <string name="plugin_repo_delete_confirm_message">האם למחוק אותו?</string>
-    <string name="plugin_repo_delete_no">לא</string>
-    <string name="plugin_repo_delete_yes">כן</string>
 
     <!-- Trakt errors -->
 
@@ -2659,12 +2605,9 @@
     <string name="cd_edit">עריכה</string>
     <string name="cd_delete">מחיקה</string>
     <string name="cd_qr_code">קוד QR</string>
-    <string name="cd_add">הוספה</string>
     <string name="cd_refresh">ריענון</string>
     <string name="cd_remove">הסרה</string>
     <string name="cd_preview">תצוגה מקדימה</string>
-    <string name="cd_test">בדיקה</string>
-    <string name="cd_enable_scraper">הפעלת %1$s</string>
     <string name="cd_enable_addon">הפעלת %1$s</string>
     <string name="cd_color_swatch">צבע %1$s</string>
     <string name="cd_emoji_option">אימוג׳י %1$s</string>
