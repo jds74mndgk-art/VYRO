@@ -94,6 +94,9 @@
     <string name="hero_director">Regissör: %1$s</string>
     <string name="hero_writer">Manusförfattare: %1$s</string>
     <string name="hero_play">Spela upp</string>
+    <string name="hero_more_info">Mer info</string>
+    <string name="hero_rank_movie">#%1$d film i Nederländerna</string>
+    <string name="hero_rank_series">#%1$d serie i Nederländerna</string>
     <string name="hero_play_episode">Spela upp S%1$d E%2$d</string>
     <string name="hero_add_to_library">Lägg till i biblioteket</string>
     <string name="hero_remove_from_library">Ta bort från biblioteket</string>

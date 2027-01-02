@@ -97,6 +97,7 @@ fun ClassicHomeContent(
     trailerPreviewUrls: Map<String, String>,
     trailerPreviewAudioUrls: Map<String, String>,
     onNavigateToDetail: (String, String, String) -> Unit,
+    onPlayTitle: (String, String, String) -> Unit = onNavigateToDetail,
     onContinueWatchingClick: (ContinueWatchingItem) -> Unit,
     onContinueWatchingDetails: (ContinueWatchingItem) -> Unit,
     onContinueWatchingStartFromBeginning: (ContinueWatchingItem) -> Unit = {},
@@ -117,6 +118,8 @@ fun ClassicHomeContent(
     onRequestLazyCatalogLoad: (String) -> Unit = {}
 ) {
     val defaultBringIntoViewSpec = LocalBringIntoViewSpec.current
+    // A plain holder: the scroll spec reads it while scrolling, not during composition.
+    val heroHasFocus = remember { booleanArrayOf(false) }
     val density = LocalDensity.current
     val classicCatalogPosterCardStyle = remember(posterCardStyle) {
         posterCardStyle.copy(
@@ -177,6 +180,10 @@ fun ClassicHomeContent(
                 size: Float,
                 containerSize: Float
             ): Float {
+                // The hero buttons sit low: keep the page at the very top for them.
+                if (heroHasFocus[0] && columnListState.firstVisibleItemIndex == 0) {
+                    return -columnListState.firstVisibleItemScrollOffset.toFloat()
+                }
                 val distance = offset - topInsetPx
                 if (kotlin.math.abs(distance) < 1f) return 0f
                 if (distance < 0f && !columnListState.canScrollBackward) return 0f
@@ -609,6 +616,8 @@ fun ClassicHomeContent(
                         if (idx >= 0) savedHeroIndex.intValue = idx
                     },
                     showBackdrop = false,
+                    showRank = uiState.heroRanked,
+                    onFocusChanged = { heroHasFocus[0] = it },
                     onItemFocus = handleHeroFocus,
                     initialActiveIndex = savedHeroIndex.intValue,
                     onItemClick = { item ->
@@ -617,7 +626,8 @@ fun ClassicHomeContent(
                             item.apiType,
                             ""
                         )
-                    }
+                    },
+                    onPlayClick = { item -> onPlayTitle(item.id, item.apiType, "") }
                 )
             }
         }

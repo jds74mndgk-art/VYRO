@@ -5,6 +5,11 @@ const val VYRO_HOME_ID = "vyro.home"
 
 fun isVyroHome(addonId: String): Boolean = addonId == VYRO_HOME_ID
 
+private const val HERO_ROW_ID = "trending_nl"
+
+/** How many titles the top of the homepage rotates through. */
+const val HERO_ITEM_COUNT = 10
+
 private const val COMPARED_ITEMS = 20
 private const val MIN_ROW_ITEMS = 6
 
@@ -22,3 +27,11 @@ fun withoutRepeatedTitles(rows: List<CatalogRow>): List<CatalogRow> {
         shown
     }
 }
+
+/** The featured titles in the order of the ranking: the first of "Trending in the Netherlands" that have artwork. */
+fun vyroHeroItems(rows: List<CatalogRow>): List<MetaPreview> =
+    rows.firstOrNull { isVyroHome(it.addonId) && it.catalogId == HERO_ROW_ID }
+        ?.items
+        ?.filter { !it.background.isNullOrBlank() }
+        ?.take(HERO_ITEM_COUNT)
+        .orEmpty()

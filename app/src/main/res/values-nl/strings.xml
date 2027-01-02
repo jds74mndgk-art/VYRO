@@ -185,6 +185,9 @@
     <string name="hero_director">Regisseur: %1$s</string>
     <string name="hero_writer">Schrijver: %1$s</string>
     <string name="hero_play">Afspelen</string>
+    <string name="hero_more_info">Meer info</string>
+    <string name="hero_rank_movie">#%1$d film in Nederland</string>
+    <string name="hero_rank_series">#%1$d serie in Nederland</string>
     <string name="hero_play_episode">Speel S%1$d A%2$d</string>
     <string name="hero_add_to_library">Toevoegen aan bibliotheek</string>
     <string name="hero_remove_from_library">Verwijderen uit bibliotheek</string>
