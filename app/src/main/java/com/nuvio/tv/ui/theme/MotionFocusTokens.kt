@@ -84,7 +84,7 @@ object NuvioMotion {
             decelerate = LinearOutSlowInEasing,
             accelerate = CubicBezierEasing(0.4f, 0f, 1f, 1f)
         ),
-        focusScale = 1.02f,
+        focusScale = 1.06f,
         selectedScale = 1.01f,
         pressedScale = 0.98f,
         reducedMotionScale = 1f
@@ -92,7 +92,7 @@ object NuvioMotion {
 
     fun <T> quickTween(): TweenSpec<T> = tween(tokens.durations.quick, easing = tokens.easings.standard)
 
-    fun <T> focusTween(): TweenSpec<T> = tween(tokens.durations.fast, easing = tokens.easings.standard)
+    fun <T> focusTween(): TweenSpec<T> = tween(150, easing = tokens.easings.standard)
 
     fun <T> mediumTween(): TweenSpec<T> = tween(tokens.durations.medium, easing = tokens.easings.standard)
 
@@ -106,7 +106,7 @@ object NuvioMotion {
 
 object NuvioFocus {
     val tokens = NuvioFocusTokens(
-        scale = 1.02f,
+        scale = 1.06f,
         subtleScale = 1.01f,
         pressedScale = 0.98f,
         disabledScale = 1f,

@@ -128,8 +128,8 @@ class NuvioColorScheme(
     val OnSecondary = palette.onSecondary
     val OnSecondaryVariant = palette.onSecondaryVariant
 
-    val TextPrimary = NuvioPrimitives.white
-    val TextSecondary = NuvioPrimitives.neutral400
+    val TextPrimary = NuvioPrimitives.textPrimary
+    val TextSecondary = NuvioPrimitives.textSecondary
     val TextTertiary = NuvioPrimitives.neutral600
     val TextDisabled = NuvioPrimitives.neutral700
     val TextInverse = NuvioPrimitives.neutral925
@@ -283,8 +283,8 @@ object NuvioColors {
     val Primary = NuvioPrimitives.neutral500
     val PrimaryVariant = NuvioPrimitives.neutral650
     val OnPrimary = NuvioPrimitives.white
-    val TextPrimary = NuvioPrimitives.white
-    val TextSecondary = NuvioPrimitives.neutral400
+    val TextPrimary = NuvioPrimitives.textPrimary
+    val TextSecondary = NuvioPrimitives.textSecondary
     val TextTertiary = NuvioPrimitives.neutral600
     val TextDisabled = NuvioPrimitives.neutral700
     val Rating = NuvioPrimitives.rating

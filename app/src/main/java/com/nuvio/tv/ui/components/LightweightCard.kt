@@ -192,7 +192,7 @@ private fun buildLightweightCardModifier(
 
 private const val FOCUSED_Z_INDEX = 0.5f
 private val Z_INDEX_SPRING = spring(visibilityThreshold = 0.01f)
-private const val FOCUS_SCALE_DURATION_MS = 300
+private const val FOCUS_SCALE_DURATION_MS = 150
 private const val UNFOCUS_SCALE_DURATION_MS = 150
 private val SCALE_EASING = CubicBezierEasing(0f, 0f, 0.2f, 1f)
 private const val NON_FOCUSED_Z_INDEX = 0f

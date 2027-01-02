@@ -63,6 +63,7 @@ import com.nuvio.tv.ui.util.contentTextDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import com.nuvio.tv.R
+import androidx.tv.material3.Glow
 import androidx.tv.material3.Border
 import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.MaterialTheme
@@ -397,7 +398,8 @@ fun ContentCard(
                 border = NuvioTheme.focusRing.border(posterCardStyle.focusedBorderWidth),
                 shape = cardShape
             ),
-            focusedScale = posterCardStyle.focusedScale
+            focusedScale = posterCardStyle.focusedScale,
+            focusedGlow = Glow(elevationColor = Color.Black, elevation = 12.dp)
         ) {
             Box(
                 modifier = Modifier

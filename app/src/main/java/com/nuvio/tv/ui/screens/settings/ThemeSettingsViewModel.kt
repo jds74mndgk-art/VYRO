@@ -23,7 +23,7 @@ import javax.inject.Inject
 
 data class ThemeSettingsUiState(
     val themesLoaded: Boolean = false,
-    val selectedTheme: AppTheme = AppTheme.WHITE,
+    val selectedTheme: AppTheme = AppTheme.VYRO,
     val customThemeColors: CustomThemeColors = CustomThemeColors.solid(CustomThemeColors.Default.second),
     val availableThemes: List<AppTheme> = availableAppThemes,
     val selectedFont: AppFont = AppFont.INTER,
@@ -70,7 +70,7 @@ class ThemeSettingsViewModel @Inject constructor(
                     _uiState.update { state ->
                         state.copy(
                             themesLoaded = true,
-                            selectedTheme = selection.theme ?: AppTheme.WHITE,
+                            selectedTheme = selection.theme ?: AppTheme.VYRO,
                             customThemeColors = selection.customColors
                         )
                     }
