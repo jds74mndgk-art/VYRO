@@ -13,7 +13,7 @@ Elke fase eindigt met een werkende app en akkoord van Marijn. De groepen A tot e
 | 6 | Detailpagina's | Niet begonnen |
 | 7 | Zoeken | Niet begonnen |
 | 8 | Artwork | Niet begonnen |
-| 9 | Ontdekken en aanbevelen | Niet begonnen |
+| 9 | Ontdekken en aanbevelen | Bezig: motor klaar, rijen en schermen volgen |
 | 10 | Nederlandse trends | Niet begonnen |
 | 11 | Player | Niet begonnen |
 | 12 | Updates | Niet begonnen |

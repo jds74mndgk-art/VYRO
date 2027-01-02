@@ -156,6 +156,7 @@ class TmdbDetailRepository internal constructor(
             runtimeMinutes = runtime?.takeIf { !isSeries && it > 0 },
             rating = voteAverage?.takeIf { (voteCount ?: 0) > 0 }?.toFloat(),
             genres = genres.orEmpty().map { it.name },
+            genreIds = genres.orEmpty().map { it.id },
             ageRating = ageRating(isSeries),
             directors = if (isSeries) creators() else directors(),
             cast = if (isSeries) seriesCast() else filmCast(),
@@ -337,6 +338,8 @@ class TmdbDetailRepository internal constructor(
         val known = (if (isActor) acting.ifEmpty { making } else making.ifEmpty { acting })
             .sortedByDescending { it.voteCount }
             .distinctBy { it.type to it.id }
+        val genres = credits?.cast.orEmpty().map { Triple(it.mediaType, it.id, it.genreIds) } +
+            credits?.crew.orEmpty().map { Triple(it.mediaType, it.id, it.genreIds) }
         return PersonDetail(
             tmdbId = id,
             name = name.orEmpty(),
@@ -347,7 +350,10 @@ class TmdbDetailRepository internal constructor(
             profilePhoto = image(profilePath, "w500"),
             knownFor = knownForDepartment.orNull(),
             movieCredits = known.filter { it.type == ContentType.MOVIE },
-            tvCredits = known.filter { it.type == ContentType.SERIES }
+            tvCredits = known.filter { it.type == ContentType.SERIES },
+            creditGenres = genres.mapNotNull { (mediaType, id, ids) ->
+                creditType(mediaType)?.let { (it to "tmdb:$id") to ids.orEmpty() }
+            }.toMap()
         )
     }
 

@@ -116,18 +116,8 @@ class HomeCatalogs @Inject constructor(
      * services offer now, so these films need no release check.
      */
     private suspend fun trendingInNetherlands(mode: HomeMode, page: Int): Titles {
-        // The first of the month, so the saved answer stays valid for longer than a day.
-        val recent = releases.today().withDayOfMonth(1).minusMonths(18).toString()
         val results = eachType(mode) { type ->
-            catalog.discover(
-                TmdbDiscoverQuery(
-                    type,
-                    streamingIn = "NL",
-                    firstReleaseFrom = recent.takeIf { type == TmdbMediaType.MOVIE },
-                    withoutGenres = DAILY_TV.takeIf { type == TmdbMediaType.TV }
-                ),
-                page
-            )
+            catalog.discover(trendingInNetherlands(type, releases.today()), page)
         }
         return mixed(results, page).let { (titles, more) -> Titles(titles.map { it.toPreview() }, more) }
     }
@@ -218,22 +208,6 @@ class HomeCatalogs @Inject constructor(
     private fun WatchProgress.mediaType() =
         if (isSeriesLikeType(contentType)) TmdbMediaType.TV else TmdbMediaType.MOVIE
 
-    private fun TmdbTitle.toPreview() = MetaPreview(
-        id = "tmdb:$id",
-        type = if (type == TmdbMediaType.TV) ContentType.SERIES else ContentType.MOVIE,
-        name = title,
-        poster = posterPath?.let { "$IMAGES/w500$it" },
-        posterShape = PosterShape.POSTER,
-        background = backdropPath?.let { "$IMAGES/w1280$it" },
-        logo = null,
-        description = overview,
-        releaseInfo = date?.take(4),
-        released = date,
-        imdbRating = voteAverage?.takeIf { it > 0 }?.toFloat(),
-        voteCount = voteCount,
-        genres = emptyList()
-    )
-
     companion object {
         const val PAGE_SIZE = 20
         private const val MAX_PAGES = 10
@@ -243,8 +217,35 @@ class HomeCatalogs @Inject constructor(
         private const val HISTORY_TIMEOUT_MS = 2_000L
         private const val HOME_RELEASES = "4|5|6"
 
-        /** News, soaps and talk shows: popular every day, but not something to pick for an evening. */
-        private const val DAILY_TV = "10763,10766,10767"
-        private const val IMAGES = "https://image.tmdb.org/t/p"
     }
 }
+
+/** News, soaps and talk shows: popular every day, but not something to pick for an evening. */
+internal const val DAILY_TV = "10763,10766,10767"
+
+private const val IMAGES = "https://image.tmdb.org/t/p"
+
+/** Popular titles that a Dutch streaming service offers now. */
+internal fun trendingInNetherlands(type: TmdbMediaType, today: LocalDate) = TmdbDiscoverQuery(
+    type,
+    streamingIn = "NL",
+    // The first of the month, so the saved answer stays valid for longer than a day.
+    firstReleaseFrom = today.withDayOfMonth(1).minusMonths(18).toString().takeIf { type == TmdbMediaType.MOVIE },
+    withoutGenres = DAILY_TV.takeIf { type == TmdbMediaType.TV }
+)
+
+internal fun TmdbTitle.toPreview() = MetaPreview(
+    id = "tmdb:$id",
+    type = if (type == TmdbMediaType.TV) ContentType.SERIES else ContentType.MOVIE,
+    name = title,
+    poster = posterPath?.let { "$IMAGES/w500$it" },
+    posterShape = PosterShape.POSTER,
+    background = backdropPath?.let { "$IMAGES/w1280$it" },
+    logo = null,
+    description = overview,
+    releaseInfo = date?.take(4),
+    released = date,
+    imdbRating = voteAverage?.takeIf { it > 0 }?.toFloat(),
+    voteCount = voteCount,
+    genres = emptyList()
+)

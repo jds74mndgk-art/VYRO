@@ -22,7 +22,7 @@ Hergebruiken: focusgedrag, hero-overgangen, Verder kijken en de bestaande TMDB-c
 
 Verbeteren: laden en ontdubbelen. Twee van de drie layouts verdwijnen later.
 
-Nieuw bouwen: gepersonaliseerde rijen, het ranglijstmodel en de aanbevelingsengine in `:vyro:discovery` (pure Kotlin, los te testen).
+Nieuw bouwen: gepersonaliseerde rijen, het ranglijstmodel en de aanbevelingsengine (sinds fase 9 in `data/recommend/`).
 
 Cinemeta kan pas weg als TMDB de homepage, het zoeken en de details voedt. Nu blijft zonder Cinemeta vrijwel alleen over wat AIOStreams zelf aan catalogi levert.
 
@@ -83,7 +83,7 @@ Een dag- of maandlijst "Top 10 Nederland" is dus een eigen VYRO-score met een zi
 
 ## Aanbevelingen
 
-De engine rekent op het apparaat, zonder AI-dienst en zonder kijkgedrag te versturen. Kijkgedrag blijft in de lokale database (Room).
+De engine rekent op het apparaat, zonder AI-dienst. TMDB krijgt alleen de titels te zien die VYRO er opzoekt. Kijkgedrag blijft in de bestaande kijkgeschiedenis.
 
 | Signaal | Effect |
 |---|---|
@@ -113,6 +113,23 @@ Nieuwe gebruiker: drie tot vijf titels kiezen, of starten met kwaliteit en trend
 Elke rij kan uitleggen waarom een titel er staat. De gebruiker kan het profiel bekijken en wissen, en het bijhouden uitzetten.
 
 VYRO heeft geen gegevens van andere kijkers. De aanbevelingen van TMDB vervangen collaboratief filteren. De gewichten zijn startwaarden. Vaste testprofielen bewaken dat een wijziging de uitkomst verbetert.
+
+### In de code (fase 9, deel 1)
+
+Nog niet aangesloten op de homepage: de rijen en de schermen volgen apart.
+
+| Bestand in `data/recommend/` | Taak |
+|---|---|
+| `TasteSignals.kt` | Maakt van kijkgeschiedenis, bibliotheek en beoordelingen één mening per titel |
+| `RecommendationEngine.kt` | Smaakprofiel, score, reden en variatie. Zonder netwerk of opslag |
+| `TasteStore.kt` | Beoordelingen, getoonde titels, wisdatum en aan/uit, in een eigen bestand per profiel |
+| `Recommender.kt` | Haalt de gegevens op en geeft de lijst: `recommend()`, `taste()`, `rate()`, `onShown()`, `onOpened()`, `clear()`, `setEnabled()` |
+
+Elk profiel staat los van de andere. Elke opslagactie noemt het profiel, en wisselt het profiel tijdens het laden, dan telt de geschiedenis niet mee. Het antwoord noemt het profiel waar het bij hoort.
+
+Wissen vergeet de smaak, niet de kijkgeschiedenis. Bekeken titels komen niet terug als suggestie.
+
+Kandidaten komen uit de TMDB-aanbevelingen bij de acht sterkste titels, populair in Nederland, wereldwijd trending, goed beoordeelde titels en het werk van zes favoriete makers. Nederland telt twee keer zo zwaar als wereldwijd. Losse thema's (TMDB-trefwoorden) tellen nog niet mee, alleen genres en periode. Films die nog niet thuis te zien zijn vallen weg.
 
 ## Acceptatie en tests
 

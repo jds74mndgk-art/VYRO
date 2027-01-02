@@ -41,7 +41,9 @@ data class TitleDetail(
     val artwork: String? = null,
     /** Posters and backdrops to choose from by hand, the best first. */
     val posterChoices: List<String> = emptyList(),
-    val backdropChoices: List<String> = emptyList()
+    val backdropChoices: List<String> = emptyList(),
+    /** TMDB's ids of [genres], in the same order. */
+    val genreIds: List<Int> = emptyList()
 )
 
 @Immutable
