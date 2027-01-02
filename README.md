@@ -1,31 +1,35 @@
 <div align="center">
 
-  <img src="assets/brand/app_logo_wordmark.png" alt="Nuvio" width="300" />
+  <h1>VYRO</h1>
 
   <p>
-    A free, open-source media app for your phone, your desktop, and the TV you already own.
+    A light Android TV app for streaming, with AIOStreams as the only stream source.
     <br />
-    Bring your own sources. Nuvio turns them into a library with artwork, ratings, subtitles, and your place saved on every screen.
+    Built as a fork of NuvioTV, with a focus on fast start-up and a simple interface.
   </p>
-
-  [Website](https://nuvio.tv) · [GitHub releases](https://github.com/NuvioMedia/NuvioTV/releases/latest) · [Support Nuvio](https://nuvio.tv/support)
 
 </div>
 
-## Get Nuvio TV
+## What VYRO is
 
-- [Android TV on Google Play](https://play.google.com/store/apps/details?id=com.nuvio.app)
-- [Android TV APK](https://github.com/NuvioMedia/NuvioTV/releases/latest)
+- A lean Android TV app (Kotlin, Jetpack Compose, TV Material 3).
+- Playback with Media3.
+- Streams come only from [AIOStreams](https://github.com/Viren070/AIOStreams).
+- Cinema-only titles are hidden from catalogs until they are out on streaming or digital.
 
-## Build from source
+## Build
+
+See [VYRO_MAC_DEVELOPMENT.md](./VYRO_MAC_DEVELOPMENT.md) for the setup on macOS with Android Studio and the Android TV emulator.
 
 ```bash
-git clone https://github.com/NuvioMedia/NuvioTV.git
-cd NuvioTV
-./gradlew :app:assembleFullDebug
+./gradlew :app:installFullDebug
 ```
 
-Nuvio TV is built with Kotlin, Jetpack Compose, TV Material 3, and Media3. Development requires Android Studio, a JDK, and the Android SDK.
+More design and plan documents are in the root of this repo, starting with [VYRO_ARCHITECTURE.md](./VYRO_ARCHITECTURE.md) and [VYRO_ROADMAP.md](./VYRO_ROADMAP.md).
+
+## Credits
+
+VYRO is a fork of [NuvioTV](https://github.com/NuvioMedia/NuvioTV) by NuvioMedia, licensed under the GNU General Public License v3.0. Changes made in this fork are also released under that license.
 
 ## License
 
