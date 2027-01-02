@@ -54,6 +54,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import coil3.compose.AsyncImage
+import com.nuvio.tv.ui.theme.pageBackground
 import com.nuvio.tv.R
 import com.nuvio.tv.core.util.isEpisodeReleaseAired
 import com.nuvio.tv.domain.model.ContentType
@@ -181,7 +182,7 @@ fun VyroDetailContent(
     Row(
         modifier = modifier
             .fillMaxSize()
-            .background(NuvioTheme.colors.Background)
+            .pageBackground()
             .padding(start = 40.dp, end = 40.dp, top = 12.dp),
         horizontalArrangement = Arrangement.spacedBy(35.dp)
     ) {

@@ -3272,4 +3272,13 @@
         <item quantity="one">%d säsong</item>
         <item quantity="other">%d säsonger</item>
     </plurals>
+    <string name="vyro_search_trending">Populärt nu</string>
+    <string name="vyro_search_result_count">%1$d träffar</string>
+    <string name="vyro_search_movie">Film</string>
+    <string name="vyro_search_series">Serie</string>
+    <string name="vyro_search_person">Person</string>
+    <string name="vyro_search_in_cinema">På bio nu</string>
+    <string name="vyro_search_expected">Kommer snart</string>
+    <string name="vyro_search_none">Inget hittades</string>
+    <string name="vyro_search_unavailable">Sökningen fungerar inte just nu</string>
 </resources>

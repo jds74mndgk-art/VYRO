@@ -1313,6 +1313,18 @@ private fun PlaybackNavHost(
         }
 
         rootComposable(Screen.Search.route) { backStackEntry ->
+            // The VYRO search runs on TMDB. Without a key the addon search stays.
+            if (com.nuvio.tv.BuildConfig.TMDB_API_KEY.isNotBlank()) {
+                com.nuvio.tv.ui.screens.search.VyroSearchScreen(
+                    onOpenTitle = { itemId, itemType ->
+                        navController.navigate(Screen.Detail.createRoute(itemId, itemType, ""))
+                    },
+                    onOpenPerson = { personId, name ->
+                        navController.navigate(Screen.CastDetail.createRoute(personId, name))
+                    }
+                )
+                return@rootComposable
+            }
             val searchViewModel: com.nuvio.tv.ui.screens.search.SearchViewModel =
                 androidx.hilt.navigation.compose.hiltViewModel(backStackEntry)
             SearchScreen(
