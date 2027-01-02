@@ -138,8 +138,8 @@ private fun ContentDiscoveryHub(
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
             SettingsDetailHeader(
-                title = stringResource(R.string.settings_content_discovery),
-                subtitle = stringResource(R.string.settings_content_discovery_subtitle)
+                title = stringResource(R.string.addon_title),
+                subtitle = stringResource(R.string.settings_addons_subtitle)
             )
             SettingsGroupCard(
                 modifier = Modifier.fillMaxWidth(),

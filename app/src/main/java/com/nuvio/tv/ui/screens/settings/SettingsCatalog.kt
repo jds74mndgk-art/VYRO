@@ -28,15 +28,15 @@ internal enum class SettingsCategory(val group: SettingsRailGroup) {
 
 internal fun visibleSettingsCategories(
     isPrimaryProfile: Boolean,
-    isEssentialMode: Boolean,
-    isDebugBuild: Boolean,
 ): List<SettingsCategory> = SettingsCategory.entries.filter { category ->
+    // VYRO keeps the menu small. The other screens stay in the code but have no entry.
     when (category) {
         SettingsCategory.ACCOUNT -> NUVIO_LOGIN_VISIBLE && isPrimaryProfile
         SettingsCategory.PROFILES -> isPrimaryProfile
-        SettingsCategory.DEBUG -> isDebugBuild && !isEssentialMode
-        SettingsCategory.EXPERIENCE -> false
-        else -> true
+        SettingsCategory.CONTENT_DISCOVERY,
+        SettingsCategory.PLAYBACK,
+        SettingsCategory.ABOUT -> true
+        else -> false
     }
 }
 

@@ -3361,4 +3361,6 @@
     <string name="setup_key_wrong">TMDB does not accept this key. Use the short API key, not the long access token.</string>
     <string name="setup_key_unreachable">TMDB could not be reached. Try again.</string>
     <string name="setup_key_row_subtitle">Enter or replace it with your phone</string>
+    <string name="settings_addons_subtitle">Your AIOStreams link, TMDB key and addons</string>
+    <string name="about_subtitle_short">Version and licenses</string>
 </resources>

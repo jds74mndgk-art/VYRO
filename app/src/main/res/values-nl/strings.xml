@@ -3276,4 +3276,6 @@
     <string name="setup_key_wrong">TMDB accepteert deze sleutel niet. Gebruik de korte API-sleutel, niet het lange toegangstoken.</string>
     <string name="setup_key_unreachable">TMDB is niet bereikbaar. Probeer het opnieuw.</string>
     <string name="setup_key_row_subtitle">Invullen of vervangen met je telefoon</string>
+    <string name="settings_addons_subtitle">Je AIOStreams-link, TMDB-sleutel en add-ons</string>
+    <string name="about_subtitle_short">Versie en licenties</string>
 </resources>

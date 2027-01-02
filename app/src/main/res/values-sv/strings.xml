@@ -3331,4 +3331,6 @@
     <string name="setup_key_wrong">TMDB godkänner inte nyckeln. Använd den korta API-nyckeln, inte den långa åtkomsttoken.</string>
     <string name="setup_key_unreachable">Det gick inte att nå TMDB. Försök igen.</string>
     <string name="setup_key_row_subtitle">Ange eller byt den med telefonen</string>
+    <string name="settings_addons_subtitle">Din AIOStreams-adress, TMDB-nyckel och tillägg</string>
+    <string name="about_subtitle_short">Version och licenser</string>
 </resources>
