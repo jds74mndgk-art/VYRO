@@ -1021,6 +1021,16 @@ fun MetaDetailsScreen(
                 var optionsEpisode by remember(meta.id) { mutableStateOf<Video?>(null) }
                 val entryFocusConsumed = rememberSaveable(meta.id) { mutableStateOf(false) }
                 val heroVideo = resolveHeroPlaybackVideo(meta, uiState.nextToWatch, uiState.episodesForSeason)
+                val detailViewModel: VyroDetailViewModel = hiltViewModel()
+                val heroReady = !isSeries || uiState.nextToWatch != null
+                LaunchedEffect(meta.id, heroVideo?.id, heroReady, playbackAvailability) {
+                    if (playOnLoad || !heroReady || !playbackAvailability.isLoaded) return@LaunchedEffect
+                    val videoId = heroVideo?.id ?: meta.id
+                    if (!playbackAvailability.canStream(meta.apiType, videoId, meta.id, heroVideo)) {
+                        return@LaunchedEffect
+                    }
+                    detailViewModel.prefetchStreams(meta.apiType, videoId, heroVideo?.season, heroVideo?.episode)
+                }
                 val episodeFromStart: (Video) -> Unit = episodeFromStart@{ video ->
                     if (!playbackAvailability.canStream(meta.apiType, video.id, meta.id, video)) {
                         Toast.makeText(context, R.string.playback_unavailable_message, Toast.LENGTH_SHORT).show()

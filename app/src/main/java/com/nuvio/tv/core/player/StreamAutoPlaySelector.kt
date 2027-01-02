@@ -59,7 +59,7 @@ object StreamAutoPlaySelector {
      */
     fun selectEarlyBingeGroupMatch(streams: List<Stream>, targetBingeGroup: String): Stream? {
         if (targetBingeGroup.isBlank()) return null
-        val visible = streams.filter { !it.isExternal() }
+        val visible = streams.filter { !it.isExternal() && !SlowSources.isSlow(it) }
         return visible.firstOrNull { it.behaviorHints?.bingeGroup == targetBingeGroup }
     }
 
@@ -73,6 +73,27 @@ object StreamAutoPlaySelector {
         preferredBingeGroup: String? = null,
         preferBingeGroupInSelection: Boolean = false,
         bingeGroupOnly: Boolean = false
+    ): Stream? {
+        fun pick(from: List<Stream>) = pickAutoPlayStream(
+            from, mode, regexPattern, source, installedAddonNames, selectedAddons,
+            preferredBingeGroup, preferBingeGroupInSelection, bingeGroupOnly
+        )
+        val quick = streams.filterNot { SlowSources.isSlow(it) }
+        if (quick.size == streams.size) return pick(streams)
+        // A slow source is still better than none, but not for an early binge group match.
+        return pick(quick) ?: if (bingeGroupOnly) null else pick(streams)
+    }
+
+    private fun pickAutoPlayStream(
+        streams: List<Stream>,
+        mode: StreamAutoPlayMode,
+        regexPattern: String,
+        source: StreamAutoPlaySource,
+        installedAddonNames: Set<String>,
+        selectedAddons: Set<String>,
+        preferredBingeGroup: String?,
+        preferBingeGroupInSelection: Boolean,
+        bingeGroupOnly: Boolean
     ): Stream? {
         if (streams.isEmpty()) return null
 
