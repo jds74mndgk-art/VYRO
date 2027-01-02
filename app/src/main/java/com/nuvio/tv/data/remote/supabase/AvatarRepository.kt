@@ -4,6 +4,8 @@ import android.content.Context
 import android.os.SystemClock
 import com.nuvio.tv.core.logging.Log
 import com.nuvio.tv.data.local.MemberCatalogStorage
+import com.nuvio.tv.data.profile.VyroAvatars
+import com.nuvio.tv.data.profile.vyroAvatarCatalog
 import com.nuvio.tv.domain.model.ServerConfiguration
 import com.nuvio.tv.domain.model.UserProfile
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -89,13 +91,16 @@ class AvatarRepository @Inject constructor(
     private var lastMemberRefreshAtMs = 0L
 
     suspend fun getAvatarCatalog(): List<AvatarCatalogItem> {
+        val own = vyroAvatarCatalog(context)
+        // Without a Nuvio server there is nothing to fetch, and VYRO's own pictures are the library.
+        if (serverConfiguration.backendUrl.isBlank()) return own
         val hadStandardCache = cachedStandardCatalog != null
         val standardCatalog = getStandardAvatarCatalog()
         if (hadStandardCache) refreshStandardCatalogInBackground()
         val hadMemberCache = cachedMemberCatalog != null
         val memberCatalog = getMemberAvatarCatalog()
         if (hadMemberCache) refreshMemberCatalogInBackground()
-        return standardCatalog + memberCatalog
+        return own + standardCatalog + memberCatalog
     }
 
     private suspend fun getStandardAvatarCatalog(): List<AvatarCatalogItem> {
@@ -179,6 +184,7 @@ class AvatarRepository @Inject constructor(
 
     fun getAvatarImageUrl(avatarId: String, catalog: List<AvatarCatalogItem>): String? {
         return catalog.find { it.id == avatarId }?.imageUrl
+            ?: VyroAvatars.find { it.id == avatarId }?.imageUrl(context)
             ?: latestCachedMemberAvatar(avatarId)?.toFileUriString()
             ?: memberMetadata.firstOrNull { it.id == avatarId }?.let { toMemberCatalogFallbackItem(it).imageUrl }
     }

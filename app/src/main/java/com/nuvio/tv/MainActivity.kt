@@ -206,6 +206,7 @@ import com.nuvio.tv.ui.navigation.rememberNavSessionViewModelStoreOwner
 import com.nuvio.tv.ui.screens.account.AuthQrSignInScreen
 import com.nuvio.tv.ui.screens.settings.NUVIO_LOGIN_VISIBLE
 import com.nuvio.tv.ui.screens.addon.AddonManagementAccess
+import com.nuvio.tv.ui.screens.setup.VyroProfileSetupScreen
 import com.nuvio.tv.ui.screens.setup.VyroWelcomeScreen
 import com.nuvio.tv.data.aiostreams.AioStreamsConnection
 import com.nuvio.tv.ui.screens.profile.ProfileSelectionScreen
@@ -907,6 +908,14 @@ open class MainActivity : ComponentActivity() {
                             }
                         }
                     }
+                    // After the welcome screen, a first start also makes the profile.
+                    var showProfileSetup by rememberSaveable { mutableStateOf<Boolean?>(null) }
+                    LaunchedEffect(showWelcome) {
+                        if (showWelcome == false && showProfileSetup == null) {
+                            showProfileSetup = !AddonManagementAccess.isReadOnly(activeProfile) &&
+                                profileManager.needsProfileSetup()
+                        }
+                    }
                     if (!prefsLoading && showWelcome != null) {
                     val pendingDeepLink by pendingDeepLinkUrl.collectAsState()
 
@@ -956,7 +965,10 @@ open class MainActivity : ComponentActivity() {
                                 }
                             }
                         )
-                    } else {
+                    } else if (showProfileSetup == true) {
+                        startupDestination = StartupDestination.Setup
+                        VyroProfileSetupScreen(onDone = { showProfileSetup = false })
+                    } else if (showProfileSetup == false) {
                     val sidebarCollapsed = mainUiPrefs.sidebarCollapsed
                     val modernSidebarEnabled = mainUiPrefs.modernSidebarEnabled
                     val hideBuiltInHeadersForFloatingPill = false

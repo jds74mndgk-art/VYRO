@@ -380,6 +380,9 @@ private fun categoryLabel(category: String): String {
     return when (category.lowercase()) {
         "all" -> stringResource(R.string.profile_avatar_category_all)
         "supporter" -> stringResource(R.string.profile_avatar_category_supporter)
+        "animals" -> stringResource(R.string.profile_avatar_category_animals)
+        "creatures" -> stringResource(R.string.profile_avatar_category_creatures)
+        "movienight" -> stringResource(R.string.profile_avatar_category_movienight)
         "anime" -> stringResource(R.string.profile_avatar_category_anime)
         "animation" -> stringResource(R.string.profile_avatar_category_animation)
         "movie" -> stringResource(R.string.profile_avatar_category_movie)
