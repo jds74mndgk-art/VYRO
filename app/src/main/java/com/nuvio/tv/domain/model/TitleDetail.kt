@@ -36,7 +36,9 @@ data class TitleDetail(
     /** Trailers first, then teasers, clips and the rest. */
     val trailers: List<MetaTrailer>,
     /** May hold films that are not out at home yet. */
-    val similar: List<MetaPreview>
+    val similar: List<MetaPreview>,
+    /** A second picture for the detail page, other than the poster and backdrop seen elsewhere. */
+    val artwork: String? = null
 )
 
 @Immutable

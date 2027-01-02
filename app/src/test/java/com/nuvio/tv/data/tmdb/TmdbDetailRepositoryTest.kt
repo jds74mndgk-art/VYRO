@@ -106,6 +106,13 @@ class TmdbDetailRepositoryTest {
     }
 
     @Test
+    fun `the detail picture differs from the poster and has no text if it can`() = runTest {
+        body = """{"id":3,"title":"Film","poster_path":"/main.jpg","images":{"posters":[
+            {"file_path":"/main.jpg"},{"file_path":"/en.jpg","iso_639_1":"en"},{"file_path":"/plain.jpg"}]}}"""
+        assertTrue(repository().title(3, ContentType.MOVIE).value().artwork!!.endsWith("/plain.jpg"))
+    }
+
+    @Test
     fun `episodes carry the id that addons know`() = runTest {
         body = """{"season_number":2,"episodes":[{"episode_number":1,"name":"Signal","runtime":48,"still_path":"/s.jpg"},{"episode_number":2}]}"""
         val episodes = repository().season(7, 2, "tt7").value()

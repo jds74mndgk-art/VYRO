@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
@@ -39,6 +40,7 @@ import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.focusRestorer
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.pluralStringResource
@@ -141,6 +143,12 @@ fun VyroDetailContent(
     val tab = selectedTab.takeIf { it in tabs } ?: VyroTab.OVERVIEW
 
     val focus = rememberFocusMemory(meta.id, PLAY)
+    // The large picture on the left follows the episode under the selector.
+    var focusedEpisodeId by remember(meta.id) { mutableStateOf<String?>(null) }
+    val focusedEpisode = episodes.firstOrNull { it.id == focusedEpisodeId }
+    fun episodeModifier(video: Video) = focus.track(episodeKey(video)).onFocusChanged {
+        if (it.hasFocus) focusedEpisodeId = video.id else if (focusedEpisodeId == video.id) focusedEpisodeId = null
+    }
     val bodyState = rememberLazyListState()
     val childOverlayVisible = LocalDetailChildOverlayVisible.current
     LaunchedEffect(meta.id, childOverlayVisible) {
@@ -177,7 +185,16 @@ fun VyroDetailContent(
             .padding(start = 40.dp, end = 40.dp, top = 12.dp),
         horizontalArrangement = Arrangement.spacedBy(35.dp)
     ) {
-        ArtPanel(meta, detail?.backdrop ?: meta.backdropUrl ?: meta.poster, state, episodes, description, actions.play, focus)
+        ArtPanel(
+            meta = meta,
+            image = detail?.artwork ?: detail?.backdrop ?: meta.backdropUrl ?: meta.poster,
+            focusedEpisode = focusedEpisode,
+            state = state,
+            episodes = episodes,
+            description = description,
+            onResume = actions.play,
+            focus = focus
+        )
         Column(Modifier.weight(1f).fillMaxHeight()) {
             Header(meta, detail, isSeries, state)
             Actions(meta, state, isSeries, actions, focus)
@@ -226,7 +243,7 @@ fun VyroDetailContent(
                                 horizontalArrangement = Arrangement.spacedBy(11.dp),
                                 contentPadding = PaddingValues(4.dp)
                             ) {
-                                items(episodes, key = { it.id }) { EpisodeCard(it, state, actions, focus.track(episodeKey(it))) }
+                                items(episodes, key = { it.id }) { EpisodeCard(it, state, actions, episodeModifier(it)) }
                             }
                         } else if (!isSeries && similar.isNotEmpty()) item {
                             SectionTitle(stringResource(R.string.detail_tab_more_like_this))
@@ -258,7 +275,7 @@ fun VyroDetailContent(
                         }
                         items(episodes.chunked(EPISODES_PER_ROW)) { row ->
                             Row(Modifier.padding(4.dp), horizontalArrangement = Arrangement.spacedBy(11.dp)) {
-                                row.forEach { EpisodeCard(it, state, actions, focus.track(episodeKey(it))) }
+                                row.forEach { EpisodeCard(it, state, actions, episodeModifier(it)) }
                             }
                         }
                     }
@@ -302,11 +319,15 @@ private fun episodeKey(video: Video) = "ep-" + video.id
 private fun resumable(state: MetaDetailsUiState): WatchProgress? =
     state.nextToWatch?.takeIf { it.isResume }?.watchProgress
 
-/** The large art on the left, with where to pick up at the bottom. */
+/**
+ * The large art on the left, with where to pick up at the bottom. While an episode has focus it shows that
+ * episode's still and summary instead.
+ */
 @Composable
 private fun ArtPanel(
     meta: Meta,
     image: String?,
+    focusedEpisode: Video?,
     state: MetaDetailsUiState,
     episodes: List<Video>,
     description: String?,
@@ -321,6 +342,10 @@ private fun ArtPanel(
             .clip(RoundedCornerShape(14.dp))
             .background(NuvioTheme.colors.BackgroundElevated)
     ) {
+        if (focusedEpisode != null) {
+            EpisodePreview(focusedEpisode, fallbackImage = image)
+            return@Box
+        }
         AsyncImage(image, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
         val progress = resumable(state) ?: return@Box
         val episode = episodes.firstOrNull { it.season == progress.season && it.episode == progress.episode }
@@ -360,6 +385,47 @@ private fun ArtPanel(
                         overflow = TextOverflow.Ellipsis
                     )
                 }
+            }
+        }
+    }
+}
+
+/** The still keeps its own 16:9 shape, so nothing is cut off, with the summary below it. */
+@Composable
+private fun EpisodePreview(video: Video, fallbackImage: String?) {
+    Column(Modifier.fillMaxSize()) {
+        AsyncImage(
+            video.thumbnail ?: fallbackImage,
+            contentDescription = null,
+            contentScale = ContentScale.Crop,
+            modifier = Modifier.fillMaxWidth().aspectRatio(16f / 9f)
+        )
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            val number = if (video.season != null && video.episode != null) {
+                stringResource(R.string.season_episode_format, video.season, video.episode)
+            } else {
+                null
+            }
+            Text(
+                listOfNotNull(number, video.runtime?.let { stringResource(R.string.detail_minutes, it) }).joinToString(" · "),
+                style = MaterialTheme.typography.labelSmall,
+                color = NuvioTheme.colors.TextSecondary
+            )
+            Text(
+                video.title,
+                style = MaterialTheme.typography.titleMedium,
+                color = NuvioTheme.colors.TextPrimary,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis
+            )
+            video.overview?.let {
+                Text(
+                    it,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = NuvioTheme.colors.TextSecondary,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f, fill = false)
+                )
             }
         }
     }
